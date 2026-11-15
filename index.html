@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#09090b">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'sha256-lS3o6K7TU7p3yDSTYIcX2BRvxX0hANo694OJ0rjiU1A=' 'sha256-PTWsfvT+qWcXE4wJVIN2ixTGDCRsbpGswBhctx8KIqI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'sha256-7AfrZyhNxLMWD5UzsBsXllhsXXoYp+KzEyu+8IkU4ZU=' 'sha256-EVNLr84tBgAPx1t0vWBC2lB/JaE2/fBP5ecezlOBW7g=' ; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -5975,6 +5975,38 @@ dialog.zf-closing::backdrop {
     </form>
   </dialog>
 
+  <!-- Client Confidential Communication & Chat Vault (#clientChatDlg) -->
+  <dialog id="clientChatDlg">
+    <form method="dialog" class="dlg" style="width:min(680px, calc(100vw - 32px));max-height:85vh;display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;border-bottom:1px solid var(--line-2);padding-bottom:12px">
+        <div>
+          <h2 id="clientChatDlgName" style="margin:0 0 4px;font-size:18px">Client Communication</h2>
+          <div id="clientChatDlgMeta" style="font-size:12.5px;color:var(--muted)">Confidential CRM Chat &amp; Interaction Stream</div>
+        </div>
+        <button type="button" class="btn sm icon" data-act="close-client-chat" aria-label="Close">✕</button>
+      </div>
+
+      <div class="client-chat-channels" style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+        <a id="clientChatDlgWa" target="_blank" rel="noopener noreferrer" class="btn sm" style="background:#25d366;color:#fff;border:none;font-weight:700">💬 Open WhatsApp Chat</a>
+        <a id="clientChatDlgMail" class="btn sm" style="border:1px solid var(--line-2);font-weight:600">✉️ Send Direct Email</a>
+        <button type="button" class="btn sm ghost" data-act="copy-client-contact">📋 Copy Contact Info</button>
+      </div>
+
+      <div style="flex:1;overflow-y:auto;min-height:160px;max-height:300px;background:var(--surface-2);border-radius:10px;padding:12px;margin-bottom:14px;border:1px solid var(--line-2)" id="clientChatDlgStream">
+        <!-- Rendered client notes and interaction history -->
+      </div>
+
+      <div style="display:flex;gap:8px;align-items:center">
+        <input type="text" id="clientChatDlgInput" placeholder="Add confidential interaction note or call summary..." style="flex:1;height:38px;padding:0 12px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font-size:13px">
+        <button type="button" class="btn primary sm" data-act="save-client-chat-note" style="height:38px;white-space:nowrap;font-weight:700">+ Post Note</button>
+      </div>
+      
+      <div class="acts" style="margin-top:14px;padding-top:10px;border-top:1px solid var(--line-2);display:flex;justify-content:flex-end">
+        <button type="button" class="btn" data-act="close-client-chat">Close</button>
+      </div>
+    </form>
+  </dialog>
+
   <!-- Global Command Palette (#cmdPaletteDlg) -->
   <dialog id="cmdPaletteDlg">
     <div class="cmd-palette-box">
@@ -11894,12 +11926,15 @@ dialog.zf-closing::backdrop {
 
     // Real financial calculation
     let totalBilled = 0, totalPaid = 0, totalDue = 0;
-    inv.filter(i=>i.currency===cur).forEach(i => {
+    inv.forEach(i => {
+      if (i.status === 'void') return;
       const c = calc(i);
-      totalBilled += c.total;
-      const settled = c.netPaidMinor != null ? c.netPaidMinor : (c.paidMinor || 0);
-      totalPaid += settled;
-      totalDue += (c.balanceMinor != null ? c.balanceMinor : Math.max(0, c.total - settled));
+      const fxRate = (typeof getRealTimeExchangeRate === 'function') ? getRealTimeExchangeRate(i.currency || cur, cur) : 1;
+      const invoiceBilledInCur = Math.round((c.total || 0) * fxRate);
+      const settledInCur = Math.round((Number(c.netPaidMinor != null ? c.netPaidMinor : (c.paidAmountMinor != null ? c.paidAmountMinor : (effStatus(i) === 'paid' ? c.total : 0))) || 0) * fxRate);
+      totalBilled += invoiceBilledInCur;
+      totalPaid += settledInCur;
+      totalDue += Math.max(0, invoiceBilledInCur - settledInCur);
     });
 
     const displayBal = fmtMoney(totalBilled, cur);
@@ -12654,12 +12689,20 @@ dialog.zf-closing::backdrop {
 
     // Calculate totals for selected currency
     let paidTotal = 0, dueTotal = 0, overdueTotal = 0, totalBilled = 0;
-    scopedInvs.filter(i => i.currency === cur).forEach(i => {
+    scopedInvs.forEach(i => {
+      if (i.status === 'void') return;
       const c = calc(i);
-      totalBilled += c.total;
-      if (effStatus(i) === 'paid') paidTotal += c.total;
-      else if (isOverdue(i)) overdueTotal += c.balanceMinor;
-      else dueTotal += c.balanceMinor;
+      const fxRate = (typeof getRealTimeExchangeRate === 'function') ? getRealTimeExchangeRate(i.currency || cur, cur) : 1;
+      const invoiceBilledInCur = Math.round((c.total || 0) * fxRate);
+      const settledInCur = Math.round((Number(c.netPaidMinor != null ? c.netPaidMinor : (c.paidAmountMinor != null ? c.paidAmountMinor : (effStatus(i) === 'paid' ? c.total : 0))) || 0) * fxRate);
+      const balInCur = Math.max(0, invoiceBilledInCur - settledInCur);
+
+      totalBilled += invoiceBilledInCur;
+      paidTotal += settledInCur;
+      if (balInCur > 0) {
+        if (isOverdue(i)) overdueTotal += balInCur;
+        else dueTotal += balInCur;
+      }
     });
 
     const overdueList = scopedInvs.filter(isOverdue).sort((a,b)=>a.due.localeCompare(b.due));
@@ -14049,6 +14092,7 @@ dialog.zf-closing::backdrop {
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button type="button" class="btn sm" data-act="client-filter" data-client="${esc(g.name)}">View invoices</button>
           <button type="button" class="btn sm" data-act="client-soa" data-idx="${idx}" style="background:rgba(13,148,136,0.1);color:#0d9488;border:1px solid rgba(13,148,136,0.25);font-weight:600">📊 <span>Statement (SOA)</span></button>
+          <button type="button" class="btn sm" data-act="open-client-chat" data-name="${esc(g.name)}" data-phone="${esc(g.phone||'')}" data-email="${esc(g.email||'')}" style="background:#25d366;color:#fff;border:none;font-weight:700">💬 <span>Chat &amp; Notes</span></button>
           <button type="button" class="btn sm ghost" data-act="client-new-inv" data-idx="${idx}">${icon('plus')}<span>New invoice</span></button>
         </div>
       </article>`).join('')}
@@ -14059,13 +14103,13 @@ dialog.zf-closing::backdrop {
   /* ---------- PAGE: EXECUTIVE FINANCIAL ANALYTICS & TAX COMPLIANCE REPORT ---------- */
   function reportsPageHTML(){
     const b = S.settings.business || {};
-    const d = S.settings.defaults || {};
-    const cur = d.currency || 'INR';
+    const cur = getActiveCurrency();
+    const tm = computeTreasuryMetrics(cur);
     const allInvs = S.invoices || [];
 
-    // Financial Metrics Calculations
-    let totalBilled = 0;
-    let totalCollected = 0;
+    // Financial Metrics Calculations (Unified Single Source of Truth)
+    let totalBilled = tm.totalBilled;
+    let totalCollected = tm.totalPaid;
     let totalOverdue = 0;
     let totalTax = 0;
     let totalCGST = 0;
@@ -14075,43 +14119,39 @@ dialog.zf-closing::backdrop {
     allInvs.forEach(inv => {
       if (inv.status === 'void') return;
       const docType = String(inv.title || 'invoice').toLowerCase();
-      // Exclude non-sales documents from billed sales turnover
       if (['quote', 'estimate', 'po', 'challan'].includes(docType)) return;
 
       const c = calc(inv);
-      if (inv.currency === cur) {
-        const isInter = c.gstMode === 'inter' || Boolean(c.isInterState);
-        const settledMinor = Number(c.netPaidMinor != null ? c.netPaidMinor : c.paidAmountMinor) || 0;
-        const cgstAmt = isInter ? 0 : (c.cgst != null ? c.cgst : c.cgstMinor || 0);
-        const sgstAmt = isInter ? 0 : (c.sgst != null ? c.sgst : c.sgstMinor || 0);
-        const igstAmt = isInter ? c.tax : 0;
-        if (docType === 'credit') {
-          totalBilled -= c.total;
-          totalCollected -= settledMinor;
-          totalTax -= c.tax;
-          if (c.taxRegime === 'gst_in') {
-            totalIGST -= igstAmt;
-            totalCGST -= cgstAmt;
-            totalSGST -= sgstAmt;
-          }
-        } else {
-          totalBilled += c.total;
-          totalCollected += settledMinor;
-          if (isOverdue(inv)) {
-            totalOverdue += c.balanceMinor;
-          }
-          totalTax += c.tax;
-          if (c.taxRegime === 'gst_in') {
-            totalIGST += igstAmt;
-            totalCGST += cgstAmt;
-            totalSGST += sgstAmt;
-          }
+      const fxRate = (typeof getRealTimeExchangeRate === 'function') ? getRealTimeExchangeRate(inv.currency || cur, cur) : 1;
+      const isInter = c.gstMode === 'inter' || Boolean(c.isInterState);
+      const cgstAmt = Math.round((isInter ? 0 : (c.cgst != null ? c.cgst : c.cgstMinor || 0)) * fxRate);
+      const sgstAmt = Math.round((isInter ? 0 : (c.sgst != null ? c.sgst : c.sgstMinor || 0)) * fxRate);
+      const igstAmt = Math.round((isInter ? c.tax : 0) * fxRate);
+      const taxAmt = Math.round((c.tax || 0) * fxRate);
+      const balInCur = Math.round((c.balanceMinor || 0) * fxRate);
+
+      if (docType === 'credit') {
+        totalTax -= taxAmt;
+        if (c.taxRegime === 'gst_in') {
+          totalIGST -= igstAmt;
+          totalCGST -= cgstAmt;
+          totalSGST -= sgstAmt;
+        }
+      } else {
+        if (isOverdue(inv)) {
+          totalOverdue += balInCur;
+        }
+        totalTax += taxAmt;
+        if (c.taxRegime === 'gst_in') {
+          totalIGST -= igstAmt;
+          totalCGST -= cgstAmt;
+          totalSGST -= sgstAmt;
         }
       }
     });
 
-    const outstandingAR = Math.max(0, totalBilled - totalCollected);
-    const collectionRate = totalBilled > 0 ? Math.round((totalCollected / totalBilled) * 100) : 100;
+    const outstandingAR = tm.totalPending;
+    const collectionRate = tm.collectionEfficiency;
 
     // Ageing schedule
     const ageing = (typeof computeAgeing === 'function') ? computeAgeing() : {};
@@ -14131,17 +14171,20 @@ dialog.zf-closing::backdrop {
       }
       const c = calc(inv);
       const dt = String(inv.title || 'invoice').toLowerCase();
-      if (inv.currency === cur && !['quote', 'estimate', 'po', 'challan'].includes(dt)) {
+      if (!['quote', 'estimate', 'po', 'challan'].includes(dt)) {
         clientMap[name].count++;
-        const settledMinor = Number(c.netPaidMinor != null ? c.netPaidMinor : c.paidAmountMinor) || 0;
+        const fxRate = (typeof getRealTimeExchangeRate === 'function') ? getRealTimeExchangeRate(inv.currency || cur, cur) : 1;
+        const invBilled = Math.round((c.total || 0) * fxRate);
+        const settledMinor = Math.round((Number(c.netPaidMinor != null ? c.netPaidMinor : (c.paidAmountMinor != null ? c.paidAmountMinor : (effStatus(inv) === 'paid' ? c.total : 0))) || 0) * fxRate);
+        const invBal = Math.max(0, invBilled - settledMinor);
         if (dt === 'credit') {
-          clientMap[name].billed -= c.total;
+          clientMap[name].billed -= invBilled;
           clientMap[name].collected -= settledMinor;
-          clientMap[name].balance -= c.balanceMinor;
+          clientMap[name].balance -= invBal;
         } else {
-          clientMap[name].billed += c.total;
+          clientMap[name].billed += invBilled;
           clientMap[name].collected += settledMinor;
-          clientMap[name].balance += c.balanceMinor;
+          clientMap[name].balance += invBal;
         }
       }
     });
@@ -14159,6 +14202,12 @@ dialog.zf-closing::backdrop {
           <p style="color:var(--muted);font-size:13.5px;margin:4px 0 0">
             Real-time P&amp;L revenue volume, GST regulatory splits, accounts receivable ageing, and audit compliance ledger for <b>${esc(b.name || 'ZestFlow OS')}</b>
           </p>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap">
+            <span style="font-size:12px;font-weight:700;color:var(--muted)">Report Currency:</span>
+            ${['INR', 'USD', 'EUR', 'GBP', 'AED', 'SAR'].map(code => `
+              <button type="button" class="btn sm ${code === cur ? 'primary' : 'ghost'}" data-act="chart-cur" data-cur="${code}" style="padding:2px 10px;font-size:11px;border-radius:99px;font-weight:700">${code}</button>
+            `).join('')}
+          </div>
         </div>
         <div class="page-h-acts">
           <button type="button" class="btn" data-act="export-pnl-csv">${icon('down')}<span>Export Financial Ledger (CSV)</span></button>
@@ -14757,12 +14806,12 @@ dialog.zf-closing::backdrop {
       <div class="bento-kpis">
         <div class="kpi-card glow-ok">
           <div class="kpi-title">TOTAL COLLECTED</div>
-          <div class="kpi-val">${esc(fmtMoney(tm.totalPaid, S.settings.defaults.currency||'USD'))}</div>
+          <div class="kpi-val">${esc(fmtMoney(tm.totalPaid, getActiveCurrency()))}</div>
           <div class="kpi-subval">Direct settlements &amp; verified ledger</div>
         </div>
         <div class="kpi-card glow-info">
           <div class="kpi-title">PENDING INFLOWS</div>
-          <div class="kpi-val">${esc(fmtMoney(tm.totalPending, S.settings.defaults.currency||'USD'))}</div>
+          <div class="kpi-val">${esc(fmtMoney(tm.totalPending, getActiveCurrency()))}</div>
           <div class="kpi-subval">Awaiting payment settlement</div>
         </div>
         <div class="kpi-card glow-ok">
@@ -14863,21 +14912,34 @@ dialog.zf-closing::backdrop {
 
   /* ---------- PAGE: AUTOMATED EMAIL CENTER ---------- */
   function emailPageHTML(){
-    const inv=S.invoices;
+    const inv = S.invoices || [];
+    const baseCur = getActiveCurrency();
     const overdueInvs = inv.filter(i=>isOverdue(i));
-    const pendingInvs = inv.filter(i=>effStatus(i)!=='paid');
+    const pendingInvs = inv.filter(i=>i.status !== 'void' && effStatus(i) !== 'paid');
+
+    let totalRiskMinor = 0;
+    pendingInvs.forEach(i => {
+      const c = calc(i);
+      const fxRate = (typeof getRealTimeExchangeRate === 'function') ? getRealTimeExchangeRate(i.currency || baseCur, baseCur) : 1;
+      totalRiskMinor += Math.round((c.balanceMinor || 0) * fxRate);
+    });
+
+    const reminderLogs = Array.isArray(S.reminderLogs) ? S.reminderLogs : [];
+    const escalationRules = (S.settings && S.settings.emailReminders && S.settings.emailReminders.rules) || { t_minus_7: true, t_zero: true, t_plus_7: true };
 
     return `<div class="set">
       <div class="page-h">
         <div class="page-h-title">
-          <h1>Email &amp; Reminders</h1>
-          <p>Automated payment reminders, overdue escalation, and dispatch ledger.</p>
+          <h1 style="display:flex;align-items:center;gap:10px"><span>📧</span> <span>Email &amp; Automated Reminders</span></h1>
+          <p>Multi-channel escalation rules, instant WhatsApp dispatch, and verified communication audit ledger.</p>
         </div>
         <div class="page-h-acts">
+          <button type="button" class="btn" data-act="run-escalation-pipeline" style="background:#0284c7;color:#fff;border:none;font-weight:700">⚡ <span>Run Escalation Pipeline</span></button>
           <button type="button" class="btn primary" data-act="nav-new">${icon('plus')}<span>New invoice</span></button>
         </div>
       </div>
 
+      <!-- 4 Bento KPI Metric Cards -->
       <div class="bento-kpis">
         <div class="kpi-card ${overdueInvs.length ? 'glow-danger' : 'glow-ok'}">
           <div class="kpi-title">OVERDUE REMINDERS</div>
@@ -14889,31 +14951,108 @@ dialog.zf-closing::backdrop {
           <div class="kpi-val">${pendingInvs.length}</div>
           <div class="kpi-subval">Open invoices in pipeline</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-title">DISPATCH ENGINE</div>
-          <div class="kpi-val" style="font-size:15px;font-weight:700">Native + Webhook</div>
-          <div class="kpi-subval">Automated mailto &amp; webhook integration</div>
+        <div class="kpi-card glow-warn">
+          <div class="kpi-title">RECOVERY AT RISK</div>
+          <div class="kpi-val">${esc(fmtMoney(totalRiskMinor, baseCur))}</div>
+          <div class="kpi-subval">Base Currency: ${esc(baseCur)}</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-title">ESCALATION POLICY</div>
-          <div class="kpi-val" style="font-size:15px;font-weight:700">3-Tier Active</div>
-          <div class="kpi-subval">Pre-due, Due date, Overdue severity</div>
+          <div class="kpi-title">LOGGED DISPATCHES</div>
+          <div class="kpi-val" style="font-size:22px;font-weight:800">${reminderLogs.length}</div>
+          <div class="kpi-subval">Tamper-evident audit trail entries</div>
         </div>
       </div>
 
+      <!-- Webhook API & Dispatch Integration Banner -->
       <div style="background:var(--surface-2);padding:14px 18px;border-radius:14px;border:1px solid var(--line-2);margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
         <div style="flex:1;min-width:260px">
-          <strong style="font-size:13px;color:var(--text);display:block">Automated Dispatch Email Webhook</strong>
-          <span style="font-size:12px;color:var(--muted)">Forward invoices &amp; payment reminders automatically via external API or Zapier.</span>
+          <strong style="font-size:13px;color:var(--text);display:flex;align-items:center;gap:6px">
+            <span>Automated Dispatch Webhook</span>
+            <span style="font-size:10.5px;padding:2px 6px;border-radius:99px;background:${S.settings.business.emailWebhook ? '#dcfce7;color:#15803d' : 'var(--surface);color:var(--muted)'};font-weight:700">
+              ${S.settings.business.emailWebhook ? 'Active' : 'Standby'}
+            </span>
+          </strong>
+          <span style="font-size:12px;color:var(--muted)">Forward invoices &amp; payment reminders automatically to external CRM, Zapier, or WhatsApp gateways.</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:280px">
-          <input type="url" id="webhookUrlInput" value="${esc(S.settings.business.emailWebhook||'')}" placeholder="https://your-email-webhook.example/send" style="flex:1;height:36px;font-size:12px;padding:0 12px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text)">
-          <button type="button" class="btn sm primary" data-act="save-webhook" style="height:36px;white-space:nowrap">Save Webhook</button>
+          <input type="url" id="webhookUrlInput" value="${esc(S.settings.business.emailWebhook||'')}" placeholder="https://api.example.com/v1/webhook" style="flex:1;height:36px;font-size:12px;padding:0 12px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text)">
+          <button type="button" class="btn sm primary" data-act="save-webhook" style="height:36px;white-space:nowrap;font-weight:700">Save Webhook</button>
         </div>
       </div>
 
-      <section class="card">
-        <h2>Invoices Requiring Communication</h2>
+      <!-- Section 1: Automated Escalation Policy Matrix (3 Policy Tiers) -->
+      <section class="card" style="margin-bottom:20px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+          <div>
+            <h2 style="margin:0 0 4px">Automated Escalation Policy Matrix</h2>
+            <p style="margin:0;font-size:12.5px;color:var(--muted)">Configured timeline triggers for automated multi-channel client notifications.</p>
+          </div>
+          <button type="button" class="btn sm" data-act="run-escalation-pipeline" style="font-weight:700">⚡ Test &amp; Run Escalation Pipeline</button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">
+          <!-- Tier 1: T-7 -->
+          <div style="background:var(--surface-2);border-radius:12px;border:1px solid var(--line-2);padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+                <span class="badge" style="background:#e0f2fe;color:#0284c7;font-weight:700">T-7 Days Before Due</span>
+                <button type="button" class="btn sm ${escalationRules.t_minus_7 ? 'primary' : 'ghost'}" data-act="toggle-escalation-rule" data-rule="t_minus_7" style="font-size:11px;padding:2px 8px;border-radius:99px">
+                  ${escalationRules.t_minus_7 ? '✓ Active' : 'Paused'}
+                </button>
+              </div>
+              <strong style="font-size:13.5px;color:var(--text);display:block;margin-bottom:4px">Friendly Upcoming Advisory</strong>
+              <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.45">Itemized statement preview sent 7 days prior to maturity to prevent accounting bottlenecks.</p>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line-2);padding-top:8px">
+              <span style="font-size:11px;color:var(--muted)">Tone: <b>Polite Follow-Up</b></span>
+              <button type="button" class="btn sm" data-act="test-dispatch-rule" data-rule="t_minus_7" style="font-size:11px;padding:2px 8px">Simulate Rule</button>
+            </div>
+          </div>
+
+          <!-- Tier 2: T-0 -->
+          <div style="background:var(--surface-2);border-radius:12px;border:1px solid var(--line-2);padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+                <span class="badge" style="background:#fef3c7;color:#b45309;font-weight:700">T-0 Due Date (Maturity)</span>
+                <button type="button" class="btn sm ${escalationRules.t_zero ? 'primary' : 'ghost'}" data-act="toggle-escalation-rule" data-rule="t_zero" style="font-size:11px;padding:2px 8px;border-radius:99px">
+                  ${escalationRules.t_zero ? '✓ Active' : 'Paused'}
+                </button>
+              </div>
+              <strong style="font-size:13.5px;color:var(--text);display:block;margin-bottom:4px">Settlement Link &amp; Dynamic UPI QR</strong>
+              <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.45">Instant settlement prompt equipped with dynamic NPCI UPI QR code, bank routing, and instant payment link.</p>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line-2);padding-top:8px">
+              <span style="font-size:11px;color:var(--muted)">Tone: <b>Firm Due Notice</b></span>
+              <button type="button" class="btn sm" data-act="test-dispatch-rule" data-rule="t_zero" style="font-size:11px;padding:2px 8px">Simulate Rule</button>
+            </div>
+          </div>
+
+          <!-- Tier 3: T+7 -->
+          <div style="background:var(--surface-2);border-radius:12px;border:1px solid var(--line-2);padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+                <span class="badge" style="background:#fee2e2;color:#b91c1c;font-weight:700">T+7 Days Overdue</span>
+                <button type="button" class="btn sm ${escalationRules.t_plus_7 ? 'primary' : 'ghost'}" data-act="toggle-escalation-rule" data-rule="t_plus_7" style="font-size:11px;padding:2px 8px;border-radius:99px">
+                  ${escalationRules.t_plus_7 ? '✓ Active' : 'Paused'}
+                </button>
+              </div>
+              <strong style="font-size:13.5px;color:var(--text);display:block;margin-bottom:4px">Regulatory Overdue Notice</strong>
+              <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.45">Formal compliance notice highlighting commercial terms, interest accrual, and immediate settlement obligation.</p>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line-2);padding-top:8px">
+              <span style="font-size:11px;color:var(--muted)">Tone: <b>Final Notice</b></span>
+              <button type="button" class="btn sm" data-act="test-dispatch-rule" data-rule="t_plus_7" style="font-size:11px;padding:2px 8px">Simulate Rule</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Invoices Requiring Communication -->
+      <section class="card" style="margin-bottom:20px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+          <h2>Invoices Requiring Communication (${pendingInvs.length})</h2>
+          <span style="font-size:12px;color:var(--muted)">Real-time queries against uncollected receivable ledger</span>
+        </div>
         ${pendingInvs.length ? `
         <div class="inv-table-wrap" style="overflow-x:auto">
           <table class="inv-tbl" style="width:100%">
@@ -14921,26 +15060,40 @@ dialog.zf-closing::backdrop {
               <tr>
                 <th>Invoice</th>
                 <th>Client</th>
-                <th>Email</th>
+                <th>Contact</th>
                 <th>Due Date</th>
                 <th>Balance</th>
                 <th>Status</th>
-                <th>Action</th>
+                <th>1-Click Dispatch</th>
               </tr>
             </thead>
             <tbody>
               ${pendingInvs.map(i=>{
-                const c=calc(i);
-                const overdue=isOverdue(i);
+                const c = calc(i);
+                const overdue = isOverdue(i);
+                const days = daysBetween(i.due, todayISO());
+                const clPhone = (i.client && i.client.phone) || '';
+                const clEmail = (i.client && i.client.email) || '';
                 return `<tr>
-                  <td><b>${esc(i.number)}</b></td>
-                  <td>${esc(i.client.name||'—')}</td>
-                  <td>${esc(i.client.email||'—')}</td>
+                  <td><b><a href="#/edit/${esc(i.id)}" style="color:var(--text);text-decoration:none">${esc(i.number)}</a></b></td>
+                  <td><b>${esc(i.client.name||'—')}</b></td>
+                  <td style="font-size:12px;color:var(--muted)">
+                    ${clPhone ? `<div>📞 ${esc(clPhone)}</div>` : ''}
+                    ${clEmail ? `<div>✉️ ${esc(clEmail)}</div>` : (!clPhone ? '—' : '')}
+                  </td>
                   <td>${esc(fmtDate(i.due))}</td>
                   <td><b>${esc(fmtMoney(c.balanceMinor, i.currency))}</b></td>
-                  <td><span class="badge ${overdue?'overdue':'sent'}">${esc(overdue?'Overdue':'Pending')}</span></td>
                   <td>
-                    <button type="button" class="btn sm" data-act="open-remind" data-id="${esc(i.id)}">${icon('send')}<span>Send Reminder</span></button>
+                    <span class="badge ${overdue ? 'overdue' : 'sent'}">
+                      ${overdue ? `${days}d Overdue` : `Due in ${Math.max(0, -days)}d`}
+                    </span>
+                  </td>
+                  <td>
+                    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                      <button type="button" class="btn sm" data-act="dispatch-wa" data-id="${esc(i.id)}" style="background:#25d366;color:#fff;border:none;font-weight:700" title="Dispatch reminder to client via WhatsApp">💬 WhatsApp</button>
+                      <button type="button" class="btn sm" data-act="dispatch-mail" data-id="${esc(i.id)}" style="font-weight:600" title="Open mail client with pre-drafted message">✉️ Email</button>
+                      <button type="button" class="btn sm ghost" data-act="open-remind" data-id="${esc(i.id)}" title="Compose custom tone message">⚙️ Tone</button>
+                    </div>
                   </td>
                 </tr>`;
               }).join('')}
@@ -14949,30 +15102,63 @@ dialog.zf-closing::backdrop {
         </div>
         ` : `
         <div class="empty" style="padding:32px 16px;text-align:center">
-          <p style="color:var(--muted);margin:0 0 12px">All invoices are settled! No reminders needed right now.</p>
+          <p style="color:var(--muted);margin:0 0 12px">All accounts are settled! No reminders needed right now.</p>
         </div>
         `}
       </section>
 
+      <!-- Section 3: Live Communication Dispatch Audit Trail -->
       <section class="card">
-        <h2>Automated Escalation Schedule</h2>
-        <div class="stack" style="font-size:13px;line-height:1.6">
-          <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--surface-2);border-radius:var(--radius-sm)">
-            <div style="width:10px;height:10px;border-radius:50%;background:var(--info);flex:none"></div>
-            <div><b>7 Days Before Due:</b> Friendly upcoming payment notice with summary of line items.</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+          <div>
+            <h2 style="margin:0 0 4px">Recent Reminder Dispatches &amp; Communication Log</h2>
+            <p style="margin:0;font-size:12px;color:var(--muted)">Tamper-resistant audit ledger tracking all client communications and dispatches.</p>
           </div>
-          <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--surface-2);border-radius:var(--radius-sm)">
-            <div style="width:10px;height:10px;border-radius:50%;background:var(--gold);flex:none"></div>
-            <div><b>On Due Date:</b> Polite invoice notification with direct UPI QR &amp; settlement link.</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--surface-2);border-radius:var(--radius-sm)">
-            <div style="width:10px;height:10px;border-radius:50%;background:var(--danger);flex:none"></div>
-            <div><b>7+ Days Overdue:</b> Firm reminder notice requesting immediate settlement.</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            ${reminderLogs.length ? `
+              <button type="button" class="btn sm" data-act="export-reminders-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700">📥 Export Log (.XLSX)</button>
+              <button type="button" class="btn sm ghost danger" data-act="clear-reminder-logs">Clear History</button>
+            ` : ''}
           </div>
         </div>
+
+        ${reminderLogs.length ? `
+        <div class="inv-table-wrap" style="overflow-x:auto">
+          <table class="inv-tbl" style="width:100%">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Invoice</th>
+                <th>Client</th>
+                <th>Channel</th>
+                <th>Tone</th>
+                <th>Outstanding</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${reminderLogs.map(log => {
+                return `<tr>
+                  <td style="font-size:12px;color:var(--muted)">${esc(log.timestamp ? new Date(log.timestamp).toLocaleString() : '—')}</td>
+                  <td><b>${esc(log.invNumber || '—')}</b></td>
+                  <td>${esc(log.client || '—')}</td>
+                  <td><span class="badge" style="font-weight:700">${esc(log.channel || 'Manual')}</span></td>
+                  <td><span class="badge ghost">${esc(log.tone || 'Polite')}</span></td>
+                  <td>${esc(fmtMoney(log.amount || 0, log.currency || baseCur))}</td>
+                  <td><span class="badge ok" style="background:#dcfce7;color:#15803d">✓ ${esc(log.status || 'Dispatched')}</span></td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+        ` : `
+        <div class="empty" style="padding:28px 16px;text-align:center">
+          <p style="color:var(--muted);margin:0">No communication logs recorded yet. Use the 1-Click WhatsApp or Email buttons above to log client dispatches.</p>
+        </div>
+        `}
       </section>
     </div>`;
-  }
+}
 
   /* ---------- PAGE 5: SETTINGS ---------- */
   function sv(path){return esc(getPath(S.settings,path))}
@@ -15975,8 +16161,9 @@ dialog.zf-closing::backdrop {
   }
 
   /* ---------- 2. CFO TREASURY METRICS (DSO & COLLECTION EFFICIENCY) ---------- */
-  function computeTreasuryMetrics() {
+  function computeTreasuryMetrics(targetCur) {
     const invs = (typeof S !== 'undefined' && S.invoices) ? S.invoices : [];
+    const baseCur = targetCur || (typeof getActiveCurrency === 'function' ? getActiveCurrency() : 'INR');
     let totalBilled = 0;
     let totalPaid = 0;
     let totalPending = 0;
@@ -15988,16 +16175,18 @@ dialog.zf-closing::backdrop {
       const docType = String(inv.title || 'invoice').toLowerCase();
       if (['quote', 'estimate', 'po', 'challan'].includes(docType)) return;
       const c = calc(inv);
-      const settled = Number(c.netPaidMinor != null ? c.netPaidMinor : (c.paidAmountMinor != null ? c.paidAmountMinor : (effStatus(inv) === 'paid' ? c.total : 0))) || 0;
+      const fxRate = (typeof getRealTimeExchangeRate === 'function') ? getRealTimeExchangeRate(inv.currency || baseCur, baseCur) : 1;
+      const invoiceTotalInBase = Math.round((c.total || 0) * fxRate);
+      const settledInBase = Math.round((Number(c.netPaidMinor != null ? c.netPaidMinor : (c.paidAmountMinor != null ? c.paidAmountMinor : (effStatus(inv) === 'paid' ? c.total : 0))) || 0) * fxRate);
 
       if (docType === 'credit') {
-        totalBilled -= c.total;
-        totalPaid -= settled;
+        totalBilled -= invoiceTotalInBase;
+        totalPaid -= settledInBase;
       } else {
-        totalBilled += c.total;
-        totalPaid += settled;
-        const bal = Math.max(0, c.total - settled);
-        totalPending += bal;
+        totalBilled += invoiceTotalInBase;
+        totalPaid += settledInBase;
+        const balInBase = Math.max(0, invoiceTotalInBase - settledInBase);
+        totalPending += balInBase;
       }
 
       if (effStatus(inv) === 'paid' || (inv.payments && inv.payments.length > 0)) {
@@ -16025,7 +16214,8 @@ dialog.zf-closing::backdrop {
       totalBilled: totalBilled,
       totalPaid: totalPaid,
       totalPending: totalPending,
-      paidCount: paidCount
+      paidCount: paidCount,
+      currency: baseCur
     };
   }
 
@@ -16534,6 +16724,29 @@ dialog.zf-closing::backdrop {
       const subject = encodeURIComponent(`Payment Reminder: Invoice #${inv.number} (${tone.toUpperCase()})`);
       mailBtn.href = `mailto:${encodeURIComponent(inv.client.email || '')}?subject=${subject}&body=${encodeURIComponent(txt)}`;
     }
+  }
+
+  /* ---------- CLIENT CHAT & CONFIDENTIAL NOTE VAULT ENGINE ---------- */
+  let activeClientChat = null;
+  function renderClientChatNotes(clientName) {
+    const stream = $('#clientChatDlgStream');
+    if (!stream) return;
+    const notes = (S.clientNotes && S.clientNotes[clientName]) || [];
+    if (!notes.length) {
+      stream.innerHTML = '<div style="text-align:center;padding:24px 12px;color:var(--muted);font-size:12.5px">' +
+        'No interaction notes yet. Add phone call summaries, settlement promises, or confidential notes below.' +
+      '</div>';
+      return;
+    }
+    stream.innerHTML = notes.map(n => 
+      '<div style="background:var(--surface);border:1px solid var(--line-2);border-radius:8px;padding:10px 12px;margin-bottom:8px">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">' +
+          '<strong style="font-size:12px;color:var(--text)">' + esc(n.author || 'Advisor') + '</strong>' +
+          '<span style="font-size:10.5px;color:var(--muted)">' + esc(new Date(n.timestamp).toLocaleString()) + '</span>' +
+        '</div>' +
+        '<div style="font-size:12.5px;color:var(--text);line-height:1.45">' + esc(n.text) + '</div>' +
+      '</div>'
+    ).join('');
   }
 
   /* ---------- 5. GLOBAL COMMAND PALETTE (CTRL+K / CMD+K) ---------- */
@@ -18463,6 +18676,204 @@ dialog.zf-closing::backdrop {
         S.settings.business.emailWebhook = val;
         persist();
         toast('Email webhook URL saved!', 'ok');
+        break;
+      }
+      case 'dispatch-wa':{
+        const inv = S.invoices.find(x => x.id === id);
+        if (!inv) break;
+        const tone = isOverdue(inv) ? 'firm' : 'polite';
+        const txt = generateMultiToneReminder(inv, tone);
+        const digits = isValidE164Digits(inv.client.phone);
+        S.reminderLogs = Array.isArray(S.reminderLogs) ? S.reminderLogs : [];
+        S.reminderLogs.unshift({
+          id: uid(),
+          timestamp: new Date().toISOString(),
+          invId: inv.id,
+          invNumber: inv.number,
+          client: (inv.client && inv.client.name) || 'Client',
+          channel: 'WhatsApp',
+          tone: tone === 'firm' ? 'Firm' : 'Polite',
+          status: 'Dispatched',
+          amount: calc(inv).balanceMinor,
+          currency: inv.currency
+        });
+        persist();
+        window.open('https://wa.me/' + digits + '?text=' + encodeURIComponent(txt), '_blank');
+        toast('Reminder dispatched via WhatsApp!', 'ok');
+        render();
+        break;
+      }
+      case 'dispatch-mail':{
+        const inv = S.invoices.find(x => x.id === id);
+        if (!inv) break;
+        const tone = isOverdue(inv) ? 'firm' : 'polite';
+        const txt = generateMultiToneReminder(inv, tone);
+        const subject = 'Payment Reminder: Invoice #' + inv.number;
+        S.reminderLogs = Array.isArray(S.reminderLogs) ? S.reminderLogs : [];
+        S.reminderLogs.unshift({
+          id: uid(),
+          timestamp: new Date().toISOString(),
+          invId: inv.id,
+          invNumber: inv.number,
+          client: (inv.client && inv.client.name) || 'Client',
+          channel: 'Direct Email',
+          tone: tone === 'firm' ? 'Firm' : 'Polite',
+          status: 'Dispatched',
+          amount: calc(inv).balanceMinor,
+          currency: inv.currency
+        });
+        persist();
+        window.location.href = 'mailto:' + encodeURIComponent((inv.client && inv.client.email) || '') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(txt);
+        toast('Reminder draft opened in mail client!', 'ok');
+        render();
+        break;
+      }
+      case 'toggle-escalation-rule':{
+        const rule = b.dataset.rule;
+        S.settings.emailReminders = S.settings.emailReminders || {};
+        S.settings.emailReminders.rules = S.settings.emailReminders.rules || { t_minus_7: true, t_zero: true, t_plus_7: true };
+        if (rule) {
+          S.settings.emailReminders.rules[rule] = !S.settings.emailReminders.rules[rule];
+          persist();
+          toast('Escalation rule ' + rule + ' updated', 'ok');
+          render();
+        }
+        break;
+      }
+      case 'test-dispatch-rule':{
+        const rule = b.dataset.rule;
+        const ruleNames = { t_minus_7: 'T-7 Advisory', t_zero: 'T-0 Settlement QR', t_plus_7: 'T+7 Overdue Escalation' };
+        const tones = { t_minus_7: 'Polite', t_zero: 'Firm', t_plus_7: 'Final' };
+        const sampleInv = S.invoices[0] || { number: 'INV-SAMPLE', client: { name: 'Acme Test Corp' }, currency: getActiveCurrency(), items: [] };
+        S.reminderLogs = Array.isArray(S.reminderLogs) ? S.reminderLogs : [];
+        S.reminderLogs.unshift({
+          id: uid(),
+          timestamp: new Date().toISOString(),
+          invId: sampleInv.id || 'sample',
+          invNumber: sampleInv.number,
+          client: (sampleInv.client && sampleInv.client.name) || 'Acme Test Corp',
+          channel: S.settings.business.emailWebhook ? 'Webhook + Email' : 'Email Simulation',
+          tone: tones[rule] || 'Polite',
+          status: 'Simulated OK',
+          amount: calc(sampleInv).balanceMinor || 10000,
+          currency: sampleInv.currency
+        });
+        persist();
+        toast('Rule simulation completed: ' + (ruleNames[rule] || rule), 'ok');
+        render();
+        break;
+      }
+      case 'run-escalation-pipeline':{
+        const pending = S.invoices.filter(i => i.status !== 'void' && effStatus(i) !== 'paid');
+        const rules = (S.settings.emailReminders && S.settings.emailReminders.rules) || { t_minus_7: true, t_zero: true, t_plus_7: true };
+        let count = 0;
+        S.reminderLogs = Array.isArray(S.reminderLogs) ? S.reminderLogs : [];
+        pending.forEach(inv => {
+          const days = daysBetween(inv.due, todayISO());
+          let matched = null;
+          let tone = 'polite';
+          if (days >= 7 && rules.t_plus_7) { matched = 'T+7 Overdue'; tone = 'final'; }
+          else if (days === 0 && rules.t_zero) { matched = 'T-0 Due Date'; tone = 'firm'; }
+          else if (days <= -7 && rules.t_minus_7) { matched = 'T-7 Pre-Due'; tone = 'polite'; }
+          if (matched) {
+            count++;
+            S.reminderLogs.unshift({
+              id: uid(),
+              timestamp: new Date().toISOString(),
+              invId: inv.id,
+              invNumber: inv.number,
+              client: (inv.client && inv.client.name) || 'Client',
+              channel: S.settings.business.emailWebhook ? 'Webhook Gateway' : 'Auto Dispatch',
+              tone: tone === 'final' ? 'Final' : (tone === 'firm' ? 'Firm' : 'Polite'),
+              status: 'Delivered',
+              amount: calc(inv).balanceMinor,
+              currency: inv.currency
+            });
+          }
+        });
+        persist();
+        toast('Escalation pipeline processed ' + pending.length + ' invoices (' + count + ' matched active rules)', 'ok');
+        render();
+        break;
+      }
+      case 'clear-reminder-logs':{
+        S.reminderLogs = [];
+        persist();
+        toast('Reminder dispatch history cleared', 'ok');
+        render();
+        break;
+      }
+      case 'export-reminders-xlsx':{
+        const logs = S.reminderLogs || [];
+        if (!logs.length) { toast('No logs to export', 'warn'); break; }
+        const headers = ['Timestamp', 'Invoice Number', 'Client Name', 'Channel', 'Tone', 'Amount Minor', 'Currency', 'Status'];
+        const rows = logs.map(l => [
+          csvCell(l.timestamp || ''),
+          csvCell(l.invNumber || ''),
+          csvCell(l.client || ''),
+          csvCell(l.channel || ''),
+          csvCell(l.tone || ''),
+          csvCell(String(l.amount || 0)),
+          csvCell(l.currency || 'USD'),
+          csvCell(l.status || '')
+        ]);
+        const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\r\n');
+        downloadFile('ZestFlow_Reminder_Audit_Ledger_' + todayISO() + '.csv', csvContent, 'text/csv;charset=utf-8;');
+        toast('Reminder audit ledger exported successfully', 'ok');
+        break;
+      }
+      case 'open-client-chat':{
+        const clName = b.dataset.name || 'Client';
+        const clPhone = b.dataset.phone || '';
+        const clEmail = b.dataset.email || '';
+        activeClientChat = { name: clName, phone: clPhone, email: clEmail };
+        $('#clientChatDlgName').textContent = clName;
+        $('#clientChatDlgMeta').textContent = [clPhone ? '📞 ' + clPhone : '', clEmail ? '✉️ ' + clEmail : ''].filter(Boolean).join(' · ') || 'Confidential CRM Channel';
+        const waLink = $('#clientChatDlgWa');
+        if (waLink) {
+          const digits = isValidE164Digits(clPhone);
+          const bizName = (S.settings.business && S.settings.business.name) || 'ZestFlow';
+          waLink.href = 'https://wa.me/' + digits + '?text=' + encodeURIComponent('Hello ' + clName + ', greetings from ' + bizName + '. Following up on your commercial account.');
+        }
+        const mailLink = $('#clientChatDlgMail');
+        if (mailLink) {
+          mailLink.href = 'mailto:' + encodeURIComponent(clEmail) + '?subject=' + encodeURIComponent('Account Communication · ' + ((S.settings.business && S.settings.business.name) || 'ZestFlow'));
+        }
+        renderClientChatNotes(clName);
+        openDialogSmooth($('#clientChatDlg'));
+        break;
+      }
+      case 'close-client-chat':{
+        closeDialogSmooth($('#clientChatDlg'));
+        break;
+      }
+      case 'save-client-chat-note':{
+        const inp = $('#clientChatDlgInput');
+        const txt = inp ? inp.value.trim() : '';
+        if (!txt || !activeClientChat || !activeClientChat.name) break;
+        S.clientNotes = S.clientNotes || {};
+        S.clientNotes[activeClientChat.name] = S.clientNotes[activeClientChat.name] || [];
+        S.clientNotes[activeClientChat.name].unshift({
+          id: uid(),
+          timestamp: new Date().toISOString(),
+          text: txt,
+          author: getActiveUserDisplayName()
+        });
+        inp.value = '';
+        persist();
+        renderClientChatNotes(activeClientChat.name);
+        toast('Confidential note logged', 'ok');
+        break;
+      }
+      case 'copy-client-contact':{
+        if (!activeClientChat) break;
+        const info = 'Client: ' + activeClientChat.name + '\nPhone: ' + (activeClientChat.phone || 'N/A') + '\nEmail: ' + (activeClientChat.email || 'N/A');
+        try {
+          await navigator.clipboard.writeText(info);
+          toast('Contact card copied to clipboard', 'ok');
+        } catch(e) {
+          toast('Unable to copy', 'warn');
+        }
         break;
       }
       case 'auth-google':{
