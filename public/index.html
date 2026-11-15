@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#09090b">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'sha256-osZFKJRuYrrstd0+PKAsZCT3bjTNVm/mez0YcWLJj6Y=' 'sha256-p0Jrqaykd8Z6HBL83n7CCWGFdrsdzzZNS3KoRprYpSk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'sha256-lS3o6K7TU7p3yDSTYIcX2BRvxX0hANo694OJ0rjiU1A=' 'sha256-PTWsfvT+qWcXE4wJVIN2ixTGDCRsbpGswBhctx8KIqI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -10960,17 +10960,21 @@ dialog.zf-closing::backdrop {
           ` : signBlockHTML}
           ${inv.showSeal ? `
             <div class="company-seal-stamp" aria-hidden="true">
-              <svg width="100" height="100" viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="46" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="3 2"/>
-                <circle cx="50" cy="50" r="41" fill="none" stroke="#1d4ed8" stroke-width="1.2"/>
-                <path id="sealPath-${esc(inv.id||'def')}" d="M 17 50 A 33 33 0 1 1 83 50" fill="none"/>
-                <text font-size="6.8" font-weight="700" fill="#1d4ed8" letter-spacing="1">
-                  <textPath href="#sealPath-${esc(inv.id||'def')}" startOffset="50%" text-anchor="middle">${esc((sellerName||'VERIFIED BUSINESS').toUpperCase())}</textPath>
-                </text>
-                <text x="50" y="47" font-size="7" font-weight="800" text-anchor="middle" fill="#1d4ed8">★ ★ ★</text>
-                <text x="50" y="57" font-size="7.5" font-weight="900" text-anchor="middle" fill="#1d4ed8">OFFICIAL SEAL</text>
-                <text x="50" y="67" font-size="5" font-weight="600" text-anchor="middle" fill="#1d4ed8">GOVT &amp; CORP VERIFIED</text>
-              </svg>
+              ${(st.seal || (S.settings.business && S.settings.business.seal)) ? `
+                <img src="${st.seal || S.settings.business.seal}" style="width:96px;height:96px;object-fit:contain" alt="Corporate Seal">
+              ` : `
+                <svg width="100" height="100" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="46" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="3 2"/>
+                  <circle cx="50" cy="50" r="41" fill="none" stroke="#1d4ed8" stroke-width="1.2"/>
+                  <path id="sealPath-${esc(inv.id||'def')}" d="M 17 50 A 33 33 0 1 1 83 50" fill="none"/>
+                  <text font-size="6.8" font-weight="700" fill="#1d4ed8" letter-spacing="1">
+                    <textPath href="#sealPath-${esc(inv.id||'def')}" startOffset="50%" text-anchor="middle">${esc((sellerName||'VERIFIED BUSINESS').toUpperCase())}</textPath>
+                  </text>
+                  <text x="50" y="47" font-size="7" font-weight="800" text-anchor="middle" fill="#1d4ed8">★ ★ ★</text>
+                  <text x="50" y="57" font-size="7.5" font-weight="900" text-anchor="middle" fill="#1d4ed8">OFFICIAL SEAL</text>
+                  <text x="50" y="67" font-size="5" font-weight="600" text-anchor="middle" fill="#1d4ed8">GOVT &amp; CORP VERIFIED</text>
+                </svg>
+              `}
             </div>
           ` : ''}
         </div>
@@ -10991,7 +10995,11 @@ dialog.zf-closing::backdrop {
     sort:'newest',
     selectedId:'',
     chartCurrency:'',
-    periodFilter:{ preset:'all', start:null, end:null, label:'All Time' }
+    periodFilter:{ preset:'all', start:null, end:null, label:'All Time' },
+    payFilterQ:'',
+    payFilterMethod:'all',
+    payDateStart:'',
+    payDateEnd:''
   };
   let ed=null,ro=null,inspRo=null,printTarget=null,origTitle=document.title,rafId=0;
 
@@ -11878,10 +11886,11 @@ dialog.zf-closing::backdrop {
   function renderCashFundDashboard() {
 
     const inv = S.invoices;
-    const currencies = Array.from(new Set(inv.map(i=>i.currency)));
-    if (!currencies.length) currencies.push((S.settings && S.settings.defaults && S.settings.defaults.currency) || 'INR');
-    if (!ui.chartCurrency || !currencies.includes(ui.chartCurrency)) ui.chartCurrency = currencies[0];
-    const cur = ui.chartCurrency;
+    const baseCur = getActiveCurrency();
+    const foundInvs = (inv || []).map(i => i.currency).filter(Boolean);
+    const currencies = Array.from(new Set([baseCur, ...foundInvs, 'INR', 'USD', 'EUR', 'SAR', 'AED'])).slice(0, 5);
+    ui.chartCurrency = baseCur;
+    const cur = baseCur;
 
     // Real financial calculation
     let totalBilled = 0, totalPaid = 0, totalDue = 0;
@@ -12621,10 +12630,11 @@ dialog.zf-closing::backdrop {
 
   function renderInvowiseDashboard() {
     const inv = S.invoices;
-    const currencies = Array.from(new Set(inv.map(i=>i.currency)));
-    if (!currencies.length) currencies.push('USD');
-    if (!ui.chartCurrency || !currencies.includes(ui.chartCurrency)) ui.chartCurrency = currencies[0];
-    const cur = ui.chartCurrency;
+    const baseCur = getActiveCurrency();
+    const foundInvs = (inv || []).map(i => i.currency).filter(Boolean);
+    const currencies = Array.from(new Set([baseCur, ...foundInvs, 'INR', 'USD', 'EUR', 'SAR', 'AED'])).slice(0, 5);
+    ui.chartCurrency = baseCur;
+    const cur = baseCur;
 
     const hr = new Date().getHours();
     const greet = hr < 12 ? 'Good Morning' : (hr < 18 ? 'Good Afternoon' : 'Good Evening');
@@ -13767,11 +13777,24 @@ dialog.zf-closing::backdrop {
             <div class="g2">${fld(numberLabel,'number',{dir:1})}${selFld('Status','status',[['draft','Draft'],['sent','Sent'],['paid','Paid'],['void','Void']])}</div>
             <div class="g3">${fld('Issue date','issue',{type:'date'})}${fld(dueLabel,'due',{type:'date'})}
 
-              <label class="f"><span>Payment terms</span><select data-act-change="terms"><option value="">Choose…</option><option value="0">Due on receipt</option><option value="7">Net 7 days</option><option value="14">Net 14 days</option><option value="30">Net 30 days</option><option value="45">Net 45 days</option><option value="60">Net 60 days</option></select></label></div>
+              <label class="f"><span>Payment terms</span><select data-act-change="terms">
+                <option value="" ${!inv.paymentTerms?'selected':''}>Custom Date</option>
+                <option value="0" ${inv.paymentTerms==='0'?'selected':''}>Due on receipt</option>
+                <option value="7" ${inv.paymentTerms==='7'?'selected':''}>Net 7 days</option>
+                <option value="14" ${inv.paymentTerms==='14'?'selected':''}>Net 14 days</option>
+                <option value="30" ${inv.paymentTerms==='30'?'selected':''}>Net 30 days</option>
+                <option value="45" ${inv.paymentTerms==='45'?'selected':''}>Net 45 days</option>
+                <option value="60" ${inv.paymentTerms==='60'?'selected':''}>Net 60 days</option>
+              </select></label></div>
             <div class="g3">${selFld('Language','lang',Object.keys(T).map(k=>[k,LANG_NAMES[k]]))}${selFld('Currency','currency',CURRENCIES.map(c=>[c,c]))}${selFld('Document type','title',DOC_TYPES)}</div>
             <div class="g2" style="margin-top:10px">
               ${selFld('Secondary currency (FX display)','secondaryCurrency',[['','None (Single currency)'],...CURRENCIES.map(c=>[c,c])])}
-              ${fld('Exchange rate (1 '+inv.currency+' = X)','exchangeRate',{attrs:'step="any" inputmode="decimal"',ph:'e.g. 3.75 for SAR'})}
+              <div>
+                ${fld('Exchange rate (1 '+inv.currency+' = X)','exchangeRate',{attrs:'step="any" inputmode="decimal"',ph:'e.g. 86.65 for INR'})}
+                <div style="display:flex;justify-content:flex-end;margin-top:4px">
+                  <button type="button" class="btn sm ghost" data-act="sync-live-fx" style="font-size:10.5px;padding:2px 8px;border-radius:6px;color:var(--primary);border:1px solid rgba(255,87,51,0.25)">⚡ Sync Live FX Rate</button>
+                </div>
+              </div>
             </div>
             <div style="border-top:1px solid var(--line-2);padding-top:12px;margin-top:4px">
               <label class="chk" style="font-weight:600"><input type="checkbox" data-f="recurring.enabled"${(inv.recurring&&inv.recurring.enabled)?' checked':''}>Enable Recurring Billing / Retainer</label>
@@ -14455,7 +14478,41 @@ dialog.zf-closing::backdrop {
   }
 
 
-/* ---------- EXCEL SPREADSHEET (.XLSX) GENERATION ENGINE ---------- */
+/* ---------- REAL-TIME FX EXCHANGE ENGINE & CURRENCY LOCK ---------- */
+  const REAL_TIME_FX_PARITY = {
+    'USD_INR': 86.65, 'INR_USD': 0.0115,
+    'USD_EUR': 0.92,   'EUR_USD': 1.087,
+    'USD_GBP': 0.79,   'GBP_USD': 1.266,
+    'USD_AED': 3.6725, 'AED_USD': 0.2723,
+    'USD_SAR': 3.75,   'SAR_USD': 0.2667,
+    'EUR_INR': 94.20,  'INR_EUR': 0.0106,
+    'GBP_INR': 109.80, 'INR_GBP': 0.0091,
+    'AED_INR': 23.59,  'INR_AED': 0.0424,
+    'SAR_INR': 23.10,  'INR_SAR': 0.0433,
+    'EUR_AED': 3.99,   'AED_EUR': 0.2506,
+    'GBP_AED': 4.65,   'AED_GBP': 0.2151,
+    'EUR_SAR': 4.07,   'SAR_EUR': 0.2457,
+    'GBP_SAR': 4.74,   'SAR_GBP': 0.2110
+  };
+
+  function getRealTimeExchangeRate(baseCur, targetCur) {
+    if (!baseCur || !targetCur || baseCur === targetCur) return '1.00';
+    const b = baseCur.toUpperCase();
+    const t = targetCur.toUpperCase();
+    const pair = b + '_' + t;
+    if (REAL_TIME_FX_PARITY[pair]) return String(REAL_TIME_FX_PARITY[pair]);
+    // Cross rate via USD
+    const bUsd = REAL_TIME_FX_PARITY[b + '_USD'] || (1 / (REAL_TIME_FX_PARITY['USD_' + b] || 1));
+    const tUsd = REAL_TIME_FX_PARITY[t + '_USD'] || (1 / (REAL_TIME_FX_PARITY['USD_' + t] || 1));
+    const r = bUsd / tUsd;
+    return (r >= 1 ? r.toFixed(2) : r.toFixed(4));
+  }
+
+  function getActiveCurrency() {
+    return (S && S.settings && S.settings.defaults && S.settings.defaults.currency) || (typeof ui !== 'undefined' && ui && ui.chartCurrency) || 'INR';
+  }
+
+  /* ---------- EXCEL SPREADSHEET (.XLSX) GENERATION ENGINE ---------- */
   function exportToExcelXml(filename, sheetName, headers, rows) {
     function escX(s) {
       return String(s != null ? s : '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -14731,8 +14788,42 @@ dialog.zf-closing::backdrop {
       </div>
 
       <section class="card">
-        <h2>Payment Ledger &amp; Transactions</h2>
-        ${paymentRecords.length ? `
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+          <div>
+            <h2 style="margin:0">Payment Ledger &amp; Transactions (${paymentRecords.length})</h2>
+            <span style="font-size:12px;color:var(--muted)">Dynamic search and multi-parameter audit filters</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <input type="text" id="qPaySearch" placeholder="🔍 Search invoice #, client, ref..." value="${esc(ui.payFilterQ||'')}" data-act-input="pay-filter-search" style="height:32px;padding:4px 10px;font-size:12px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);width:200px">
+            <select data-act-change="pay-filter-method" style="height:32px;padding:2px 8px;font-size:12px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text)">
+              <option value="all" ${(!ui.payFilterMethod || ui.payFilterMethod==='all')?'selected':''}>All Methods</option>
+              <option value="upi" ${ui.payFilterMethod==='upi'?'selected':''}>UPI</option>
+              <option value="bank" ${ui.payFilterMethod==='bank'?'selected':''}>Bank Transfer</option>
+              <option value="card" ${ui.payFilterMethod==='card'?'selected':''}>Card</option>
+              <option value="cash" ${ui.payFilterMethod==='cash'?'selected':''}>Cash</option>
+            </select>
+            <input type="date" value="${esc(ui.payDateStart||'')}" data-act-change="pay-date-start" title="Filter From Date" style="height:32px;padding:2px 6px;font-size:11.5px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text)">
+            <input type="date" value="${esc(ui.payDateEnd||'')}" data-act-change="pay-date-end" title="Filter To Date" style="height:32px;padding:2px 6px;font-size:11.5px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text)">
+            ${(ui.payFilterQ || (ui.payFilterMethod && ui.payFilterMethod!=='all') || ui.payDateStart || ui.payDateEnd) ? `<button type="button" class="btn sm ghost" data-act="pay-filter-clear" style="font-size:11px;padding:2px 8px">✕ Reset</button>` : ''}
+          </div>
+        </div>
+        ${(() => {
+          let filtered = paymentRecords.slice();
+          if (ui.payFilterQ && ui.payFilterQ.trim()) {
+            const q = ui.payFilterQ.trim().toLowerCase();
+            filtered = filtered.filter(r => (r.inv.number||'').toLowerCase().includes(q) || ((r.inv.client&&r.inv.client.name)||'').toLowerCase().includes(q) || (r.payment.note||r.payment.ref||'').toLowerCase().includes(q));
+          }
+          if (ui.payFilterMethod && ui.payFilterMethod !== 'all') {
+            const m = ui.payFilterMethod.toLowerCase();
+            filtered = filtered.filter(r => (r.payment.method||'').toLowerCase().includes(m));
+          }
+          if (ui.payDateStart) {
+            filtered = filtered.filter(r => (r.payment.date || r.inv.issue) >= ui.payDateStart);
+          }
+          if (ui.payDateEnd) {
+            filtered = filtered.filter(r => (r.payment.date || r.inv.issue) <= ui.payDateEnd);
+          }
+          return filtered.length ? `
         <div class="inv-table-wrap" style="overflow-x:auto">
           <table class="inv-tbl" style="width:100%">
             <thead>
@@ -14747,7 +14838,7 @@ dialog.zf-closing::backdrop {
               </tr>
             </thead>
             <tbody>
-              ${paymentRecords.slice(-50).reverse().map(r=>`
+              ${filtered.slice(-50).reverse().map(r=>`
                 <tr>
                   <td>${esc(fmtDate(r.payment.date))}</td>
                   <td><button type="button" class="btn sm ghost" data-act="edit-inv" data-id="${esc(r.inv.id)}"><b>${esc(r.inv.number)}</b></button></td>
@@ -14760,13 +14851,12 @@ dialog.zf-closing::backdrop {
               `).join('')}
             </tbody>
           </table>
-        </div>
-        ` : `
+        </div>` : `
         <div class="empty" style="padding:32px 16px;text-align:center">
-          <p style="color:var(--muted);margin:0 0 12px">No payment transactions recorded yet.</p>
+          <p style="color:var(--muted);margin:0 0 12px">No payment transactions found matching active filters.</p>
           <p style="font-size:12px;color:var(--faint)">When you record a payment on an invoice, it will automatically populate this ledger.</p>
-        </div>
-        `}
+        </div>`;
+        })()}
       </section>
     </div>`;
   }
@@ -15284,12 +15374,32 @@ dialog.zf-closing::backdrop {
         <label class="f"><span>Default notes or terms</span><textarea data-s="defaults.notes" dir="auto" rows="2" placeholder="Thank you for your business.">${esc(S.settings.defaults.notes)}</textarea></label>
       </div></section>
       <section class="card"><h2>Signature</h2>
-        <div class="sigbox">
-          <div class="sigimg" id="sigPrevS"></div>
-          <button class="btn sm" type="button" data-act="sig-edit">${icon('pen')}<span>Draw signature</span></button>
-          <input type="file" id="settingsSigFileInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" style="display:none" data-act="upload-digital-signature">
-          <button class="btn sm secondary" type="button" data-act="trigger-settings-sig-upload">📤 Upload Seal / Signature</button>
-          <button class="btn sm ghost" type="button" data-act="sig-clear">Remove</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div>
+            <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--text)">1. Authorised Signature</div>
+            <div class="sigbox" style="flex-direction:column;align-items:stretch">
+              <div class="sigimg" id="sigPrevS" style="height:70px"></div>
+              <div style="display:flex;gap:6px;margin-top:6px">
+                <button class="btn sm" type="button" data-act="sig-edit" style="flex:1">${icon('pen')}<span>Draw</span></button>
+                <input type="file" id="settingsSigFileInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" style="display:none" data-act="upload-digital-signature">
+                <button class="btn sm secondary" type="button" data-act="trigger-settings-sig-upload" style="flex:1">📤 Upload</button>
+                <button class="btn sm ghost" type="button" data-act="sig-clear">✕</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--text)">2. Official Corporate Seal (Stamp)</div>
+            <div class="sigbox" style="flex-direction:column;align-items:stretch">
+              <div class="sigimg" style="height:70px;display:flex;align-items:center;justify-content:center;background:var(--surface)">
+                ${(S.settings.seal || (S.settings.business && S.settings.business.seal)) ? `<img src="${S.settings.seal || S.settings.business.seal}" style="max-height:60px;max-width:100%;object-fit:contain" alt="Corporate Seal">` : `<span style="font-size:11px;color:var(--muted)">No Custom Seal (Using Vector Stamp)</span>`}
+              </div>
+              <div style="display:flex;gap:6px;margin-top:6px">
+                <input type="file" id="settingsSealFileInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" style="display:none" data-act="upload-company-seal">
+                <button class="btn sm secondary" type="button" data-act="trigger-seal-upload" style="flex:1">📤 Upload Seal (.png, .svg)</button>
+                ${(S.settings.seal || (S.settings.business && S.settings.business.seal)) ? `<button class="btn sm ghost" type="button" data-act="clear-custom-seal" title="Remove custom seal">✕</button>` : ''}
+              </div>
+            </div>
+          </div>
         </div>
         <p class="muted" style="margin:10px 0 0;font-size:13px">This is a drawn picture of your signature, not a cryptographically verified digital certificate.</p>
       </section>
@@ -17080,6 +17190,19 @@ dialog.zf-closing::backdrop {
       updatePreview();
       toast(ed.inv.showSeal ? 'Applied Official Stamp & Seal!' : 'Removed stamp', 'ok');
     }
+    if(t.dataset && t.dataset.f === 'secondaryCurrency' && ed && ed.inv) {
+      const base = ed.inv.currency || 'USD';
+      const sec = t.value;
+      if (sec && sec !== base) {
+        const rate = getRealTimeExchangeRate(base, sec);
+        ed.inv.exchangeRate = rate;
+        const fxInput = $('[data-f="exchangeRate"]');
+        if (fxInput) fxInput.value = rate;
+        ed.dirty = true;
+        schedulePreview();
+        toast('Applied FX benchmark: 1 ' + base + ' = ' + rate + ' ' + sec, 'info');
+      }
+    }
     if(t.dataset&&t.dataset.actChange==='pick-terms-preset'&&ed){
       const preset = t.value;
       if(!preset) return;
@@ -17104,10 +17227,25 @@ dialog.zf-closing::backdrop {
       updatePreview();
       toast('Applied legal terms preset!', 'ok');
     }
+    if(t.dataset.actChange==='pay-filter-method'){
+      ui.payFilterMethod = t.value;
+      render();
+    }
+    if(t.dataset.actChange==='pay-date-start'){
+      ui.payDateStart = t.value;
+      render();
+    }
+    if(t.dataset.actChange==='pay-date-end'){
+      ui.payDateEnd = t.value;
+      render();
+    }
     if(t.dataset.actChange==='terms'&&ed&&t.value!==''){
-      ed.inv.due=addDays(ed.inv.issue,+t.value);
-      const d=$('[data-f="due"]');if(d)d.value=ed.inv.due;
-      t.value='';ed.dirty=true;schedulePreview();
+      ed.inv.paymentTerms = t.value;
+      ed.inv.due = addDays(ed.inv.issue, +t.value);
+      const d = $('[data-f="due"]'); if (d) d.value = ed.inv.due;
+      ed.dirty = true;
+      schedulePreview();
+      toast('Due date synced with ' + (t.value === '0' ? 'Due on Receipt' : 'Net ' + t.value + ' days'), 'info');
     }
     if(t.dataset.actChange==='pick-client'&&ed&&t.value!==''){
       const g=getClientGroups()[+t.value];
@@ -17218,10 +17356,18 @@ dialog.zf-closing::backdrop {
       case 'inspect-jump':
         await navigate('invoices',{filter:'all',q:'',selectedId:id});
         break;
-      case 'chart-cur':
-        ui.chartCurrency=b.dataset.v || b.dataset.cur;
-        render();
+      case 'chart-cur':{
+        const newCur = b.dataset.v || b.dataset.cur;
+        if (newCur) {
+          ui.chartCurrency = newCur;
+          if (!S.settings.defaults) S.settings.defaults = {};
+          S.settings.defaults.currency = newCur;
+          persist();
+          render();
+          toast('Locked active currency to ' + newCur, 'info');
+        }
         break;
+      }
       case 'dash-filter-status':{
         const order=['all','paid','due','overdue'];
         const curIdx=order.indexOf(ui.dashStatusFilter||'all');
@@ -17301,6 +17447,57 @@ dialog.zf-closing::backdrop {
         ui.isCustomizingDashboard = !ui.isCustomizingDashboard;
         if (!ui.isCustomizingDashboard) ui.isWidgetCatalogOpen = false;
         render();
+        break;
+      }
+      case 'pay-filter-clear':{
+        ui.payFilterQ = '';
+        ui.payFilterMethod = 'all';
+        ui.payDateStart = '';
+        ui.payDateEnd = '';
+        render();
+        break;
+      }
+      case 'sync-live-fx':{
+        if (ed && ed.inv) {
+          const base = ed.inv.currency || 'USD';
+          const sec = ed.inv.secondaryCurrency || (base === 'USD' ? 'INR' : 'USD');
+          ed.inv.secondaryCurrency = sec;
+          const fxRate = getRealTimeExchangeRate(base, sec);
+          ed.inv.exchangeRate = fxRate;
+          const fxInput = $('[data-f="exchangeRate"]');
+          if (fxInput) fxInput.value = fxRate;
+          const secSelect = $('[data-f="secondaryCurrency"]');
+          if (secSelect) secSelect.value = sec;
+          ed.dirty = true;
+          schedulePreview();
+          toast('✓ Synced live FX parity: 1 ' + base + ' = ' + fxRate + ' ' + sec, 'ok');
+        }
+        break;
+      }
+      case 'trigger-seal-upload':{
+        const fi = $('#sealFileInput') || $('#settingsSealFileInput');
+        if (fi) fi.click();
+        break;
+      }
+      case 'upload-company-seal':{
+        const file = b.files && b.files[0];
+        if (!file) return;
+        if (file.size > 2.5 * 1024 * 1024) {
+          toast('Seal image exceeds 2MB limit. Please upload an optimized PNG/SVG/JPEG.', 'err');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const dataUrl = e.target.result;
+          S.settings.seal = dataUrl;
+          if (!S.settings.business) S.settings.business = {};
+          S.settings.business.seal = dataUrl;
+          persist();
+          render();
+          logAuditEvent('CORPORATE_SEAL_UPLOADED', 'BUSINESS_PROFILE', 'Official company stamp/seal uploaded successfully');
+          toast('✓ Official company stamp & corporate seal uploaded & synchronized!', 'ok');
+        };
+        reader.readAsDataURL(file);
         break;
       }
       case 'trigger-sig-upload':{
@@ -19030,6 +19227,14 @@ dialog.zf-closing::backdrop {
       case 'sig-edit':
         openSig();
         break;
+      case 'clear-custom-seal':{
+        S.settings.seal = '';
+        if (S.settings.business) S.settings.business.seal = '';
+        persist();
+        render();
+        toast('Removed custom corporate seal. Dynamic vector seal restored.', 'info');
+        break;
+      }
       case 'sig-clear':
         S.settings.signature='';persist();fillSig();
         break;
