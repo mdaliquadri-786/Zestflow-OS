@@ -124,3 +124,14 @@ To satisfy regulatory standards for MCA, GST compliance, and enterprise enterpri
 3. **Cryptographic Tamper-Evident Trail:** Every invoice and system mutation produces a deterministic SHA-256 audit hash (`ZF-AUDIT-XXXXXXXX`) visible on official documents and logged in the MCA-compliant Audit Logs Vault.
 4. **Formula Injection Neutralization:** All exported CSV and `.xlsx` data cells are sanitized with `csvCell()` against spreadsheet formula injection (`=`, `+`, `-`, `@`, `\t`, `\r`).
 5. **Self-Healing Offline Sync Engine:** Senses network cut-off, initializes a visual 10s countdown banner, preserves mutations in local queue, and reconciles against single source of truth upon network re-establishment without data duplication or obsolescence.
+
+---
+
+### 👑 Enterprise RBAC (3-Tier Hierarchy) & Multi-Branch Regional Outlets
+
+To satisfy enterprise governance and conglomerate-scale operations:
+1. **Tier 1: Super-Admin (`Client God Mode`):** Unrestricted sovereign access across all corporate branches, consolidated P&L and cashflow forecasting, MCA audit vault governance, and dynamic role simulation.
+2. **Tier 2: CFO / Controller (`Financial Operations`):** Executive financial analytics, multi-branch revenue forecasting, GSTR-1 & MCA tax drawers, payment reconciliation ledgers, and DSO velocity controls.
+3. **Tier 3: Branch Manager (`Isolated Outlet Mode`):** Scoped strictly to designated outlet (`HO-HYD`, `BR-BLR`, `BR-DXB`). Authorized to issue invoices and record client collections within their branch without exposure to cross-outlet executive forecasts.
+4. **Multi-Branch Outlets Registry:** Real-time branch switcher (`🏢 Consolidated`, `HO-HYD: Hyderabad`, `BR-BLR: Bangalore`, `BR-DXB: Dubai`) seamlessly refilters invoices, receivables ageing, and forecasting models.
+5. **Invoice Tagging & Stutter-Free UI:** Invoices explicitly record `branchId` for regulatory audit trails, with GUI controls dynamically adjusting according to active RBAC configurations.
