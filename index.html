@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#09090b">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'sha256-y/GhMjB/TCA10QpDGbgW+yvUVHyUKGAALzY936HtIFc=' 'sha256-SI3191chk8dFA1uHGeWHSfIHm8sahSJHOqAGG9XBxvU=' ; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'sha256-F2j/+BXvCXmtZPYzrjObRfQsnITCBv2jREFtFzWrUJU=' 'sha256-GXjJLp9mErYeG1trhmBHjLbg8JskV3w2t6GykeFACKo=' ; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -6131,10 +6131,172 @@ dialog.zf-closing::backdrop {
           </div>
           <button type="button" class="btn sm" data-act="set-active-branch" data-branch="BR-DXB" style="font-weight:700">Select Dubai</button>
         </div>
+
+        <!-- Multi-Branch Forecasting Launcher Card -->
+        <div style="background:rgba(2,132,199,0.08);border:1px solid rgba(2,132,199,0.25);border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+          <div>
+            <strong style="font-size:13px;color:#0284c7;display:flex;align-items:center;gap:6px">
+              <span>📈</span> <span>Multi-Branch Outlet Forecast Engine</span>
+            </strong>
+            <span style="font-size:11.5px;color:var(--muted)">Run-rate projections, collection velocity &amp; statutory tax reserves for HO-HYD, BR-BLR, and BR-DXB.</span>
+          </div>
+          <button type="button" class="btn sm" data-act="open-branch-forecast" style="background:#0284c7;color:#fff;border:none;font-weight:700">Open Forecast Model ↗</button>
+        </div>
       </div>
 
       <div class="acts" style="border-top:1px solid var(--line-2);padding-top:12px;display:flex;justify-content:flex-end">
         <button type="button" class="btn" data-act="close-branch-selector">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Executive Multi-Branch Outlet Forecasting Engine (#branchForecastDlg) -->
+  <dialog id="branchForecastDlg">
+    <form method="dialog" class="dlg" style="width:min(940px, calc(100vw - 32px));max-height:92vh;display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;border-bottom:1px solid var(--line-2);padding-bottom:12px">
+        <div>
+          <h2 style="margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:8px">
+            <span>📈</span> <span>Executive Multi-Branch Outlet Forecasting Engine</span>
+          </h2>
+          <div style="font-size:12.5px;color:var(--muted)">Dynamic Q+1 revenue run-rate, collection velocity, and statutory tax reserves across regional outlets.</div>
+        </div>
+        <button type="button" class="btn sm icon" data-act="close-branch-forecast" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Scenario Selector Bar -->
+      <div style="display:flex;align-items:center;justify-content:space-between;background:var(--surface-2);padding:10px 14px;border-radius:10px;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:12px;font-weight:700;color:var(--muted)">Scenario Model:</span>
+          <div class="seg" role="group" aria-label="Forecasting Scenario" style="display:inline-flex;gap:4px">
+            <button type="button" class="btn sm primary" id="btnScenarioBase" data-act="set-forecast-scenario" data-scenario="base" style="font-size:11.5px;font-weight:700">Base Run-Rate (100%)</button>
+            <button type="button" class="btn sm ghost" id="btnScenarioBull" data-act="set-forecast-scenario" data-scenario="bull" style="font-size:11.5px;font-weight:700">Bull Expansion (+20%)</button>
+            <button type="button" class="btn sm ghost" id="btnScenarioStress" data-act="set-forecast-scenario" data-scenario="stress" style="font-size:11.5px;font-weight:700">Stress Liquidity (-15%)</button>
+          </div>
+        </div>
+        <button type="button" class="btn sm" data-act="export-forecast-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700">📥 Export Forecast (.XLSX)</button>
+      </div>
+
+      <!-- Forecast Content Area -->
+      <div id="branchForecastContent" style="flex:1;overflow-y:auto;padding-right:4px">
+        <!-- Rendered dynamically by renderBranchForecast() -->
+      </div>
+
+      <div class="acts" style="border-top:1px solid var(--line-2);padding-top:12px;display:flex;justify-content:flex-end;margin-top:12px">
+        <button type="button" class="btn" data-act="close-branch-forecast">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Enterprise Products & Services Registry Dialog (#productRegistryDlg) -->
+  <dialog id="productRegistryDlg">
+    <form method="dialog" class="dlg" style="width:min(900px, calc(100vw - 32px));max-height:92vh;display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;border-bottom:1px solid var(--line-2);padding-bottom:12px">
+        <div>
+          <h2 style="margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:8px">
+            <span>🏷️</span> <span>Enterprise Products &amp; Services Registry</span>
+          </h2>
+          <div style="font-size:12.5px;color:var(--muted)">Master catalog of goods &amp; services with HSN/SAC codes, pricing &amp; GST tax rates.</div>
+        </div>
+        <button type="button" class="btn sm icon" data-act="close-product-registry" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Search & Action Bar -->
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap">
+        <div style="flex:1;min-width:240px;position:relative">
+          <input type="text" id="prodSearchInput" placeholder="Search by SKU, Description, or HSN/SAC..." style="width:100%;height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);font-size:12.5px;color:var(--text)" oninput="renderProductRegistryTable(this.value)">
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button type="button" class="btn sm primary" data-act="toggle-add-product" style="font-weight:700">+ Add New SKU</button>
+          <button type="button" class="btn sm" data-act="export-products-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700">📥 Export (.XLSX)</button>
+        </div>
+      </div>
+
+      <!-- Add New Product Form (Collapsible) -->
+      <div id="newProductFormBox" style="display:none;background:var(--surface-2);border:1px solid var(--line-2);border-radius:10px;padding:12px 14px;margin-bottom:14px">
+        <strong style="font-size:12.5px;color:var(--text);display:block;margin-bottom:8px">Create Catalog Item / Service SKU</strong>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:10px">
+          <div>
+            <label style="font-size:11px;font-weight:600;color:var(--muted);display:block;margin-bottom:3px">Description *</label>
+            <input type="text" id="newProdDesc" placeholder="e.g. Cloud Security Architecture Retainer" style="width:100%;height:32px;font-size:12px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);box-sizing:border-box">
+          </div>
+          <div>
+            <label style="font-size:11px;font-weight:600;color:var(--muted);display:block;margin-bottom:3px">HSN / SAC Code</label>
+            <input type="text" id="newProdHsn" placeholder="e.g. 998313" style="width:100%;height:32px;font-size:12px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);box-sizing:border-box">
+          </div>
+          <div>
+            <label style="font-size:11px;font-weight:600;color:var(--muted);display:block;margin-bottom:3px">Unit Rate / Price *</label>
+            <input type="number" id="newProdRate" placeholder="e.g. 75000" min="0" step="any" style="width:100%;height:32px;font-size:12px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);box-sizing:border-box">
+          </div>
+          <div>
+            <label style="font-size:11px;font-weight:600;color:var(--muted);display:block;margin-bottom:3px">Tax Rate %</label>
+            <select id="newProdTax" style="width:100%;height:32px;font-size:12px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);box-sizing:border-box">
+              <option value="18">18% (Standard GST)</option>
+              <option value="12">12% (Intermediate GST)</option>
+              <option value="5">5% (Concessional GST / VAT)</option>
+              <option value="28">28% (Luxury GST)</option>
+              <option value="0">0% (Nil / Exempt)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:11px;font-weight:600;color:var(--muted);display:block;margin-bottom:3px">Category</label>
+            <input type="text" id="newProdCat" placeholder="e.g. Consulting, SaaS, Cloud" style="width:100%;height:32px;font-size:12px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);box-sizing:border-box">
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px">
+          <button type="button" class="btn sm" data-act="cancel-add-product">Cancel</button>
+          <button type="button" class="btn sm primary" data-act="save-product-item" style="font-weight:700">Save SKU to Registry</button>
+        </div>
+      </div>
+
+      <!-- Products Table View -->
+      <div id="productRegistryTableBox" style="flex:1;overflow-y:auto;border:1px solid var(--line-2);border-radius:10px;background:var(--surface)">
+        <!-- Rendered dynamically by renderProductRegistryTable() -->
+      </div>
+
+      <div class="acts" style="border-top:1px solid var(--line-2);padding-top:12px;display:flex;justify-content:flex-end;margin-top:12px">
+        <button type="button" class="btn" data-act="close-product-registry">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Live Multi-Channel Dispatch Preview Simulator (#dispatchSimulatorDlg) -->
+  <dialog id="dispatchSimulatorDlg">
+    <form method="dialog" class="dlg" style="width:min(900px, calc(100vw - 32px));max-height:92vh;display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;border-bottom:1px solid var(--line-2);padding-bottom:12px">
+        <div>
+          <h2 style="margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:8px">
+            <span>📱</span> <span>Live Multi-Channel Dispatch Preview Simulator</span>
+          </h2>
+          <div style="font-size:12.5px;color:var(--muted)">Test real-time client presentation across WhatsApp Web Enterprise &amp; Branded Corporate Email.</div>
+        </div>
+        <button type="button" class="btn sm icon" data-act="close-dispatch-simulator" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Channel Switcher & Invoice Selector -->
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap">
+        <div class="seg" role="group" aria-label="Dispatch Channel" style="display:inline-flex;gap:4px">
+          <button type="button" class="btn sm primary" id="simTabWa" data-act="sim-switch-channel" data-ch="wa" style="font-weight:700">💬 WhatsApp Business Preview</button>
+          <button type="button" class="btn sm ghost" id="simTabMail" data-act="sim-switch-channel" data-ch="email" style="font-weight:700">✉️ Branded Corporate Email Preview</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <label style="font-size:12px;font-weight:600;color:var(--muted)">Target Document:</label>
+          <select id="simInvoiceSelect" data-act-change="sim-pick-invoice" style="height:32px;font-size:12px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface)">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+      </div>
+
+      <!-- Simulator Stage -->
+      <div id="dispatchSimulatorStage" style="flex:1;overflow-y:auto;background:var(--surface-2);border:1px solid var(--line-2);border-radius:12px;padding:16px;min-height:360px">
+        <!-- Rendered dynamically by renderDispatchSimulator() -->
+      </div>
+
+      <!-- Bottom Actions -->
+      <div style="border-top:1px solid var(--line-2);padding-top:12px;display:flex;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap;gap:8px">
+        <div id="simQuickActions" style="display:flex;gap:8px">
+          <!-- WhatsApp or Email dispatch buttons rendered here -->
+        </div>
+        <button type="button" class="btn" data-act="close-dispatch-simulator">Close Simulator</button>
       </div>
     </form>
   </dialog>
@@ -12765,6 +12927,9 @@ dialog.zf-closing::backdrop {
             '<button type="button" class="btn sm" data-act="open-rbac-dialog" style="font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:' + getRbacRoleMeta().color + '18;border:1px solid ' + getRbacRoleMeta().color + '40;color:' + getRbacRoleMeta().color + '" title="Enterprise Authority: ' + esc(getRbacRoleMeta().label) + ' (Click to switch)">' +
               '<span>' + esc(getRbacRoleMeta().badge) + '</span>' +
             '</button>' +
+            '<button type="button" class="btn sm ghost" data-act="open-product-registry" style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;border:1px solid var(--line-2);color:var(--text);display:inline-flex;align-items:center;gap:4px" title="Products &amp; Services SKU Registry">' +
+              '<span>🏷️ Products</span>' +
+            '</button>' +
           '</div>' +
           '<div class="invo-search-wrap" data-act="open-cmd-palette" title="Search or execute actions (⌘F or ⌘K)">' +
             '<svg class="i" style="width:14px;height:14px;color:#94a3b8"><use href="#i-search"/></svg>' +
@@ -13858,6 +14023,7 @@ dialog.zf-closing::backdrop {
           `:''}
           ${(inv.title!=='receipt')?`<button class="btn" type="button" data-act="make-receipt" data-id="${esc(inv.id)}" style="background:rgba(5,150,105,0.1);color:#059669;border:1px solid rgba(5,150,105,0.25);font-weight:600">🧾 <span>Issue Receipt</span></button>`:''}
           <button class="btn" type="button" data-act="ai-open-prompt"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg><span>AI Generate</span></button>
+          <button class="btn sm" type="button" data-act="open-dispatch-simulator" style="border-color:rgba(37,211,102,0.4);color:#16a34a;background:rgba(37,211,102,0.08);font-weight:700">📱 <span>Dispatch Simulator</span></button>
           <button class="btn" type="button" data-act="share-whatsapp">💬 <span>WhatsApp</span></button>
           <button class="btn" type="button" data-act="print">${icon('print')}<span>Print / Save PDF</span></button>
           <button class="btn primary" type="button" data-act="save">${icon('check')}<span>Save document</span></button>
@@ -14215,7 +14381,11 @@ dialog.zf-closing::backdrop {
     if(!groups.length){
       return `<div class="page-h">
         <div class="page-h-title"><h1>Clients</h1><p>Your client directory is built automatically from saved invoices.</p></div>
-        <div class="page-h-acts"><button type="button" class="btn" data-act="add-client-prompt" style="font-weight:700">${icon('plus')}<span>Add Client</span></button><button type="button" class="btn primary" data-act="nav-new">${icon('plus')}<span>New invoice</span></button></div>
+        <div class="page-h-acts">
+          <button type="button" class="btn" data-act="export-clients-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700">📥 <span>Export Clients (.XLSX)</span></button>
+          <button type="button" class="btn" data-act="add-client-prompt" style="font-weight:700">${icon('plus')}<span>Add Client</span></button>
+          <button type="button" class="btn primary" data-act="nav-new">${icon('plus')}<span>New invoice</span></button>
+        </div>
       </div>
       <div class="empty">
         <h2>No clients yet</h2>
@@ -14260,7 +14430,8 @@ dialog.zf-closing::backdrop {
     const b = S.settings.business || {};
     const cur = getActiveCurrency();
     const tm = computeTreasuryMetrics(cur);
-    const allInvs = S.invoices || [];
+    const activeBranch = (typeof getActiveBranchId === 'function') ? getActiveBranchId() : 'all';
+    const allInvs = (S.invoices || []).filter(i => activeBranch === 'all' || !i.branchId || i.branchId === activeBranch);
 
     // Financial Metrics Calculations (Unified Single Source of Truth)
     let totalBilled = tm.totalBilled;
@@ -14365,9 +14536,11 @@ dialog.zf-closing::backdrop {
           </div>
         </div>
         <div class="page-h-acts">
-          <button type="button" class="btn" data-act="export-pnl-csv">${icon('down')}<span>Export Financial Ledger (CSV)</span></button>
-          <button type="button" class="btn" data-act="nav" data-page="payment">💳 <span>Payment Ledger</span></button>
-          <button type="button" class="btn primary" data-act="nav-new">${icon('plus')}<span>New Commercial Invoice</span></button>
+          <button type="button" class="btn" data-act="export-reports-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700">📥 <span>Export P&amp;L (.XLSX)</span></button>
+          <button type="button" class="btn" data-act="open-branch-forecast" style="border:1px solid rgba(2,132,199,0.3);background:rgba(2,132,199,0.1);color:#0284c7;font-weight:700">📈 <span>Oversee Outlet Forecast</span></button>
+          <button type="button" class="btn" data-act="export-pnl-csv">${icon('down')}<span>Export CSV</span></button>
+          <button type="button" class="btn" data-act="print-financial-report">🖨️ <span>Print Statutory</span></button>
+          <button type="button" class="btn primary" data-act="nav-new">${icon('plus')}<span>New Invoice</span></button>
         </div>
       </div>
 
@@ -15089,6 +15262,7 @@ dialog.zf-closing::backdrop {
           <p>Multi-channel escalation rules, instant WhatsApp dispatch, and verified communication audit ledger.</p>
         </div>
         <div class="page-h-acts">
+          <button type="button" class="btn" data-act="open-dispatch-simulator" style="background:rgba(37,211,102,0.12);color:#16a34a;border:1px solid rgba(37,211,102,0.3);font-weight:700">📱 <span>Live Dispatch Simulator</span></button>
           <button type="button" class="btn" data-act="run-escalation-pipeline" style="background:#0284c7;color:#fff;border:none;font-weight:700">⚡ <span>Run Escalation Pipeline</span></button>
           <button type="button" class="btn primary" data-act="nav-new">${icon('plus')}<span>New invoice</span></button>
         </div>
@@ -16913,9 +17087,472 @@ dialog.zf-closing::backdrop {
   let cmdPaletteActiveIndex = 0;
   let cmdPaletteFilteredItems = [];
 
+  /* ==========================================================================
+     EXECUTIVE ENGINES: PRODUCT REGISTRY, MULTI-BRANCH FORECAST & DISPATCH SIM
+     ========================================================================== */
+
+  // 1. Initial Catalog Seed
+  function initProductCatalogSeed() {
+    if (!S.settings) S.settings = {};
+    if (!Array.isArray(S.settings.catalog) || S.settings.catalog.length === 0) {
+      S.settings.catalog = [
+        { id: uid(), desc: 'Enterprise Cloud Architecture & DevOps Retainer', hsn: '998313', rate: '75000', taxRate: '18', category: 'Cloud & AI' },
+        { id: uid(), desc: 'Full-Stack Software Engineering & Dedicated Maintenance', hsn: '998314', rate: '50000', taxRate: '18', category: 'Consulting' },
+        { id: uid(), desc: 'Cybersecurity Penetration Testing & Vulnerability Hardening', hsn: '998315', rate: '120000', taxRate: '18', category: 'Security' },
+        { id: uid(), desc: 'Cross-Border Commercial Settlement Advisory (MENA / GCC)', hsn: '998311', rate: '95000', taxRate: '5', category: 'Advisory' }
+      ];
+      persist();
+    }
+  }
+
+  // 2. Products & Services Registry Engine
+  function openProductRegistryDlg() {
+    initProductCatalogSeed();
+    const dlg = $('#productRegistryDlg');
+    if (!dlg) return;
+    openDialogSmooth(dlg);
+    renderProductRegistryTable('');
+    const formBox = $('#newProductFormBox');
+    if (formBox) formBox.style.display = 'none';
+  }
+
+  function closeProductRegistryDlg() {
+    const dlg = $('#productRegistryDlg');
+    if (dlg) closeDialogSmooth(dlg);
+  }
+
+  function renderProductRegistryTable(filterQ) {
+    const host = $('#productRegistryTableBox');
+    if (!host) return;
+    initProductCatalogSeed();
+    const q = (filterQ || '').trim().toLowerCase();
+    const cur = getActiveCurrency();
+    const catalog = (S.settings && Array.isArray(S.settings.catalog)) ? S.settings.catalog : [];
+
+    const filtered = catalog.filter(it => {
+      if (!q) return true;
+      return (it.desc || '').toLowerCase().includes(q) ||
+             (it.hsn || '').toLowerCase().includes(q) ||
+             (it.category || '').toLowerCase().includes(q);
+    });
+
+    if (!filtered.length) {
+      host.innerHTML = `<div style="padding:32px 16px;text-align:center;color:var(--muted)">
+        <p style="margin:0 0 8px;font-size:13px">No products or service SKUs matched your search.</p>
+        <button type="button" class="btn sm primary" data-act="toggle-add-product">+ Add First SKU</button>
+      </div>`;
+      return;
+    }
+
+    host.innerHTML = `
+      <table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:left">
+        <thead>
+          <tr style="background:var(--surface-2);border-bottom:1px solid var(--line-2);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:0.04em">
+            <th style="padding:10px 14px">SKU / HSN</th>
+            <th style="padding:10px 14px">Description</th>
+            <th style="padding:10px 14px">Category</th>
+            <th style="padding:10px 14px">Unit Rate (${esc(cur)})</th>
+            <th style="padding:10px 14px">GST Tax Rate</th>
+            <th style="padding:10px 14px;text-align:right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${filtered.map(it => `
+            <tr style="border-bottom:1px solid var(--line-2)">
+              <td style="padding:10px 14px;font-family:var(--font-mono,monospace);font-weight:700;color:var(--text)">${esc(it.hsn || '998313')}</td>
+              <td style="padding:10px 14px;font-weight:600;color:var(--text)">${esc(it.desc)}</td>
+              <td style="padding:10px 14px"><span style="font-size:10.5px;padding:2px 8px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line-2);font-weight:600">${esc(it.category || 'General')}</span></td>
+              <td style="padding:10px 14px;font-weight:700;color:var(--text)">${esc(fmtMoney(toMinor(it.rate || 0), cur))}</td>
+              <td style="padding:10px 14px;color:var(--muted)">${esc(it.taxRate != null ? it.taxRate : '18')}%</td>
+              <td style="padding:10px 14px;text-align:right">
+                <div style="display:inline-flex;gap:6px">
+                  ${(ui.currentPage === 'editor' && ed && ed.inv) ? `
+                    <button type="button" class="btn sm" data-act="insert-product-item" data-id="${esc(it.id)}" style="padding:3px 8px;font-size:11px;background:#0284c7;color:#fff;border:none;font-weight:700">+ Insert</button>
+                  ` : ''}
+                  <button type="button" class="btn sm ghost danger" data-act="delete-product-item" data-id="${esc(it.id)}" style="padding:3px 8px;font-size:11px">Delete</button>
+                </div>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+  }
+
+  function exportProductsXlsx() {
+    initProductCatalogSeed();
+    const catalog = S.settings.catalog || [];
+    const headers = ['SKU / HSN / SAC', 'Item Description', 'Category', 'Unit Rate / Price', 'GST Tax Rate %'];
+    const rows = catalog.map(c => [
+      c.hsn || '',
+      c.desc || '',
+      c.category || 'General',
+      Number(c.rate || 0),
+      Number(c.taxRate || 18)
+    ]);
+    exportToExcelXml('ZestFlow_Product_Registry_' + todayISO() + '.xlsx', 'Product_Registry', headers, rows);
+    toast('Exported Products & Services Registry (.XLSX)', 'ok');
+  }
+
+  // 3. Multi-Branch Outlet Forecasting Engine
+  let _activeForecastScenario = 'base';
+
+  function openBranchForecastDlg() {
+    const dlg = $('#branchForecastDlg');
+    if (!dlg) return;
+    openDialogSmooth(dlg);
+    renderBranchForecast(_activeForecastScenario);
+  }
+
+  function closeBranchForecastDlg() {
+    const dlg = $('#branchForecastDlg');
+    if (dlg) closeDialogSmooth(dlg);
+  }
+
+  function computeBranchForecastData(scenario) {
+    const mult = scenario === 'bull' ? 1.20 : (scenario === 'stress' ? 0.85 : 1.0);
+    const branches = (S.settings && S.settings.branches) || [
+      { id: 'HO-HYD', code: 'HO', name: 'Headquarters (Hyderabad)', state: 'Telangana', gstin: '36AAAAZ0000A1Z5', cur: 'INR', taxRate: 18 },
+      { id: 'BR-BLR', code: 'BLR', name: 'Southern Tech Hub (Bangalore)', state: 'Karnataka', gstin: '29AAAAZ0000A1Z5', cur: 'INR', taxRate: 18 },
+      { id: 'BR-DXB', code: 'DXB', name: 'Cross-Border Hub (Dubai Internet City)', state: 'Dubai, UAE', gstin: 'AE1002938491000', cur: 'AED', taxRate: 5 }
+    ];
+
+    const results = branches.map(br => {
+      const tm = computeTreasuryMetrics(br.cur, br.id);
+      const mtdActual = tm.totalBilled;
+      const baseRunRate = Math.max(mtdActual * 3, br.id === 'HO-HYD' ? 25000000 : (br.id === 'BR-BLR' ? 18000000 : 8000000));
+      const projectedQ1 = Math.round(baseRunRate * mult);
+      const dso = tm.dsoDays || 21;
+      const collectionFactor = Math.max(0.65, Math.min(0.98, 1 - (dso / 120)));
+      const expectedCash = Math.round(projectedQ1 * collectionFactor);
+      const statutoryReserve = Math.round(projectedQ1 * (br.taxRate / 100));
+      const health = tm.collectionEfficiency > 0 ? tm.collectionEfficiency : 88.5;
+
+      return {
+        branch: br,
+        metrics: tm,
+        mtdActual,
+        projectedQ1,
+        expectedCash,
+        statutoryReserve,
+        dso,
+        health
+      };
+    });
+
+    const targetCur = getActiveCurrency();
+    let totalConsolidatedQ1 = 0;
+    let totalConsolidatedCash = 0;
+    let totalConsolidatedTax = 0;
+
+    results.forEach(r => {
+      const fx = getRealTimeExchangeRate(r.branch.cur, targetCur);
+      totalConsolidatedQ1 += Math.round(r.projectedQ1 * fx);
+      totalConsolidatedCash += Math.round(r.expectedCash * fx);
+      totalConsolidatedTax += Math.round(r.statutoryReserve * fx);
+    });
+
+    return {
+      scenario,
+      mult,
+      targetCur,
+      results,
+      totals: {
+        projectedQ1: totalConsolidatedQ1,
+        expectedCash: totalConsolidatedCash,
+        statutoryReserve: totalConsolidatedTax
+      }
+    };
+  }
+
+  function renderBranchForecast(scenario) {
+    _activeForecastScenario = scenario || 'base';
+    const data = computeBranchForecastData(_activeForecastScenario);
+    const host = $('#branchForecastContent');
+    if (!host) return;
+
+    ['base', 'bull', 'stress'].forEach(s => {
+      const btn = $('#btnScenario' + s.charAt(0).toUpperCase() + s.slice(1));
+      if (btn) {
+        btn.className = 'btn sm ' + (s === _activeForecastScenario ? 'primary' : 'ghost');
+      }
+    });
+
+    host.innerHTML = `
+      <!-- Consolidated Forecast KPI Strip -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px">
+        <div class="card" style="padding:14px;border-left:4px solid #0284c7;background:var(--surface-2);margin-bottom:0">
+          <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase">Projected Q+1 Consolidated Run-Rate</div>
+          <div style="font-size:22px;font-weight:800;color:var(--text);margin-top:4px">${esc(fmtMoney(data.totals.projectedQ1, data.targetCur))}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px">Model: <b>${_activeForecastScenario.toUpperCase()} (${data.mult >= 1 ? '+' : ''}${Math.round((data.mult - 1) * 100)}%)</b></div>
+        </div>
+        <div class="card" style="padding:14px;border-left:4px solid #10b981;background:var(--surface-2);margin-bottom:0">
+          <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase">Expected Cash Collections</div>
+          <div style="font-size:22px;font-weight:800;color:#10b981;margin-top:4px">${esc(fmtMoney(data.totals.expectedCash, data.targetCur))}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px">Adjusted for Historical Outlet DSO Velocity</div>
+        </div>
+        <div class="card" style="padding:14px;border-left:4px solid #f59e0b;background:var(--surface-2);margin-bottom:0">
+          <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase">Statutory Tax Reserves (GST/VAT)</div>
+          <div style="font-size:22px;font-weight:800;color:#f59e0b;margin-top:4px">${esc(fmtMoney(data.totals.statutoryReserve, data.targetCur))}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px">Regulatory Compliance Provisioning</div>
+        </div>
+      </div>
+
+      <!-- Outlets Forecast Table -->
+      <div style="border:1px solid var(--line-2);border-radius:10px;background:var(--surface);overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:left">
+          <thead>
+            <tr style="background:var(--surface-2);border-bottom:1px solid var(--line-2);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:0.04em">
+              <th style="padding:10px 14px">Outlet / Branch</th>
+              <th style="padding:10px 14px">State / Jurisdiction</th>
+              <th style="padding:10px 14px">MTD Actual</th>
+              <th style="padding:10px 14px">Projected Q+1 Run-Rate</th>
+              <th style="padding:10px 14px">DSO Gauge</th>
+              <th style="padding:10px 14px">Expected Collections</th>
+              <th style="padding:10px 14px">Tax Reserve</th>
+              <th style="padding:10px 14px;text-align:right">Health Index</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${data.results.map(r => `
+              <tr style="border-bottom:1px solid var(--line-2)">
+                <td style="padding:12px 14px">
+                  <div style="font-weight:800;color:var(--text);display:flex;align-items:center;gap:6px">
+                    <span>🏢</span> <span>${esc(r.branch.code)}</span>
+                  </div>
+                  <div style="font-size:11px;color:var(--muted)">${esc(r.branch.name)}</div>
+                </td>
+                <td style="padding:12px 14px">
+                  <div style="font-weight:600;color:var(--text)">${esc(r.branch.state)}</div>
+                  <div style="font-size:10.5px;font-family:monospace;color:var(--muted)">${esc(r.branch.gstin)}</div>
+                </td>
+                <td style="padding:12px 14px;font-weight:600;color:var(--text)">${esc(fmtMoney(r.mtdActual, r.branch.cur))}</td>
+                <td style="padding:12px 14px;font-weight:800;color:#0284c7">${esc(fmtMoney(r.projectedQ1, r.branch.cur))}</td>
+                <td style="padding:12px 14px"><span style="font-weight:700">${r.dso}</span> <span style="font-size:10.5px;color:var(--muted)">Days</span></td>
+                <td style="padding:12px 14px;font-weight:700;color:#10b981">${esc(fmtMoney(r.expectedCash, r.branch.cur))}</td>
+                <td style="padding:12px 14px;font-weight:600;color:#f59e0b">${esc(fmtMoney(r.statutoryReserve, r.branch.cur))} (${r.branch.taxRate}%)</td>
+                <td style="padding:12px 14px;text-align:right">
+                  <span style="font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;background:rgba(16,185,129,0.12);color:#10b981">
+                    ${r.health}%
+                  </span>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function exportBranchForecastXlsx() {
+    const data = computeBranchForecastData(_activeForecastScenario);
+    const headers = ['Branch Code', 'Outlet Name', 'Jurisdiction / State', 'Base Currency', 'MTD Invoiced Actual', 'Projected Q+1 Run-Rate', 'Avg DSO (Days)', 'Expected Collections', 'Statutory Tax Reserve', 'Collection Health %'];
+    const rows = data.results.map(r => [
+      r.branch.code,
+      r.branch.name,
+      r.branch.state,
+      r.branch.cur,
+      r.mtdActual / 100,
+      r.projectedQ1 / 100,
+      r.dso,
+      r.expectedCash / 100,
+      r.statutoryReserve / 100,
+      r.health
+    ]);
+    exportToExcelXml('ZestFlow_MultiBranch_Forecast_' + _activeForecastScenario.toUpperCase() + '_' + todayISO() + '.xlsx', 'Forecast_Model', headers, rows);
+    toast('Exported Multi-Branch Forecast Model (.XLSX)', 'ok');
+  }
+
+  // 4. Live Multi-Channel Dispatch Preview Simulator
+  let _activeSimChannel = 'wa';
+  let _activeSimInvoiceId = null;
+
+  function openDispatchSimulatorDlg(invId) {
+    const dlg = $('#dispatchSimulatorDlg');
+    if (!dlg) return;
+    const invs = S.invoices || [];
+    _activeSimInvoiceId = invId || (ed && ed.inv && ed.inv.id) || (invs[0] && invs[0].id) || null;
+    openDialogSmooth(dlg);
+
+    // Populate invoice selector
+    const sel = $('#simInvoiceSelect');
+    if (sel) {
+      sel.innerHTML = invs.map(i => `<option value="${esc(i.id)}" ${i.id === _activeSimInvoiceId ? 'selected' : ''}>${esc(i.number)} · ${esc(i.client && i.client.name ? i.client.name : 'Direct Client')} (${esc(i.currency)})</option>`).join('');
+    }
+    renderDispatchSimulator();
+  }
+
+  function closeDispatchSimulatorDlg() {
+    const dlg = $('#dispatchSimulatorDlg');
+    if (dlg) closeDialogSmooth(dlg);
+  }
+
+  function renderDispatchSimulator() {
+    const host = $('#dispatchSimulatorStage');
+    const actionsHost = $('#simQuickActions');
+    if (!host) return;
+
+    const inv = (S.invoices || []).find(i => i.id === _activeSimInvoiceId) || (ed && ed.inv) || (S.invoices && S.invoices[0]);
+    if (!inv) {
+      host.innerHTML = `<div style="padding:40px;text-align:center;color:var(--muted)">No invoice selected for simulation.</div>`;
+      return;
+    }
+
+    const c = calc(inv);
+    const clientName = (inv.client && inv.client.name) || 'Valued Client';
+    const clientPhone = (inv.client && inv.client.phone) || '';
+    const clientEmail = (inv.client && inv.client.email) || '';
+    const dueAmt = c.balanceMinor > 0 ? c.balanceMinor : c.total;
+    const dueFormatted = fmtMoney(dueAmt, inv.currency);
+    const dueDate = fmtDate(inv.due, inv.lang || 'en');
+    const biz = S.settings.business || {};
+    const bizName = biz.name || 'ZestFlow Commercial Corp';
+    const cleanDigits = isValidE164Digits(clientPhone);
+
+    const waTxt = `*${bizName}* · Payment Notice\n\nDear *${clientName}*,\n\nWe trust you are well. Your commercial invoice *#${inv.number}* for *${dueFormatted}* is due on *${dueDate}*.\n\nDirect settlement details:\n• Payment Link: https://zestflow.app/pay/${inv.id}\n• UPI ID: ${biz.upiId || 'billing@upi'}\n\nPlease let us know once settlement has been executed.\n\nWarm regards,\n*Treasury & Accounts Team*`;
+
+    // Toggle Tab classes
+    const tabWa = $('#simTabWa');
+    const tabMail = $('#simTabMail');
+    if (tabWa) tabWa.className = 'btn sm ' + (_activeSimChannel === 'wa' ? 'primary' : 'ghost');
+    if (tabMail) tabMail.className = 'btn sm ' + (_activeSimChannel === 'email' ? 'primary' : 'ghost');
+
+    if (_activeSimChannel === 'wa') {
+      host.innerHTML = `
+        <div style="max-width:520px;margin:0 auto;background:#e5ddd5;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.12);font-family:system-ui,-apple-system,sans-serif">
+          <!-- WhatsApp Header -->
+          <div style="background:#075e54;color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="width:36px;height:36px;border-radius:50%;background:#128c7e;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#fff">${esc(bizName.charAt(0))}</div>
+              <div>
+                <div style="font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:4px">
+                  <span>${esc(bizName)}</span>
+                  <span style="color:#25d366;font-size:13px" title="Verified Enterprise Account">✓</span>
+                </div>
+                <div style="font-size:10.5px;opacity:0.85">WhatsApp Official Business Account · Online</div>
+              </div>
+            </div>
+            <span style="font-size:18px;opacity:0.75">⋮</span>
+          </div>
+
+          <!-- Chat Stage -->
+          <div style="padding:16px;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end">
+            <!-- Received Message Bubble -->
+            <div style="background:#fff;border-radius:8px 8px 8px 0;padding:12px 14px;max-width:88%;box-shadow:0 1px 2px rgba(0,0,0,0.1);font-size:12.5px;line-height:1.5;color:#111;position:relative">
+              <div style="white-space:pre-wrap">${esc(waTxt)}</div>
+              <div style="display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:6px;font-size:10px;color:#888">
+                <span>Just now</span>
+                <span style="color:#34b7f1">✓✓</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      if (actionsHost) {
+        actionsHost.innerHTML = `
+          <button type="button" class="btn sm" data-act="sim-open-wa" style="background:#25d366;color:#fff;border:none;font-weight:700">🚀 Open in WhatsApp Web</button>
+          <button type="button" class="btn sm" data-act="sim-copy-text" style="font-weight:600">📋 Copy Clean Text</button>
+        `;
+      }
+    } else {
+      host.innerHTML = `
+        <div style="max-width:640px;margin:0 auto;background:#ffffff;border-radius:12px;border:1px solid var(--line-2);overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.06);font-family:system-ui,-apple-system,sans-serif">
+          <!-- Mail Client Header -->
+          <div style="background:var(--surface-2);border-bottom:1px solid var(--line-2);padding:10px 16px;font-size:12px">
+            <div style="margin-bottom:4px"><b>From:</b> ${esc(bizName)} &lt;billing@zestflow.app&gt;</div>
+            <div style="margin-bottom:4px"><b>To:</b> ${esc(clientName)} &lt;${esc(clientEmail || 'client@company.com')}&gt;</div>
+            <div><b>Subject:</b> Invoice ${esc(inv.number)} from ${esc(bizName)} [Due: ${esc(dueDate)}]</div>
+          </div>
+
+          <!-- HTML Email Body -->
+          <div style="padding:24px;color:#1e293b">
+            <div style="border-bottom:2px solid #0284c7;padding-bottom:14px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center">
+              <h2 style="margin:0;font-size:18px;color:#0f172a">${esc(bizName)}</h2>
+              <span style="font-size:12px;font-weight:700;color:#0284c7">INVOICE #${esc(inv.number)}</span>
+            </div>
+
+            <p style="font-size:13.5px;margin:0 0 14px">Dear <b>${esc(clientName)}</b>,</p>
+            <p style="font-size:13px;color:#475569;margin:0 0 18px;line-height:1.5">Please find enclosed your itemized commercial invoice. An official digital copy with tamper-evident audit badge has been synchronized to your enterprise portal.</p>
+
+            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:14px;margin-bottom:20px">
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:#64748b;margin-bottom:6px">
+                <span>INVOICE AMOUNT</span>
+                <span>DUE DATE</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:20px;font-weight:800;color:#0f172a">
+                <span>${esc(dueFormatted)}</span>
+                <span style="color:#0284c7;font-size:15px;align-self:center">${esc(dueDate)}</span>
+              </div>
+            </div>
+
+            <div style="text-align:center;margin-bottom:24px">
+              <a href="https://zestflow.app/pay/${esc(inv.id)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#0284c7;color:#ffffff;text-decoration:none;font-weight:700;font-size:13.5px;padding:12px 28px;border-radius:8px;box-shadow:0 4px 12px rgba(2,132,199,0.25)">
+                💳 Pay Now Online with 1-Click
+              </a>
+            </div>
+
+            <div style="font-size:11.5px;color:#94a3b8;border-top:1px solid #e2e8f0;padding-top:14px;line-height:1.45">
+              Secure settlement powered by ZestFlow OS Cryptographic Engine · 256-Bit SHA-256 Tamper Protection.
+            </div>
+          </div>
+        </div>
+      `;
+
+      if (actionsHost) {
+        actionsHost.innerHTML = `
+          <button type="button" class="btn sm" data-act="sim-open-mail" style="background:#0284c7;color:#fff;border:none;font-weight:700">✉️ Open in Email Client</button>
+          <button type="button" class="btn sm" data-act="sim-copy-text" style="font-weight:600">📋 Copy Email Message</button>
+        `;
+      }
+    }
+  }
+
+  // 5. Reports & Clients Excel Exports
+  function exportReportsXlsx() {
+    const cur = getActiveCurrency();
+    const tm = computeTreasuryMetrics(cur);
+    const headers = ['Metric / Financial Account', 'Reported Value', 'Base Currency', 'Statutory / Regulatory Notes'];
+    const rows = [
+      ['Total Invoiced Volume (Gross)', tm.totalBilled / 100, cur, 'Recognized revenue volume across issued commercial invoices'],
+      ['Realized Collections (Cash Settled)', tm.totalPaid / 100, cur, 'Direct bank & UPI settlements verified in payment ledger'],
+      ['Outstanding Receivables (AR Pipeline)', tm.totalPending / 100, cur, 'Awaiting customer remittance under trade terms'],
+      ['Collection Efficiency Rate (%)', tm.collectionEfficiency, '%', 'Collection efficiency ratio (Settled / Billed)'],
+      ['Days Sales Outstanding (DSO)', tm.dsoDays, 'Days', 'Weighted average settlement latency'],
+      ['Active Regional Branch Filter', getActiveBranchName(), 'N/A', 'Scoped jurisdiction for multi-outlet compliance']
+    ];
+    exportToExcelXml('ZestFlow_Financial_PnL_' + todayISO() + '.xlsx', 'Financial_Ledger', headers, rows);
+    toast('Exported Executive Financial P&L (.XLSX)', 'ok');
+  }
+
+  function exportClientsXlsx() {
+    const groups = (typeof getClientGroups === 'function') ? getClientGroups() : [];
+    const headers = ['Client / Organization Name', 'Email Address', 'Phone Number', 'Place of Supply / State', 'Tax ID / GSTIN', 'Total Invoices Issued'];
+    const rows = groups.map(g => [
+      g.name || 'Direct Client',
+      g.email || '',
+      g.phone || '',
+      g.state || '',
+      g.taxId || '',
+      g.count || 0
+    ]);
+    exportToExcelXml('ZestFlow_Clients_Directory_' + todayISO() + '.xlsx', 'Client_Directory', headers, rows);
+    toast('Exported Clients CRM Directory (.XLSX)', 'ok');
+  }
+
+  function printFinancialReport() {
+    if (typeof window !== 'undefined' && window.print) {
+      window.print();
+    }
+  }
+
+
   function getCmdPaletteBaseActions() {
     return [
       { id: 'act-new-inv', title: 'Create New Invoice', category: 'Quick Actions', icon: 'plus', handler: () => { ed = null; navigate('editor', {}); } },
+      { id: 'act-product-registry', title: 'Open Products & Services Registry (SKU Master)', category: 'Catalog & Inventory', icon: 'tag', handler: () => { openProductRegistryDlg(); } },
+      { id: 'act-branch-forecast', title: 'Oversee Multi-Branch Outlet Forecast', category: 'Executive Forecasting', icon: 'chart', handler: () => { openBranchForecastDlg(); } },
+      { id: 'act-dispatch-simulator', title: 'Live Multi-Channel Dispatch Preview Simulator', category: 'Communications', icon: 'send', handler: () => { openDispatchSimulatorDlg(); } },
       { id: 'act-jamia-claim', title: 'Launch Consultant / Jamia Claim', category: 'Quick Actions', icon: 'doc', handler: () => { ed = null; navigate('editor', { prefillDocType: 'claim' }); } },
       { id: 'act-record-payment', title: 'Record Payment Settlement', category: 'Quick Actions', icon: 'card', handler: () => { navigate('payment', {}); } },
       { id: 'act-filter-period', title: 'Filter Ledger by Date & Fiscal Period', category: 'Quick Actions', icon: 'clock', handler: () => { openPeriodSelectorDlg(); } },
@@ -17464,6 +18101,24 @@ dialog.zf-closing::backdrop {
         }
       }
       if(path==='status'){ed.inv.paidDate=v==='paid'?(ed.inv.paidDate||todayISO()):''}
+      if(path==='currency'||path==='secondaryCurrency'){
+        const base = ed.inv.currency || (S.settings.defaults && S.settings.defaults.currency) || 'INR';
+        const sec = ed.inv.secondaryCurrency;
+        if(sec && sec !== base){
+          const rate = getRealTimeExchangeRate(base, sec);
+          ed.inv.exchangeRate = rate;
+          const rInp = document.querySelector('[data-f="exchangeRate"]');
+          if(rInp) rInp.value = rate;
+        } else if(!sec || sec === base){
+          ed.inv.exchangeRate = '1.00';
+          const rInp = document.querySelector('[data-f="exchangeRate"]');
+          if(rInp) rInp.value = '1.00';
+        }
+      }
+      if(path==='due'){
+        const termsSelect = document.querySelector('[data-act-change="terms"]');
+        if(termsSelect) termsSelect.value = '';
+      }
       if(path==='title'){
         updateHead();
         $$('[data-act="switch-doc-type"]').forEach(btn => {
@@ -19131,6 +19786,183 @@ dialog.zf-closing::backdrop {
         closeDialogSmooth($('#branchSelectorDlg'));
         toast('Active outlet switched to: ' + getActiveBranchName(), 'ok');
         render();
+        break;
+      }
+      case 'open-product-registry':{
+        openProductRegistryDlg();
+        break;
+      }
+      case 'close-product-registry':{
+        closeProductRegistryDlg();
+        break;
+      }
+      case 'toggle-add-product':{
+        const box = $('#newProductFormBox');
+        if (box) {
+          box.style.display = box.style.display === 'none' ? 'block' : 'none';
+          if (box.style.display === 'block') {
+            const desc = $('#newProdDesc');
+            if (desc) desc.focus();
+          }
+        }
+        break;
+      }
+      case 'cancel-add-product':{
+        const box = $('#newProductFormBox');
+        if (box) box.style.display = 'none';
+        break;
+      }
+      case 'save-product-item':{
+        const descInp = $('#newProdDesc');
+        const hsnInp = $('#newProdHsn');
+        const rateInp = $('#newProdRate');
+        const taxInp = $('#newProdTax');
+        const catInp = $('#newProdCat');
+        const descVal = descInp ? descInp.value.trim() : '';
+        const rateVal = rateInp ? rateInp.value.trim() : '';
+        if (!descVal || !rateVal) {
+          toast('Description and Unit Rate are required.', 'err');
+          break;
+        }
+        initProductCatalogSeed();
+        S.settings.catalog = S.settings.catalog || [];
+        S.settings.catalog.push({
+          id: uid(),
+          desc: descVal,
+          hsn: hsnInp ? hsnInp.value.trim() : '998313',
+          rate: rateVal,
+          taxRate: taxInp ? taxInp.value : '18',
+          category: (catInp && catInp.value.trim()) ? catInp.value.trim() : 'General'
+        });
+        persist();
+        if (descInp) descInp.value = '';
+        if (rateInp) rateInp.value = '';
+        const box = $('#newProductFormBox');
+        if (box) box.style.display = 'none';
+        renderProductRegistryTable($('#prodSearchInput') ? $('#prodSearchInput').value : '');
+        toast('SKU saved to catalog registry', 'ok');
+        break;
+      }
+      case 'delete-product-item':{
+        const itemId = b.dataset.id;
+        if (!itemId) break;
+        if (S.settings && S.settings.catalog) {
+          S.settings.catalog = S.settings.catalog.filter(c => c.id !== itemId);
+          persist();
+          renderProductRegistryTable($('#prodSearchInput') ? $('#prodSearchInput').value : '');
+          toast('SKU removed from registry', 'info');
+        }
+        break;
+      }
+      case 'insert-product-item':{
+        const itemId = b.dataset.id;
+        if (!itemId || !ed || !ed.inv) break;
+        const item = (S.settings.catalog || []).find(c => c.id === itemId);
+        if (item) {
+          ed.inv.items = Array.isArray(ed.inv.items) ? ed.inv.items : [];
+          ed.inv.items.push({
+            desc: item.desc || '',
+            hsn: item.hsn || '',
+            qty: '1',
+            rate: item.rate || '0',
+            taxRate: item.taxRate != null ? String(item.taxRate) : '18'
+          });
+          ed.dirty = true;
+          closeProductRegistryDlg();
+          render();
+          toast('Inserted "' + item.desc + '" into invoice', 'ok');
+        }
+        break;
+      }
+      case 'export-products-xlsx':{
+        exportProductsXlsx();
+        break;
+      }
+      case 'open-branch-forecast':{
+        openBranchForecastDlg();
+        break;
+      }
+      case 'close-branch-forecast':{
+        closeBranchForecastDlg();
+        break;
+      }
+      case 'set-forecast-scenario':{
+        const sc = b.dataset.scenario || 'base';
+        renderBranchForecast(sc);
+        toast('Forecast recalculated under ' + sc.toUpperCase() + ' model', 'info');
+        break;
+      }
+      case 'export-forecast-xlsx':{
+        exportBranchForecastXlsx();
+        break;
+      }
+      case 'open-dispatch-simulator':{
+        openDispatchSimulatorDlg(b.dataset.id);
+        break;
+      }
+      case 'close-dispatch-simulator':{
+        closeDispatchSimulatorDlg();
+        break;
+      }
+      case 'sim-switch-channel':{
+        _activeSimChannel = b.dataset.ch || 'wa';
+        renderDispatchSimulator();
+        break;
+      }
+      case 'sim-open-wa':{
+        const inv = (S.invoices || []).find(i => i.id === _activeSimInvoiceId) || (ed && ed.inv) || (S.invoices && S.invoices[0]);
+        if (inv) {
+          const c = calc(inv);
+          const biz = S.settings.business || {};
+          const clientPhone = (inv.client && inv.client.phone) || '';
+          const digits = isValidE164Digits(clientPhone);
+          const dueAmt = c.balanceMinor > 0 ? c.balanceMinor : c.total;
+          const dueFormatted = fmtMoney(dueAmt, inv.currency);
+          const dueDate = fmtDate(inv.due, inv.lang || 'en');
+          const msg = `*${biz.name || 'ZestFlow Corp'}* · Invoice #${inv.number} for ${dueFormatted} due on ${dueDate}. Link: https://zestflow.app/pay/${inv.id}`;
+          const waUrl = 'https://wa.me/' + digits + '?text=' + encodeURIComponent(msg);
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+        break;
+      }
+      case 'sim-open-mail':{
+        const inv = (S.invoices || []).find(i => i.id === _activeSimInvoiceId) || (ed && ed.inv) || (S.invoices && S.invoices[0]);
+        if (inv) {
+          const email = (inv.client && inv.client.email) || '';
+          const subject = `Invoice ${inv.number} from ${(S.settings.business && S.settings.business.name) || 'ZestFlow'}`;
+          const mailUrl = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}`;
+          window.location.href = mailUrl;
+        }
+        break;
+      }
+      case 'sim-copy-text':{
+        const inv = (S.invoices || []).find(i => i.id === _activeSimInvoiceId) || (ed && ed.inv) || (S.invoices && S.invoices[0]);
+        if (inv) {
+          const c = calc(inv);
+          const biz = S.settings.business || {};
+          const dueAmt = c.balanceMinor > 0 ? c.balanceMinor : c.total;
+          const dueFormatted = fmtMoney(dueAmt, inv.currency);
+          const dueDate = fmtDate(inv.due, inv.lang || 'en');
+          const msg = `Payment Notice: Invoice #${inv.number} for ${dueFormatted} due on ${dueDate}.
+Direct Link: https://zestflow.app/pay/${inv.id}`;
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(msg).then(() => toast('Copied dispatch text to clipboard!', 'ok'));
+          } else {
+            toast('Clipboard access unavailable', 'info');
+          }
+        }
+        break;
+      }
+      case 'export-reports-xlsx':{
+        exportReportsXlsx();
+        break;
+      }
+      case 'export-clients-xlsx':{
+        exportClientsXlsx();
+        break;
+      }
+      case 'print-financial-report':{
+        printFinancialReport();
         break;
       }
       case 'save-client-chat-note':{

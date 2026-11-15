@@ -135,3 +135,38 @@ To satisfy enterprise governance and conglomerate-scale operations:
 3. **Tier 3: Branch Manager (`Isolated Outlet Mode`):** Scoped strictly to designated outlet (`HO-HYD`, `BR-BLR`, `BR-DXB`). Authorized to issue invoices and record client collections within their branch without exposure to cross-outlet executive forecasts.
 4. **Multi-Branch Outlets Registry:** Real-time branch switcher (`🏢 Consolidated`, `HO-HYD: Hyderabad`, `BR-BLR: Bangalore`, `BR-DXB: Dubai`) seamlessly refilters invoices, receivables ageing, and forecasting models.
 5. **Invoice Tagging & Stutter-Free UI:** Invoices explicitly record `branchId` for regulatory audit trails, with GUI controls dynamically adjusting according to active RBAC configurations.
+
+
+---
+
+### 🚀 Newly Shipped Enterprise Engines (Overnight Perfection Phase)
+
+#### 1. 📈 Executive Multi-Branch Outlet Forecasting Engine (`#branchForecastDlg`)
+- **Scenarios Modeled:** Base Run-Rate (100%), Bull Acceleration (+20%), and Stress Liquidity (-15%).
+- **Outlets Covered:**
+  - `HO-HYD`: Corporate Headquarters (Hyderabad, Telangana) · Base: INR (₹) · GST 18%
+  - `BR-BLR`: Southern Tech Hub (Bangalore, Karnataka) · Base: INR (₹) · GST 18%
+  - `BR-DXB`: Cross-Border Hub (Dubai Internet City, UAE) · Base: AED (د.إ) · VAT 5%
+- **Computed Outputs:** MTD Actual Invoiced, Projected Q+1 Run-Rate, Average DSO, Expected Cash Collections, Statutory Tax Reserves, Collection Health Index.
+- **Export Format:** CA-ready `.xlsx` spreadsheet (`exportBranchForecastXlsx()`).
+
+#### 2. 🏷️ Enterprise Products & Services Registry (`#productRegistryDlg`)
+- **Master SKU Catalog:** Complete goods & services master with HSN/SAC codes, base unit prices, GST tax rates, and category tags.
+- **Initial Enterprise Seed:** 4 turnkey corporate service templates pre-loaded (Cloud Architecture, Full-Stack Engineering, Security Penetration Audit, MENA Advisory).
+- **Fast Search & 1-Click Insert:** Real-time search across Description, SKU, and HSN/SAC with instant "+ Insert into Invoice" button when editing.
+- **Export Format:** Microsoft Excel `.xlsx` format (`exportProductsXlsx()`).
+
+#### 3. 📱 Live Multi-Channel Dispatch Preview Simulator (`#dispatchSimulatorDlg`)
+- **Dual Visual Modes:**
+  - **WhatsApp Web Business View:** Verified enterprise profile badge, realistic green chat bubble, dynamic UPI QR payment link, and direct "Open in WhatsApp Web" button.
+  - **Branded Corporate HTML Email View:** Client mail client envelope frame, itemized invoice breakdown, primary "Pay Online with 1-Click" action button, and legal footer.
+- **Deep Integration:** Seamlessly accessible from Email Center, Invoice Editor, and Command Palette (`Ctrl+K`).
+
+#### 4. 📊 Universal .XLSX & PDF Export Suite Across All Modules
+- **Invoices Directory:** Full commercial invoices table export.
+- **Payment Ledger:** Verified collections, UPI settlements, and refund transactions.
+- **Tax Intelligence (GSTR-1):** B2B, B2C, CGST, SGST, IGST schedules.
+- **Financial Analytics & P&L:** Gross turnover, cash realized, accounts receivable, and DSO.
+- **Clients CRM Directory:** Client accounts, billing history, and state/tax IDs.
+- **Products & SKU Registry:** Master catalog of services and rates.
+- **Multi-Branch Forecast:** Multi-outlet quarterly run-rate projections.
