@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#09090b">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-ztD1NIvJC8y/Cnm/n2xpgO3RdKH8TV7CUxbHUSmiX7c=' 'sha256-iU5NKjqT0I9m8NH6g0GXeHIrD5ljGiEXpmGu+QFEmzk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-Ge6c96puew028gJ6EIsirc6rRVC959beTf4W+68Cwyo=' 'sha256-G0Ma+PkfD3FrX5sTlkdo705da9fQCizCuiRT4Op9UEk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -11574,6 +11574,12 @@ dialog.zf-closing::backdrop {
           'invo-reminders', 'invo-ageing', 'invo-templates',
           'invo-invoices'
         ],
+        columns: {
+          col1: ['invo-balances', 'invo-invoices'],
+          col2: ['invo-reminders', 'invo-ageing'],
+          col3: ['invo-generator', 'invo-templates'],
+          fullWidth: []
+        },
         spans: {
           'invo-greeting': 12,
           'invo-kpi-paid': 4,
@@ -11610,7 +11616,8 @@ dialog.zf-closing::backdrop {
       def.order.forEach(id => { if (!order.includes(id)) order.push(id); });
       const spans = Object.assign({}, def.spans, saved.spans);
       const heights = Object.assign({}, def.heights, saved.heights || {});
-      return { order, spans, heights };
+      const columns = saved.columns || def.columns;
+      return { order, spans, heights, columns };
     }
   }
 
@@ -11652,25 +11659,26 @@ dialog.zf-closing::backdrop {
       /* Sleek Floating Android Header Control Bar */
       '<div class="tile-custom-bar">' +
         '<div style="display:flex;align-items:center;gap:6px">' +
-          '<span class="tile-drag-handle" title="Drag anywhere to reposition tile">⋮⋮ <b>' + esc(title) + '</b></span>' +
+          '<span class="tile-drag-handle" draggable="true" title="Drag anywhere to reposition tile">⋮⋮ <b>' + esc(title) + '</b></span>' +
+          '<div class="tile-col-nav" style="display:inline-flex;align-items:center;gap:2px;margin-left:4px">' +
+            '<button type="button" class="tile-mv-btn" data-act="tile-move-col" data-dir="left" data-tile-id="' + esc(tileId) + '" title="Move to left column" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;border-radius:4px;padding:1px 5px;font-size:10px;cursor:pointer">◀</button>' +
+            '<button type="button" class="tile-mv-btn" data-act="tile-move-col" data-dir="right" data-tile-id="' + esc(tileId) + '" title="Move to right column" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;border-radius:4px;padding:1px 5px;font-size:10px;cursor:pointer">▶</button>' +
+          '</div>' +
         '</div>' +
-        '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
-          '<div class="tile-move-btns" title="Reorder Tile Position">' +
-            '<button type="button" class="tile-move-btn" data-act="tile-move" data-dir="-1" data-tile-id="' + esc(tileId) + '" title="Move Earlier (Left/Up)">◀</button>' +
-            '<button type="button" class="tile-move-btn" data-act="tile-move" data-dir="1" data-tile-id="' + esc(tileId) + '" title="Move Later (Right/Down)">▶</button>' +
+        '<div style="display:flex;align-items:center;gap:6px">' +
+          '<div class="tile-size-pills" title="Adjust landscape width span">' +
+            '<button type="button" class="tile-span-btn ' + (currentSpan === 4 ? 'active' : '') + '" data-act="tile-resize" data-tile-id="' + esc(tileId) + '" data-span="4">4</button>' +
+            '<button type="button" class="tile-span-btn ' + (currentSpan === 6 || currentSpan === 8 ? 'active' : '') + '" data-act="tile-resize" data-tile-id="' + esc(tileId) + '" data-span="8">8</button>' +
+            '<button type="button" class="tile-span-btn ' + (currentSpan === 12 ? 'active' : '') + '" data-act="tile-resize" data-tile-id="' + esc(tileId) + '" data-span="12">12</button>' +
           '</div>' +
-          '<div class="tile-size-pills" title="Landscape Column Span">' +
-            '<button type="button" class="tile-size-pill ' + (currentSpan === 4 ? 'active' : '') + '" data-act="tile-resize" data-tile-id="' + esc(tileId) + '" data-span="4" title="1/3 Width (4 cols)">1/3</button>' +
-            '<button type="button" class="tile-size-pill ' + (currentSpan === 6 ? 'active' : '') + '" data-act="tile-resize" data-tile-id="' + esc(tileId) + '" data-span="6" title="1/2 Width (6 cols)">1/2</button>' +
-            '<button type="button" class="tile-size-pill ' + (currentSpan === 8 ? 'active' : '') + '" data-act="tile-resize" data-tile-id="' + esc(tileId) + '" data-span="8" title="2/3 Width (8 cols)">2/3</button>' +
-            '<button type="button" class="tile-size-pill ' + (currentSpan === 12 ? 'active' : '') + '" data-act="tile-resize" data-tile-id="' + esc(tileId) + '" data-span="12" title="Full Width (12 cols)">Full</button>' +
+          '<div class="tile-height-pills" title="Adjust portrait height">' +
+            '<button type="button" class="tile-h-btn ' + (currentHeight === 'compact' ? 'active' : '') + '" data-act="tile-set-height" data-tile-id="' + esc(tileId) + '" data-height="compact">S</button>' +
+            '<button type="button" class="tile-h-btn ' + (currentHeight === 'standard' || !currentHeight ? 'active' : '') + '" data-act="tile-set-height" data-tile-id="' + esc(tileId) + '" data-height="standard">M</button>' +
+            '<button type="button" class="tile-h-btn ' + (currentHeight === 'tall' ? 'active' : '') + '" data-act="tile-set-height" data-tile-id="' + esc(tileId) + '" data-height="tall">L</button>' +
           '</div>' +
-          '<div class="tile-size-pills" title="Portrait Height">' +
-            '<button type="button" class="tile-size-pill ' + (currentHeight === 'compact' ? 'active' : '') + '" data-act="tile-height" data-tile-id="' + esc(tileId) + '" data-height="compact" title="Compact Height">S</button>' +
-            '<button type="button" class="tile-size-pill ' + (currentHeight === 'standard' ? 'active' : '') + '" data-act="tile-height" data-tile-id="' + esc(tileId) + '" data-height="standard" title="Standard Height">M</button>' +
-            '<button type="button" class="tile-size-pill ' + (currentHeight === 'tall' ? 'active' : '') + '" data-act="tile-height" data-tile-id="' + esc(tileId) + '" data-height="tall" title="Tall Height">L</button>' +
-          '</div>' +
-          (isRemovable ? '<button type="button" class="tile-remove-btn" data-act="remove-tile" data-tile-id="' + esc(tileId) + '" title="Remove from Dashboard" style="border:none;background:rgba(239,68,68,0.1);color:#ef4444;border-radius:6px;padding:3px 7px;font-size:11px;font-weight:700;cursor:pointer">✕</button>' : '') +
+          (isRemovable ? (
+            '<button type="button" class="tile-del-btn" data-act="tile-remove" data-tile-id="' + esc(tileId) + '" title="Remove tile from active dashboard">✕</button>'
+          ) : '') +
         '</div>' +
       '</div>';
   }
@@ -12388,42 +12396,36 @@ dialog.zf-closing::backdrop {
     const curPage = ui.currentPage;
     return '<header class="invo-top-nav">' +
       '<div class="invo-top-row">' +
-        '<div class="invo-brand" data-act="nav" data-page="dashboard" title="ZestFlow OS">' +
-          '<svg class="invo-brand-asterisk" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff5733" stroke-width="2.8" stroke-linecap="round" style="flex-shrink:0"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/></svg>' +
-          '<span class="invo-brand-name">ZestFlow</span>' +
+        '<div class="invo-brand-and-pills" style="display:flex;align-items:center;gap:24px">' +
+          '<div class="invo-brand" data-act="nav" data-page="dashboard" title="ZestFlow OS">' +
+            '<svg class="invo-brand-asterisk" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff5733" stroke-width="2.8" stroke-linecap="round" style="flex-shrink:0"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/></svg>' +
+            '<span class="invo-brand-name">ZestFlow</span>' +
+          '</div>' +
+          '<nav class="invo-pill-menu">' +
+            '<button type="button" class="invo-pill ' + (curPage==='dashboard'?'active':'') + '" data-act="nav" data-page="dashboard">Overview</button>' +
+            '<button type="button" class="invo-pill ' + (curPage==='payment'?'active':'') + '" data-act="nav" data-page="payment">Payment</button>' +
+            '<button type="button" class="invo-pill ' + (curPage==='invoices'?'active':'') + '" data-act="nav" data-page="invoices">Invoice</button>' +
+            '<button type="button" class="invo-pill ' + (curPage==='clients'?'active':'') + '" data-act="nav" data-page="clients">Clients</button>' +
+            '<button type="button" class="invo-pill ' + (curPage==='report'?'active':'') + '" data-act="nav" data-page="report">Report</button>' +
+            '<button type="button" class="invo-pill ' + (curPage==='email'?'active':'') + '" data-act="nav" data-page="email">Email</button>' +
+          '</nav>' +
         '</div>' +
         '<div class="invo-top-right">' +
-          '<button type="button" class="btn sm ghost cmd-pill-btn" data-act="open-cmd-palette" title="Global Command Palette (Ctrl+K)" style="display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border:1px solid var(--line-2);border-radius:8px;font-size:11.5px;color:var(--text);background:var(--surface-2);cursor:pointer">' +
-            '<svg class="i" style="width:12px;height:12px"><use href="#i-search"/></svg>' +
-            '<span>Commands</span>' +
-            '<kbd class="kbd-pill" style="font-size:10px">⌘K</kbd>' +
-          '</button>' +
-          '<div class="invo-search-wrap">' +
+          '<div class="invo-search-wrap" data-act="open-cmd-palette" title="Search or execute actions (⌘F or ⌘K)">' +
             '<svg class="i" style="width:14px;height:14px;color:#94a3b8"><use href="#i-search"/></svg>' +
             '<input type="text" id="qInvo" placeholder="Search" value="' + esc(ui.q||'') + '" data-act="search-cash">' +
             '<kbd>⌘ F</kbd>' +
           '</div>' +
-          '<button type="button" class="invo-icon-btn" data-act="open-shortcuts" title="Keyboard Shortcuts (?)">⌨️</button>' +
-          '<button type="button" class="invo-icon-btn" data-act="reopen-onboarding" title="Setup &amp; Architecture Selection">' +
-            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>' +
+          '<button type="button" class="invo-icon-btn" data-act="nav" data-page="settings" title="Settings">' +
+            '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>' +
           '</button>' +
           '<button type="button" class="invo-icon-btn has-dot" data-act="nav" data-page="email" title="Reminders &amp; Email">' +
-            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>' +
+            '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>' +
             '<span class="notif-dot"></span>' +
           '</button>' +
           '<div class="invo-user-avatar" data-act="nav" data-page="settings" title="' + esc(getAuthBadgeText()) + ' · Account Settings: ' + esc(biz) + '">' + esc(userInit) + '</div>' +
         '</div>' +
       '</div>' +
-      '<nav class="invo-pill-menu">' +
-        '<button type="button" class="invo-pill ' + (curPage==='dashboard'?'active':'') + '" data-act="nav" data-page="dashboard">Overview</button>' +
-        '<button type="button" class="invo-pill ' + (curPage==='payment'?'active':'') + '" data-act="nav" data-page="payment">Payment</button>' +
-        '<button type="button" class="invo-pill ' + (curPage==='invoices'?'active':'') + '" data-act="nav" data-page="invoices">Invoice</button>' +
-        '<button type="button" class="invo-pill ' + (curPage==='clients'?'active':'') + '" data-act="nav" data-page="clients">Clients</button>' +
-        '<button type="button" class="invo-pill ' + (curPage==='report'?'active':'') + '" data-act="nav" data-page="report">Report</button>' +
-        '<button type="button" class="invo-pill ' + (curPage==='email'?'active':'') + '" data-act="nav" data-page="email">Email</button>' +
-        '<button type="button" class="invo-pill ' + (curPage==='instructions'?'active':'') + '" data-act="nav" data-page="instructions">Instructions</button>' +
-        '<button type="button" class="invo-pill ' + (curPage==='about'?'active':'') + '" data-act="nav" data-page="about">About Us</button>' +
-      '</nav>' +
     '</header>';
   }
 
@@ -12910,18 +12912,9 @@ dialog.zf-closing::backdrop {
           '</div>' ,
       'invo-templates':           '<div class="invo-card" style="display:flex;flex-direction:column;justify-content:space-between">' +
             '<div>' +
-              '<div class="invo-card-h" style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px">' +
-                '<div style="min-width:0;flex:1">' +
-                  '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">' +
-                    '<h3 class="invo-card-title" style="margin:0;font-size:15px;font-weight:800;color:var(--text);letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Document &amp; Templates</h3>' +
-                    '<span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(255,87,51,0.08);color:#ff5733;border:1px solid rgba(255,87,51,0.2);flex-shrink:0">8 Blueprints</span>' +
-                  '</div>' +
-                  '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:3px;gap:6px">' +
-                    '<span style="font-size:11.5px;color:var(--muted)">Curated studio archetypes</span>' +
-                    '<span style="font-size:10px;color:var(--muted);opacity:0.85">↕ Scroll for more</span>' +
-                  '</div>' +
-                '</div>' +
-                '<button type="button" class="invo-arrow-btn" data-act="nav" data-page="invoices" title="View all documents" style="flex-shrink:0;margin-top:1px">↗</button>' +
+              '<div class="invo-card-h" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">' +
+                '<h3 class="invo-card-title" style="margin:0;font-size:16px;font-weight:800;color:var(--text);letter-spacing:-0.01em">Invoices Template</h3>' +
+                '<button type="button" class="invo-arrow-btn" data-act="nav" data-page="invoices" title="View all documents">↗</button>' +
               '</div>' +
 
               /* Category Filter Tabs */
@@ -13156,9 +13149,76 @@ dialog.zf-closing::backdrop {
       'widget-cfo': getCrossPageWidgetHTML('widget-cfo', cur, totalBilled, paidTotal, dueTotal),
       'widget-toolbelt': getCrossPageWidgetHTML('widget-toolbelt', cur, totalBilled, paidTotal, dueTotal)
     };
+    const cols = layoutCfg.columns || {
+      col1: ['invo-balances', 'invo-invoices'],
+      col2: ['invo-reminders', 'invo-ageing'],
+      col3: ['invo-generator', 'invo-templates'],
+      fullWidth: []
+    };
+
+    function renderTileItem(id) {
+      const cardContent = tileMap[id];
+      if (!cardContent) return '';
+      const span = layoutCfg.spans[id] || 4;
+      const hVal = (layoutCfg.heights && layoutCfg.heights[id]) || 'auto';
+      const minH = hVal === 'compact' ? '200px' : hVal === 'standard' ? '320px' : hVal === 'tall' ? '500px' : 'auto';
+      return '<div class="bento-tile bento-tile-' + id + ' ' + (ui.isCustomizingDashboard ? 'android-widget-frame' : '') + '" ' +
+        'data-tile-id="' + id + '" ' +
+        (ui.isCustomizingDashboard ? 'draggable="true"' : '') + ' ' +
+        'style="min-height: ' + minH + ';">' +
+        (ui.isCustomizingDashboard ? renderTileCustomBar(id, span, 'invowise', hVal) : '') +
+        cardContent +
+      '</div>';
+    }
+
     return '<div class="invowise-container">' + sampleBannerHTML +
+      /* Top Hero Greeting & 3 Metric Cards Row (Permanent Factory Dribbble Structure) */
+      '<div class="invo-hero-row">' +
+        '<div class="invo-hero-left">' +
+          '<h1 class="invo-greeting">' + greet + ', ' + esc(bizName) + '!</h1>' +
+          '<p class="invo-date-sub">' + esc(dateFmt) + '</p>' +
+        '</div>' +
+        '<div class="invo-hero-metrics bento-kpis">' +
+          /* Paid Invoices */
+          '<div class="invo-metric-card" data-act="nav" data-page="invoices">' +
+            '<div class="invo-metric-icon coral">' +
+              '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>' +
+            '</div>' +
+            '<div class="invo-metric-info">' +
+              '<span class="invo-metric-lbl">Paid Invoices</span>' +
+              '<span class="invo-metric-val glow-ok">' + esc(fmtMoney(paidTotal, cur)) + '</span>' +
+              paidTagHTML +
+            '</div>' +
+          '</div>' +
+
+          /* Due Invoices */
+          '<div class="invo-metric-card" data-act="nav" data-page="invoices">' +
+            '<div class="invo-metric-icon amber">' +
+              '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>' +
+            '</div>' +
+            '<div class="invo-metric-info">' +
+              '<span class="invo-metric-lbl">Due Invoices</span>' +
+              '<span class="invo-metric-val">' + esc(fmtMoney(dueTotal, cur)) + '</span>' +
+              dueTagHTML +
+            '</div>' +
+          '</div>' +
+
+          /* Overdue Invoices */
+          '<div class="invo-metric-card" data-act="nav" data-page="invoices">' +
+            '<div class="invo-metric-icon red">' +
+              '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>' +
+            '</div>' +
+            '<div class="invo-metric-info">' +
+              '<span class="invo-metric-lbl">Overdue Invoices</span>' +
+              '<span class="invo-metric-val glow-danger">' + esc(fmtMoney(overdueTotal, cur)) + '</span>' +
+              overdueTagHTML +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
       /* Top Operational Toolbar Row */
-      '<div class="invo-toolbar-row" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:12px;flex-wrap:wrap">' +
+      '<div class="invo-toolbar-row" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px;flex-wrap:wrap">' +
         '<div class="invo-date-pill-wrap" style="display:inline-flex;align-items:center;gap:8px">' +
           '<button type="button" class="invo-date-pill-btn ' + (isPeriodFiltered ? 'is-active' : '') + '" data-act="open-period-selector" title="Click to filter ledger by date or fiscal period" aria-haspopup="dialog">' +
             '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>' +
@@ -13167,17 +13227,16 @@ dialog.zf-closing::backdrop {
           '</button>' +
           (isPeriodFiltered ? '<button type="button" class="invo-clear-filter-pill" data-act="reset-period-filter" title="Reset to All Time" style="background:rgba(255,87,51,0.1);color:#ff5733;border:1px solid rgba(255,87,51,0.3);padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px">✕ Clear</button>' : '') +
         '</div>' +
-        '<div class="invo-toolbar-acts" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
+        '<div class="invo-toolbar-acts" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
           '<div class="invo-avatar-stack">' + avatarStackHTML + '</div>' +
-          '<button type="button" class="btn sm invo-claim-btn" data-act="open-consultant-claim" style="background:rgba(255,87,51,0.08);color:#ea580c;border:1px solid rgba(255,87,51,0.25);border-radius:10px;font-weight:700;font-size:11px;padding:5px 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer">🎓 Consultant Claim</button>' +
-          '<button type="button" class="btn sm ' + (ui.isCustomizingDashboard ? 'primary' : 'ghost') + '" data-act="toggle-dash-custom" title="Customize Dashboard Tiles &amp; Layout" style="display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:10px;font-size:11.5px;font-weight:700;cursor:pointer;' + (ui.isCustomizingDashboard ? 'background:#ff5733!important;color:#fff!important;' : 'border:1px solid rgba(255,87,51,0.25);color:#ff5733;background:rgba(255,87,51,0.08);') + '">' +
+          '<button type="button" class="btn sm ' + (ui.isCustomizingDashboard ? 'primary' : 'ghost') + ' invo-custom-btn" data-act="toggle-dash-custom" title="Customize Dashboard Tiles &amp; Layout" style="display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:10px;font-size:11.5px;font-weight:700;cursor:pointer;' + (ui.isCustomizingDashboard ? 'background:#ff5733!important;color:#fff!important;' : 'border:1px solid rgba(255,87,51,0.25);color:#ff5733;background:rgba(255,87,51,0.08);') + '">' +
             '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>' +
-            (ui.isCustomizingDashboard ? '✓ Done Customizing' : '⚙️ Customize Grid') +
+            '<span>' + (ui.isCustomizingDashboard ? '✓ Done Customizing' : '⚙️ Customize Grid') + '</span>' +
           '</button>' +
           '<button type="button" class="btn sm ghost" data-act="open-widget-catalog" title="Add Widgets from Other Pages" style="display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:10px;font-size:11.5px;font-weight:700;color:var(--text);border:1px solid var(--line-2);cursor:pointer">' +
             '<span style="color:#ff5733">+</span> <span>Add Widgets</span>' +
           '</button>' +
-          (ui.isCustomizingDashboard ? '<button type="button" class="btn sm ghost" data-act="reset-dash-custom" title="Reset to Factory Layout" style="padding:5px 10px;font-size:11px;border-radius:8px;border:1px solid rgba(255,87,51,0.3);color:#ff5733;cursor:pointer">↺ Reset</button>' : '') +
+          '<button type="button" class="btn sm ghost invo-reset-btn" data-act="reset-dash-custom" title="Reset Dashboard to Original Factory Layout" style="padding:5px 12px;font-size:11.5px;font-weight:700;border-radius:10px;border:1px solid rgba(255,87,51,0.3);color:#ff5733;background:rgba(255,87,51,0.06);cursor:pointer">↺ <span>Reset Layout</span></button>' +
           '<button type="button" class="invo-create-btn" data-act="nav-new" title="New Invoice">+</button>' +
         '</div>' +
       '</div>' +
@@ -13187,7 +13246,7 @@ dialog.zf-closing::backdrop {
             '<span style="font-size:20px">📱</span>' +
             '<div>' +
               '<div style="font-size:12.5px;font-weight:700;color:#ff5733">Android Launcher Dynamic Widget Customizer Active</div>' +
-              '<div style="font-size:11.5px;color:var(--muted)">Click any of the <b>4 Cardinal Dots</b> (Left/Right for width, Top/Bottom for height) or <b>Drag any tile anywhere</b> to reposition. Dense auto-reflow prevents any overlap!</div>' +
+              '<div style="font-size:11.5px;color:var(--muted)">Use <b>[ ◀ | ▶ ]</b> or drag handles to reposition tiles between columns. Click <b>4 Cardinal Dots</b> or <b>[ S | M | L ]</b> to resize. Dense auto-reflow prevents overlap!</div>' +
             '</div>' +
           '</div>' +
           '<div style="display:flex;align-items:center;gap:8px">' +
@@ -13196,22 +13255,24 @@ dialog.zf-closing::backdrop {
           '</div>' +
         '</div>'
       ) : '') +
-      '<div class="bento-dynamic-grid ' + (ui.isCustomizingDashboard ? 'is-customizing' : '') + '">' +
-        layoutCfg.order.map(function(id, idx) {
-          const cardContent = tileMap[id];
-          if (!cardContent) return '';
-          const span = layoutCfg.spans[id] || 4;
-          const hVal = (layoutCfg.heights && layoutCfg.heights[id]) || 'auto';
-          const minH = hVal === 'compact' ? '180px' : hVal === 'standard' ? '320px' : hVal === 'tall' ? '480px' : 'auto';
-          return '<div class="bento-tile bento-tile-' + id + ' ' + (ui.isCustomizingDashboard ? 'android-widget-frame' : '') + '" ' +
-            'data-tile-id="' + id + '" ' +
-            (ui.isCustomizingDashboard ? 'draggable="true"' : '') + ' ' +
-            'style="grid-column: span ' + span + '; order: ' + idx + '; min-height: ' + minH + ';">' +
-            (ui.isCustomizingDashboard ? renderTileCustomBar(id, span, 'invowise', hVal) : '') +
-            cardContent +
-          '</div>';
-        }).join('') +
+
+      /* 3-Column Bento Matrix Grid (Pristine Vertical Column Tracks — 0 Vertical Dead Space) */
+      '<div class="invo-bento-grid ' + (ui.isCustomizingDashboard ? 'is-customizing' : '') + '">' +
+        '<div class="invo-col-1 bento-column-dropzone" data-col="col1">' +
+          (cols.col1 || []).map(renderTileItem).join('') +
+        '</div>' +
+        '<div class="invo-col-2 bento-column-dropzone" data-col="col2">' +
+          (cols.col2 || []).map(renderTileItem).join('') +
+        '</div>' +
+        '<div class="invo-col-3 bento-column-dropzone" data-col="col3">' +
+          (cols.col3 || []).map(renderTileItem).join('') +
+        '</div>' +
       '</div>' +
+      (cols.fullWidth && cols.fullWidth.length ? (
+        '<div class="invo-bento-full ' + (ui.isCustomizingDashboard ? 'is-customizing' : '') + '" style="margin-top:22px;display:flex;flex-direction:column;gap:22px;">' +
+          cols.fullWidth.map(renderTileItem).join('') +
+        '</div>'
+      ) : '') +
       renderWidgetCatalogDrawer('invowise') +
       (bulkBarHTML || '') +
     '</div>';
@@ -16982,9 +17043,59 @@ dialog.zf-closing::backdrop {
         if (!S.settings.dashboardLayout) S.settings.dashboardLayout = {};
         const lay = (S && S.settings && S.settings.layout) || 'invowise';
         S.settings.dashboardLayout[lay] = null;
+        try {
+          localStorage.removeItem('zf_dashboard_layout_' + lay);
+          localStorage.removeItem('zf_dashboard_layout_invowise');
+          localStorage.removeItem('zf_dashboard_layout_cashfund');
+        } catch(e) {}
+        ui.isCustomizingDashboard = false;
         persist();
         render();
-        toast('Dashboard layout reset to factory defaults.', 'ok');
+        toast('Dashboard layout reset to original factory structure!', 'ok');
+        break;
+      }
+      case 'tile-move-col':{
+        const tileId = b.getAttribute('data-tile-id');
+        const dir = b.getAttribute('data-dir');
+        const lay = (S && S.settings && S.settings.layout) || 'invowise';
+        if (!S.settings.dashboardLayout) S.settings.dashboardLayout = {};
+        const curCfg = getDashboardLayout(lay, S.settings.dashboardLayout);
+        if (!curCfg.columns) {
+          curCfg.columns = { col1: ['invo-balances', 'invo-invoices'], col2: ['invo-reminders', 'invo-ageing'], col3: ['invo-generator', 'invo-templates'], fullWidth: [] };
+        }
+        const cols = ['col1', 'col2', 'col3'];
+        let curColKey = cols.find(k => (curCfg.columns[k] || []).includes(tileId));
+        if (!curColKey && (curCfg.columns.fullWidth || []).includes(tileId)) {
+          curColKey = 'fullWidth';
+        }
+        if (curColKey && curColKey !== 'fullWidth') {
+          const colIdx = cols.indexOf(curColKey);
+          let targetColKey = null;
+          if (dir === 'left' && colIdx > 0) targetColKey = cols[colIdx - 1];
+          else if (dir === 'right' && colIdx < cols.length - 1) targetColKey = cols[colIdx + 1];
+          if (targetColKey) {
+            curCfg.columns[curColKey] = curCfg.columns[curColKey].filter(x => x !== tileId);
+            curCfg.columns[targetColKey].push(tileId);
+            S.settings.dashboardLayout[lay] = curCfg;
+            persist();
+            render();
+            toast('Tile moved to ' + targetColKey.toUpperCase(), 'ok');
+          }
+        }
+        break;
+      }
+      case 'tile-set-height':{
+        const tileId = b.getAttribute('data-tile-id');
+        const hVal = b.getAttribute('data-height') || 'standard';
+        const lay = (S && S.settings && S.settings.layout) || 'invowise';
+        if (!S.settings.dashboardLayout) S.settings.dashboardLayout = {};
+        const curCfg = getDashboardLayout(lay, S.settings.dashboardLayout);
+        if (!curCfg.heights) curCfg.heights = {};
+        curCfg.heights[tileId] = hVal;
+        S.settings.dashboardLayout[lay] = curCfg;
+        persist();
+        render();
+        toast('Tile height: ' + hVal.toUpperCase(), 'ok');
         break;
       }
       case 'tile-resize':{
@@ -18729,7 +18840,9 @@ dialog.zf-closing::backdrop {
     /* Android Launcher Widget Drag & Drop Physics Controller */
     document.addEventListener('dragstart', function(e) {
       if (!ui.isCustomizingDashboard) return;
-      const tile = e.target.closest('.bento-tile');
+      const handle = e.target.closest('.tile-drag-handle, .tile-custom-bar, .bento-tile');
+      if (!handle) return;
+      const tile = handle.closest('.bento-tile');
       if (tile) {
         window._draggedTileId = tile.getAttribute('data-tile-id');
         tile.classList.add('tile-dragging');
@@ -18743,14 +18856,14 @@ dialog.zf-closing::backdrop {
     document.addEventListener('dragover', function(e) {
       if (!ui.isCustomizingDashboard || !window._draggedTileId) return;
       e.preventDefault();
-      const targetTile = e.target.closest('.bento-tile');
-      if (targetTile && targetTile.getAttribute('data-tile-id') !== window._draggedTileId) {
+      const targetTile = e.target.closest('.bento-tile, .bento-column-dropzone');
+      if (targetTile) {
         targetTile.classList.add('tile-drag-over');
       }
     });
 
     document.addEventListener('dragleave', function(e) {
-      const targetTile = e.target.closest('.bento-tile');
+      const targetTile = e.target.closest('.bento-tile, .bento-column-dropzone');
       if (targetTile) targetTile.classList.remove('tile-drag-over');
     });
 
@@ -18758,36 +18871,67 @@ dialog.zf-closing::backdrop {
       if (!ui.isCustomizingDashboard || !window._draggedTileId) return;
       e.preventDefault();
       const targetTile = e.target.closest('.bento-tile');
+      const targetZone = e.target.closest('.bento-column-dropzone');
       if (targetTile) targetTile.classList.remove('tile-drag-over');
+      if (targetZone) targetZone.classList.remove('tile-drag-over');
+
       const targetId = targetTile ? targetTile.getAttribute('data-tile-id') : null;
+      const targetCol = targetZone ? targetZone.getAttribute('data-col') : null;
       const sourceId = window._draggedTileId;
       window._draggedTileId = null;
 
-      if (targetId && sourceId && targetId !== sourceId) {
+      if (sourceId) {
         const lay = (S && S.settings && S.settings.layout) || 'invowise';
         if (!S.settings.dashboardLayout) S.settings.dashboardLayout = {};
         const curCfg = getDashboardLayout(lay, S.settings.dashboardLayout);
-        const fromIdx = curCfg.order.indexOf(sourceId);
-        const toIdx = curCfg.order.indexOf(targetId);
-        if (fromIdx !== -1 && toIdx !== -1) {
-          curCfg.order.splice(fromIdx, 1);
-          curCfg.order.splice(toIdx, 0, sourceId);
-          S.settings.dashboardLayout[lay] = curCfg;
-          persist();
-          render();
-          toast('Tile repositioned! Collision-free auto-reflow active.', 'ok');
+
+        if (lay === 'invowise') {
+          if (!curCfg.columns) {
+            curCfg.columns = { col1: ['invo-balances', 'invo-invoices'], col2: ['invo-reminders', 'invo-ageing'], col3: ['invo-generator', 'invo-templates'], fullWidth: [] };
+          }
+          const cols = ['col1', 'col2', 'col3', 'fullWidth'];
+          let sourceCol = cols.find(k => (curCfg.columns[k] || []).includes(sourceId));
+          let destCol = targetCol || (targetId ? cols.find(k => (curCfg.columns[k] || []).includes(targetId)) : null);
+
+          if (sourceCol && destCol) {
+            curCfg.columns[sourceCol] = curCfg.columns[sourceCol].filter(x => x !== sourceId);
+            if (targetId && curCfg.columns[destCol].includes(targetId)) {
+              const targetIdx = curCfg.columns[destCol].indexOf(targetId);
+              curCfg.columns[destCol].splice(targetIdx, 0, sourceId);
+            } else {
+              curCfg.columns[destCol].push(sourceId);
+            }
+            S.settings.dashboardLayout[lay] = curCfg;
+            persist();
+            render();
+            toast('Tile repositioned! Auto-reflow active.', 'ok');
+            return;
+          }
+        }
+
+        if (targetId && targetId !== sourceId) {
+          const fromIdx = curCfg.order.indexOf(sourceId);
+          const toIdx = curCfg.order.indexOf(targetId);
+          if (fromIdx !== -1 && toIdx !== -1) {
+            curCfg.order.splice(fromIdx, 1);
+            curCfg.order.splice(toIdx, 0, sourceId);
+            S.settings.dashboardLayout[lay] = curCfg;
+            persist();
+            render();
+            toast('Tile repositioned! Auto-reflow active.', 'ok');
+          }
         }
       }
     });
 
     document.addEventListener('dragend', function() {
       window._draggedTileId = null;
-      document.querySelectorAll('.bento-tile').forEach(t => {
+      document.querySelectorAll('.bento-tile, .bento-column-dropzone').forEach(t => {
         t.classList.remove('tile-dragging', 'tile-drag-over');
       });
     });
 
-showBanner();
+    showBanner();
 render();
 })();
   </script>
