@@ -6,8 +6,9 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#09090b">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'sha256-F2j/+BXvCXmtZPYzrjObRfQsnITCBv2jREFtFzWrUJU=' 'sha256-GXjJLp9mErYeG1trhmBHjLbg8JskV3w2t6GykeFACKo=' ; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'sha256-DYcBr4yN2q8uUvHm6Aeu8UG10o85hJynYU4MOq6eOMs=' 'sha256-1CrsSqgQkjfRhMQU0l/Z5q8xyK+KrDlaCSvoJRC8BgU=' ; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -6203,7 +6204,7 @@ dialog.zf-closing::backdrop {
       <!-- Search & Action Bar -->
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap">
         <div style="flex:1;min-width:240px;position:relative">
-          <input type="text" id="prodSearchInput" placeholder="Search by SKU, Description, or HSN/SAC..." style="width:100%;height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);font-size:12.5px;color:var(--text)" oninput="renderProductRegistryTable(this.value)">
+          <input type="text" id="prodSearchInput" placeholder="Search by SKU, Description, or HSN/SAC..." style="width:100%;height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);font-size:12.5px;color:var(--text)">
         </div>
         <div style="display:flex;gap:8px;align-items:center">
           <button type="button" class="btn sm primary" data-act="toggle-add-product" style="font-weight:700">+ Add New SKU</button>
@@ -16769,17 +16770,17 @@ dialog.zf-closing::backdrop {
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
               <div>
                 <label style="display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px">START DATE</label>
-                <input type="date" id="periodCustomStart" value="${startVal}" style="width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font-size:12.5px" onchange="renderPeriodSummary(this.value, document.getElementById('periodCustomEnd').value)">
+                <input type="date" id="periodCustomStart" value="${startVal}" style="width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font-size:12.5px" data-act-change="period-custom-range">
               </div>
               <div>
                 <label style="display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px">END DATE</label>
-                <input type="date" id="periodCustomEnd" value="${endVal}" style="width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font-size:12.5px" onchange="renderPeriodSummary(document.getElementById('periodCustomStart').value, this.value)">
+                <input type="date" id="periodCustomEnd" value="${endVal}" style="width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font-size:12.5px" data-act-change="period-custom-range">
               </div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" class="btn sm" style="font-size:11px;padding:4px 8px" onclick="setCustomQuickRange(7)">Last 7 Days</button>
-              <button type="button" class="btn sm" style="font-size:11px;padding:4px 8px" onclick="setCustomQuickRange(30)">Last 30 Days</button>
-              <button type="button" class="btn sm" style="font-size:11px;padding:4px 8px" onclick="setCustomQuickRange(90)">Last 90 Days</button>
+              <button type="button" class="btn sm" style="font-size:11px;padding:4px 8px" data-act="period-quick-range" data-days="7">Last 7 Days</button>
+              <button type="button" class="btn sm" style="font-size:11px;padding:4px 8px" data-act="period-quick-range" data-days="30">Last 30 Days</button>
+              <button type="button" class="btn sm" style="font-size:11px;padding:4px 8px" data-act="period-quick-range" data-days="90">Last 90 Days</button>
             </div>
           </div>
 
@@ -18065,6 +18066,10 @@ dialog.zf-closing::backdrop {
       if (qMain && qMain !== t) qMain.value = t.value;
       return;
     }
+    if(t.id==='prodSearchInput'){
+      if(typeof renderProductRegistryTable==='function') renderProductRegistryTable(t.value);
+      return;
+    }
     if(t.id==='aiPromptInput'){
       const wc=$('.invo-word-count');
       if(wc){
@@ -18262,6 +18267,12 @@ dialog.zf-closing::backdrop {
     if(t.dataset.actChange==='pay-date-start'){
       ui.payDateStart = t.value;
       render();
+    }
+    if(t.dataset.actChange==='period-custom-range'){
+      const s = $('#periodCustomStart') ? $('#periodCustomStart').value : '';
+      const e = $('#periodCustomEnd') ? $('#periodCustomEnd').value : '';
+      renderPeriodSummary(s, e);
+      return;
     }
     if(t.dataset.actChange==='pay-date-end'){
       ui.payDateEnd = t.value;
@@ -19764,6 +19775,10 @@ dialog.zf-closing::backdrop {
         const meta = getRbacRoleMeta(tier);
         toast(meta.label + ' activated!', 'ok');
         render();
+        break;
+      }
+      case 'period-quick-range':{
+        setCustomQuickRange(Number(b.dataset.days || 7));
         break;
       }
       case 'open-branch-selector':{
