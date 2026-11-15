@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#09090b">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'sha256-7AfrZyhNxLMWD5UzsBsXllhsXXoYp+KzEyu+8IkU4ZU=' 'sha256-EVNLr84tBgAPx1t0vWBC2lB/JaE2/fBP5ecezlOBW7g=' ; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'sha256-CgXtMVGvBr2ZgdY5xgXRIh2LiEW3uQSzk5JIRlGlnnU=' 'sha256-88JdqK9mpCtmIdMAo2nCPmYFmOEbbrd3CtpZ/rBRp0M=' ; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -6007,6 +6007,143 @@ dialog.zf-closing::backdrop {
     </form>
   </dialog>
 
+  <!-- Enterprise RBAC Hierarchy & God Mode Dialog (#rbacSwitcherDlg) -->
+  <dialog id="rbacSwitcherDlg">
+    <form method="dialog" class="dlg" style="width:min(680px, calc(100vw - 32px));max-height:85vh">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;border-bottom:1px solid var(--line-2);padding-bottom:12px">
+        <div>
+          <h2 style="margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:8px">
+            <span>👑</span> <span>Enterprise RBAC Hierarchy &amp; God Mode</span>
+          </h2>
+          <div style="font-size:12.5px;color:var(--muted)">1-3 Tier of administrative authority &amp; multi-branch access control.</div>
+        </div>
+        <button type="button" class="btn sm icon" data-act="close-rbac-dialog" aria-label="Close">✕</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:18px">
+        <!-- Tier 1 Card: Super-Admin (God Mode) -->
+        <div style="background:var(--surface-2);border-radius:12px;border:1px solid var(--line-2);padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+          <div style="flex:1;min-width:240px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+              <span class="badge" style="background:#fee2e2;color:#b91c1c;font-weight:800">Tier 1 · Super-Admin</span>
+              <span style="font-size:11px;font-weight:700;color:#ff5733">👑 Client God Mode</span>
+            </div>
+            <strong style="font-size:13.5px;color:var(--text);display:block;margin-bottom:2px">Unrestricted Master Sovereign Control</strong>
+            <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.45">Oversee consolidated cross-branch revenue forecasts, manage MCA audit logs, switch branches dynamically, and configure system security.</p>
+          </div>
+          <div>
+            <button type="button" class="btn sm primary" data-act="set-rbac-tier" data-tier="1" style="font-weight:700">Switch to God Mode</button>
+          </div>
+        </div>
+
+        <!-- Tier 2 Card: CFO / Controller -->
+        <div style="background:var(--surface-2);border-radius:12px;border:1px solid var(--line-2);padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+          <div style="flex:1;min-width:240px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+              <span class="badge" style="background:#e0f2fe;color:#0284c7;font-weight:800">Tier 2 · CFO / Controller</span>
+              <span style="font-size:11px;font-weight:700;color:#0284c7">💼 Financial Operations</span>
+            </div>
+            <strong style="font-size:13.5px;color:var(--text);display:block;margin-bottom:2px">Financial Analytics &amp; Statutory Compliance</strong>
+            <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.45">Access executive P&amp;L forecasting, GSTR-1 &amp; MCA tax compliance drawers, payment reconciliation, and DSO velocity analytics.</p>
+          </div>
+          <div>
+            <button type="button" class="btn sm" data-act="set-rbac-tier" data-tier="2" style="background:#0284c7;color:#fff;border:none;font-weight:700">Switch to CFO</button>
+          </div>
+        </div>
+
+        <!-- Tier 3 Card: Branch Manager (Client Mode) -->
+        <div style="background:var(--surface-2);border-radius:12px;border:1px solid var(--line-2);padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+          <div style="flex:1;min-width:240px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+              <span class="badge" style="background:#dcfce7;color:#15803d;font-weight:800">Tier 3 · Branch Manager</span>
+              <span style="font-size:11px;font-weight:700;color:#10b981">🏢 Isolated Outlet Mode</span>
+            </div>
+            <strong style="font-size:13.5px;color:var(--text);display:block;margin-bottom:2px">Regional Outlet Operations</strong>
+            <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.45">Scoped strictly to designated branch. Issues invoices and records settlements without exposure to cross-outlet executive forecasts.</p>
+            <div style="margin-top:8px;display:flex;align-items:center;gap:8px">
+              <span style="font-size:11.5px;color:var(--muted)">Assigned Outlet:</span>
+              <select id="rbacAssignedBranchSelect" style="height:28px;font-size:11.5px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);color:var(--text)">
+                <option value="HO-HYD">HO-HYD · Head Office (Hyderabad)</option>
+                <option value="BR-BLR" selected>BR-BLR · Southern Tech Hub (Bangalore)</option>
+                <option value="BR-DXB">BR-DXB · Cross-Border Hub (Dubai)</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="btn sm" data-act="set-rbac-tier" data-tier="3" style="background:#10b981;color:#fff;border:none;font-weight:700">Switch to Branch Manager</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="acts" style="border-top:1px solid var(--line-2);padding-top:12px;display:flex;justify-content:flex-end">
+        <button type="button" class="btn" data-act="close-rbac-dialog">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Multi-Branch Outlets & Regional Hierarchy Dialog (#branchSelectorDlg) -->
+  <dialog id="branchSelectorDlg">
+    <form method="dialog" class="dlg" style="width:min(640px, calc(100vw - 32px))">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;border-bottom:1px solid var(--line-2);padding-bottom:12px">
+        <div>
+          <h2 style="margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:8px">
+            <span>🏢</span> <span>Multi-Branch Regional Outlets Hierarchy</span>
+          </h2>
+          <div style="font-size:12.5px;color:var(--muted)">Select active outlet to oversee individual operations or consolidate enterprise forecasts.</div>
+        </div>
+        <button type="button" class="btn sm icon" data-act="close-branch-selector" aria-label="Close">✕</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+        <!-- Consolidated Option -->
+        <div style="background:var(--surface-2);border-radius:10px;border:1px solid var(--line-2);padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <strong style="font-size:13.5px;color:var(--text);display:flex;align-items:center;gap:6px">
+              <span>🌐</span> <span>All Outlets Consolidated Forecast</span>
+            </strong>
+            <span style="font-size:12px;color:var(--muted)">Aggregated real-time metrics across all domestic and cross-border outlets.</span>
+          </div>
+          <button type="button" class="btn sm primary" data-act="set-active-branch" data-branch="all" style="font-weight:700">Select All</button>
+        </div>
+
+        <!-- Individual Outlets -->
+        <div style="background:var(--surface-2);border-radius:10px;border:1px solid var(--line-2);padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <strong style="font-size:13.5px;color:var(--text);display:flex;align-items:center;gap:6px">
+              <span>🏢</span> <span>HO-HYD · Head Office (Hyderabad, Telangana)</span>
+            </strong>
+            <span style="font-size:12px;color:var(--muted)">GSTIN: 36AAAAZ0000A1Z5 · State: Telangana · Base: INR (₹)</span>
+          </div>
+          <button type="button" class="btn sm" data-act="set-active-branch" data-branch="HO-HYD" style="font-weight:700">Select HO</button>
+        </div>
+
+        <div style="background:var(--surface-2);border-radius:10px;border:1px solid var(--line-2);padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <strong style="font-size:13.5px;color:var(--text);display:flex;align-items:center;gap:6px">
+              <span>🏢</span> <span>BR-BLR · Southern Tech Hub (Bangalore, Karnataka)</span>
+            </strong>
+            <span style="font-size:12px;color:var(--muted)">GSTIN: 29AAAAZ0000A1Z5 · State: Karnataka · Base: INR (₹)</span>
+          </div>
+          <button type="button" class="btn sm" data-act="set-active-branch" data-branch="BR-BLR" style="font-weight:700">Select Hub</button>
+        </div>
+
+        <div style="background:var(--surface-2);border-radius:10px;border:1px solid var(--line-2);padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <strong style="font-size:13.5px;color:var(--text);display:flex;align-items:center;gap:6px">
+              <span>🏢</span> <span>BR-DXB · Cross-Border Hub (Dubai Internet City)</span>
+            </strong>
+            <span style="font-size:12px;color:var(--muted)">Cross-Border GCC · Dubai, UAE · Base: AED (د.إ)</span>
+          </div>
+          <button type="button" class="btn sm" data-act="set-active-branch" data-branch="BR-DXB" style="font-weight:700">Select Dubai</button>
+        </div>
+      </div>
+
+      <div class="acts" style="border-top:1px solid var(--line-2);padding-top:12px;display:flex;justify-content:flex-end">
+        <button type="button" class="btn" data-act="close-branch-selector">Close</button>
+      </div>
+    </form>
+  </dialog>
+
   <!-- Global Command Palette (#cmdPaletteDlg) -->
   <dialog id="cmdPaletteDlg">
     <div class="cmd-palette-box">
@@ -7970,6 +8107,16 @@ dialog.zf-closing::backdrop {
         next:Math.max(1,Math.round(num(d.next||1))),
         payment:cleanPay,notes:str(d.notes != null ? d.notes : 'Thank you for your business.',1200)
       },
+      rbac: {
+        activeTier: [1, 2, 3].includes(s.rbac && s.rbac.activeTier) ? s.rbac.activeTier : 1,
+        activeBranchId: str((s.rbac && s.rbac.activeBranchId) || 'all', 40),
+        assignedBranchId: str((s.rbac && s.rbac.assignedBranchId) || 'HO-HYD', 40)
+      },
+      branches: Array.isArray(s.branches) && s.branches.length ? s.branches : [
+        { id: 'HO-HYD', code: 'HO', name: 'Head Office (Hyderabad)', state: 'Telangana', gstin: '36AAAAZ0000A1Z5', currency: 'INR' },
+        { id: 'BR-BLR', code: 'BLR', name: 'Southern Tech Hub (Bangalore)', state: 'Karnataka', gstin: '29AAAAZ0000A1Z5', currency: 'INR' },
+        { id: 'BR-DXB', code: 'DXB', name: 'Cross-Border Hub (Dubai)', state: 'Dubai', gstin: '', currency: 'AED' }
+      ],
       theme:s.theme==='light'?'light':'dark',layout:['invowise','cashfund'].includes(s.layout)?s.layout:'invowise',
       defaultTemplate:['modern','minimal','corporate','creative','claim','compact','classic'].includes(s.defaultTemplate)?s.defaultTemplate:'classic',
       paperColor:['#14171f','#b88628','#0284c7','#047857','#ea580c'].includes(s.paperColor)?s.paperColor:(str(s.paperColor,20)||'#14171f'),
@@ -8047,6 +8194,7 @@ dialog.zf-closing::backdrop {
       template:['modern','minimal','corporate','creative','claim','compact','classic'].includes(x.template)?x.template:'classic',
       watermark:str(x.watermark||'',40),
       history:hist,
+      branchId:str(x.branchId||'HO-HYD',40),
       showSeal:Boolean(x.showSeal),
       rcm:Boolean(x.rcm),
       design:(typeof x.design==='object'&&x.design!==null)?{
@@ -9774,6 +9922,45 @@ dialog.zf-closing::backdrop {
     if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
     if (parts.length === 1 && parts[0].length >= 2) return parts[0].slice(0, 2).toUpperCase();
     return (parts[0] && parts[0][0] ? parts[0][0].toUpperCase() : 'U');
+  }
+
+  /* ---------- ENTERPRISE RBAC MULTI-TIER HIERARCHY & MULTI-BRANCH ENGINE ---------- */
+  function getActiveRbacTier() {
+    return (S && S.settings && S.settings.rbac && S.settings.rbac.activeTier) || 1;
+  }
+
+  function getRbacRoleMeta(tier) {
+    const t = tier || getActiveRbacTier();
+    if (t === 3) {
+      return { tier: 3, key: 'branch_manager', label: 'Branch Manager', badge: '🏢 Outlet Mode', color: '#10b981', desc: 'Isolated Outlet Invoicing & Collections' };
+    }
+    if (t === 2) {
+      return { tier: 2, key: 'cfo_controller', label: 'CFO / Controller', badge: '💼 CFO Mode', color: '#0284c7', desc: 'Financial Forecasting & Tax Ledgers' };
+    }
+    return { tier: 1, key: 'super_admin', label: 'Super-Admin (God Mode)', badge: '👑 God Mode', color: '#ff5733', desc: 'Consolidated Overseeing & Full Access' };
+  }
+
+  function getActiveBranchId() {
+    if (getActiveRbacTier() === 3) {
+      return (S && S.settings && S.settings.rbac && S.settings.rbac.assignedBranchId) || 'HO-HYD';
+    }
+    return (S && S.settings && S.settings.rbac && S.settings.rbac.activeBranchId) || 'all';
+  }
+
+  function getActiveBranchName() {
+    const bId = getActiveBranchId();
+    if (bId === 'all') return 'All Outlets (Consolidated Forecast)';
+    const branches = (S && S.settings && S.settings.branches) || [];
+    const b = branches.find(x => x.id === bId);
+    return b ? b.name : bId;
+  }
+
+  function getActiveBranchShortName() {
+    const bId = getActiveBranchId();
+    if (bId === 'all') return 'Consolidated';
+    const branches = (S && S.settings && S.settings.branches) || [];
+    const b = branches.find(x => x.id === bId);
+    return b ? b.code : bId;
   }
 
   if (typeof window !== 'undefined') {
@@ -12351,6 +12538,7 @@ dialog.zf-closing::backdrop {
         '<button type="button" class="cash-mob-icon-btn" data-act="open-cmd-palette" title="Global Command Palette (Ctrl+K)">' +
           '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' +
         '</button>' +
+        '<button type="button" class="btn sm" data-act="open-rbac-dialog" style="font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;background:' + getRbacRoleMeta().color + '18;border:1px solid ' + getRbacRoleMeta().color + '40;color:' + getRbacRoleMeta().color + ';margin-right:4px">' + esc(getRbacRoleMeta().badge) + '</button>' +
         '<span class="sync-badge-host">' + renderSyncStatusBadge() + '</span>' +
         '<div class="cash-mob-avatar" data-act="nav" data-page="settings" title="' + esc(getAuthBadgeText()) + ' · ' + esc(biz) + '">' + esc(userInit) + '</div>' +
       '</div>' +
@@ -12543,6 +12731,16 @@ dialog.zf-closing::backdrop {
           '</nav>' +
         '</div>' +
         '<div class="invo-top-right">' +
+          '<div class="invo-branch-selector-pill" style="display:flex;align-items:center;gap:6px">' +
+            '<button type="button" class="btn sm" data-act="open-branch-selector" style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line-2);color:var(--text);display:inline-flex;align-items:center;gap:5px" title="Active Branch / Forecast Scope: ' + esc(getActiveBranchName()) + '">' +
+              '<span style="font-size:12px">🏢</span>' +
+              '<span>' + esc(getActiveBranchShortName()) + '</span>' +
+              '<span style="font-size:8px;color:var(--muted)">▼</span>' +
+            '</button>' +
+            '<button type="button" class="btn sm" data-act="open-rbac-dialog" style="font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:' + getRbacRoleMeta().color + '18;border:1px solid ' + getRbacRoleMeta().color + '40;color:' + getRbacRoleMeta().color + '" title="Enterprise Authority: ' + esc(getRbacRoleMeta().label) + ' (Click to switch)">' +
+              '<span>' + esc(getRbacRoleMeta().badge) + '</span>' +
+            '</button>' +
+          '</div>' +
           '<div class="invo-search-wrap" data-act="open-cmd-palette" title="Search or execute actions (⌘F or ⌘K)">' +
             '<svg class="i" style="width:14px;height:14px;color:#94a3b8"><use href="#i-search"/></svg>' +
             '<input type="text" id="qInvo" placeholder="Search" value="' + esc(ui.q||'') + '" data-act="search-cash">' +
@@ -12680,12 +12878,17 @@ dialog.zf-closing::backdrop {
 
     // Filter by reporting period if active
     const isPeriodFiltered = !!(ui.periodFilter && ui.periodFilter.preset !== 'all' && (ui.periodFilter.start || ui.periodFilter.end));
-    const scopedInvs = isPeriodFiltered ? inv.filter(i => {
+    let scopedInvs = isPeriodFiltered ? inv.filter(i => {
       if (!i.issue) return false;
       if (ui.periodFilter.start && i.issue < ui.periodFilter.start) return false;
       if (ui.periodFilter.end && i.issue > ui.periodFilter.end) return false;
       return true;
     }) : inv;
+
+    const activeBranch = (typeof getActiveBranchId === 'function') ? getActiveBranchId() : 'all';
+    if (activeBranch !== 'all') {
+      scopedInvs = scopedInvs.filter(i => !i.branchId || i.branchId === activeBranch);
+    }
 
     // Calculate totals for selected currency
     let paidTotal = 0, dueTotal = 0, overdueTotal = 0, totalBilled = 0;
@@ -13477,7 +13680,9 @@ dialog.zf-closing::backdrop {
   }
 
   function invoicesPageHTML(){
-    const inv=S.invoices;
+    const allInvs = S.invoices || [];
+    const activeBranch = (typeof getActiveBranchId === 'function') ? getActiveBranchId() : 'all';
+    const inv = activeBranch === 'all' ? allInvs : allInvs.filter(i => !i.branchId || i.branchId === activeBranch);
     const hasSample=inv.some(i=>i.sample);
     if(!inv.length){
       return `<div class="page-h">
@@ -13828,6 +14033,13 @@ dialog.zf-closing::backdrop {
                 <option value="30" ${inv.paymentTerms==='30'?'selected':''}>Net 30 days</option>
                 <option value="45" ${inv.paymentTerms==='45'?'selected':''}>Net 45 days</option>
                 <option value="60" ${inv.paymentTerms==='60'?'selected':''}>Net 60 days</option>
+              </select></label>
+              <label class="f"><span>Branch / Regional Outlet</span><select data-act-change="inv-branch" ${getActiveRbacTier() === 3 ? 'disabled' : ''}>
+                ${((S.settings && S.settings.branches) || [
+                  { id: 'HO-HYD', code: 'HO', name: 'Head Office (Hyderabad)' },
+                  { id: 'BR-BLR', code: 'BLR', name: 'Tech Hub (Bangalore)' },
+                  { id: 'BR-DXB', code: 'DXB', name: 'Cross-Border Hub (Dubai)' }
+                ]).map(b => `<option value="${esc(b.id)}" ${(inv.branchId || getActiveBranchId() || 'HO-HYD') === b.id ? 'selected' : ''}>${esc(b.code)} · ${esc(b.name)}</option>`).join('')}
               </select></label></div>
             <div class="g3">${selFld('Language','lang',Object.keys(T).map(k=>[k,LANG_NAMES[k]]))}${selFld('Currency','currency',CURRENCIES.map(c=>[c,c]))}${selFld('Document type','title',DOC_TYPES)}</div>
             <div class="g2" style="margin-top:10px">
@@ -16161,9 +16373,13 @@ dialog.zf-closing::backdrop {
   }
 
   /* ---------- 2. CFO TREASURY METRICS (DSO & COLLECTION EFFICIENCY) ---------- */
-  function computeTreasuryMetrics(targetCur) {
-    const invs = (typeof S !== 'undefined' && S.invoices) ? S.invoices : [];
+  function computeTreasuryMetrics(targetCur, targetBranch) {
+    let invs = (typeof S !== 'undefined' && S.invoices) ? S.invoices : [];
     const baseCur = targetCur || (typeof getActiveCurrency === 'function' ? getActiveCurrency() : 'INR');
+    const branchFilter = targetBranch != null ? targetBranch : (typeof getActiveBranchId === 'function' ? getActiveBranchId() : 'all');
+    if (branchFilter !== 'all') {
+      invs = invs.filter(i => !i.branchId || i.branchId === branchFilter);
+    }
     let totalBilled = 0;
     let totalPaid = 0;
     let totalPending = 0;
@@ -17459,6 +17675,13 @@ dialog.zf-closing::backdrop {
       ed.dirty = true;
       schedulePreview();
       toast('Due date synced with ' + (t.value === '0' ? 'Due on Receipt' : 'Net ' + t.value + ' days'), 'info');
+    }
+    if(t.dataset.actChange==='inv-branch'&&ed&&t.value!==''){
+      ed.inv.branchId = t.value;
+      ed.dirty = true;
+      schedulePreview();
+      const bObj = ((S.settings && S.settings.branches) || []).find(x => x.id === t.value);
+      toast('Document assigned to ' + (bObj ? bObj.name : t.value), 'ok');
     }
     if(t.dataset.actChange==='pick-client'&&ed&&t.value!==''){
       const g=getClientGroups()[+t.value];
@@ -18845,6 +19068,53 @@ dialog.zf-closing::backdrop {
       }
       case 'close-client-chat':{
         closeDialogSmooth($('#clientChatDlg'));
+        break;
+      }
+      case 'open-rbac-dialog':{
+        openDialogSmooth($('#rbacSwitcherDlg'));
+        break;
+      }
+      case 'close-rbac-dialog':{
+        closeDialogSmooth($('#rbacSwitcherDlg'));
+        break;
+      }
+      case 'set-rbac-tier':{
+        const tier = Number(b.dataset.tier) || 1;
+        S.settings.rbac = S.settings.rbac || {};
+        S.settings.rbac.activeTier = tier;
+        if (tier === 3) {
+          const assignSel = $('#rbacAssignedBranchSelect');
+          const branchVal = assignSel ? assignSel.value : 'BR-BLR';
+          S.settings.rbac.assignedBranchId = branchVal;
+          S.settings.rbac.activeBranchId = branchVal;
+        }
+        persist();
+        closeDialogSmooth($('#rbacSwitcherDlg'));
+        const meta = getRbacRoleMeta(tier);
+        toast(meta.label + ' activated!', 'ok');
+        render();
+        break;
+      }
+      case 'open-branch-selector':{
+        if (getActiveRbacTier() === 3) {
+          toast('Branch locked to assigned outlet for Tier-3 Branch Manager', 'info');
+          break;
+        }
+        openDialogSmooth($('#branchSelectorDlg'));
+        break;
+      }
+      case 'close-branch-selector':{
+        closeDialogSmooth($('#branchSelectorDlg'));
+        break;
+      }
+      case 'set-active-branch':{
+        const branchId = b.dataset.branch || 'all';
+        S.settings.rbac = S.settings.rbac || {};
+        S.settings.rbac.activeBranchId = branchId;
+        persist();
+        closeDialogSmooth($('#branchSelectorDlg'));
+        toast('Active outlet switched to: ' + getActiveBranchName(), 'ok');
+        render();
         break;
       }
       case 'save-client-chat-note':{
