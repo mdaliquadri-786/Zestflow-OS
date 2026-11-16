@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'sha256-2kan1BXRBpbBGRtBuiKTlhLq2OTOfh7+nMtcWubYgxI=' 'sha256-QXvCfv2k6ySEgiYUdDKMut7WOaN0Hr0i9/TVHVP5huA=' ; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'sha256-LxyVLhh7BkwTNY7BS+5QL5ecOFxRdh7bCZdWo1iz5A0=' 'sha256-nRgP2wiVfXfF23vVNbh/at8UyUKJ4FG0pjHO6yI1X7A=' ; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -9456,7 +9456,7 @@ dialog.zf-closing::backdrop {
 
     const footHost = (typeof document !== 'undefined' && document.getElementById ? document.getElementById('appFooterHost') : null);
     if(footHost){
-      if(isAuth && !isObActive){
+      if(!isObActive){
         footHost.innerHTML = renderGlobalFooter();
         footHost.style.display = 'block';
       } else {
@@ -13450,19 +13450,105 @@ dialog.zf-closing::backdrop {
   }
 
   function renderGlobalFooter() {
-    if (typeof ui !== 'undefined' && ui && ui.currentPage === 'dashboard') {
-      return ''; // Clean zero-clutter dashboard per 400CR CEO directive
-    }
+    const lay = (S && S.settings && S.settings.layout) || 'invowise';
+    const accentCol = lay === 'cashfund' ? '#0284c7' : '#ff5733';
     const year = new Date().getFullYear();
-    const userName = (typeof getActiveUserDisplayName === 'function') ? getActiveUserDisplayName() : 'Enterprise User';
-    return '<footer class="zf-global-footer-minimal" style="padding:16px 24px;border-top:1px solid var(--line-2);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);background:var(--surface)">' +
-      '<div><strong>ZestFlow OS Enterprise</strong> · v2.4 · Licensed to <b>' + esc(userName) + '</b></div>' +
-      '<div style="display:flex;gap:16px;align-items:center">' +
-        '<a href="#/instructions" style="color:var(--muted);text-decoration:none">Operating Guide</a>' +
-        '<a href="#/about" style="color:var(--muted);text-decoration:none">System Architecture</a>' +
-        '<span style="display:inline-flex;align-items:center;gap:4px;color:#10b981;font-weight:700">● Sovereign &amp; Offline-Ready</span>' +
+
+    return '<div class="zf-global-footer" role="contentinfo" aria-label="ZestFlow OS Sovereign Footer">' +
+      '<div class="zf-footer-grid">' +
+        /* Col 1: Brand, Founder & Sovereign Chips */
+        '<div class="zf-footer-brand-col">' +
+          '<div class="zf-footer-brand" data-act="nav" data-page="dashboard" style="cursor:pointer" title="Go to Dashboard">' +
+            '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="' + accentCol + '" stroke-width="2.8" stroke-linecap="round" style="flex-shrink:0"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/></svg>' +
+            '<span class="zf-footer-brand-title">ZestFlow OS</span>' +
+            '<span class="zf-footer-badge">v2.4 Sovereign</span>' +
+          '</div>' +
+          '<p class="zf-footer-desc">The Sovereign Zero-Backend Financial Operating System. Engineered with pure client-side privacy, vector QR engines, Arabic/Urdu RTL typography, and zero subscription paywalls.</p>' +
+          '<div class="zf-creator-box" data-act="nav" data-page="about" style="cursor:pointer" title="Learn more about the architect in About Us">' +
+            '<div class="zf-creator-avatar">MA</div>' +
+            '<div class="zf-creator-info">' +
+              '<span class="zf-creator-role">Founder &amp; Principal Architect</span>' +
+              '<span class="zf-creator-name">Mohammed Ali Quadri</span>' +
+              '<span class="zf-creator-sub">CodeWithAli Systems</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="zf-trust-chips">' +
+            '<span class="zf-trust-chip">' + icon('shield-check') + ' 100% Client Sovereign</span>' +
+            '<span class="zf-trust-chip">' + icon('zap') + ' 100/100 Stress Pass</span>' +
+            '<span class="zf-trust-chip">' + icon('globe') + ' Arabic/Urdu RTL</span>' +
+            '<span class="zf-trust-chip">' + icon('file-spreadsheet') + ' GST &amp; ZATCA</span>' +
+          '</div>' +
+        '</div>' +
+
+        /* Col 2: Navigation Links */
+        '<div>' +
+          '<h4 class="zf-footer-heading">Platform</h4>' +
+          '<ul class="zf-footer-links">' +
+            '<li><button type="button" class="zf-footer-link" data-act="nav" data-page="dashboard">' + icon('layout') + 'Overview &amp; Balances</button></li>' +
+            '<li><button type="button" class="zf-footer-link" data-act="nav" data-page="invoices">' + icon('file-code') + 'Invoices &amp; Billing POS</button></li>' +
+            '<li><button type="button" class="zf-footer-link" data-act="nav" data-page="payment">' + icon('card') + 'Payouts &amp; Settlements</button></li>' +
+            '<li><button type="button" class="zf-footer-link" data-act="nav" data-page="clients">' + icon('users') + 'Clients CRM Directory</button></li>' +
+            '<li><button type="button" class="zf-footer-link" data-act="nav" data-page="email">' + icon('mail') + 'Automated Reminders</button></li>' +
+            '<li><button type="button" class="zf-footer-link" data-act="nav" data-page="settings">' + icon('cog') + 'Business &amp; Tax Settings</button></li>' +
+            '<li><button type="button" class="zf-footer-link" data-act="nav" data-page="instructions">' + icon('clock') + 'User Manual &amp; Guide</button></li>' +
+            '<li><button type="button" class="zf-footer-link" data-act="nav" data-page="about">' + icon('shield') + 'About Us &amp; Developer</button></li>' +
+          '</ul>' +
+        '</div>' +
+
+        /* Col 3: Architecture & Security Specifications */
+        '<div>' +
+          '<h4 class="zf-footer-heading">Architecture</h4>' +
+          '<ul class="zf-footer-links">' +
+            '<li><span class="zf-footer-static-item"><strong>Zero-Backend:</strong> LocalStorage &amp; IndexedDB</span></li>' +
+            '<li><span class="zf-footer-static-item"><strong>Vector Engines:</strong> Pure-JS UPI &amp; ZATCA QR</span></li>' +
+            '<li><span class="zf-footer-static-item"><strong>Dual Themes:</strong> Invowise Amber &amp; CashFund Wave</span></li>' +
+            '<li><span class="zf-footer-static-item"><strong>Security:</strong> SHA-256 Script Whitelist CSP</span></li>' +
+            '<li><span class="zf-footer-static-item"><strong>Precision Math:</strong> Minor-Unit Integer Engine</span></li>' +
+            '<li><span class="zf-footer-static-item"><strong>Tax Logic:</strong> GST Place of Supply Matrix</span></li>' +
+            '<li><span class="zf-footer-static-item"><strong>Consultant Matrix:</strong> Jamia Claim Engine</span></li>' +
+            '<li><span class="zf-footer-static-item"><strong>Data Sovereignty:</strong> JSON Vaults &amp; CSV Exports</span></li>' +
+          '</ul>' +
+        '</div>' +
+
+        /* Col 4: Quick Actions & Inquiries */
+        '<div>' +
+          '<h4 class="zf-footer-heading">Tools &amp; Inquiries</h4>' +
+          '<div class="zf-footer-actions">' +
+            '<button type="button" class="zf-footer-act-btn" data-act="open-shortcuts" title="Keyboard Shortcuts Reference"><span>' + icon('keyboard') + ' Shortcuts</span><kbd>?</kbd></button>' +
+            '<button type="button" class="zf-footer-act-btn" data-act="export-json" title="Download Local JSON Backup"><span>' + icon('database') + ' Backup Vault</span><span style="font-size:11px;opacity:0.8">' + icon('download') + '</span></button>' +
+            '<button type="button" class="zf-footer-act-btn" data-act="reopen-onboarding" title="Switch Theme or Layout Architecture"><span>' + icon('layout') + ' Switch Layout</span><span style="font-size:11px;opacity:0.8">' + icon('cog') + '</span></button>' +
+          '</div>' +
+          '<div class="zf-contact-list">' +
+            '<div class="zf-contact-row"><span class="zf-contact-lbl">Direct:</span><a href="mailto:ali@codewithali.com" class="zf-contact-val">ali@codewithali.com</a></div>' +
+            '<div class="zf-contact-row"><span class="zf-contact-lbl">Brand:</span><span class="zf-contact-val" style="color:var(--text);font-weight:700">CodeWithAli</span></div>' +
+            '<div class="zf-contact-row"><span class="zf-contact-lbl">Source:</span><a href="https://github.com/mdaliquadri-786/Zestflow-OS" target="_blank" rel="noopener" class="zf-contact-val">GitHub Repo ↗</a></div>' +
+            '<div class="zf-contact-row"><span class="zf-contact-lbl">Deploy:</span><a href="https://zestflow-seven.vercel.app" target="_blank" rel="noopener" class="zf-contact-val">Vercel Production ↗</a></div>' +
+          '</div>' +
+        '</div>' +
       '</div>' +
-    '</footer>';
+
+      /* Divider Line */
+      '<div class="zf-footer-divider"></div>' +
+
+      /* Bottom Bar */
+      '<div class="zf-footer-bottom">' +
+        '<div class="zf-bottom-left">' +
+          '<span>&copy; ' + year + ' <strong>ZestFlow OS</strong> by <strong>CodeWithAli</strong>. All rights reserved.</span>' +
+          '<span style="opacity:0.4">&bull;</span>' +
+          '<span>Architected by <strong>Mohammed Ali Quadri</strong></span>' +
+        '</div>' +
+        '<div class="zf-live-status">' +
+          '<span class="zf-live-dot"></span>' +
+          '<span>All Systems Operational &bull; 100% Client Sovereign</span>' +
+        '</div>' +
+        '<div>' +
+          '<button type="button" class="zf-back-to-top" data-act="scroll-top" title="Scroll smoothly to the top of the page">' +
+            '<span>Back to top</span>' +
+            '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="18 15 12 9 6 15"/></svg>' +
+          '</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
   }
 
   function renderInvowiseDashboard() {
