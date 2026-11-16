@@ -25,6 +25,7 @@
   "author": "ZestFlow Enterprise",
   "license": "ISC",
   "devDependencies": {
+    "lucide": "^1.73.0",
     "playwright-core": "^1.65.0"
   }
 }
