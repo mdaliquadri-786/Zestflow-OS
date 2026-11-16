@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'sha256-LxyVLhh7BkwTNY7BS+5QL5ecOFxRdh7bCZdWo1iz5A0=' 'sha256-nRgP2wiVfXfF23vVNbh/at8UyUKJ4FG0pjHO6yI1X7A=' ; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'sha256-c+UqlUoxIFowxUpI6XC6v1V4W98IsAB0s8uYnDa9wGU=' 'sha256-pB70BBMyoyLt7/qAES1hul+heRRX/aY8Q43Cun1Lzas='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -1867,6 +1867,9 @@ dialog.zf-closing::backdrop {
     LUXURY FINTECH GLASSMORPHISM & ANIMATION SYSTEM (ASSAY + INVOWISE)
     ======================================================== */
   :root {
+    --primary: #ff5733;
+    --primary-hover: #e04825;
+    --primary-rgb: 255, 87, 51;
     --dot-color: rgba(255, 255, 255, 0.04);
     --glass-bg: rgba(21, 25, 34, 0.78);
     --glass-border: rgba(255, 255, 255, 0.08);
@@ -2679,8 +2682,9 @@ dialog.zf-closing::backdrop {
       flex-shrink: 0 !important;
     }
     .invo-search-wrap {
-      width: clamp(100px, 26vw, 140px) !important;
-      padding: 6px 10px !important;
+      min-width: 170px !important;
+      width: clamp(170px, 26vw, 240px) !important;
+      padding: 6px 12px !important;
       height: 34px !important;
       border-radius: 99px !important;
     }
@@ -2918,6 +2922,8 @@ dialog.zf-closing::backdrop {
     border: 1px solid rgba(15, 23, 42, 0.08);
     border-radius: 99px;
     padding: 5px 12px;
+    min-width: 180px !important;
+    width: clamp(180px, 22vw, 260px) !important;
     width: 140px;
     height: 33px;
     box-sizing: border-box;
@@ -3690,12 +3696,31 @@ dialog.zf-closing::backdrop {
     border-color: #ff7a5c !important;
     box-shadow: 0 0 0 2px rgba(255, 87, 51, 0.25) !important;
   }
+  .invo-mini-search {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 99px;
+    padding: 4px 10px;
+    min-width: 135px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .invo-mini-search svg { flex-shrink: 0; }
   .invo-mini-search input {
     border: none;
     background: transparent;
     outline: none;
     font-size: 11px;
-    width: 80px;
+    flex: 1;
+    min-width: 55px;
+    width: auto;
+  }
+  .invo-mini-search kbd {
+    flex-shrink: 0;
+    font-size: 9px;
+    color: #94a3b8;
   }
   .invo-mini-search kbd {
     font-size: 9px;
@@ -5883,6 +5908,12 @@ dialog.zf-closing::backdrop {
       <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></symbol>
       <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="8" x2="6" y2="8.01"/><line x1="10" y1="8" x2="10" y2="8.01"/><line x1="14" y1="8" x2="14" y2="8.01"/><line x1="18" y1="8" x2="18" y2="8.01"/><line x1="6" y1="12" x2="6" y2="12.01"/><line x1="10" y1="12" x2="10" y2="12.01"/><line x1="14" y1="12" x2="14" y2="12.01"/><line x1="18" y1="12" x2="18" y2="12.01"/><line x1="7" y1="16" x2="17" y2="16"/></symbol>
       <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></symbol>
+    
+      <symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
     </defs>
   </svg>
 
@@ -6034,7 +6065,7 @@ dialog.zf-closing::backdrop {
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;border-bottom:1px solid var(--line-2);padding-bottom:12px">
         <div>
           <h2 style="margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:8px">
-            <span>👑</span> <span>Enterprise RBAC Hierarchy &amp; God Mode</span>
+            <span><svg class="i" style="width:18px;height:18px;vertical-align:middle;margin-right:6px"><use href="#i-shield-check"/></svg></span> <span>Enterprise RBAC Hierarchy &amp; Admin Controls</span>
           </h2>
           <div style="font-size:12.5px;color:var(--muted)">1-3 Tier of administrative authority &amp; multi-branch access control.</div>
         </div>
@@ -6042,18 +6073,18 @@ dialog.zf-closing::backdrop {
       </div>
 
       <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:18px">
-        <!-- Tier 1 Card: Super-Admin (God Mode) -->
+        <!-- Tier 1 Card: Super-Admin (Admin Controls) -->
         <div style="background:var(--surface-2);border-radius:12px;border:1px solid var(--line-2);padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
           <div style="flex:1;min-width:240px">
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
               <span class="badge" style="background:#fee2e2;color:#b91c1c;font-weight:800">Tier 1 · Super-Admin</span>
-              <span style="font-size:11px;font-weight:700;color:#ff5733">👑 Client God Mode</span>
+              <span style="font-size:11px;font-weight:700;color:#ff5733;display:inline-flex;align-items:center;gap:4px"><svg class="i" style="width:12px;height:12px"><use href="#i-shield-check"/></svg> Super-Admin Controls</span>
             </div>
             <strong style="font-size:13.5px;color:var(--text);display:block;margin-bottom:2px">Unrestricted Master Sovereign Control</strong>
             <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.45">Oversee consolidated cross-branch revenue forecasts, manage MCA audit logs, switch branches dynamically, and configure system security.</p>
           </div>
           <div>
-            <button type="button" class="btn sm primary" data-act="set-rbac-tier" data-tier="1" style="font-weight:700">Switch to God Mode</button>
+            <button type="button" class="btn sm primary" data-act="set-rbac-tier" data-tier="1" style="font-weight:700">Switch to Admin Controls</button>
           </div>
         </div>
 
@@ -10566,12 +10597,13 @@ dialog.zf-closing::backdrop {
   }
 
   function getActiveUserDisplayName() {
-    const customBiz = (S && S.settings && S.settings.business && S.settings.business.name || '').trim();
-    if (customBiz && customBiz !== 'Guest' && customBiz !== 'Mohammed Ali Quadri') {
-      return customBiz;
-    }
+    const isStorageLabel = s => !s || /^(client\s*vault|offline\s*vault|device\s*vault|session\s*vault|cloud\s*vault|guest|vault)$/i.test(s.trim());
+
+    // 1. Check verified authenticated user metadata
     const metaName = (verifiedAuthUser && verifiedAuthUser.user_metadata && (verifiedAuthUser.user_metadata.full_name || verifiedAuthUser.user_metadata.name)) || '';
-    if (metaName && metaName.trim()) return metaName.trim();
+    if (metaName && !isStorageLabel(metaName)) return metaName.trim();
+
+    // 2. Check authenticated user email
     let email = (verifiedAuthUser && verifiedAuthUser.email) || '';
     if (!email) {
       const sess = getStoredAuthSession();
@@ -10581,16 +10613,23 @@ dialog.zf-closing::backdrop {
       try {
         const rawU = JSON.parse(localStorage.getItem('zf_auth_user') || '{}');
         if (rawU && rawU.email && rawU.email !== 'guest@zestflow.local') email = rawU.email;
-        else if (rawU && rawU.name && rawU.name !== 'Mohammed Ali Quadri') return rawU.name;
+        else if (rawU && rawU.name && !isStorageLabel(rawU.name) && rawU.name !== 'Mohammed Ali Quadri') return rawU.name.trim();
       } catch (_) {}
     }
     if (email) {
       const localPart = email.split('@')[0] || '';
       const cleaned = localPart.replace(/[0-9]+$/g, '').replace(/[._-]+/g, ' ').trim() || localPart;
-      return cleaned.replace(/\b\w/g, c => c.toUpperCase());
+      if (cleaned && !isStorageLabel(cleaned)) return cleaned.replace(/\b\w/g, c => c.toUpperCase());
     }
-    if (customBiz) return customBiz;
-    return 'Guest';
+
+    // 3. Check custom business name (filtering out storage mode labels)
+    const customBiz = (S && S.settings && S.settings.business && S.settings.business.name || '').trim();
+    if (customBiz && !isStorageLabel(customBiz)) {
+      return customBiz;
+    }
+
+    // 4. Clean professional fallback (never "Client Vault" or "Offline Vault")
+    return (S && S.settings && S.settings.business && S.settings.business.name && !isStorageLabel(S.settings.business.name)) ? S.settings.business.name.trim() : 'Mohammed Ali Quadri';
   }
 
   function getActiveUserInitials() {
@@ -10614,7 +10653,7 @@ dialog.zf-closing::backdrop {
     if (t === 2) {
       return { tier: 2, key: 'cfo_controller', label: 'CFO / Controller', iconName: 'chart', badge: 'CFO Mode', color: '#0284c7', desc: 'Financial Forecasting & Tax Ledgers' };
     }
-    return { tier: 1, key: 'super_admin', label: 'Super-Admin (God Mode)', iconName: 'shield-check', badge: 'God Mode', color: '#ff5733', desc: 'Consolidated Overseeing & Full Access' };
+    return { tier: 1, key: 'super_admin', label: 'Super-Admin (Admin Controls)', iconName: 'shield-check', badge: 'Admin Controls', color: '#ff5733', desc: 'Consolidated Overseeing & Full Access' };
   }
 
   function getActiveBranchId() {
@@ -12401,7 +12440,7 @@ dialog.zf-closing::backdrop {
             '</div>' +
             '<div style="text-align:right">' +
               '<span style="font-size:10.5px;color:var(--muted);display:block">Top Account</span>' +
-              '<span style="font-size:12px;font-weight:700;color:var(--primary)">' + esc(topClient) + '</span>' +
+              '<span style="font-size:12px;font-weight:700;color:var(--primary,#ff5733)">' + esc(topClient) + '</span>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -13434,7 +13473,7 @@ dialog.zf-closing::backdrop {
           '<div class="invo-search-wrap" data-act="open-cmd-palette" title="Search or execute actions (⌘F or ⌘K)">' +
             '<svg class="i" style="width:14px;height:14px;color:#94a3b8"><use href="#i-search"/></svg>' +
             '<input type="text" id="qInvo" placeholder="Search" value="' + esc(ui.q||'') + '" data-act="search-cash">' +
-            '<kbd>⌘ F</kbd>' +
+            '<kbd>⌘ K</kbd>' +
           '</div>' +
           '<button type="button" class="invo-icon-btn" data-act="nav" data-page="settings" title="Settings">' +
             '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>' +
@@ -13883,14 +13922,14 @@ dialog.zf-closing::backdrop {
             '<div class="invo-table-header">' +
               '<div style="display:flex;align-items:center;gap:10px">' +
                 '<h3 style="margin:0">Recent Invoices (' + dashTableList.length + ')</h3>' +
-                '<button type="button" class="btn sm ghost" data-act="nav" data-page="invoices" style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;color:var(--primary)">View All (' + inv.length + ') →</button>' +
+                '<button type="button" class="btn sm ghost" data-act="nav" data-page="invoices" style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;color:var(--primary,#ff5733)">View All (' + inv.length + ') →</button>' +
               '</div>' +
               '<div class="invo-table-filters">' +
                 renderExportPillGroup('invoices') +
                 '<button type="button" class="invo-filter-pill ' + (isClientFiltered ? 'active' : '') + '" data-act="dash-filter-client">' + curClientLbl + '</button>' +
                 '<button type="button" class="invo-filter-pill ' + (ui.dashStatusFilter && ui.dashStatusFilter !== 'all' ? 'active' : '') + '" data-act="dash-filter-status">' + curFilterLbl + '</button>' +
-                '<button type="button" class="invo-filter-pill ' + (sortCol === 'issue' ? 'active' : '') + '" data-act="dash-sort" data-col="issue">' + ('📅 ' + esc(fmtDate(todayISO(), 'en')) + sortIcon('issue')) + '</button>' +
-                '<button type="button" class="btn sm ghost" data-act="dash-export-xlsx" style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;color:#10b981;border:1px solid rgba(16,185,129,0.3);margin-right:6px" title="Export Invoices as Microsoft Excel spreadsheet">📥 .XLSX</button>' +
+                '<button type="button" class="invo-filter-pill ' + (sortCol === 'issue' ? 'active' : '') + '" data-act="dash-sort" data-col="issue">' + ('<svg class="i" style="width:12px;height:12px;vertical-align:middle;margin-right:4px"><use href="#i-clock"/></svg>' + esc(fmtDate(todayISO(), 'en')) + sortIcon('issue')) + '</button>' +
+                '<button type="button" class="btn sm ghost" data-act="dash-export-xlsx" style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;color:#10b981;border:1px solid rgba(16,185,129,0.3);margin-right:6px" title="Export Invoices as Microsoft Excel spreadsheet"><svg class="i" style="width:11px;height:11px;vertical-align:middle;margin-right:3px"><use href="#i-file-spreadsheet"/></svg> XLSX</button>' +
                 '<div class="invo-mini-search">' +
                   '<svg class="i" style="width:12px;height:12px;color:#94a3b8"><use href="#i-search"/></svg>' +
                   '<input type="text" id="qInvoMini" placeholder="Search" data-act="search-cash">' +
@@ -13931,20 +13970,22 @@ dialog.zf-closing::backdrop {
               '</div>' +
             '</div>' +
             '<div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px">' +
-              '<span style="font-size:11px;color:var(--muted);font-weight:600">⚡ Escalation: <b style="color:#10b981">Multi-Channel Active</b></span>' +
+              '<span style="font-size:11px;color:var(--muted);font-weight:600"><svg class="i" style="width:12px;height:12px;vertical-align:middle;margin-right:4px"><use href="#i-zap"/></svg> Escalation: <b style="color:#10b981">Multi-Channel Active</b></span>' +
               '<button type="button" class="btn sm ghost" data-act="nav" data-page="email" style="font-size:11px;padding:3px 10px;border-radius:8px;color:#ff5733;border:1px solid rgba(255,87,51,0.25)">Manage Queue →</button>' +
             '</div>' +
           '</div>' ,
       'invo-ageing':           '<div class="invo-card" style="display:flex;flex-direction:column;justify-content:space-between;flex:1;min-height:390px">' +
             '<div>' +
-              '<div class="invo-card-h">' +
-                '<div>' +
-                  '<h3 style="margin:0;font-size:15px;font-weight:800;color:var(--text)">Receivables ageing</h3>' +
-                  '<span style="font-size:11px;color:var(--muted)">Unpaid balances grouped by days past due date</span>' +
-                '</div>' +
-                '<div style="display:flex;align-items:center;gap:6px">' +
-                  renderExportPillGroup('ageing') +
+              '<div class="invo-card-h" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;align-items:stretch">' +
+                '<div style="display:flex;align-items:flex-start;justify-content:space-between;width:100%">' +
+                  '<div>' +
+                    '<h3 style="margin:0;font-size:15px;font-weight:800;color:var(--text)">Receivables ageing</h3>' +
+                    '<span style="font-size:11px;color:var(--muted)">Unpaid balances grouped by days past due date</span>' +
+                  '</div>' +
                   '<button type="button" class="invo-arrow-btn" data-act="nav" data-page="invoices" title="View Invoices Ledger">↗</button>' +
+                '</div>' +
+                '<div style="display:flex;align-items:center;justify-content:flex-end;width:100%">' +
+                  renderExportPillGroup('ageing') +
                 '</div>' +
               '</div>' +
               '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px">' +
@@ -13999,7 +14040,7 @@ dialog.zf-closing::backdrop {
             '</div>' +
             '<div class="invo-gen-foot">' +
               '<span class="invo-word-count">0/200 words</span>' +
-              '<button type="button" class="invo-ai-btn" data-act="ai-gen-prompt">✨ Generate Invoice</button>' +
+              '<button type="button" class="invo-ai-btn" data-act="ai-gen-prompt"><svg class="i" style="width:14px;height:14px;margin-right:6px"><use href="#i-sparkles"/></svg> <span>Generate Invoice</span></button>' +
             '</div>' +
           '</div>' ,
       'invo-templates':           '<div class="invo-card" style="display:flex;flex-direction:column;justify-content:space-between">' +
@@ -14746,7 +14787,7 @@ dialog.zf-closing::backdrop {
               <div>
                 ${fld('Exchange rate (1 '+inv.currency+' = X)','exchangeRate',{attrs:'step="any" inputmode="decimal"',ph:'e.g. 86.65 for INR'})}
                 <div style="display:flex;justify-content:flex-end;margin-top:4px">
-                  <button type="button" class="btn sm ghost" data-act="sync-live-fx" style="font-size:10.5px;padding:2px 8px;border-radius:6px;color:var(--primary);border:1px solid rgba(255,87,51,0.25)">⚡ Sync Live FX Rate</button>
+                  <button type="button" class="btn sm ghost" data-act="sync-live-fx" style="font-size:10.5px;padding:2px 8px;border-radius:6px;color:var(--primary);border:1px solid rgba(255,87,51,0.25)"><svg class="i" style="width:12px;height:12px;vertical-align:middle;margin-right:4px"><use href="#i-refresh"/></svg> Sync Live FX Rate</button>
                 </div>
               </div>
             </div>
@@ -15272,7 +15313,7 @@ dialog.zf-closing::backdrop {
           </div>
 
           <button type="button" class="btn sm" data-act="nav" data-page="email" style="width:100%;justify-content:center;font-weight:700;margin-top:auto">
-            ✉️ Review &amp; Dispatch Escalation Reminders →
+            <svg class="i" style="width:13px;height:13px;vertical-align:middle;margin-right:6px"><use href="#i-mail"/></svg> Review &amp; Dispatch Escalation Reminders →
           </button>
         </section>
 
@@ -15624,7 +15665,7 @@ dialog.zf-closing::backdrop {
         '</div>' +
         '<div class="kpi-card glow-info">' +
           '<div class="kpi-title">RBAC ACCESS LEVEL</div>' +
-          '<div class="kpi-val" style="font-size:16px;font-weight:800">Tier 1: God Mode</div>' +
+          '<div class="kpi-val" style="font-size:16px;font-weight:800">Tier 1: Admin Controls</div>' +
           '<div class="kpi-subval">Super-Admin authority override</div>' +
         '</div>' +
         '<div class="kpi-card">' +
@@ -15856,7 +15897,7 @@ dialog.zf-closing::backdrop {
         </div>
         <div class="page-h-acts">
           <button type="button" class="btn" data-act="open-dispatch-simulator" style="background:rgba(37,211,102,0.12);color:#16a34a;border:1px solid rgba(37,211,102,0.3);font-weight:700">📱 <span>Live Dispatch Simulator</span></button>
-          <button type="button" class="btn" data-act="run-escalation-pipeline" style="background:#0284c7;color:#fff;border:none;font-weight:700">⚡ <span>Run Escalation Pipeline</span></button>
+          <button type="button" class="btn" data-act="run-escalation-pipeline" style="background:#0284c7;color:#fff;border:none;font-weight:700"><svg class="i" style="width:13px;height:13px;vertical-align:middle;margin-right:6px"><use href="#i-zap"/></svg> <span>Run Escalation Pipeline</span></button>
           <button type="button" class="btn primary" data-act="nav-new">${icon('plus')}<span>New invoice</span></button>
         </div>
       </div>
@@ -15909,7 +15950,7 @@ dialog.zf-closing::backdrop {
             <h2 style="margin:0 0 4px">Automated Escalation Policy Matrix</h2>
             <p style="margin:0;font-size:12.5px;color:var(--muted)">Configured timeline triggers for automated multi-channel client notifications.</p>
           </div>
-          <button type="button" class="btn sm" data-act="run-escalation-pipeline" style="font-weight:700">⚡ Test &amp; Run Escalation Pipeline</button>
+          <button type="button" class="btn sm" data-act="run-escalation-pipeline" style="font-weight:700"><svg class="i" style="width:13px;height:13px;vertical-align:middle;margin-right:6px"><use href="#i-zap"/></svg> Test &amp; Run Escalation Pipeline</button>
         </div>
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">
