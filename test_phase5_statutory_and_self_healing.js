@@ -22,9 +22,10 @@ test('1. Zero leftover debug logs in codebase', () => {
   assert.ok(!html.includes("console.log('[DEBUG AI GEN PROMPT CASE ENTERED]'"), 'No AI debug log');
 });
 
-test('2. Dashboard footer is clean & suppresses detailed architecture marketing info', () => {
-  assert.ok(html.includes("if (typeof ui !== 'undefined' && ui && ui.currentPage === 'dashboard') {\n      return '';"), 'Dashboard footer is suppressed');
-  assert.ok(html.includes('zf-global-footer-minimal'), 'Minimal enterprise footer used elsewhere');
+test('2. Sovereign footer is active across all pages and wired to render engine', () => {
+  assert.ok(html.includes("renderGlobalFooter()"), 'renderGlobalFooter is defined');
+  assert.ok(html.includes("footHost.innerHTML = renderGlobalFooter();"), 'render() updates appFooterHost on all pages');
+  assert.ok(html.includes("zf-global-footer"), 'Full sovereign 4-column footer rendered');
 });
 
 test('3. Col2 artificial min-height (840px/400px) and forced stretch gaps eliminated', () => {

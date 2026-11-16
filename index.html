@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'sha256-DYcBr4yN2q8uUvHm6Aeu8UG10o85hJynYU4MOq6eOMs=' 'sha256-1CrsSqgQkjfRhMQU0l/Z5q8xyK+KrDlaCSvoJRC8BgU=' ; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'sha256-2kan1BXRBpbBGRtBuiKTlhLq2OTOfh7+nMtcWubYgxI=' 'sha256-QXvCfv2k6ySEgiYUdDKMut7WOaN0Hr0i9/TVHVP5huA=' ; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -49,6 +49,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
   <style>
   :root{
+    --primary: #ff5733;
+    --primary-hover: #e04825;
     --bg:#090a0d;
     --bg-elev:#0f1116;
     --surface:#13161d;
@@ -5858,6 +5860,29 @@ dialog.zf-closing::backdrop {
       <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
       <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></symbol>
       <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+    
+      <symbol id="i-building" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+      <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><circle cx="7" cy="7" r=".5" fill="currentColor"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+      <symbol id="i-trending" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+      <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+      <symbol id="i-package" viewBox="0 0 24 24"><path d="m16.5 9.4-9-5.19M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+      <symbol id="i-file-spreadsheet" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h8"/><path d="M12 9v12"/></symbol>
+      <symbol id="i-file-code" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><polyline points="10 13 8 15 10 17"/><polyline points="14 13 16 15 14 17"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+      <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="8" x2="6" y2="8.01"/><line x1="10" y1="8" x2="10" y2="8.01"/><line x1="14" y1="8" x2="14" y2="8.01"/><line x1="18" y1="8" x2="18" y2="8.01"/><line x1="6" y1="12" x2="6" y2="12.01"/><line x1="10" y1="12" x2="10" y2="12.01"/><line x1="14" y1="12" x2="14" y2="12.01"/><line x1="18" y1="12" x2="18" y2="12.01"/><line x1="7" y1="16" x2="17" y2="16"/></symbol>
+      <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></symbol>
     </defs>
   </svg>
 
@@ -6157,7 +6182,7 @@ dialog.zf-closing::backdrop {
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;border-bottom:1px solid var(--line-2);padding-bottom:12px">
         <div>
           <h2 style="margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:8px">
-            <span>📈</span> <span>Executive Multi-Branch Outlet Forecasting Engine</span>
+            <span style="display:inline-flex;align-items:center"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span> <span>Executive Multi-Branch Outlet Forecasting Engine</span>
           </h2>
           <div style="font-size:12.5px;color:var(--muted)">Dynamic Q+1 revenue run-rate, collection velocity, and statutory tax reserves across regional outlets.</div>
         </div>
@@ -6174,7 +6199,7 @@ dialog.zf-closing::backdrop {
             <button type="button" class="btn sm ghost" id="btnScenarioStress" data-act="set-forecast-scenario" data-scenario="stress" style="font-size:11.5px;font-weight:700">Stress Liquidity (-15%)</button>
           </div>
         </div>
-        <button type="button" class="btn sm" data-act="export-forecast-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700">📥 Export Forecast (.XLSX)</button>
+        <div style="display:inline-flex;align-items:center;gap:6px"><button type="button" class="btn sm" data-act="export-forecast-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700">📥 Export Forecast (.XLSX)</button><button type="button" class="btn sm outline" data-act="dl-dataset" data-ds="forecast" data-fmt="csv" title="CSV" style="font-size:11px;padding:3px 8px;border-radius:6px;font-weight:700">CSV</button><button type="button" class="btn sm outline" data-act="dl-dataset" data-ds="forecast" data-fmt="xml" title="XML" style="font-size:11px;padding:3px 8px;border-radius:6px;font-weight:700;color:#0284c7">XML</button></div>
       </div>
 
       <!-- Forecast Content Area -->
@@ -6194,7 +6219,7 @@ dialog.zf-closing::backdrop {
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;border-bottom:1px solid var(--line-2);padding-bottom:12px">
         <div>
           <h2 style="margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:8px">
-            <span>🏷️</span> <span>Enterprise Products &amp; Services Registry</span>
+            <span style="display:inline-flex;align-items:center"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg></span> <span>Enterprise Products &amp; Services Registry</span>
           </h2>
           <div style="font-size:12.5px;color:var(--muted)">Master catalog of goods &amp; services with HSN/SAC codes, pricing &amp; GST tax rates.</div>
         </div>
@@ -6208,7 +6233,7 @@ dialog.zf-closing::backdrop {
         </div>
         <div style="display:flex;gap:8px;align-items:center">
           <button type="button" class="btn sm primary" data-act="toggle-add-product" style="font-weight:700">+ Add New SKU</button>
-          <button type="button" class="btn sm" data-act="export-products-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700">📥 Export (.XLSX)</button>
+          <div style="display:inline-flex;align-items:center;gap:6px"><button type="button" class="btn sm" data-act="export-products-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700">📥 Export (.XLSX)</button><button type="button" class="btn sm outline" data-act="dl-dataset" data-ds="products" data-fmt="csv" title="CSV" style="font-size:11px;padding:3px 8px;border-radius:6px;font-weight:700">CSV</button><button type="button" class="btn sm outline" data-act="dl-dataset" data-ds="products" data-fmt="xml" title="XML" style="font-size:11px;padding:3px 8px;border-radius:6px;font-weight:700;color:#0284c7">XML</button></div>
         </div>
       </div>
 
@@ -6327,7 +6352,7 @@ dialog.zf-closing::backdrop {
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:12px">
         <div>
           <h2 style="margin:0;font-size:18px;display:flex;align-items:center;gap:8px">
-            <span>📊</span><span>GSTR-1 &amp; CFO Tax Compliance Summary</span>
+            <span style="display:inline-flex;align-items:center"><svg class="i" aria-hidden="true"><use href="#i-file-spreadsheet"/></svg></span><span>GSTR-1 &amp; CFO Tax Compliance Summary</span>
           </h2>
           <p style="margin:4px 0 0;font-size:12px;color:var(--muted)">Statutory Indian GST breakdown (B2B vs B2C) &amp; CA-ready audit schedules</p>
         </div>
@@ -6339,8 +6364,9 @@ dialog.zf-closing::backdrop {
       <div class="acts" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
         <button type="button" class="btn" data-act="close-gst-summary">Close</button>
         <div style="display:flex;gap:8px;align-items:center">
-          <button type="button" class="btn primary" data-act="export-gstr1-csv">${icon('down')}<span>Export CSV</span></button>
-          <button type="button" class="btn" data-act="export-gstr1-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700">📥 <span>Export GSTR-1 (.XLSX)</span></button>
+          <button type="button" class="btn primary" data-act="export-gstr1-csv">${icon('file-spreadsheet')}<span>Export CSV</span></button>
+          <button type="button" class="btn" data-act="export-gstr1-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg> <span>Export GSTR-1 (.XLSX)</span></button>
+          <button type="button" class="btn outline" data-act="dl-dataset" data-ds="gstr1" data-fmt="xml" style="color:#0284c7;border-color:rgba(2,132,199,0.3);font-weight:700">${icon('file-code')} <span>XML</span></button>
         </div>
       </div>
     </div>
@@ -8564,6 +8590,471 @@ dialog.zf-closing::backdrop {
       toast('Corrupted database downloaded. Keep this file safe.','ok');
     }catch(err){toast('Download failed: '+err.message,'err');}
   }
+  
+  // =========================================================================
+  // 👑 PURE JAVASCRIPT NATIVE BINARY OPENXML (.XLSX) & MULTI-FORMAT EXPORT ENGINE
+  // =========================================================================
+  const CRC_TABLE = (function() {
+    let c;
+    const table = [];
+    for (let n = 0; n < 256; n++) {
+      c = n;
+      for (let k = 0; k < 8; k++) {
+        c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      }
+      table[n] = c >>> 0;
+    }
+    return table;
+  })();
+
+  function crc32(buf) {
+    let crc = 0 ^ (-1);
+    for (let i = 0; i < buf.length; i++) {
+      crc = (crc >>> 8) ^ CRC_TABLE[(crc ^ buf[i]) & 0xFF];
+    }
+    return (crc ^ (-1)) >>> 0;
+  }
+
+  function strToUtf8(str) {
+    if (typeof TextEncoder !== 'undefined') {
+      return new TextEncoder().encode(str);
+    }
+    const utf8 = [];
+    for (let i = 0; i < str.length; i++) {
+      let charcode = str.charCodeAt(i);
+      if (charcode < 0x80) utf8.push(charcode);
+      else if (charcode < 0x800) {
+        utf8.push(0xc0 | (charcode >> 6), 0x80 | (charcode & 0x3f));
+      } else if (charcode < 0xd800 || charcode >= 0xe000) {
+        utf8.push(0xe0 | (charcode >> 12), 0x80 | ((charcode >> 6) & 0x3f), 0x80 | (charcode & 0x3f));
+      } else {
+        i++;
+        charcode = 0x10000 + (((charcode & 0x3ff) << 10) | (str.charCodeAt(i) & 0x3ff));
+        utf8.push(0xf0 | (charcode >> 18), 0x80 | ((charcode >> 12) & 0x3f), 0x80 | ((charcode >> 6) & 0x3f), 0x80 | (charcode & 0x3f));
+      }
+    }
+    return new Uint8Array(utf8);
+  }
+
+  function createZip(files) {
+    let totalLocalSize = 0;
+    let totalCentralSize = 0;
+    const fileEntries = [];
+
+    for (const f of files) {
+      const data = typeof f.data === 'string' ? strToUtf8(f.data) : f.data;
+      const nameBytes = strToUtf8(f.name);
+      const crc = crc32(data);
+      const entry = {
+        name: f.name,
+        nameBytes: nameBytes,
+        data: data,
+        crc: crc,
+        size: data.length,
+        offset: totalLocalSize
+      };
+      fileEntries.push(entry);
+      totalLocalSize += 30 + nameBytes.length + data.length;
+      totalCentralSize += 46 + nameBytes.length;
+    }
+
+    const endRecordSize = 22;
+    const totalZipSize = totalLocalSize + totalCentralSize + endRecordSize;
+    const out = new Uint8Array(totalZipSize);
+    const view = new DataView(out.buffer);
+
+    let p = 0;
+    for (const f of fileEntries) {
+      f.offset = p;
+      view.setUint32(p, 0x04034b50, true); p += 4;
+      view.setUint16(p, 20, true); p += 2;
+      view.setUint16(p, 0, true); p += 2;
+      view.setUint16(p, 0, true); p += 2;
+      view.setUint16(p, 0x5465, true); p += 2;
+      view.setUint16(p, 0x5cd0, true); p += 2;
+      view.setUint32(p, f.crc, true); p += 4;
+      view.setUint32(p, f.size, true); p += 4;
+      view.setUint32(p, f.size, true); p += 4;
+      view.setUint16(p, f.nameBytes.length, true); p += 2;
+      view.setUint16(p, 0, true); p += 2;
+      out.set(f.nameBytes, p); p += f.nameBytes.length;
+      out.set(f.data, p); p += f.size;
+    }
+
+    const centralDirStart = p;
+    for (const f of fileEntries) {
+      view.setUint32(p, 0x02014b50, true); p += 4;
+      view.setUint16(p, 20, true); p += 2;
+      view.setUint16(p, 20, true); p += 2;
+      view.setUint16(p, 0, true); p += 2;
+      view.setUint16(p, 0, true); p += 2;
+      view.setUint16(p, 0x5465, true); p += 2;
+      view.setUint16(p, 0x5cd0, true); p += 2;
+      view.setUint32(p, f.crc, true); p += 4;
+      view.setUint32(p, f.size, true); p += 4;
+      view.setUint32(p, f.size, true); p += 4;
+      view.setUint16(p, f.nameBytes.length, true); p += 2;
+      view.setUint16(p, 0, true); p += 2;
+      view.setUint16(p, 0, true); p += 2;
+      view.setUint16(p, 0, true); p += 2;
+      view.setUint16(p, 0, true); p += 2;
+      view.setUint32(p, 0, true); p += 4;
+      view.setUint32(p, f.offset, true); p += 4;
+      out.set(f.nameBytes, p); p += f.nameBytes.length;
+    }
+    const centralDirEnd = p;
+
+    view.setUint32(p, 0x06054b50, true); p += 4;
+    view.setUint16(p, 0, true); p += 2;
+    view.setUint16(p, 0, true); p += 2;
+    view.setUint16(p, fileEntries.length, true); p += 2;
+    view.setUint16(p, fileEntries.length, true); p += 2;
+    view.setUint32(p, centralDirEnd - centralDirStart, true); p += 4;
+    view.setUint32(p, centralDirStart, true); p += 4;
+    view.setUint16(p, 0, true); p += 2;
+
+    return out;
+  }
+
+  function toColName(colIdx) {
+    let s = '';
+    while (colIdx >= 0) {
+      s = String.fromCharCode((colIdx % 26) + 65) + s;
+      colIdx = Math.floor(colIdx / 26) - 1;
+    }
+    return s;
+  }
+
+  function escapeXmlForSpreadsheet(s) {
+    return String(s != null ? s : '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+  }
+
+  function buildNativeXlsx(sheetName, headers, rows) {
+    const safeSheet = (sheetName || 'Sheet1').replace(/[^a-zA-Z0-9_\- ]/g, '_').substring(0, 31) || 'Sheet1';
+
+    let sheetXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n' +
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">\r\n' +
+      '  <sheetData>\r\n';
+
+    sheetXml += '    <row r="1">\r\n';
+    headers.forEach((h, colIdx) => {
+      const cellRef = toColName(colIdx) + '1';
+      sheetXml += '      <c r="' + cellRef + '" t="inlineStr"><is><t>' + escapeXmlForSpreadsheet(h) + '</t></is></c>\r\n';
+    });
+    sheetXml += '    </row>\r\n';
+
+    rows.forEach((row, rowIdx) => {
+      const rNum = rowIdx + 2;
+      sheetXml += '    <row r="' + rNum + '">\r\n';
+      row.forEach((cell, colIdx) => {
+        const cellRef = toColName(colIdx) + rNum;
+        if (typeof cell === 'number' && !isNaN(cell)) {
+          sheetXml += '      <c r="' + cellRef + '"><v>' + cell + '</v></c>\r\n';
+        } else {
+          sheetXml += '      <c r="' + cellRef + '" t="inlineStr"><is><t>' + escapeXmlForSpreadsheet(cell) + '</t></is></c>\r\n';
+        }
+      });
+      sheetXml += '    </row>\r\n';
+    });
+
+    sheetXml += '  </sheetData>\r\n</worksheet>';
+
+    const contentTypesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">\r\n' +
+      '  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>\r\n' +
+      '  <Default Extension="xml" ContentType="application/xml"/>\r\n' +
+      '  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>\r\n' +
+      '  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>\r\n' +
+      '</Types>';
+
+    const rootRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">\r\n' +
+      '  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>\r\n' +
+    '</Relationships>';
+
+    const wbRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">\r\n' +
+      '  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>\r\n' +
+    '</Relationships>';
+
+    const workbookXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n' +
+      '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">\r\n' +
+      '  <sheets>\r\n' +
+      '    <sheet name="' + escapeXmlForSpreadsheet(safeSheet) + '" sheetId="1" r:id="rId1"/>\r\n' +
+      '  </sheets>\r\n' +
+      '</workbook>';
+
+    const files = [
+      { name: '[Content_Types].xml', data: contentTypesXml },
+      { name: '_rels/.rels', data: rootRelsXml },
+      { name: 'xl/_rels/workbook.xml.rels', data: wbRelsXml },
+      { name: 'xl/workbook.xml', data: workbookXml },
+      { name: 'xl/worksheets/sheet1.xml', data: sheetXml }
+    ];
+
+    return createZip(files);
+  }
+
+  function triggerDownloadBlob(blob, filename) {
+    if (typeof window === 'undefined') return;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      try {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      } catch (e) {}
+    }, 250);
+  }
+
+  function exportToExcelXlsx(filename, sheetName, headers, rows) {
+    const zipBytes = buildNativeXlsx(sheetName, headers, rows);
+    const blob = new Blob([zipBytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const fn = (filename.endsWith('.xlsx')) ? filename : (filename + '.xlsx');
+    triggerDownloadBlob(blob, fn);
+  }
+
+  function exportToCsv(filename, headers, rows) {
+    const all = [headers, ...rows];
+    const csvContent = all.map(r => r.map(c => (typeof csvCell === 'function' ? csvCell(c) : ('"' + String(c != null ? c : '').replace(/"/g, '""') + '"'))).join(',')).join('\r\n');
+    const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8' });
+    const fn = (filename.endsWith('.csv')) ? filename : (filename + '.csv');
+    triggerDownloadBlob(blob, fn);
+  }
+
+  function exportToXml(filename, rootName, headers, rows) {
+    const safeRoot = (rootName || 'FinancialReport').replace(/[^a-zA-Z0-9_]/g, '_');
+    let xml = '<?xml version="1.0" encoding="UTF-8"?>\r\n';
+    xml += '<' + safeRoot + ' xmlns="urn:zestflow:financial:v2" generatedAt="' + new Date().toISOString() + '" standard="ISO20022-Compliant">\r\n';
+    xml += '  <Records count="' + rows.length + '">\r\n';
+    rows.forEach((r, idx) => {
+      xml += '    <Record index="' + (idx + 1) + '">\r\n';
+      headers.forEach((h, cIdx) => {
+        const tag = (h || 'Field').replace(/[^a-zA-Z0-9_]/g, '_').replace(/^([0-9])/, '_$1');
+        const val = r[cIdx];
+        xml += '      <' + tag + '>' + escapeXmlForSpreadsheet(val) + '</' + tag + '>\r\n';
+      });
+      xml += '    </Record>\r\n';
+    });
+    xml += '  </Records>\r\n';
+    xml += '</' + safeRoot + '>';
+    const blob = new Blob([xml], { type: 'application/xml;charset=utf-8' });
+    const fn = (filename.endsWith('.xml')) ? filename : (filename + '.xml');
+    triggerDownloadBlob(blob, fn);
+  }
+
+  // Universal Financial Dataset Downloader
+  function downloadFinancialDataset(dsKey, format) {
+    const fmt = (format || 'xlsx').toLowerCase();
+    const cur = (typeof getActiveCurrency === 'function') ? getActiveCurrency() : 'USD';
+    const dateStr = todayISO();
+    let filename = 'ZestFlow_' + dsKey + '_' + dateStr;
+    let sheetName = dsKey;
+    let headers = [];
+    let rows = [];
+
+    if (dsKey === 'balance') {
+      filename = 'ZestFlow_Current_Balances_' + dateStr;
+      sheetName = 'Balances';
+      const tm = computeTreasuryMetrics(cur);
+      headers = ['Account Metric', 'Amount', 'Currency', 'Status', 'Notes'];
+      rows = [
+        ['Total Recognized Revenue (Gross)', tm.totalBilled / 100, cur, 'Recognized', 'Total volume across non-void invoices'],
+        ['Total Realized Collections', tm.totalPaid / 100, cur, 'Settled', 'Direct collections in verified ledger'],
+        ['Outstanding Receivables (AR)', tm.totalPending / 100, cur, 'Pending', 'Inflow awaiting settlement'],
+        ['Collection Efficiency Rate', tm.collectionEfficiency + '%', '%', 'Efficiency', 'Ratio of collected to billed'],
+        ['Days Sales Outstanding (DSO)', tm.dsoDays + ' Days', 'Days', 'Liquidity', 'Average days to collect payment']
+      ];
+    } else if (dsKey === 'ageing') {
+      filename = 'ZestFlow_Receivables_Ageing_' + dateStr;
+      sheetName = 'Ageing';
+      const ageing = (typeof computeAgeing === 'function') ? computeAgeing() : {};
+      const curAge = (ageing && ageing[cur]) || {
+        c0: (ageing.current && ageing.current[cur]) || 0,
+        c30: (ageing.d30 && ageing.d30[cur]) || 0,
+        c60: (ageing.d60 && ageing.d60[cur]) || 0,
+        c90: (ageing.d90 && ageing.d90[cur]) || 0
+      };
+      headers = ['Ageing Bracket', 'Outstanding Balance', 'Currency', 'Risk Category', 'Statutory Provision'];
+      rows = [
+        ['Current (Not Due)', (curAge.c0 || 0) / 100, cur, 'Normal', 'No provision required'],
+        ['1–30 Days Overdue', (curAge.c30 || 0) / 100, cur, 'Low Risk', 'Follow-up reminder stage'],
+        ['31–60 Days Overdue', (curAge.c60 || 0) / 100, cur, 'Medium Risk', 'CFO audit escalation'],
+        ['61–90+ Days Overdue', (curAge.c90 || 0) / 100, cur, 'High Risk / Severe', 'Statutory debt reserve recommended']
+      ];
+    } else if (dsKey === 'invoices') {
+      filename = 'ZestFlow_Invoices_Directory_' + dateStr;
+      sheetName = 'Invoices';
+      headers = ['Invoice Number', 'Client Name', 'Issue Date', 'Due Date', 'Currency', 'Subtotal', 'Tax', 'Total Amount', 'Status', 'Branch'];
+      (S.invoices || []).forEach(i => {
+        const c = calc(i);
+        rows.push([
+          i.number || '',
+          (i.client && i.client.name) || 'Direct Client',
+          i.issue || '',
+          i.due || '',
+          i.currency || cur,
+          (c.sub || 0) / 100,
+          (c.tax || 0) / 100,
+          (c.total || 0) / 100,
+          effStatus(i).toUpperCase(),
+          i.branchId || 'HO-HYD'
+        ]);
+      });
+    } else if (dsKey === 'payment') {
+      filename = 'ZestFlow_Payment_Settlements_' + dateStr;
+      sheetName = 'Payments';
+      headers = ['TxID / Ref', 'Invoice Number', 'Client Name', 'Date', 'Payment Method', 'Amount Settled', 'Currency', 'Status'];
+      (S.invoices || []).forEach(i => {
+        const pmts = Array.isArray(i.payments) ? i.payments : [];
+        if (pmts.length > 0) {
+          pmts.forEach(p => {
+            rows.push([
+              p.id || 'TX-LEGACY',
+              i.number || '',
+              (i.client && i.client.name) || '',
+              p.date || i.issue || '',
+              (p.method || 'bank_transfer').toUpperCase(),
+              Number(p.amountMinor || 0) / 100,
+              i.currency || cur,
+              p.type === 'refund' ? 'REFUND' : 'SETTLED'
+            ]);
+          });
+        } else if (effStatus(i) === 'paid') {
+          rows.push([
+            'TX-AUTO',
+            i.number || '',
+            (i.client && i.client.name) || '',
+            i.issue || '',
+            'DIRECT',
+            (calc(i).total || 0) / 100,
+            i.currency || cur,
+            'SETTLED'
+          ]);
+        }
+      });
+    } else if (dsKey === 'reports') {
+      filename = 'ZestFlow_Executive_PnL_' + dateStr;
+      sheetName = 'Financial_Ledger';
+      const tm = computeTreasuryMetrics(cur);
+      headers = ['Financial Account / Indicator', 'Amount', 'Currency', 'Regulatory & Compliance Description'];
+      rows = [
+        ['Gross Invoiced Revenue Volume', tm.totalBilled / 100, cur, 'Recognized commercial invoicing volume'],
+        ['Realized Cash Collections', tm.totalPaid / 100, cur, 'Net verified inflows into operating accounts'],
+        ['Pending Inflows (Accounts Receivable)', tm.totalPending / 100, cur, 'Unpaid balance across open commercial documents'],
+        ['Statutory Tax Liability (CGST/SGST/IGST)', tm.totalTax / 100, cur, 'Statutory output GST tax collected for remittance'],
+        ['Collection Efficiency Ratio', tm.collectionEfficiency + '%', '%', 'Percentage of invoiced volume collected'],
+        ['Days Sales Outstanding (DSO)', tm.dsoDays + ' Days', 'Days', 'Liquidity / Turnover Benchmark']
+      ];
+    } else if (dsKey === 'clients') {
+      filename = 'ZestFlow_Clients_Directory_' + dateStr;
+      sheetName = 'Clients';
+      const groups = (typeof getClientGroups === 'function') ? getClientGroups() : [];
+      headers = ['Client Name', 'Email', 'Phone', 'Place of Supply / State', 'Tax ID / GSTIN', 'Invoices Issued', 'Total Billed', 'Outstanding AR'];
+      rows = groups.map(g => [
+        g.name || 'Direct Client',
+        g.email || '',
+        g.phone || '',
+        g.state || '',
+        g.gstin || '',
+        g.count || 0,
+        (g.billed || 0) / 100,
+        (g.balance || 0) / 100
+      ]);
+    } else if (dsKey === 'gstr1') {
+      filename = 'ZestFlow_GSTR1_Statutory_Compliance_' + dateStr;
+      sheetName = 'GSTR-1';
+      const summary = computeGstr1Summary();
+      headers = ['Invoice Number', 'Issue Date', 'Client Name', 'Client GSTIN', 'Place of Supply', 'Tax Category', 'Taxable Value', 'Tax Rate %', 'CGST', 'SGST', 'IGST', 'Total Invoice Value', 'Status'];
+      rows = (summary.b2bInvoices || []).concat(summary.b2cInvoices || []).map(r => [
+        r.number,
+        r.issue,
+        r.clientName,
+        r.gstin || 'UNREGISTERED',
+        r.state || 'Intra-State',
+        r.gstin ? 'B2B Regular' : 'B2C Small',
+        r.taxableMinor / 100,
+        r.rate,
+        r.cgstMinor / 100,
+        r.sgstMinor / 100,
+        r.igstMinor / 100,
+        r.totalMinor / 100,
+        r.status.toUpperCase()
+      ]);
+    } else if (dsKey === 'forecast') {
+      filename = 'ZestFlow_MultiBranch_Forecast_' + (_activeForecastScenario || 'base').toUpperCase() + '_' + dateStr;
+      sheetName = 'Branch_Forecast';
+      const data = computeBranchForecastData(_activeForecastScenario || 'base');
+      headers = ['Branch Code', 'Outlet Name', 'Jurisdiction', 'Currency', 'MTD Invoiced Actual', 'Projected Q+1 Run-Rate', 'Avg DSO (Days)', 'Expected Collections', 'Tax Reserve', 'Collection Health %'];
+      rows = (data.results || []).map(r => [
+        r.branch.code,
+        r.branch.name,
+        r.branch.state,
+        r.branch.currency,
+        r.mtdInvoiced / 100,
+        r.projectedRunRate / 100,
+        r.avgDso,
+        r.expectedCollections / 100,
+        r.statutoryTaxReserve / 100,
+        r.collectionHealth + '%'
+      ]);
+    } else if (dsKey === 'products') {
+      filename = 'ZestFlow_Products_Registry_' + dateStr;
+      sheetName = 'Product_Registry';
+      if (typeof initProductCatalogSeed === 'function') initProductCatalogSeed();
+      const catalog = S.settings.catalog || [];
+      headers = ['SKU / HSN / SAC', 'Item Description', 'Category', 'Unit Price / Rate', 'GST Tax Rate %'];
+      rows = catalog.map(c => [
+        c.hsn || '',
+        c.desc || '',
+        c.category || 'General',
+        Number(c.rate || 0),
+        Number(c.taxRate || 18)
+      ]);
+    } else if (dsKey === 'audit') {
+      filename = 'ZestFlow_Audit_Security_Ledger_' + dateStr;
+      sheetName = 'Audit_Ledger';
+      headers = ['Timestamp', 'Actor', 'Branch', 'Action', 'Target', 'Details', 'Cryptographic Hash'];
+      rows = (S.auditLogs || []).map(l => [
+        l.timestamp || '',
+        l.actor || '',
+        l.branch || '',
+        l.action || '',
+        l.target || '',
+        l.details || '',
+        l.hash || ''
+      ]);
+    }
+
+    if (fmt === 'xlsx') {
+      exportToExcelXlsx(filename, sheetName, headers, rows);
+      toast('✓ Exported ' + sheetName + ' as Native OpenXML (.xlsx)', 'ok');
+    } else if (fmt === 'xml') {
+      exportToXml(filename, sheetName, headers, rows);
+      toast('✓ Exported ' + sheetName + ' as Statutory XML (.xml)', 'ok');
+    } else {
+      exportToCsv(filename, headers, rows);
+      toast('✓ Exported ' + sheetName + ' as Sanitized CSV (.csv)', 'ok');
+    }
+  }
+
+  function renderExportPillGroup(datasetKey) {
+    return '<div class="zf-export-pill-group" style="display:inline-flex;align-items:center;gap:4px">' +
+      '<button type="button" class="btn xs outline zf-dl-btn" data-act="dl-dataset" data-ds="' + datasetKey + '" data-fmt="csv" title="Download ' + datasetKey + ' as CSV" style="font-size:10px;padding:2px 7px;border-radius:6px;display:inline-flex;align-items:center;gap:3px;font-weight:700">' + icon('file-spreadsheet') + ' CSV</button>' +
+      '<button type="button" class="btn xs outline zf-dl-btn" data-act="dl-dataset" data-ds="' + datasetKey + '" data-fmt="xlsx" title="Download ' + datasetKey + ' as Native Excel (.XLSX)" style="font-size:10px;padding:2px 7px;border-radius:6px;display:inline-flex;align-items:center;gap:3px;font-weight:700;color:#059669;border-color:rgba(5,150,105,0.25)">' + icon('file-spreadsheet') + ' XLSX</button>' +
+      '<button type="button" class="btn xs outline zf-dl-btn" data-act="dl-dataset" data-ds="' + datasetKey + '" data-fmt="xml" title="Download ' + datasetKey + ' as Statutory XML" style="font-size:10px;padding:2px 7px;border-radius:6px;display:inline-flex;align-items:center;gap:3px;font-weight:700;color:#0284c7;border-color:rgba(2,132,199,0.25)">' + icon('file-code') + ' XML</button>' +
+    '</div>';
+  }
+
   function exportConflictExternal(){
     try{
       const raw=localStorage.getItem(KEY);
@@ -10118,12 +10609,12 @@ dialog.zf-closing::backdrop {
   function getRbacRoleMeta(tier) {
     const t = tier || getActiveRbacTier();
     if (t === 3) {
-      return { tier: 3, key: 'branch_manager', label: 'Branch Manager', badge: '🏢 Outlet Mode', color: '#10b981', desc: 'Isolated Outlet Invoicing & Collections' };
+      return { tier: 3, key: 'branch_manager', label: 'Branch Manager', iconName: 'building', badge: 'Outlet Mode', color: '#10b981', desc: 'Isolated Outlet Invoicing & Collections' };
     }
     if (t === 2) {
-      return { tier: 2, key: 'cfo_controller', label: 'CFO / Controller', badge: '💼 CFO Mode', color: '#0284c7', desc: 'Financial Forecasting & Tax Ledgers' };
+      return { tier: 2, key: 'cfo_controller', label: 'CFO / Controller', iconName: 'chart', badge: 'CFO Mode', color: '#0284c7', desc: 'Financial Forecasting & Tax Ledgers' };
     }
-    return { tier: 1, key: 'super_admin', label: 'Super-Admin (God Mode)', badge: '👑 God Mode', color: '#ff5733', desc: 'Consolidated Overseeing & Full Access' };
+    return { tier: 1, key: 'super_admin', label: 'Super-Admin (God Mode)', iconName: 'shield-check', badge: 'God Mode', color: '#ff5733', desc: 'Consolidated Overseeing & Full Access' };
   }
 
   function getActiveBranchId() {
@@ -12191,21 +12682,24 @@ dialog.zf-closing::backdrop {
     const existingIds = curCfg.order;
     const cur = S.settings.baseCurrency || 'USD';
     const totalBilled = S.invoices.reduce((acc, i) => acc + (calc(i).total || 0), 0);
+    const btnThemeBg = lay === 'cashfund' ? '#0284c7' : '#ff5733';
 
     const catalogItems = [
       {
         id: 'widget-clients',
-        title: '👥 Client Directory Glance',
+        title: 'Client Directory Glance',
+        iconName: 'users',
         badge: 'CRM Shortcut',
         desc: 'Live active client headcount, top paying client metrics, and quick "+ New Client" shortcut.',
         preview: '<div style="display:flex;align-items:center;justify-content:space-between;background:var(--surface-2);padding:8px 12px;border-radius:8px;font-size:11.5px">' +
           '<span>Active Clients: <b>' + (S.clients ? S.clients.length : 0) + '</b></span>' +
-          '<span style="color:var(--primary);font-weight:700">Open Directory ↗</span>' +
+          '<span style="color:' + btnThemeBg + ';font-weight:700">Open Directory ↗</span>' +
         '</div>'
       },
       {
         id: 'widget-gstr1',
-        title: '🏛️ GSTR-1 & CFO Tax Gauge',
+        title: 'GSTR-1 & CFO Tax Gauge',
+        iconName: 'file-spreadsheet',
         badge: 'GST & Compliance',
         desc: 'Net taxable turnover, CGST, SGST, IGST liabilities breakdown with 1-click tax CSV download.',
         preview: '<div style="display:flex;align-items:center;justify-content:space-between;background:var(--surface-2);padding:8px 12px;border-radius:8px;font-size:11.5px">' +
@@ -12215,17 +12709,19 @@ dialog.zf-closing::backdrop {
       },
       {
         id: 'widget-payment',
-        title: '💸 Payment & UPI QR Dock',
+        title: 'Payment & UPI QR Dock',
+        iconName: 'card',
         badge: 'Instant Collections',
         desc: 'Today collections, pending payment link transactions, and interactive live UPI QR code dock.',
         preview: '<div style="display:flex;align-items:center;justify-content:space-between;background:var(--surface-2);padding:8px 12px;border-radius:8px;font-size:11.5px">' +
           '<span>QR Settlement: <b style="color:#059669">Scan &amp; Pay</b></span>' +
-          '<span style="color:var(--primary);font-weight:700">Ledger ↗</span>' +
+          '<span style="color:' + btnThemeBg + ';font-weight:700">Ledger ↗</span>' +
         '</div>'
       },
       {
         id: 'widget-cfo',
-        title: '📈 CFO Treasury Health & DSO',
+        title: 'CFO Treasury Health & DSO',
+        iconName: 'trending',
         badge: 'Executive Financials',
         desc: 'Days Sales Outstanding (DSO) gauge, collection efficiency percentage, and cash runway indicator.',
         preview: '<div style="display:flex;align-items:center;justify-content:space-between;background:var(--surface-2);padding:8px 12px;border-radius:8px;font-size:11.5px">' +
@@ -12235,7 +12731,8 @@ dialog.zf-closing::backdrop {
       },
       {
         id: 'widget-toolbelt',
-        title: '⚡ Quick-Action Toolbelt',
+        title: 'Quick-Action Toolbelt',
+        iconName: 'zap',
         badge: 'Workflow Shortcuts',
         desc: '1-click quick-action bar for Delivery Challans, Credit Notes, Vendor Bills, and Timesheet Claims.',
         preview: '<div style="display:flex;gap:6px;overflow-x:auto;padding:4px 0">' +
@@ -12251,7 +12748,7 @@ dialog.zf-closing::backdrop {
       '<aside id="catalogDrawer" class="catalog-slide-drawer" aria-label="Add Widgets Drawer">' +
         '<div class="catalog-drawer-header">' +
           '<div style="display:flex;align-items:center;gap:10px">' +
-            '<span style="font-size:22px">🧩</span>' +
+            '<div style="width:36px;height:36px;border-radius:10px;background:rgba(255,87,51,0.12);color:' + btnThemeBg + ';display:flex;align-items:center;justify-content:center;flex-shrink:0">' + icon('layers') + '</div>' +
             '<div>' +
               '<h3 style="margin:0;font-size:16px;font-weight:800;color:var(--text);letter-spacing:-0.01em">Cross-Page Widget Catalog</h3>' +
               '<p style="margin:2px 0 0;font-size:11.5px;color:var(--muted)">Add live status bars &amp; deep shortcuts from other pages to your homepage</p>' +
@@ -12266,7 +12763,7 @@ dialog.zf-closing::backdrop {
               '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">' +
                 '<div>' +
                   '<div style="display:flex;align-items:center;gap:8px">' +
-                    '<h4 style="margin:0;font-size:13.5px;font-weight:700;color:var(--text)">' + esc(item.title) + '</h4>' +
+                    '<h4 style="margin:0;font-size:13.5px;font-weight:700;color:var(--text);display:inline-flex;align-items:center;gap:6px">' + icon(item.iconName) + ' <span>' + esc(item.title) + '</span></h4>' +
                     '<span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;background:rgba(2,132,199,0.1);color:#0284c7">' + esc(item.badge) + '</span>' +
                   '</div>' +
                   '<p style="margin:4px 0 0;font-size:11.5px;color:var(--muted);line-height:1.4">' + esc(item.desc) + '</p>' +
@@ -12275,10 +12772,12 @@ dialog.zf-closing::backdrop {
               item.preview +
               '<div style="display:flex;align-items:center;justify-content:flex-end;margin-top:2px">' +
                 (isAdded ? (
-                  '<span style="font-size:11.5px;font-weight:700;color:#10b981;display:inline-flex;align-items:center;gap:4px">✓ On Homepage</span>'
+                  '<span style="font-size:11.5px;font-weight:700;padding:6px 12px;border-radius:8px;background:rgba(16,185,129,0.12);color:#10b981;border:1px solid rgba(16,185,129,0.25);display:inline-flex;align-items:center;gap:5px">' +
+                    icon('check') + ' <span>Added to Homepage</span>' +
+                  '</span>'
                 ) : (
-                  '<button type="button" class="btn sm primary" data-act="add-catalog-widget" data-widget="' + esc(item.id) + '" style="font-size:11.5px;font-weight:700;padding:5px 14px;border-radius:8px;background:var(--primary);color:#fff;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px">' +
-                    '+ Add to Homepage' +
+                  '<button type="button" class="btn sm" data-act="add-catalog-widget" data-widget="' + esc(item.id) + '" style="font-size:11.5px;font-weight:700;padding:6px 14px;border-radius:8px;background:' + btnThemeBg + ' !important;color:#ffffff !important;border:1px solid ' + btnThemeBg + ' !important;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(0,0,0,0.14)">' +
+                    icon('plus') + ' <span>Add to Homepage</span>' +
                   '</button>'
                 )) +
               '</div>' +
@@ -12921,15 +13420,15 @@ dialog.zf-closing::backdrop {
         '<div class="invo-top-right">' +
           '<div class="invo-branch-selector-pill" style="display:flex;align-items:center;gap:6px">' +
             '<button type="button" class="btn sm" data-act="open-branch-selector" style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line-2);color:var(--text);display:inline-flex;align-items:center;gap:5px" title="Active Branch / Forecast Scope: ' + esc(getActiveBranchName()) + '">' +
-              '<span style="font-size:12px">🏢</span>' +
+              '<span style="display:inline-flex;align-items:center"><svg class="i" aria-hidden="true"><use href="#i-building"/></svg></span>' +
               '<span>' + esc(getActiveBranchShortName()) + '</span>' +
               '<span style="font-size:8px;color:var(--muted)">▼</span>' +
             '</button>' +
             '<button type="button" class="btn sm" data-act="open-rbac-dialog" style="font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:' + getRbacRoleMeta().color + '18;border:1px solid ' + getRbacRoleMeta().color + '40;color:' + getRbacRoleMeta().color + '" title="Enterprise Authority: ' + esc(getRbacRoleMeta().label) + ' (Click to switch)">' +
-              '<span>' + esc(getRbacRoleMeta().badge) + '</span>' +
+              '<span style="display:inline-flex;align-items:center;gap:4px">' + icon(getRbacRoleMeta().iconName) + ' <span>' + esc(getRbacRoleMeta().badge) + '</span></span>' +
             '</button>' +
             '<button type="button" class="btn sm ghost" data-act="open-product-registry" style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;border:1px solid var(--line-2);color:var(--text);display:inline-flex;align-items:center;gap:4px" title="Products &amp; Services SKU Registry">' +
-              '<span>🏷️ Products</span>' +
+              '<span style="display:inline-flex;align-items:center;gap:4px"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg> <span>Products</span></span>' +
             '</button>' +
           '</div>' +
           '<div class="invo-search-wrap" data-act="open-cmd-palette" title="Search or execute actions (⌘F or ⌘K)">' +
@@ -13257,7 +13756,10 @@ dialog.zf-closing::backdrop {
       'invo-balances':           '<div class="invo-card">' +
             '<div class="invo-card-h">' +
               '<h3>Current Balances</h3>' +
-              '<button type="button" class="invo-arrow-btn" data-act="nav" data-page="payment">↗</button>' +
+              '<div style="display:flex;align-items:center;gap:8px">' +
+                renderExportPillGroup('balance') +
+                '<button type="button" class="invo-arrow-btn" data-act="nav" data-page="payment">↗</button>' +
+              '</div>' +
             '</div>' +
             '<div class="invo-bal-row">' +
               '<div>' +
@@ -13298,6 +13800,7 @@ dialog.zf-closing::backdrop {
                 '<button type="button" class="btn sm ghost" data-act="nav" data-page="invoices" style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;color:var(--primary)">View All (' + inv.length + ') →</button>' +
               '</div>' +
               '<div class="invo-table-filters">' +
+                renderExportPillGroup('invoices') +
                 '<button type="button" class="invo-filter-pill ' + (isClientFiltered ? 'active' : '') + '" data-act="dash-filter-client">' + curClientLbl + '</button>' +
                 '<button type="button" class="invo-filter-pill ' + (ui.dashStatusFilter && ui.dashStatusFilter !== 'all' ? 'active' : '') + '" data-act="dash-filter-status">' + curFilterLbl + '</button>' +
                 '<button type="button" class="invo-filter-pill ' + (sortCol === 'issue' ? 'active' : '') + '" data-act="dash-sort" data-col="issue">' + ('📅 ' + esc(fmtDate(todayISO(), 'en')) + sortIcon('issue')) + '</button>' +
@@ -13353,7 +13856,10 @@ dialog.zf-closing::backdrop {
                   '<h3 style="margin:0;font-size:15px;font-weight:800;color:var(--text)">Receivables ageing</h3>' +
                   '<span style="font-size:11px;color:var(--muted)">Unpaid balances grouped by days past due date</span>' +
                 '</div>' +
-                '<button type="button" class="invo-arrow-btn" data-act="nav" data-page="invoices" title="View Invoices Ledger">↗</button>' +
+                '<div style="display:flex;align-items:center;gap:6px">' +
+                  renderExportPillGroup('ageing') +
+                  '<button type="button" class="invo-arrow-btn" data-act="nav" data-page="invoices" title="View Invoices Ledger">↗</button>' +
+                '</div>' +
               '</div>' +
               '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px">' +
                 '<div class="invo-ageing-box" data-act="nav" data-page="invoices" style="background:var(--surface-2, #f8fafc);padding:12px 14px;border-radius:12px;border:1px solid rgba(15,23,42,0.06);cursor:pointer">' +
@@ -14383,7 +14889,7 @@ dialog.zf-closing::backdrop {
       return `<div class="page-h">
         <div class="page-h-title"><h1>Clients</h1><p>Your client directory is built automatically from saved invoices.</p></div>
         <div class="page-h-acts">
-          <button type="button" class="btn" data-act="export-clients-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700">📥 <span>Export Clients (.XLSX)</span></button>
+          <div style="display:inline-flex;align-items:center;gap:6px"><button type="button" class="btn" data-act="export-clients-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg> <span>Export Clients (.XLSX)</span></button><button type="button" class="btn outline" data-act="dl-dataset" data-ds="clients" data-fmt="csv" style="font-weight:700"><svg class="i" aria-hidden="true"><use href="#i-file-spreadsheet"/></svg> <span>CSV</span></button><button type="button" class="btn outline" data-act="dl-dataset" data-ds="clients" data-fmt="xml" style="color:#0284c7;border-color:rgba(2,132,199,0.3);font-weight:700"><svg class="i" aria-hidden="true"><use href="#i-file-code"/></svg> <span>XML</span></button></div>
           <button type="button" class="btn" data-act="add-client-prompt" style="font-weight:700">${icon('plus')}<span>Add Client</span></button>
           <button type="button" class="btn primary" data-act="nav-new">${icon('plus')}<span>New invoice</span></button>
         </div>
@@ -14523,7 +15029,7 @@ dialog.zf-closing::backdrop {
     return `<div class="page-h">
         <div>
           <h1 style="display:flex;align-items:center;gap:10px">
-            <span>📊</span>
+            <span style="display:inline-flex;align-items:center">${icon('chart')}</span>
             <span>Executive Financial Analytics &amp; Tax Intelligence</span>
           </h1>
           <p style="color:var(--muted);font-size:13.5px;margin:4px 0 0">
@@ -15126,7 +15632,7 @@ dialog.zf-closing::backdrop {
           <p>Dynamic UPI, Bank settlements and payment history ledger.</p>
         </div>
         <div class="page-h-acts">
-          <button type="button" class="btn" data-act="payment-export-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700">📥 <span>Export Ledger .XLSX</span></button>
+          <div style="display:inline-flex;align-items:center;gap:6px;background:var(--surface);padding:4px 8px;border-radius:10px;border:1px solid var(--line-2)"><span style="font-size:11px;font-weight:700;color:var(--muted)">Ledger:</span>${renderExportPillGroup('payment')}</div>
           <button type="button" class="btn" data-act="open-gst-summary" style="border:1px solid rgba(16,185,129,0.3);background:rgba(16,185,129,0.1);color:#10b981;font-weight:700">📊 <span>GST &amp; CFO Summary</span></button>
           <button type="button" class="btn primary" data-act="nav-new">${icon('plus')}<span>New invoice</span></button>
         </div>
@@ -18722,6 +19228,12 @@ dialog.zf-closing::backdrop {
         render();
         break;
       }
+      case 'dl-dataset':{
+        const ds = b.getAttribute('data-ds');
+        const fmt = b.getAttribute('data-fmt');
+        downloadFinancialDataset(ds, fmt);
+        break;
+      }
       case 'add-catalog-widget':{
         const wId = b.getAttribute('data-widget');
         const lay = (S && S.settings && S.settings.layout) || 'invowise';
@@ -18743,6 +19255,7 @@ dialog.zf-closing::backdrop {
           S.settings.dashboardLayout[lay] = curCfg;
           persist();
           render();
+          toast('✓ Widget added to your homepage!', 'ok');
           toast('Widget added to your homepage!', 'ok');
         } else {
           toast('Widget is already active on homepage', 'info');

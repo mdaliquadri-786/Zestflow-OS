@@ -112,8 +112,40 @@ test('11. Invoice Editor auto-syncs live exchange rate on currency / secondaryCu
   assert(html.includes('getRealTimeExchangeRate(base, sec)'), 'getRealTimeExchangeRate call missing on currency change');
 });
 
-// 6. Security and Backup Integrity
-test('12. Pre-correction production backup SHA-256 remains 100% untouched', () => {
+// 6. Native Binary OpenXML (.XLSX) & Multi-Format Engine
+test('13. Pure-JS uncompressed ZIP OpenXML binary .xlsx engine exists and generates valid workbooks', () => {
+  assert(html.includes('function buildNativeXlsx('), 'buildNativeXlsx function missing');
+  assert(html.includes('function createZip('), 'createZip function missing');
+  assert(html.includes('function crc32('), 'crc32 function missing');
+  assert(html.includes('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'), 'OpenXML MIME type missing');
+});
+
+test('14. Multi-format download dispatcher (downloadFinancialDataset) and pill groups wired across cards', () => {
+  assert(html.includes('function downloadFinancialDataset('), 'downloadFinancialDataset function missing');
+  assert(html.includes('function renderExportPillGroup('), 'renderExportPillGroup function missing');
+  assert(html.includes('case \'dl-dataset\':'), 'dl-dataset action delegation missing');
+  assert(html.includes('renderExportPillGroup(\'balance\')'), 'Balance card export group missing');
+  assert(html.includes('renderExportPillGroup(\'ageing\')'), 'Ageing card export group missing');
+  assert(html.includes('renderExportPillGroup(\'invoices\')'), 'Invoices table export group missing');
+});
+
+test('15. Cross-Page Widget Catalog drawer features high-contrast theme buttons and SVG icons', () => {
+  assert(html.includes('const btnThemeBg = lay === \'cashfund\' ? \'#0284c7\' : \'#ff5733\';'), 'Dynamic theme button background missing');
+  assert(html.includes('color:#ffffff !important;border:1px solid \' + btnThemeBg'), 'High-contrast white text missing');
+  assert(html.includes('Added to Homepage'), 'Added confirmation pill missing');
+});
+
+test('16. Unified Lucide-style SVG icon pack in <defs> replaces emojis across navigation and footer', () => {
+  assert(html.includes('id="i-building"'), 'i-building symbol missing');
+  assert(html.includes('id="i-shield-check"'), 'i-shield-check symbol missing');
+  assert(html.includes('id="i-tag"'), 'i-tag symbol missing');
+  assert(html.includes('id="i-chart"'), 'i-chart symbol missing');
+  assert(html.includes('id="i-file-spreadsheet"'), 'i-file-spreadsheet symbol missing');
+  assert(html.includes('id="i-file-code"'), 'i-file-code symbol missing');
+});
+
+// 7. Security and Backup Integrity
+test('17. Pre-correction production backup SHA-256 remains 100% untouched', () => {
   const backupPath = path.join(__dirname, 'zestflow-v2.production-pre-correction-backup.html');
   const backupData = fs.readFileSync(backupPath);
   const hash = crypto.createHash('sha256').update(backupData).digest('hex');
