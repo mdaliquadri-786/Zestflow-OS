@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'sha256-c+UqlUoxIFowxUpI6XC6v1V4W98IsAB0s8uYnDa9wGU=' 'sha256-pB70BBMyoyLt7/qAES1hul+heRRX/aY8Q43Cun1Lzas='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'sha256-ijHiQdUuKIqXQ9k39FXT92mFToRzvKI46XK6O7sPImM=' 'sha256-rKsNxl/Bn7ww1k3TrIyQVG7ISjx1SwYZ7RMSEpHuZzA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -5836,7 +5836,34 @@ dialog.zf-closing::backdrop {
     }
   }
 
-</style>
+  .invo-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 24px;
+    gap: 12px;
+  }
+  .invo-brand-and-pills {
+    gap: clamp(10px, 1.2vw, 18px) !important;
+  }
+  .invo-pill-menu {
+    gap: 4px !important;
+  }
+  .invo-pill {
+    padding: 6px clamp(8px, 0.9vw, 14px) !important;
+    font-size: 12px !important;
+  }
+  .invo-top-right {
+    gap: 6px !important;
+  }
+  @media (max-width: 1440px) {
+    .invo-search-wrap {
+      width: clamp(150px, 13vw, 190px) !important;
+      min-width: 150px !important;
+    }
+  }
+  </style>
   </head>
   <body>
   <noscript>
@@ -13207,7 +13234,7 @@ dialog.zf-closing::backdrop {
         '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
           '<button type="button" class="btn sm ' + (ui.isCustomizingDashboard ? 'primary' : 'ghost') + '" data-act="toggle-dash-custom" title="Customize Dashboard Tiles & Layout" style="display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;' + (ui.isCustomizingDashboard ? 'background:#0284c7!important;color:#fff!important;' : 'border:1px solid rgba(2,132,199,0.3);color:#0284c7;background:rgba(2,132,199,0.06);') + '">' +
             '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>' +
-            '<span>' + (ui.isCustomizingDashboard ? '✓ Done Customizing' : '⚙️ Customize Grid') + '</span>' +
+            '<span>' + (ui.isCustomizingDashboard ? '✓ Done Customizing' : '<svg class="i" style="width:12px;height:12px;vertical-align:middle;margin-right:4px"><use href="#i-cog"/></svg> Customize Grid') + '</span>' +
           '</button>' +
           '<button type="button" class="btn sm ghost" data-act="open-widget-catalog" title="Add Widgets from Other Pages" style="display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:99px;font-size:11.5px;color:#0284c7;border:1px solid rgba(2,132,199,0.3);background:rgba(2,132,199,0.06);cursor:pointer">' +
             '<span>+ Add Widgets</span>' +
@@ -14272,7 +14299,7 @@ dialog.zf-closing::backdrop {
 
             /* Custom Studio Action */
             '<button type="button" class="btn sm" data-act="open-design-studio-new" style="width:100%;justify-content:center;font-weight:700;font-size:12.5px;background:rgba(255,87,51,0.08);color:#ff5733;border:1.5px solid rgba(255,87,51,0.25);padding:10px 16px;border-radius:12px;margin-top:10px;display:flex;align-items:center;gap:7px;transition:all 0.18s ease;cursor:pointer">' +
-              '🎨 Open Custom Design Studio' +
+              '<svg class="i" style="width:13px;height:13px;vertical-align:middle;margin-right:4px"><use href="#i-layout"/></svg> Open Custom Design Studio' +
             '</button>' +
           '</div>' 
 ,
