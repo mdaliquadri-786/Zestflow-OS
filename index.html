@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'sha256-ijHiQdUuKIqXQ9k39FXT92mFToRzvKI46XK6O7sPImM=' 'sha256-rKsNxl/Bn7ww1k3TrIyQVG7ISjx1SwYZ7RMSEpHuZzA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'sha256-MViMuuzwFoImfrzFXBh165wIbju1PMOahmeTkRctkHI=' 'sha256-CPlseDcDor4nU7BDtPtc8Ba027PJ8yCqyuzrHDhUjvE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -5863,7 +5863,73 @@ dialog.zf-closing::backdrop {
       min-width: 150px !important;
     }
   }
-  </style>
+  
+  /* Unified Duotone Icon Pack Architecture */
+  .zf-ic, svg.i {
+    display: inline-block;
+    vertical-align: -0.15em;
+    flex-shrink: 0;
+    pointer-events: none;
+  }
+  .zf-ic [fill-opacity], svg.i [fill-opacity],
+  .zf-ic .zf-duo, svg.i .zf-duo {
+    fill: currentColor !important;
+    stroke: none !important;
+  }
+
+  /* Cross-Page Widget Catalog Action Buttons */
+  .catalog-card-btn-add {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    padding: 7px 16px !important;
+    border-radius: 9px !important;
+    background: #ff5733 !important;
+    color: #ffffff !important;
+    border: 1px solid #ff5733 !important;
+    cursor: pointer !important;
+    box-shadow: 0 2px 8px rgba(255, 87, 51, 0.28) !important;
+    transition: all 0.18s ease !important;
+    line-height: 1.2 !important;
+  }
+  .catalog-card-btn-add:hover {
+    background: #e04825 !important;
+    border-color: #e04825 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(255, 87, 51, 0.38) !important;
+  }
+  .cashfund-main-canvas .catalog-card-btn-add,
+  [data-layout="cashfund"] .catalog-card-btn-add {
+    background: #0284c7 !important;
+    border-color: #0284c7 !important;
+    box-shadow: 0 2px 8px rgba(2, 132, 199, 0.28) !important;
+  }
+  .cashfund-main-canvas .catalog-card-btn-add:hover,
+  [data-layout="cashfund"] .catalog-card-btn-add:hover {
+    background: #0369a1 !important;
+    border-color: #0369a1 !important;
+  }
+  .catalog-card-btn-added {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    padding: 7px 16px !important;
+    border-radius: 9px !important;
+    background: rgba(16, 185, 129, 0.14) !important;
+    color: #059669 !important;
+    border: 1px solid rgba(16, 185, 129, 0.3) !important;
+  }
+  .dark .catalog-card-btn-added {
+    background: rgba(16, 185, 129, 0.2) !important;
+    color: #34d399 !important;
+    border-color: rgba(16, 185, 129, 0.4) !important;
+  }
+</style>
   </head>
   <body>
   <noscript>
@@ -5895,54 +5961,582 @@ dialog.zf-closing::backdrop {
       <p style="margin-top:24px;font-size:13px;color:#94a3b8"><em>Please enable JavaScript in your web browser to access the full interactive ZestFlow OS application.</em></p>
     </div>
   </noscript>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
-      <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
-      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-      <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
-      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
-      <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 17H4a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2"/></symbol>
-      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
-      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
-      <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
-      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></symbol>
-      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
-      <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></symbol>
-      <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></symbol>
-    
-      <symbol id="i-building" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></symbol>
-      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
-      <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
-      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><circle cx="7" cy="7" r=".5" fill="currentColor"/></symbol>
-      <symbol id="i-chart" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
-      <symbol id="i-trending" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
-      <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></symbol>
-      <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></symbol>
-      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
-      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
-      <symbol id="i-package" viewBox="0 0 24 24"><path d="m16.5 9.4-9-5.19M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></symbol>
-      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></symbol>
-      <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
-      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
-      <symbol id="i-file-spreadsheet" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h8"/><path d="M12 9v12"/></symbol>
-      <symbol id="i-file-code" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><polyline points="10 13 8 15 10 17"/><polyline points="14 13 16 15 14 17"/></symbol>
-      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
-      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
-      <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
-      <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></symbol>
-      <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="8" x2="6" y2="8.01"/><line x1="10" y1="8" x2="10" y2="8.01"/><line x1="14" y1="8" x2="14" y2="8.01"/><line x1="18" y1="8" x2="18" y2="8.01"/><line x1="6" y1="12" x2="6" y2="12.01"/><line x1="10" y1="12" x2="10" y2="12.01"/><line x1="14" y1="12" x2="14" y2="12.01"/><line x1="18" y1="12" x2="18" y2="12.01"/><line x1="7" y1="16" x2="17" y2="16"/></symbol>
-      <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></symbol>
-    
-      <symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
-      <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
-      <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
-      <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
-      <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
-    </defs>
-  </svg>
+  <svg id="zfIconSprite" style="display:none" aria-hidden="true">
+  <defs>
+    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.65"/>
+<rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.65"/>
+<rect x="14" y="14" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.65"/>
+<rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.65"/>
+<rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.65"/>
+<rect x="14" y="14" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.65"/>
+<rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.65"/>
+<rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.65"/>
+<rect x="14" y="14" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.65"/>
+<rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="14 2 14 8 20 8" fill="none" stroke="currentColor" stroke-width="1.65"/>
+<line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" stroke-width="1.65"/>
+<line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" stroke-width="1.65"/>
+<line x1="10" y1="9" x2="8" y2="9" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="14 2 14 8 20 8" fill="none" stroke="currentColor" stroke-width="1.65"/>
+<line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" stroke-width="1.65"/>
+<line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" stroke-width="1.65"/>
+<line x1="10" y1="9" x2="8" y2="9" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-document" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="14 2 14 8 20 8" fill="none" stroke="currentColor" stroke-width="1.65"/>
+<line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" stroke-width="1.65"/>
+<line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" stroke-width="1.65"/>
+<line x1="10" y1="9" x2="8" y2="9" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-invoice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="14 2 14 8 20 8" fill="none" stroke="currentColor" stroke-width="1.65"/>
+<line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" stroke-width="1.65"/>
+<line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" stroke-width="1.65"/>
+<line x1="10" y1="9" x2="8" y2="9" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="5" width="20" height="14" rx="2.5" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<line x1="2" y1="10" x2="22" y2="10" stroke="currentColor" stroke-width="1.65"/>
+<line x1="6" y1="15" x2="10" y2="15" stroke="currentColor" stroke-width="1.65"/>
+<circle cx="17" cy="15" r="1" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-credit-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="5" width="20" height="14" rx="2.5" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<line x1="2" y1="10" x2="22" y2="10" stroke="currentColor" stroke-width="1.65"/>
+<line x1="6" y1="15" x2="10" y2="15" stroke="currentColor" stroke-width="1.65"/>
+<circle cx="17" cy="15" r="1" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-payment" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="5" width="20" height="14" rx="2.5" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<line x1="2" y1="10" x2="22" y2="10" stroke="currentColor" stroke-width="1.65"/>
+<line x1="6" y1="15" x2="10" y2="15" stroke="currentColor" stroke-width="1.65"/>
+<circle cx="17" cy="15" r="1" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<path d="M3 10h18" stroke="currentColor" stroke-width="1.65"/>
+<path d="M16 14h5v4h-5a2 2 0 0 1-2-2v0a2 2 0 0 1 2-2z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.65"/>
+<circle cx="18.5" cy="16" r="0.8" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="1.65"/>
+<circle cx="9" cy="7" r="4" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.65"/>
+<path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" stroke-width="1.65"/>
+<path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="1.65"/>
+<circle cx="9" cy="7" r="4" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.65"/>
+<path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" stroke-width="1.65"/>
+<path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="20" x2="18" y2="10" stroke="currentColor" stroke-width="1.65"/>
+<line x1="12" y1="20" x2="12" y2="4" stroke="currentColor" stroke-width="1.65"/>
+<line x1="6" y1="20" x2="6" y2="14" stroke="currentColor" stroke-width="1.65"/>
+<rect x="4.5" y="12" width="3" height="8" rx="1" fill="currentColor" fill-opacity="0.12" stroke="none"/>
+<rect x="10.5" y="2" width="3" height="18" rx="1" fill="currentColor" fill-opacity="0.18" stroke="none"/>
+<rect x="16.5" y="8" width="3" height="12" rx="1" fill="currentColor" fill-opacity="0.12" stroke="none"/>
+<line x1="3" y1="20" x2="21" y2="20" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-bar-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="20" x2="18" y2="10" stroke="currentColor" stroke-width="1.65"/>
+<line x1="12" y1="20" x2="12" y2="4" stroke="currentColor" stroke-width="1.65"/>
+<line x1="6" y1="20" x2="6" y2="14" stroke="currentColor" stroke-width="1.65"/>
+<rect x="4.5" y="12" width="3" height="8" rx="1" fill="currentColor" fill-opacity="0.12" stroke="none"/>
+<rect x="10.5" y="2" width="3" height="18" rx="1" fill="currentColor" fill-opacity="0.18" stroke="none"/>
+<rect x="16.5" y="8" width="3" height="12" rx="1" fill="currentColor" fill-opacity="0.12" stroke="none"/>
+<line x1="3" y1="20" x2="21" y2="20" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-analytics" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="20" x2="18" y2="10" stroke="currentColor" stroke-width="1.65"/>
+<line x1="12" y1="20" x2="12" y2="4" stroke="currentColor" stroke-width="1.65"/>
+<line x1="6" y1="20" x2="6" y2="14" stroke="currentColor" stroke-width="1.65"/>
+<rect x="4.5" y="12" width="3" height="8" rx="1" fill="currentColor" fill-opacity="0.12" stroke="none"/>
+<rect x="10.5" y="2" width="3" height="18" rx="1" fill="currentColor" fill-opacity="0.18" stroke="none"/>
+<rect x="16.5" y="8" width="3" height="12" rx="1" fill="currentColor" fill-opacity="0.12" stroke="none"/>
+<line x1="3" y1="20" x2="21" y2="20" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-report" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="20" x2="18" y2="10" stroke="currentColor" stroke-width="1.65"/>
+<line x1="12" y1="20" x2="12" y2="4" stroke="currentColor" stroke-width="1.65"/>
+<line x1="6" y1="20" x2="6" y2="14" stroke="currentColor" stroke-width="1.65"/>
+<rect x="4.5" y="12" width="3" height="8" rx="1" fill="currentColor" fill-opacity="0.12" stroke="none"/>
+<rect x="10.5" y="2" width="3" height="18" rx="1" fill="currentColor" fill-opacity="0.18" stroke="none"/>
+<rect x="16.5" y="8" width="3" height="12" rx="1" fill="currentColor" fill-opacity="0.12" stroke="none"/>
+<line x1="3" y1="20" x2="21" y2="20" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-trending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="17 6 23 6 23 12" stroke="currentColor" stroke-width="1.65"/>
+<polygon points="1 18 8.5 10.5 13.5 15.5 23 6 23 20 1 20" fill="currentColor" fill-opacity="0.1" stroke="none"/>
+    </symbol>
+    <symbol id="i-trending-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="17 6 23 6 23 12" stroke="currentColor" stroke-width="1.65"/>
+<polygon points="1 18 8.5 10.5 13.5 15.5 23 6 23 20 1 20" fill="currentColor" fill-opacity="0.1" stroke="none"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="4" width="20" height="16" rx="2" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<path d="M22 6l-10 7L2 6" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-email" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="4" width="20" height="16" rx="2" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<path d="M22 6l-10 7L2 6" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="22 2 15 22 11 13 2 9 22 2" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.65"/>
+<line x1="22" y1="2" x2="11" y2="13" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-dispatch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="22 2 15 22 11 13 2 9 22 2" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.65"/>
+<line x1="22" y1="2" x2="11" y2="13" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-cog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.65"/>
+<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.65"/>
+<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="4" y1="21" x2="4" y2="14" stroke="currentColor" stroke-width="1.65"/>
+<line x1="4" y1="10" x2="4" y2="3" stroke="currentColor" stroke-width="1.65"/>
+<line x1="12" y1="21" x2="12" y2="12" stroke="currentColor" stroke-width="1.65"/>
+<line x1="12" y1="8" x2="12" y2="3" stroke="currentColor" stroke-width="1.65"/>
+<line x1="20" y1="21" x2="20" y2="16" stroke="currentColor" stroke-width="1.65"/>
+<line x1="20" y1="12" x2="20" y2="3" stroke="currentColor" stroke-width="1.65"/>
+<circle cx="4" cy="12" r="2" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.65"/>
+<circle cx="12" cy="10" r="2" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.65"/>
+<circle cx="20" cy="14" r="2" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="9 12 11 14 15 10" stroke="currentColor" stroke-width="1.85"/>
+    </symbol>
+    <symbol id="i-shield-verified" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="9 12 11 14 15 10" stroke="currentColor" stroke-width="1.85"/>
+    </symbol>
+    <symbol id="i-security" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="9 12 11 14 15 10" stroke="currentColor" stroke-width="1.85"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.65"/>
+<circle cx="19" cy="5" r="1.5" fill="currentColor"/>
+<circle cx="5" cy="19" r="1.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.65"/>
+<circle cx="19" cy="5" r="1.5" fill="currentColor"/>
+<circle cx="5" cy="19" r="1.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-magic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.65"/>
+<circle cx="19" cy="5" r="1.5" fill="currentColor"/>
+<circle cx="5" cy="19" r="1.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="2" width="16" height="20" rx="2" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<line x1="9" y1="22" x2="9" y2="18" stroke="currentColor" stroke-width="1.65"/>
+<line x1="15" y1="22" x2="15" y2="18" stroke="currentColor" stroke-width="1.65"/>
+<line x1="9" y1="18" x2="15" y2="18" stroke="currentColor" stroke-width="1.65"/>
+<line x1="8" y1="6" x2="10" y2="6" stroke="currentColor" stroke-width="1.65"/>
+<line x1="14" y1="6" x2="16" y2="6" stroke="currentColor" stroke-width="1.65"/>
+<line x1="8" y1="10" x2="10" y2="10" stroke="currentColor" stroke-width="1.65"/>
+<line x1="14" y1="10" x2="16" y2="10" stroke="currentColor" stroke-width="1.65"/>
+<line x1="8" y1="14" x2="10" y2="14" stroke="currentColor" stroke-width="1.65"/>
+<line x1="14" y1="14" x2="16" y2="14" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-branch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="2" width="16" height="20" rx="2" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<line x1="9" y1="22" x2="9" y2="18" stroke="currentColor" stroke-width="1.65"/>
+<line x1="15" y1="22" x2="15" y2="18" stroke="currentColor" stroke-width="1.65"/>
+<line x1="9" y1="18" x2="15" y2="18" stroke="currentColor" stroke-width="1.65"/>
+<line x1="8" y1="6" x2="10" y2="6" stroke="currentColor" stroke-width="1.65"/>
+<line x1="14" y1="6" x2="16" y2="6" stroke="currentColor" stroke-width="1.65"/>
+<line x1="8" y1="10" x2="10" y2="10" stroke="currentColor" stroke-width="1.65"/>
+<line x1="14" y1="10" x2="16" y2="10" stroke="currentColor" stroke-width="1.65"/>
+<line x1="8" y1="14" x2="10" y2="14" stroke="currentColor" stroke-width="1.65"/>
+<line x1="14" y1="14" x2="16" y2="14" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-office" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="2" width="16" height="20" rx="2" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<line x1="9" y1="22" x2="9" y2="18" stroke="currentColor" stroke-width="1.65"/>
+<line x1="15" y1="22" x2="15" y2="18" stroke="currentColor" stroke-width="1.65"/>
+<line x1="9" y1="18" x2="15" y2="18" stroke="currentColor" stroke-width="1.65"/>
+<line x1="8" y1="6" x2="10" y2="6" stroke="currentColor" stroke-width="1.65"/>
+<line x1="14" y1="6" x2="16" y2="6" stroke="currentColor" stroke-width="1.65"/>
+<line x1="8" y1="10" x2="10" y2="10" stroke="currentColor" stroke-width="1.65"/>
+<line x1="14" y1="10" x2="16" y2="10" stroke="currentColor" stroke-width="1.65"/>
+<line x1="8" y1="14" x2="10" y2="14" stroke="currentColor" stroke-width="1.65"/>
+<line x1="14" y1="14" x2="16" y2="14" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<circle cx="7" cy="7" r="1.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-product" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<circle cx="7" cy="7" r="1.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-sku" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<circle cx="7" cy="7" r="1.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="16.5" y1="9.4" x2="7.5" y2="4.21" stroke="currentColor" stroke-width="1.65"/>
+<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="3.27 6.96 12 12.01 20.73 6.96" stroke="currentColor" stroke-width="1.65"/>
+<line x1="12" y1="22.08" x2="12" y2="12" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="16.5" y1="9.4" x2="7.5" y2="4.21" stroke="currentColor" stroke-width="1.65"/>
+<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="3.27 6.96 12 12.01 20.73 6.96" stroke="currentColor" stroke-width="1.65"/>
+<line x1="12" y1="22.08" x2="12" y2="12" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="12 2 2 7 12 12 22 7 12 2" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="2 17 12 22 22 17" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="2 12 12 17 22 12" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="12 2 2 7 12 12 22 7 12 2" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="2 17 12 22 22 17" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="2 12 12 17 22 12" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.65"/>
+<line x1="3" y1="9" x2="21" y2="9" stroke="currentColor" stroke-width="1.65"/>
+<line x1="9" y1="21" x2="9" y2="9" stroke="currentColor" stroke-width="1.65"/>
+<rect x="3" y="3" width="18" height="6" fill="currentColor" fill-opacity="0.12" stroke="none"/>
+    </symbol>
+    <symbol id="i-template" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.65"/>
+<line x1="3" y1="9" x2="21" y2="9" stroke="currentColor" stroke-width="1.65"/>
+<line x1="9" y1="21" x2="9" y2="9" stroke="currentColor" stroke-width="1.65"/>
+<rect x="3" y="3" width="18" height="6" fill="currentColor" fill-opacity="0.12" stroke="none"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="12 6 12 12 16 14" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-time" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="12 6 12 12 16 14" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="12 6 12 12 16 14" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-file-spreadsheet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="14 2 14 8 20 8" fill="none" stroke="currentColor" stroke-width="1.65"/>
+<path d="M8 13h8M8 17h8M12 13v8" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-excel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="14 2 14 8 20 8" fill="none" stroke="currentColor" stroke-width="1.65"/>
+<path d="M8 13h8M8 17h8M12 13v8" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-xlsx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="14 2 14 8 20 8" fill="none" stroke="currentColor" stroke-width="1.65"/>
+<path d="M8 13h8M8 17h8M12 13v8" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-sheet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="14 2 14 8 20 8" fill="none" stroke="currentColor" stroke-width="1.65"/>
+<path d="M8 13h8M8 17h8M12 13v8" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-file-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="14 2 14 8 20 8" fill="none" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="9 13 7 15 9 17" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="15 13 17 15 15 17" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-xml" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="14 2 14 8 20 8" fill="none" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="9 13 7 15 9 17" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="15 13 17 15 15 17" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="14 2 14 8 20 8" fill="none" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="9 13 7 15 9 17" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="15 13 17 15 15 17" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="7 10 12 15 17 10" stroke="currentColor" stroke-width="1.65"/>
+<line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="17 8 12 3 7 8" stroke="currentColor" stroke-width="1.65"/>
+<line x1="12" y1="3" x2="12" y2="15" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.65"/>
+<line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="1.65"/>
+<path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-flash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="12" cy="5" rx="9" ry="3" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.65"/>
+<path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" stroke="currentColor" stroke-width="1.65"/>
+<path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-vault" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="12" cy="5" rx="9" ry="3" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.65"/>
+<path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" stroke="currentColor" stroke-width="1.65"/>
+<path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="11" width="18" height="11" rx="2" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.65"/>
+<path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="4" width="20" height="16" rx="2" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<line x1="6" y1="8" x2="6.01" y2="8" stroke="currentColor" stroke-width="2"/>
+<line x1="10" y1="8" x2="10.01" y2="8" stroke="currentColor" stroke-width="2"/>
+<line x1="14" y1="8" x2="14.01" y2="8" stroke="currentColor" stroke-width="2"/>
+<line x1="18" y1="8" x2="18.01" y2="8" stroke="currentColor" stroke-width="2"/>
+<line x1="6" y1="12" x2="6.01" y2="12" stroke="currentColor" stroke-width="2"/>
+<line x1="18" y1="12" x2="18.01" y2="12" stroke="currentColor" stroke-width="2"/>
+<line x1="9" y1="16" x2="15" y2="16" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-shortcuts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="4" width="20" height="16" rx="2" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<line x1="6" y1="8" x2="6.01" y2="8" stroke="currentColor" stroke-width="2"/>
+<line x1="10" y1="8" x2="10.01" y2="8" stroke="currentColor" stroke-width="2"/>
+<line x1="14" y1="8" x2="14.01" y2="8" stroke="currentColor" stroke-width="2"/>
+<line x1="18" y1="8" x2="18.01" y2="8" stroke="currentColor" stroke-width="2"/>
+<line x1="6" y1="12" x2="6.01" y2="12" stroke="currentColor" stroke-width="2"/>
+<line x1="18" y1="12" x2="18.01" y2="12" stroke="currentColor" stroke-width="2"/>
+<line x1="9" y1="16" x2="15" y2="16" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 6 2 18 2 18 9" stroke="currentColor" stroke-width="1.65"/>
+<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<rect x="6" y="14" width="12" height="8" fill="#fff" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 6 2 18 2 18 9" stroke="currentColor" stroke-width="1.65"/>
+<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<rect x="6" y="14" width="12" height="8" fill="#fff" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="3 6 5 6 21 6" stroke="currentColor" stroke-width="1.65"/>
+<path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.65"/>
+<line x1="10" y1="11" x2="10" y2="17" stroke="currentColor" stroke-width="1.65"/>
+<line x1="14" y1="11" x2="14" y2="17" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-delete" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="3 6 5 6 21 6" stroke="currentColor" stroke-width="1.65"/>
+<path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.65"/>
+<line x1="10" y1="11" x2="10" y2="17" stroke="currentColor" stroke-width="1.65"/>
+<line x1="14" y1="11" x2="14" y2="17" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke="currentColor" stroke-width="1.65"/>
+<path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke="currentColor" stroke-width="1.65"/>
+<path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-view" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2"/>
+<line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2"/>
+<line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2"/>
+<line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="2"/>
+<line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-add" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="2"/>
+<line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.65"/>
+<line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="23 4 23 10 17 10" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="1 20 1 14 7 14" stroke="currentColor" stroke-width="1.65"/>
+<path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="23 4 23 10 17 10" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="1 20 1 14 7 14" stroke="currentColor" stroke-width="1.65"/>
+<path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="9" width="13" height="13" rx="2" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.65"/>
+<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="18" cy="5" r="3" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.65"/>
+<circle cx="6" cy="12" r="3" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.65"/>
+<circle cx="18" cy="19" r="3" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.65"/>
+<line x1="8.59" y1="13.51" x2="15.42" y2="17.49" stroke="currentColor" stroke-width="1.65"/>
+<line x1="15.41" y1="6.51" x2="8.59" y2="10.49" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<path d="M13.73 21a2 2 0 0 1-3.46 0" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-notification" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<path d="M13.73 21a2 2 0 0 1-3.46 0" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.65"/>
+<line x1="12" y1="1" x2="12" y2="3" stroke="currentColor" stroke-width="1.65"/>
+<line x1="12" y1="21" x2="12" y2="23" stroke="currentColor" stroke-width="1.65"/>
+<line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="currentColor" stroke-width="1.65"/>
+<line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="currentColor" stroke-width="1.65"/>
+<line x1="1" y1="12" x2="3" y2="12" stroke="currentColor" stroke-width="1.65"/>
+<line x1="21" y1="12" x2="23" y2="12" stroke="currentColor" stroke-width="1.65"/>
+<line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke="currentColor" stroke-width="1.65"/>
+<line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.65"/>
+<line x1="12" y1="1" x2="12" y2="3" stroke="currentColor" stroke-width="1.65"/>
+<line x1="12" y1="21" x2="12" y2="23" stroke="currentColor" stroke-width="1.65"/>
+<line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="currentColor" stroke-width="1.65"/>
+<line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="currentColor" stroke-width="1.65"/>
+<line x1="1" y1="12" x2="3" y2="12" stroke="currentColor" stroke-width="1.65"/>
+<line x1="21" y1="12" x2="23" y2="12" stroke="currentColor" stroke-width="1.65"/>
+<line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke="currentColor" stroke-width="1.65"/>
+<line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.65"/>
+<line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="1.65"/>
+<line x1="3" y1="18" x2="21" y2="18" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<line x1="12" y1="8" x2="12" y2="12" stroke="currentColor" stroke-width="1.65"/>
+<line x1="12" y1="16" x2="12.01" y2="16" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<line x1="12" y1="8" x2="12" y2="12" stroke="currentColor" stroke-width="1.65"/>
+<line x1="12" y1="16" x2="12.01" y2="16" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+<line x1="12" y1="16" x2="12" y2="12" stroke="currentColor" stroke-width="1.65"/>
+<line x1="12" y1="8" x2="12.01" y2="8" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="currentColor" stroke-width="1.65"/>
+<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-manual" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="currentColor" stroke-width="1.65"/>
+<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-instructions" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="currentColor" stroke-width="1.65"/>
+<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="7" y1="17" x2="17" y2="7" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="7 7 17 7 17 17" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="7" y1="17" x2="17" y2="7" stroke="currentColor" stroke-width="1.65"/>
+<polyline points="7 7 17 7 17 17" stroke="currentColor" stroke-width="1.65"/>
+    </symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 12 15 18 9" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 12 15 18 9" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+  </defs>
+</svg>
 
   <div id="onboardOverlay" class="onboard-fullscreen-root" style="display:none"></div>
 
@@ -6066,9 +6660,9 @@ dialog.zf-closing::backdrop {
       </div>
 
       <div class="client-chat-channels" style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
-        <a id="clientChatDlgWa" target="_blank" rel="noopener noreferrer" class="btn sm" style="background:#25d366;color:#fff;border:none;font-weight:700">💬 Open WhatsApp Chat</a>
+        <a id="clientChatDlgWa" target="_blank" rel="noopener noreferrer" class="btn sm" style="background:#25d366;color:#fff;border:none;font-weight:700">Open WhatsApp Chat</a>
         <a id="clientChatDlgMail" class="btn sm" style="border:1px solid var(--line-2);font-weight:600">✉️ Send Direct Email</a>
-        <button type="button" class="btn sm ghost" data-act="copy-client-contact">📋 Copy Contact Info</button>
+        <button type="button" class="btn sm ghost" data-act="copy-client-contact">Copy Contact Info</button>
       </div>
 
       <div style="flex:1;overflow-y:auto;min-height:160px;max-height:300px;background:var(--surface-2);border-radius:10px;padding:12px;margin-bottom:14px;border:1px solid var(--line-2)" id="clientChatDlgStream">
@@ -6135,7 +6729,7 @@ dialog.zf-closing::backdrop {
           <div style="flex:1;min-width:240px">
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
               <span class="badge" style="background:#dcfce7;color:#15803d;font-weight:800">Tier 3 · Branch Manager</span>
-              <span style="font-size:11px;font-weight:700;color:#10b981">🏢 Isolated Outlet Mode</span>
+              <span style="font-size:11px;font-weight:700;color:#10b981">Isolated Outlet Mode</span>
             </div>
             <strong style="font-size:13.5px;color:var(--text);display:block;margin-bottom:2px">Regional Outlet Operations</strong>
             <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.45">Scoped strictly to designated branch. Issues invoices and records settlements without exposure to cross-outlet executive forecasts.</p>
@@ -6166,7 +6760,7 @@ dialog.zf-closing::backdrop {
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;border-bottom:1px solid var(--line-2);padding-bottom:12px">
         <div>
           <h2 style="margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:8px">
-            <span>🏢</span> <span>Multi-Branch Regional Outlets Hierarchy</span>
+            <span>' + icon('building', 16) + '</span> <span>Multi-Branch Regional Outlets Hierarchy</span>
           </h2>
           <div style="font-size:12.5px;color:var(--muted)">Select active outlet to oversee individual operations or consolidate enterprise forecasts.</div>
         </div>
@@ -6189,7 +6783,7 @@ dialog.zf-closing::backdrop {
         <div style="background:var(--surface-2);border-radius:10px;border:1px solid var(--line-2);padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
           <div>
             <strong style="font-size:13.5px;color:var(--text);display:flex;align-items:center;gap:6px">
-              <span>🏢</span> <span>HO-HYD · Head Office (Hyderabad, Telangana)</span>
+              <svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-building"/></svg> <span>HO-HYD · Head Office (Hyderabad, Telangana)</span>
             </strong>
             <span style="font-size:12px;color:var(--muted)">GSTIN: 36AAAAZ0000A1Z5 · State: Telangana · Base: INR (₹)</span>
           </div>
@@ -6199,7 +6793,7 @@ dialog.zf-closing::backdrop {
         <div style="background:var(--surface-2);border-radius:10px;border:1px solid var(--line-2);padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
           <div>
             <strong style="font-size:13.5px;color:var(--text);display:flex;align-items:center;gap:6px">
-              <span>🏢</span> <span>BR-BLR · Southern Tech Hub (Bangalore, Karnataka)</span>
+              <svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-building"/></svg> <span>BR-BLR · Southern Tech Hub (Bangalore, Karnataka)</span>
             </strong>
             <span style="font-size:12px;color:var(--muted)">GSTIN: 29AAAAZ0000A1Z5 · State: Karnataka · Base: INR (₹)</span>
           </div>
@@ -6209,7 +6803,7 @@ dialog.zf-closing::backdrop {
         <div style="background:var(--surface-2);border-radius:10px;border:1px solid var(--line-2);padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
           <div>
             <strong style="font-size:13.5px;color:var(--text);display:flex;align-items:center;gap:6px">
-              <span>🏢</span> <span>BR-DXB · Cross-Border Hub (Dubai Internet City)</span>
+              <svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-building"/></svg> <span>BR-DXB · Cross-Border Hub (Dubai Internet City)</span>
             </strong>
             <span style="font-size:12px;color:var(--muted)">Cross-Border GCC · Dubai, UAE · Base: AED (د.إ)</span>
           </div>
@@ -6257,7 +6851,7 @@ dialog.zf-closing::backdrop {
             <button type="button" class="btn sm ghost" id="btnScenarioStress" data-act="set-forecast-scenario" data-scenario="stress" style="font-size:11.5px;font-weight:700">Stress Liquidity (-15%)</button>
           </div>
         </div>
-        <div style="display:inline-flex;align-items:center;gap:6px"><button type="button" class="btn sm" data-act="export-forecast-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700">📥 Export Forecast (.XLSX)</button><button type="button" class="btn sm outline" data-act="dl-dataset" data-ds="forecast" data-fmt="csv" title="CSV" style="font-size:11px;padding:3px 8px;border-radius:6px;font-weight:700">CSV</button><button type="button" class="btn sm outline" data-act="dl-dataset" data-ds="forecast" data-fmt="xml" title="XML" style="font-size:11px;padding:3px 8px;border-radius:6px;font-weight:700;color:#0284c7">XML</button></div>
+        <div style="display:inline-flex;align-items:center;gap:6px"><button type="button" class="btn sm" data-act="export-forecast-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700">Export Forecast (.XLSX)</button><button type="button" class="btn sm outline" data-act="dl-dataset" data-ds="forecast" data-fmt="csv" title="CSV" style="font-size:11px;padding:3px 8px;border-radius:6px;font-weight:700">CSV</button><button type="button" class="btn sm outline" data-act="dl-dataset" data-ds="forecast" data-fmt="xml" title="XML" style="font-size:11px;padding:3px 8px;border-radius:6px;font-weight:700;color:#0284c7">XML</button></div>
       </div>
 
       <!-- Forecast Content Area -->
@@ -6291,7 +6885,7 @@ dialog.zf-closing::backdrop {
         </div>
         <div style="display:flex;gap:8px;align-items:center">
           <button type="button" class="btn sm primary" data-act="toggle-add-product" style="font-weight:700">+ Add New SKU</button>
-          <div style="display:inline-flex;align-items:center;gap:6px"><button type="button" class="btn sm" data-act="export-products-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700">📥 Export (.XLSX)</button><button type="button" class="btn sm outline" data-act="dl-dataset" data-ds="products" data-fmt="csv" title="CSV" style="font-size:11px;padding:3px 8px;border-radius:6px;font-weight:700">CSV</button><button type="button" class="btn sm outline" data-act="dl-dataset" data-ds="products" data-fmt="xml" title="XML" style="font-size:11px;padding:3px 8px;border-radius:6px;font-weight:700;color:#0284c7">XML</button></div>
+          <div style="display:inline-flex;align-items:center;gap:6px"><button type="button" class="btn sm" data-act="export-products-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700">Export (.XLSX)</button><button type="button" class="btn sm outline" data-act="dl-dataset" data-ds="products" data-fmt="csv" title="CSV" style="font-size:11px;padding:3px 8px;border-radius:6px;font-weight:700">CSV</button><button type="button" class="btn sm outline" data-act="dl-dataset" data-ds="products" data-fmt="xml" title="XML" style="font-size:11px;padding:3px 8px;border-radius:6px;font-weight:700;color:#0284c7">XML</button></div>
         </div>
       </div>
 
@@ -6349,7 +6943,7 @@ dialog.zf-closing::backdrop {
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;border-bottom:1px solid var(--line-2);padding-bottom:12px">
         <div>
           <h2 style="margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:8px">
-            <span>📱</span> <span>Live Multi-Channel Dispatch Preview Simulator</span>
+            <svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-dispatch"/></svg> <span>Live Multi-Channel Dispatch Preview Simulator</span>
           </h2>
           <div style="font-size:12.5px;color:var(--muted)">Test real-time client presentation across WhatsApp Web Enterprise &amp; Branded Corporate Email.</div>
         </div>
@@ -6359,7 +6953,7 @@ dialog.zf-closing::backdrop {
       <!-- Channel Switcher & Invoice Selector -->
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap">
         <div class="seg" role="group" aria-label="Dispatch Channel" style="display:inline-flex;gap:4px">
-          <button type="button" class="btn sm primary" id="simTabWa" data-act="sim-switch-channel" data-ch="wa" style="font-weight:700">💬 WhatsApp Business Preview</button>
+          <button type="button" class="btn sm primary" id="simTabWa" data-act="sim-switch-channel" data-ch="wa" style="font-weight:700">WhatsApp Business Preview</button>
           <button type="button" class="btn sm ghost" id="simTabMail" data-act="sim-switch-channel" data-ch="email" style="font-weight:700">✉️ Branded Corporate Email Preview</button>
         </div>
         <div style="display:flex;align-items:center;gap:8px">
@@ -6436,7 +7030,7 @@ dialog.zf-closing::backdrop {
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:12px">
         <div>
           <h2 style="margin:0;font-size:18px;display:flex;align-items:center;gap:8px">
-            <span>📅</span><span>Financial Reporting Period &amp; Date Range Filter</span>
+            <svg class="zf-ic i" width="18" height="18" aria-hidden="true"><use href="#i-clock"/></svg><span>Financial Reporting Period &amp; Date Range Filter</span>
           </h2>
           <p style="margin:4px 0 0;font-size:12px;color:var(--muted)">Select standard accounting periods or a custom date range to filter your cashflow metrics, ledger, and analytics</p>
         </div>
@@ -6515,7 +7109,7 @@ dialog.zf-closing::backdrop {
     <form method="dialog" class="dlg" id="aiPromptForm">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
         <div style="width:32px;height:32px;border-radius:8px;background:var(--gold);display:flex;align-items:center;justify-content:center;color:#fff">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+          <svg class="zf-ic i" width="18" height="18" aria-hidden="true"><use href="#i-sparkles"/></svg>
         </div>
         <div>
           <h2 style="margin:0;font-size:16px">Generate Invoice with Gemini AI</h2>
@@ -6527,7 +7121,7 @@ dialog.zf-closing::backdrop {
       <div class="acts">
         <button type="button" class="btn ghost" data-act="ai-dlg-close">Cancel</button>
         <button type="button" class="btn primary" data-act="ai-dlg-submit">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+          <svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-sparkles"/></svg>
           <span>Generate with AI</span>
         </button>
       </div>
@@ -6546,7 +7140,7 @@ dialog.zf-closing::backdrop {
             <p style="font-size:12px;color:var(--muted);margin:3px 0 0">Designed for Educational Consultants, University Management Chiefs &amp; Field Observers</p>
           </div>
         </div>
-        <button type="button" class="btn sm" data-act="claim-prefill-jamia" style="background:#0284c7;color:#fff;border:none;font-weight:600;font-size:11px;padding:6px 14px;border-radius:8px;flex-shrink:0;cursor:pointer">📋 Load Jamia Sample</button>
+        <button type="button" class="btn sm" data-act="claim-prefill-jamia" style="background:#0284c7;color:#fff;border:none;font-weight:600;font-size:11px;padding:6px 14px;border-radius:8px;flex-shrink:0;cursor:pointer">Load Jamia Sample</button>
       </div>
 
       <!-- Section 1: Institution & Sponsor -->
@@ -6615,7 +7209,7 @@ dialog.zf-closing::backdrop {
       <div class="acts" style="border-top:1px solid var(--line-2);padding-top:14px;margin-top:0">
         <button type="button" class="btn ghost" data-act="claim-dlg-close">Close</button>
         <button type="button" class="btn primary" data-act="claim-dlg-generate" style="background:#0284c7!important;color:#fff!important;border:none!important;padding:10px 24px;border-radius:10px;font-weight:700;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(2,132,199,0.3)">
-          <span>⚡ Generate Official Claim Document</span>
+          <span>Generate Official Claim Document</span>
         </button>
       </div>
     </form>
@@ -6637,7 +7231,7 @@ dialog.zf-closing::backdrop {
         An existing offline account for <strong id="migrationEmailTarget" style="color:var(--text)"></strong> was found on this device. Would you like to migrate this account to secure Supabase authentication?
       </div>
       <div style="background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:11.5px;color:var(--muted);line-height:1.4">
-        🔒 <strong>Data Safety:</strong> All invoices, clients, payments and business records stay 100% on your device. Your password will be securely migrated to Supabase Auth.
+        <strong>Data Safety:</strong> All invoices, clients, payments and business records stay 100% on your device. Your password will be securely migrated to Supabase Auth.
       </div>
       <div id="migrationErrorMsg" style="display:none;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:#ef4444;border-radius:8px;padding:10px;font-size:12px;font-weight:600"></div>
       <div style="display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:6px">
@@ -6694,7 +7288,7 @@ dialog.zf-closing::backdrop {
   <dialog id="cloudSyncMigrationDlg" style="max-width:540px;border-radius:22px;padding:0;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 25px 70px -15px rgba(0,0,0,0.5);background:var(--surface)">
     <form method="dialog" class="dlg" style="padding:24px;display:flex;flex-direction:column;gap:16px">
       <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line-2);padding-bottom:12px">
-        <h2 style="font-size:17px;font-weight:800;color:var(--text);margin:0;display:flex;align-items:center;gap:8px"><span>☁️</span> Cloud Workspace Sync Setup</h2>
+        <h2 style="font-size:17px;font-weight:800;color:var(--text);margin:0;display:flex;align-items:center;gap:8px"><span>' + icon('cloud', 16) + '</span> Cloud Workspace Sync Setup</h2>
         <button type="button" class="btn sm ghost" data-act="close-migration-dlg" style="padding:4px 8px;border-radius:8px">✕</button>
       </div>
       <p style="font-size:13px;color:var(--text);margin:0;line-height:1.5">
@@ -6934,7 +7528,7 @@ dialog.zf-closing::backdrop {
 
   <div id="settingsCoachMark" class="settings-coach-mark" style="display:none;position:fixed;top:70px;right:24px;z-index:100000010;max-width:380px;background:#0f172a;color:#f8fafc;padding:16px;border-radius:16px;border:1px solid rgba(255,255,255,0.15);box-shadow:0 12px 36px rgba(0,0,0,0.4);animation:in .2s ease-out">
     <div style="display:flex;align-items:flex-start;gap:10px">
-      <span style="font-size:22px;line-height:1">💡</span>
+      <svg class="zf-ic i" width="22" height="22" aria-hidden="true"><use href="#i-info"/></svg>
       <div style="flex:1">
         <div style="font-size:13px;line-height:1.5;font-weight:500;color:#e2e8f0;margin-bottom:12px">
           You can always complete your Business Profile and switch your Storage Mode (Session, Cloud Database, or Offline Vault) anytime from Settings here.
@@ -6970,7 +7564,15 @@ dialog.zf-closing::backdrop {
   const num=v=>{if(typeof v==='number')return Number.isFinite(v)?v:0;const s=String(v==null?'':v).trim();if(!s||!STRICT_NUM_RE.test(s))return 0;const n=Number(s);return Number.isFinite(n)?n:0};
   const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
   const str=(v,max)=>v==null?'':String(v).slice(0,max||2000);
-  const icon=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+  function zfIcon(name, size = 16, cls = '') {
+    const cleanName = (name || '').replace(/^#?i-/, '');
+    const sizeNum = typeof size === 'number' ? size : (parseInt(size, 10) || 16);
+    const extraClass = cls ? ' ' + cls : '';
+    return `<svg class="zf-ic i${extraClass}" width="${sizeNum}" height="${sizeNum}" aria-hidden="true"><use href="#i-${cleanName}"/></svg>`;
+  }
+  function icon(name, size = 16, cls = '') {
+    return zfIcon(name, size, cls);
+  }
   function getPath(o,p){return p.split('.').reduce((a,k)=>a==null?a:a[k],o)}
   function setPath(o,p,v){const k=p.split('.');const last=k.pop();const t=k.reduce((a,x)=>a[x],o);t[last]=v}
 
@@ -8279,7 +8881,7 @@ dialog.zf-closing::backdrop {
       return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(100,116,139,0.12);border:1px solid rgba(100,116,139,0.3);color:#64748b;font-size:11px;font-weight:700;cursor:pointer" data-act="open-workspace-setup" title="Temporary Browser Session (Memory Only)"><span style="font-size:10px">🔒</span> Session Only</span>';
     }
     if (curMode === 'offline') {
-      return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.3);color:#d97706;font-size:11px;font-weight:700;cursor:pointer" data-act="open-workspace-setup" title="Full Offline Device Vault (Local Only)"><span style="font-size:10px">🛡️</span> Offline Vault</span>';
+      return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.3);color:#d97706;font-size:11px;font-weight:700;cursor:pointer" data-act="open-workspace-setup" title="Full Offline Device Vault (Local Only)">Offline Vault</span>';
     }
     if (authState !== AUTH_STATES.AUTHENTICATED) {
       return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(2,132,199,0.08);border:1px solid rgba(2,132,199,0.2);color:#0284c7;font-size:11px;font-weight:600;cursor:pointer" data-act="open-sync-status" title="Local Storage Mode"><span style="font-size:10px">⚡</span> Local</span>';
@@ -9962,8 +10564,8 @@ dialog.zf-closing::backdrop {
       '    <div class="p-audit-badge" style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:4px;background:#1e293b;border:1px solid #334155;font-family:monospace;font-size:10px;color:#38bdf8"><span>🛡️</span><span>' + computeAuditChecksum(inv) + '</span></div>\n' +
       '  </div>\n' +
       '  <div class="portal-acts">\n' +
-      (payLink && es !== 'paid' ? '    <a href="' + esc(payLink) + '" target="_blank" rel="noopener noreferrer" class="pbtn primary">💳 Pay Online</a>\n' : (es !== 'paid' ? '    <span class="pbtn" style="background:#f8fafc;color:#475569;border:1px solid #cbd5e1;cursor:default">🏦 Direct Bank Settlement on File</span>\n' : '')) +
-      (waUrl ? '    <a href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer" class="pbtn">💬 WhatsApp</a>\n' : '') +
+      (payLink && es !== 'paid' ? '    <a href="' + esc(payLink) + '" target="_blank" rel="noopener noreferrer" class="pbtn primary">Pay Online</a>\n' : (es !== 'paid' ? '    <span class="pbtn" style="background:#f8fafc;color:#475569;border:1px solid #cbd5e1;cursor:default">🏦 Direct Bank Settlement on File</span>\n' : '')) +
+      (waUrl ? '    <a href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer" class="pbtn">WhatsApp</a>\n' : '') +
       '    <button type="button" onclick="window.print()" class="pbtn">🖨️ Print / Save PDF</button>\n' +
       '  </div>\n' +
       '</div>\n' +
@@ -10100,7 +10702,7 @@ dialog.zf-closing::backdrop {
         toneNote + '\n\n' +
         'Amount Due: ' + payAmt + '\n' +
         'Due Date: ' + fmtDate(inv.due, inv.lang) + '\n\n' +
-        (payLink ? '💳 Pay Online: ' + payLink + '\n\n' : '') +
+        (payLink ? 'Pay Online: ' + payLink + '\n\n' : '') +
         (upiId ? '📱 UPI Payment: ' + upiId + '\n\n' : '') +
         (inv.payment ? 'Payment Details:\n' + inv.payment + '\n\n' : '') +
         'If you have already processed this payment, please disregard this note.\n\n' +
@@ -10565,7 +11167,7 @@ dialog.zf-closing::backdrop {
       return authNetworkOffline ? '◌ Offline (Server Unreachable)' : '◌ Session Verification Pending...';
     }
     if (authState === AUTH_STATES.GUEST) {
-      return '⚡ Offline Guest (Local Storage)';
+      return 'Offline Guest (Local Storage)';
     }
     return '✕ Unauthenticated';
   }
@@ -10618,7 +11220,7 @@ dialog.zf-closing::backdrop {
       return '<span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.3);color:#f59e0b;font-size:11px;font-weight:700">◌ Verification Pending</span>';
     }
     if (authState === AUTH_STATES.GUEST) {
-      return '<span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:rgba(2,132,199,0.12);border:1px solid rgba(2,132,199,0.3);color:#0284c7;font-size:11px;font-weight:700">⚡ Offline Guest</span>';
+      return '<span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:rgba(2,132,199,0.12);border:1px solid rgba(2,132,199,0.3);color:#0284c7;font-size:11px;font-weight:700">Offline Guest</span>';
     }
     return '<span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:rgba(148,163,184,0.12);border:1px solid rgba(148,163,184,0.3);color:#94a3b8;font-size:11px;font-weight:700">✕ Unauthenticated</span>';
   }
@@ -11501,7 +12103,7 @@ dialog.zf-closing::backdrop {
         '</div>' +
       '</form>' +
       '<div style="margin-top:20px;text-align:center;padding-top:16px;border-top:1px solid var(--line)">' +
-        '<button type="button" class="btn sm ghost" data-act="auth-guest" style="width:100%;font-weight:600">⚡ Continue as Guest (Offline-First Workspace)</button>' +
+        '<button type="button" class="btn sm ghost" data-act="auth-guest" style="width:100%;font-weight:600">Continue as Guest (Offline-First Workspace)</button>' +
         '<div style="margin-top:14px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:var(--muted);opacity:0.85">' +
           '<span>🔒</span><span>256-Bit TLS Encryption &bull; Zero-Knowledge Sovereign Storage</span>' +
         '</div>' +
@@ -11526,7 +12128,7 @@ dialog.zf-closing::backdrop {
         '<div class="arch-choice-card ' + (isInvowise ? 'selected-invowise' : '') + '" data-act="select-layout-temp" data-layout="invowise">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">' +
             '<div style="display:flex;align-items:center;gap:8px">' +
-              '<span style="font-size:18px">⚡</span>' +
+              '<svg class="zf-ic i" width="18" height="18" aria-hidden="true"><use href="#i-zap"/></svg>' +
               '<strong style="font-size:15px;color:var(--text)">Layout A: Invowise</strong>' +
             '</div>' +
             '<span class="sel-pill ' + (isInvowise ? 'active-coral' : 'unselected') + '">' +
@@ -11542,7 +12144,7 @@ dialog.zf-closing::backdrop {
                 '<span style="background:#f97316;color:#fff;padding:2px 8px;border-radius:99px;font-weight:700;font-size:9px">Overview</span>' +
                 '<span style="color:#94a3b8;font-size:9px">Payment</span>' +
                 '<span style="color:#94a3b8;font-size:9px">Invoice</span>' +
-                '<span style="color:#f97316;font-size:9px">✨ AI Match</span>' +
+                '<span style="color:#f97316;font-size:9px">AI Match</span>' +
               '</div>' +
             '</div>' +
             '<div style="background:rgba(249,115,22,0.08);border:1px solid rgba(249,115,22,0.2);border-radius:8px;padding:6px 10px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between">' +
@@ -11621,7 +12223,7 @@ dialog.zf-closing::backdrop {
         '</button>' +
         '<button type="button" class="btn primary" id="btnContinueLayout" data-act="confirm-layout-continue" style="height:48px;padding:0 32px;font-size:14px;font-weight:800;display:inline-flex;align-items:center;gap:10px;border-radius:14px;cursor:pointer">' +
           '<span>Continue to Step 3: Theme Selection</span>' +
-          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>' +
+          '<svg class="zf-ic i" width="18" height="18" aria-hidden="true"><use href="#i-chevron-right"/></svg>' +
         '</button>' +
       '</div>' +
     '</div>';
@@ -11691,7 +12293,7 @@ dialog.zf-closing::backdrop {
         '</button>' +
         '<button type="button" class="btn primary" id="btnContinueTheme" data-act="confirm-theme-continue" style="height:48px;padding:0 32px;font-size:14px;font-weight:800;display:inline-flex;align-items:center;gap:10px;box-shadow:0 10px 25px rgba(228,181,88,0.3);border-radius:14px;cursor:pointer">' +
           '<span>Launch System Audit & Setup</span>' +
-          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>' +
+          '<svg class="zf-ic i" width="18" height="18" aria-hidden="true"><use href="#i-chevron-right"/></svg>' +
         '</button>' +
       '</div>' +
     '</div>';
@@ -11829,7 +12431,7 @@ dialog.zf-closing::backdrop {
     }
     let payLinkHTML='';
     if(payLink&&c.balanceMinor>0){
-      payLinkHTML='<div style="margin-top:12px"><a href="'+esc(payLink)+'" target="_blank" rel="noopener noreferrer" class="p-pay-link"><span>💳 Pay Invoice Online</span></a></div>';
+      payLinkHTML='<div style="margin-top:12px"><a href="'+esc(payLink)+'" target="_blank" rel="noopener noreferrer" class="p-pay-link"><span>Pay Invoice Online</span></a></div>';
     }
 
     // Dynamic Context Stamps & Headings
@@ -12146,7 +12748,7 @@ dialog.zf-closing::backdrop {
     if (typeof document !== 'undefined' && document.getElementById) {
       const dh = document.getElementById('catalogDrawerHost');
       if (dh) {
-        dh.innerHTML = ui.isWidgetCatalogOpen ? renderWidgetCatalogDrawer('invowise') : '';
+        dh.innerHTML = ui.isWidgetCatalogOpen ? renderWidgetCatalogDrawer((S && S.settings && S.settings.layout) || 'invowise') : '';
       }
     }
     origTitle=document.title;
@@ -12347,14 +12949,14 @@ dialog.zf-closing::backdrop {
     return '<div class="cash-search-box">' +
       '<svg class="i" style="width:14px;height:14px;color:#94a3b8"><use href="#i-search"/></svg>' +
       '<input type="text" id="qCash" placeholder="Search client or invoice..." value="' + esc(ui.q||'') + '" data-act="search-cash">' +
-      '<button type="button" data-act="open-shortcuts" title="Keyboard Shortcuts (?)" style="background:none;border:none;cursor:pointer;font-size:13px;padding:0 3px;line-height:1;opacity:0.8;display:inline-flex;align-items:center" aria-label="Keyboard Shortcuts">⌨️</button>' +
+      '<button type="button" data-act="open-shortcuts" title="Keyboard Shortcuts (?)" style="background:none;border:none;cursor:pointer;padding:0 3px;line-height:1;opacity:0.8;display:inline-flex;align-items:center" aria-label="Keyboard Shortcuts"><svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-keyboard"/></svg></button>' +
       '<kbd>⌘ K</kbd>' +
     '</div>' +
 
     '<div class="cash-nav-sec">' +
       '<div class="cash-nav-title">HOME</div>' +
       '<button type="button" class="cash-nav-item ' + (curPage==='dashboard'?'active':'') + '" data-act="nav" data-page="dashboard">' +
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>' +
+        '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-grid"/></svg>' +
         '<span>Dashboard</span>' +
       '</button>' +
     '</div>' +
@@ -12362,19 +12964,19 @@ dialog.zf-closing::backdrop {
     '<div class="cash-nav-sec">' +
       '<div class="cash-nav-title"><span>TRANSACTIONS</span><span style="font-size:10px">⌄</span></div>' +
       '<button type="button" class="cash-nav-item" data-act="nav-new" style="color:#0284c7!important;font-weight:700">' +
-        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
+        '<svg class="zf-ic i" width="15" height="15" aria-hidden="true"><use href="#i-plus"/></svg>' +
         '<span>New Invoice</span>' +
       '</button>' +
       '<button type="button" class="cash-nav-item ' + (curPage==='payment'?'active':'') + '" data-act="nav" data-page="payment">' +
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>' +
+        '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-payment"/></svg>' +
         '<span>Payouts &amp; Payments</span>' +
       '</button>' +
       '<button type="button" class="cash-nav-item ' + (curPage==='invoices'?'active':'') + '" data-act="nav" data-page="invoices">' +
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>' +
+        '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-doc"/></svg>' +
         '<span>Incoming Invoices</span>' +
       '</button>' +
       '<button type="button" class="cash-nav-item" data-act="open-consultant-claim">' +
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>' +
+        '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-tag"/></svg>' +
         '<span>Consultant &amp; Jamia Claim</span>' +
       '</button>' +
     '</div>' +
@@ -12382,7 +12984,7 @@ dialog.zf-closing::backdrop {
     '<div class="cash-nav-sec">' +
       '<div class="cash-nav-title">BUSINESS ACCOUNT</div>' +
       '<button type="button" class="cash-nav-item ' + (curPage==='settings'?'active':'') + '" data-act="nav" data-page="settings">' +
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>' +
+        '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-building"/></svg>' +
         '<span>Business Profile</span>' +
       '</button>' +
     '</div>' +
@@ -12390,19 +12992,19 @@ dialog.zf-closing::backdrop {
     '<div class="cash-nav-sec">' +
       '<div class="cash-nav-title">REPORTS</div>' +
       '<button type="button" class="cash-nav-item ' + (curPage==='clients'?'active':'') + '" data-act="nav" data-page="clients">' +
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>' +
+        '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-users"/></svg>' +
         '<span>Customers</span>' +
       '</button>' +
       '<button type="button" class="cash-nav-item" data-act="sync-now">' +
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>' +
+        '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-refresh"/></svg>' +
         '<span>Integrations (Sync)</span>' +
       '</button>' +
       '<button type="button" class="cash-nav-item ' + (curPage==='email'?'active':'') + '" data-act="nav" data-page="email">' +
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>' +
+        '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-mail"/></svg>' +
         '<span>Email &amp; Reminders</span>' +
       '</button>' +
       '<button type="button" class="cash-nav-item" data-act="reopen-onboarding">' +
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>' +
+        '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-cog"/></svg>' +
         '<span>Setup &amp; Layout</span>' +
       '</button>' +
     '</div>' +
@@ -12410,15 +13012,15 @@ dialog.zf-closing::backdrop {
     '<div class="cash-nav-sec">' +
       '<div class="cash-nav-title">GUIDE &amp; ABOUT</div>' +
       '<button type="button" class="cash-nav-item ' + (curPage==='instructions'?'active':'') + '" data-act="nav" data-page="instructions">' +
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' +
+        '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-book"/></svg>' +
         '<span>Instructions</span>' +
       '</button>' +
       '<button type="button" class="cash-nav-item ' + (curPage==='about'?'active':'') + '" data-act="nav" data-page="about">' +
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>' +
+        '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-info"/></svg>' +
         '<span>About Us</span>' +
       '</button>' +
       '<button type="button" class="cash-nav-item" data-act="open-shortcuts">' +
-        '<span style="font-size:13px;line-height:1;width:16px;display:inline-flex;justify-content:center">⌨️</span>' +
+        '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-keyboard"/></svg>' +
         '<span>Shortcuts</span>' +
         '<kbd style="margin-left:auto;font-size:9px;padding:2px 4px;background:rgba(15,23,42,0.06);border-radius:4px;color:#64748b">?</kbd>' +
       '</button>' +
@@ -12426,12 +13028,12 @@ dialog.zf-closing::backdrop {
 
     '<div class="cash-ai-widget">' +
       '<div class="cash-ai-icon">' +
-        '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>' +
+        '<svg class="zf-ic i" width="18" height="18" aria-hidden="true"><use href="#i-sparkles"/></svg>' +
       '</div>' +
       '<strong>Try AI CashFund</strong>' +
       '<p>Generate invoices &amp; auto-reconcile cashflow with Gemini AI.</p>' +
       '<button type="button" class="cash-ai-btn" data-act="ai-open-prompt">' +
-        '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>' +
+        '<svg class="zf-ic i" width="12" height="12" aria-hidden="true"><use href="#i-sparkles"/></svg>' +
         '<span>Try Now</span>' +
       '</button>' +
     '</div>' +
@@ -12567,7 +13169,7 @@ dialog.zf-closing::backdrop {
       return '<div class="invo-card widget-tile-card" style="padding:16px 20px">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px">' +
           '<div style="display:flex;align-items:center;gap:8px">' +
-            '<span style="font-size:18px">⚡</span>' +
+            '<svg class="zf-ic i" width="18" height="18" aria-hidden="true"><use href="#i-zap"/></svg>' +
             '<h3 style="margin:0;font-size:14.5px;font-weight:800;color:var(--text)">Quick-Action Commercial Toolbelt</h3>' +
             '<span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;background:rgba(255,87,51,0.08);color:#ff5733">Instant Creation</span>' +
           '</div>' +
@@ -12578,7 +13180,7 @@ dialog.zf-closing::backdrop {
           '<button type="button" class="btn sm" data-act="add-template" data-tpl="minimal" data-title="credit" style="background:rgba(239,68,68,0.08);color:#ef4444;border:1px solid rgba(239,68,68,0.25);border-radius:8px;font-size:11.5px;font-weight:700;padding:6px 14px;cursor:pointer">📄 Credit Note</button>' +
           '<button type="button" class="btn sm" data-act="add-template" data-tpl="minimal" data-title="po" style="background:rgba(79,70,229,0.08);color:#4f46e5;border:1px solid rgba(79,70,229,0.25);border-radius:8px;font-size:11.5px;font-weight:700;padding:6px 14px;cursor:pointer">📦 Purchase Order</button>' +
           '<button type="button" class="btn sm" data-act="add-template" data-tpl="corporate" data-title="tax" style="background:rgba(15,46,92,0.08);color:#0f2e5c;border:1px solid rgba(15,46,92,0.25);border-radius:8px;font-size:11.5px;font-weight:700;padding:6px 14px;cursor:pointer">🏛️ Corporate Tax Invoice</button>' +
-          '<button type="button" class="btn sm" data-act="open-consultant-claim" style="background:rgba(234,88,12,0.08);color:#ea580c;border:1px solid rgba(234,88,12,0.25);border-radius:8px;font-size:11.5px;font-weight:700;padding:6px 14px;cursor:pointer">🎓 Consultant Claim</button>' +
+          '<button type="button" class="btn sm" data-act="open-consultant-claim" style="background:rgba(234,88,12,0.08);color:#ea580c;border:1px solid rgba(234,88,12,0.25);border-radius:8px;font-size:11.5px;font-weight:700;padding:6px 14px;cursor:pointer">Consultant Claim</button>' +
         '</div>' +
       '</div>';
     }
@@ -12700,7 +13302,7 @@ dialog.zf-closing::backdrop {
       'widget-gstr1': '🏛️ GSTR-1 & CFO Tax Gauge',
       'widget-payment': '💸 Payment & UPI QR Dock',
       'widget-cfo': '📈 CFO Treasury Health & DSO',
-      'widget-toolbelt': '⚡ Quick-Action Toolbelt'
+      'widget-toolbelt': 'Quick-Action Toolbelt'
     };
     const title = tileTitles[tileId] || 'Widget Tile';
     const isRemovable = tileId.startsWith('widget-') || ['invo-reminders', 'invo-templates', 'cf-breakdown'].includes(tileId);
@@ -12838,12 +13440,12 @@ dialog.zf-closing::backdrop {
               item.preview +
               '<div style="display:flex;align-items:center;justify-content:flex-end;margin-top:2px">' +
                 (isAdded ? (
-                  '<span style="font-size:11.5px;font-weight:700;padding:6px 12px;border-radius:8px;background:rgba(16,185,129,0.12);color:#10b981;border:1px solid rgba(16,185,129,0.25);display:inline-flex;align-items:center;gap:5px">' +
-                    icon('check') + ' <span>Added to Homepage</span>' +
+                  '<span class="catalog-card-btn-added" style="font-size:11.5px;font-weight:700;padding:6px 12px;border-radius:8px;background:rgba(16,185,129,0.12);color:#10b981;border:1px solid rgba(16,185,129,0.25);display:inline-flex;align-items:center;gap:5px">' +
+                    zfIcon('check', 14) + ' <span>Added to Homepage</span>' +
                   '</span>'
                 ) : (
-                  '<button type="button" class="btn sm" data-act="add-catalog-widget" data-widget="' + esc(item.id) + '" style="font-size:11.5px;font-weight:700;padding:6px 14px;border-radius:8px;background:' + btnThemeBg + ' !important;color:#ffffff !important;border:1px solid ' + btnThemeBg + ' !important;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(0,0,0,0.14)">' +
-                    icon('plus') + ' <span>Add to Homepage</span>' +
+                  '<button type="button" class="btn sm catalog-card-btn-add" data-act="add-catalog-widget" data-widget="' + esc(item.id) + '" style="font-size:11.5px;font-weight:700;padding:6px 14px;border-radius:8px;background:' + btnThemeBg + ' !important;color:#ffffff !important;border:1px solid ' + btnThemeBg + ' !important;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(0,0,0,0.14)">' +
+                    zfIcon('plus', 14) + ' <span>Add to Homepage</span>' +
                   '</button>'
                 )) +
               '</div>' +
@@ -12893,8 +13495,8 @@ dialog.zf-closing::backdrop {
         '<span>' + dashSelected.size + ' selected</span>' +
         '<div style="height:18px;width:1px;background:rgba(255,255,255,0.2)"></div>' +
         '<button type="button" class="btn sm" data-act="dash-bulk-paid" style="background:#10b981;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer">✓ Mark Paid</button>' +
-        '<button type="button" class="btn sm" data-act="dash-bulk-export" style="background:#3b82f6;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer">📥 Export CSV</button>' +
-        '<button type="button" class="btn sm" data-act="dash-bulk-del" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer">🗑️ Delete</button>' +
+        '<button type="button" class="btn sm" data-act="dash-bulk-export" style="background:#3b82f6;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer">Export CSV</button>' +
+        '<button type="button" class="btn sm" data-act="dash-bulk-del" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer">Delete</button>' +
         '<button type="button" data-act="dash-bulk-clear" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:14px;padding:4px" title="Clear selection">✕</button>' +
       '</div>';
     }
@@ -13032,14 +13634,14 @@ dialog.zf-closing::backdrop {
       return '<tr><td colspan="5" style="padding:48px 24px;text-align:center">' +
         '<div style="max-width:340px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:12px">' +
           '<div style="width:48px;height:48px;border-radius:14px;background:rgba(2,132,199,0.08);color:#0284c7;display:flex;align-items:center;justify-content:center;margin-bottom:2px">' +
-            '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>' +
+            '<svg class="zf-ic i" width="24" height="24" aria-hidden="true"><use href="#i-file-text"/></svg>' +
           '</div>' +
           '<div>' +
             '<h4 style="font-size:15px;font-weight:700;color:var(--text);margin:0 0 4px">No Transactions Recorded Yet</h4>' +
             '<p style="font-size:12px;color:var(--muted);margin:0;line-height:1.4">Create your first client invoice to start tracking live revenue and cash flows.</p>' +
           '</div>' +
           '<button type="button" class="btn primary" data-act="nav-new" style="background:#0284c7!important;color:#ffffff!important;border:none!important;border-radius:10px;padding:9px 20px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(2,132,199,0.25);cursor:pointer;margin-top:4px">' +
-            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
+            '<svg class="zf-ic i" width="15" height="15" aria-hidden="true"><use href="#i-plus"/></svg>' +
             '<span>Create Invoice</span>' +
           '</button>' +
         '</div>' +
@@ -13056,7 +13658,7 @@ dialog.zf-closing::backdrop {
           '<div class="cash-kpi-top">' +
             '<span class="cash-kpi-lbl">Available Balance</span>' +
             '<div class="cash-kpi-icon blue">' +
-              '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>' +
+              '<svg class="zf-ic i" width="20" height="20" aria-hidden="true"><use href="#i-wallet"/></svg>' +
             '</div>' +
           '</div>' +
           '<div class="cash-kpi-val-row">' +
@@ -13070,7 +13672,7 @@ dialog.zf-closing::backdrop {
           '<div class="cash-kpi-top">' +
             '<span class="cash-kpi-lbl">Inflows</span>' +
             '<div class="cash-kpi-icon teal">' +
-              '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>' +
+              '<svg class="zf-ic i" width="20" height="20" aria-hidden="true"><use href="#i-trending-up"/></svg>' +
             '</div>' +
           '</div>' +
           '<div class="cash-kpi-val-row">' +
@@ -13084,7 +13686,7 @@ dialog.zf-closing::backdrop {
           '<div class="cash-kpi-top">' +
             '<span class="cash-kpi-lbl">Outflows</span>' +
             '<div class="cash-kpi-icon mint">' +
-              '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>' +
+              '<svg class="zf-ic i" width="20" height="20" aria-hidden="true"><use href="#i-card"/></svg>' +
             '</div>' +
           '</div>' +
           '<div class="cash-kpi-val-row">' +
@@ -13098,7 +13700,7 @@ dialog.zf-closing::backdrop {
       'cf-cashflow': '<div class="cash-card">' +
             '<div class="cash-card-header">' +
               '<div class="cash-card-title">' +
-                '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>' +
+                '<svg class="zf-ic i" width="18" height="18" aria-hidden="true"><use href="#i-chart"/></svg>' +
                 '<span>Cashflow</span>' +
               '</div>' +
               '<button type="button" class="cash-more-btn" data-act="nav" data-page="reports" title="View Full Financial Analytics Report">↗</button>' +
@@ -13133,7 +13735,7 @@ dialog.zf-closing::backdrop {
           '<div class="cash-card">' +
             '<div class="cash-card-header">' +
               '<div class="cash-card-title">' +
-                '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>' +
+                '<svg class="zf-ic i" width="18" height="18" aria-hidden="true"><use href="#i-card"/></svg>' +
                 '<span>Outflows</span>' +
               '</div>' +
               '<button type="button" class="cash-more-btn" data-act="nav" data-page="payment" title="View Payment & Settlement Ledger">↗</button>' +
@@ -13162,12 +13764,12 @@ dialog.zf-closing::backdrop {
       'cf-transactions': '<div class="cash-card" style="flex:1;display:flex;flex-direction:column">' +
             '<div class="cash-card-header">' +
               '<div class="cash-card-title">' +
-                '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>' +
+                '<svg class="zf-ic i" width="18" height="18" aria-hidden="true"><use href="#i-grid"/></svg>' +
                 '<span>Transaction</span>' +
               '</div>' +
               '<div style="display:flex;align-items:center;gap:10px">' +
                 '<button type="button" class="btn primary sm" data-act="nav-new" style="background:#0284c7!important;color:#ffffff!important;border:none!important;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;cursor:pointer;box-shadow:0 2px 8px rgba(2,132,199,0.25);transition:all 0.2s">' +
-                  '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
+                  '<svg class="zf-ic i" width="13" height="13" aria-hidden="true"><use href="#i-plus"/></svg>' +
                   '<span>Create Invoice</span>' +
                 '</button>' +
                 '<button type="button" class="cash-more-btn" data-act="nav" data-page="invoices" title="View All Invoices Directory">↗</button>' +
@@ -13195,7 +13797,7 @@ dialog.zf-closing::backdrop {
             '<div>' +
               '<div class="cash-card-header" style="margin-bottom:6px">' +
                 '<div class="cash-card-title">' +
-                  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' +
+                  '<svg class="zf-ic i" width="18" height="18" aria-hidden="true"><use href="#i-clock"/></svg>' +
                   '<span>Receivables ageing</span>' +
                 '</div>' +
                 '<button type="button" class="cash-more-btn" data-act="nav" data-page="invoices">↗</button>' +
@@ -13233,7 +13835,7 @@ dialog.zf-closing::backdrop {
         '</div>' +
         '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
           '<button type="button" class="btn sm ' + (ui.isCustomizingDashboard ? 'primary' : 'ghost') + '" data-act="toggle-dash-custom" title="Customize Dashboard Tiles & Layout" style="display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;' + (ui.isCustomizingDashboard ? 'background:#0284c7!important;color:#fff!important;' : 'border:1px solid rgba(2,132,199,0.3);color:#0284c7;background:rgba(2,132,199,0.06);') + '">' +
-            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>' +
+            '<svg class="zf-ic i" width="13" height="13" aria-hidden="true"><use href="#i-edit"/></svg>' +
             '<span>' + (ui.isCustomizingDashboard ? '✓ Done Customizing' : '<svg class="i" style="width:12px;height:12px;vertical-align:middle;margin-right:4px"><use href="#i-cog"/></svg> Customize Grid') + '</span>' +
           '</button>' +
           '<button type="button" class="btn sm ghost" data-act="open-widget-catalog" title="Add Widgets from Other Pages" style="display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:99px;font-size:11.5px;color:#0284c7;border:1px solid rgba(2,132,199,0.3);background:rgba(2,132,199,0.06);cursor:pointer">' +
@@ -13247,14 +13849,14 @@ dialog.zf-closing::backdrop {
           '</button>' +
           '<button type="button" class="cash-icon-btn" data-act="open-shortcuts" title="Keyboard Shortcuts (?)" style="width:34px;height:34px;border-radius:10px;border:1px solid rgba(15,23,42,0.08);background:var(--surface,#fff);color:#475569;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;box-shadow:0 1px 3px rgba(0,0,0,0.04)" aria-label="Keyboard Shortcuts">⌨️</button>' +
           '<button type="button" class="btn primary sm" data-act="nav-new" style="background:#0284c7!important;color:#fff!important;border:none!important;border-radius:99px;padding:7px 14px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;cursor:pointer">' +
-            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
+            '<svg class="zf-ic i" width="13" height="13" aria-hidden="true"><use href="#i-plus"/></svg>' +
             '<span>New Invoice</span>' +
           '</button>' +
         '</div>' +
       '</div>' +
       (ui.isCustomizingDashboard ? (
         '<div class="dash-custom-active-banner" style="background:rgba(2,132,199,0.08);border:1px solid rgba(2,132,199,0.25);border-radius:12px;padding:10px 16px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:600;color:var(--text);flex-wrap:wrap;gap:10px">' +
-          '<span>📱 <b>Widget Customization Active:</b> Click size pills [ 1/3 | 1/2 | 2/3 | Full ] or ◀ ▶ arrows to move tiles. Surrounding tiles reflow automatically with zero overlap.</span>' +
+          '<span><svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-sliders"/></svg> <b>Widget Customization Active:</b> Click size pills [ 1/3 | 1/2 | 2/3 | Full ] or ◀ ▶ arrows to move tiles. Surrounding tiles reflow automatically with zero overlap.</span>' +
           '<button type="button" class="btn sm primary" data-act="toggle-dash-custom" style="padding:4px 12px;font-size:11.5px;background:#0284c7;color:#fff;border:none;border-radius:6px;cursor:pointer">Save &amp; Finish</button>' +
         '</div>'
       ) : '') +
@@ -13279,7 +13881,7 @@ dialog.zf-closing::backdrop {
     return '<header class="cash-mobile-topbar" aria-label="CashFund Mobile Header">' +
       '<div class="cash-mob-bar-left">' +
         '<button type="button" class="cash-hamburger-btn" data-act="toggle-cash-drawer" aria-label="Open Navigation Menu" title="Open Menu (☰)">' +
-          '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="18" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>' +
+          '<svg class="zf-ic i" width="20" height="20" aria-hidden="true"><use href="#i-menu"/></svg>' +
         '</button>' +
         '<div class="cash-mob-brand" data-act="nav" data-page="dashboard" title="CashFund Treasury Dashboard">' +
           '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.8" stroke-linecap="round" style="flex-shrink:0"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/></svg>' +
@@ -13289,7 +13891,7 @@ dialog.zf-closing::backdrop {
       '</div>' +
       '<div class="cash-mob-bar-right">' +
         '<button type="button" class="cash-mob-icon-btn" data-act="open-cmd-palette" title="Global Command Palette (Ctrl+K)">' +
-          '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' +
+          '<svg class="zf-ic i" width="17" height="17" aria-hidden="true"><use href="#i-search"/></svg>' +
         '</button>' +
         '<button type="button" class="btn sm" data-act="open-rbac-dialog" style="font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;background:' + getRbacRoleMeta().color + '18;border:1px solid ' + getRbacRoleMeta().color + '40;color:' + getRbacRoleMeta().color + ';margin-right:4px">' + esc(getRbacRoleMeta().badge) + '</button>' +
         '<span class="sync-badge-host">' + renderSyncStatusBadge() + '</span>' +
@@ -13332,7 +13934,7 @@ dialog.zf-closing::backdrop {
         '<div class="cash-nav-sec">' +
           '<div class="cash-nav-title">OVERVIEW</div>' +
           '<button type="button" class="cash-nav-item ' + (curPage==='dashboard'?'active':'') + '" data-act="nav" data-page="dashboard">' +
-            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>' +
+            '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-grid"/></svg>' +
             '<span>Treasury Dashboard</span>' +
           '</button>' +
         '</div>' +
@@ -13340,20 +13942,20 @@ dialog.zf-closing::backdrop {
         '<div class="cash-nav-sec">' +
           '<div class="cash-nav-title">TRANSACTIONS</div>' +
           '<button type="button" class="cash-nav-item" data-act="nav-new" style="color:#0284c7!important;font-weight:700">' +
-            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
+            '<svg class="zf-ic i" width="15" height="15" aria-hidden="true"><use href="#i-plus"/></svg>' +
             '<span>New Client Invoice</span>' +
           '</button>' +
           '<button type="button" class="cash-nav-item ' + (curPage==='invoices'?'active':'') + '" data-act="nav" data-page="invoices">' +
-            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>' +
+            '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-doc"/></svg>' +
             '<span>Invoices &amp; Billing</span>' +
             '<span class="nav-count" style="margin-left:auto">' + S.invoices.length + '</span>' +
           '</button>' +
           '<button type="button" class="cash-nav-item ' + (curPage==='payment'?'active':'') + '" data-act="nav" data-page="payment">' +
-            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>' +
+            '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-payment"/></svg>' +
             '<span>Payouts &amp; Payments</span>' +
           '</button>' +
           '<button type="button" class="cash-nav-item" data-act="open-consultant-claim">' +
-            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>' +
+            '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-tag"/></svg>' +
             '<span>Consultant &amp; Jamia Claim</span>' +
           '</button>' +
         '</div>' +
@@ -13361,19 +13963,19 @@ dialog.zf-closing::backdrop {
         '<div class="cash-nav-sec">' +
           '<div class="cash-nav-title">OPERATIONS &amp; REPORTS</div>' +
           '<button type="button" class="cash-nav-item ' + (curPage==='clients'?'active':'') + '" data-act="nav" data-page="clients">' +
-            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>' +
+            '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-users"/></svg>' +
             '<span>Customers &amp; Directory</span>' +
           '</button>' +
           '<button type="button" class="cash-nav-item" data-act="sync-now">' +
-            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>' +
+            '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-refresh"/></svg>' +
             '<span>Cloud Persistence (Sync)</span>' +
           '</button>' +
           '<button type="button" class="cash-nav-item ' + (curPage==='email'?'active':'') + '" data-act="nav" data-page="email">' +
-            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>' +
+            '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-mail"/></svg>' +
             '<span>Email &amp; Reminders</span>' +
           '</button>' +
           '<button type="button" class="cash-nav-item ' + (curPage==='settings'?'active':'') + '" data-act="nav" data-page="settings">' +
-            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>' +
+            '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-building"/></svg>' +
             '<span>Settings &amp; Business Profile</span>' +
           '</button>' +
         '</div>' +
@@ -13381,27 +13983,27 @@ dialog.zf-closing::backdrop {
         '<div class="cash-nav-sec">' +
           '<div class="cash-nav-title">HELP &amp; SYSTEM</div>' +
           '<button type="button" class="cash-nav-item ' + (curPage==='instructions'?'active':'') + '" data-act="nav" data-page="instructions">' +
-            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' +
+            '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-book"/></svg>' +
             '<span>Instructions Guide</span>' +
           '</button>' +
           '<button type="button" class="cash-nav-item ' + (curPage==='about'?'active':'') + '" data-act="nav" data-page="about">' +
-            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>' +
+            '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-info"/></svg>' +
             '<span>About Us</span>' +
           '</button>' +
           '<button type="button" class="cash-nav-item" data-act="reopen-onboarding">' +
-            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>' +
+            '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-cog"/></svg>' +
             '<span>Switch Layout / Wizard</span>' +
           '</button>' +
         '</div>' +
 
         '<div class="cash-ai-widget" style="margin-top:16px">' +
           '<div class="cash-ai-icon">' +
-            '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>' +
+            '<svg class="zf-ic i" width="18" height="18" aria-hidden="true"><use href="#i-sparkles"/></svg>' +
           '</div>' +
           '<strong>Try AI CashFund</strong>' +
           '<p>Generate invoices &amp; auto-reconcile cashflow with Gemini AI.</p>' +
           '<button type="button" class="cash-ai-btn" data-act="ai-open-prompt">' +
-            '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>' +
+            '<svg class="zf-ic i" width="12" height="12" aria-hidden="true"><use href="#i-sparkles"/></svg>' +
             '<span>Try Now</span>' +
           '</button>' +
         '</div>' +
@@ -13420,10 +14022,10 @@ dialog.zf-closing::backdrop {
       '<svg class="i"><use href="#i-plus"/></svg><span>New</span>' +
     '</button>' +
     '<button type="button" data-act="nav" data-page="payment" id="mnav-clients" title="Payouts &amp; Payments">' +
-      '<svg class="i"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span>Payouts</span>' +
+      '<svg class="zf-ic i" aria-hidden="true"><use href="#i-payment"/></svg><span>Payouts</span>' +
     '</button>' +
     '<button type="button" data-act="toggle-cash-drawer" id="mnav-settings" title="More Menu (Drawer)">' +
-      '<svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg><span>Menu ☰</span>' +
+      '<svg class="zf-ic i" width="18" height="18" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span>' +
     '</button>';
   }
 
@@ -13503,10 +14105,10 @@ dialog.zf-closing::backdrop {
             '<kbd>⌘ K</kbd>' +
           '</div>' +
           '<button type="button" class="invo-icon-btn" data-act="nav" data-page="settings" title="Settings">' +
-            '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>' +
+            '<svg class="zf-ic i" width="19" height="19" aria-hidden="true"><use href="#i-cog"/></svg>' +
           '</button>' +
           '<button type="button" class="invo-icon-btn has-dot" data-act="nav" data-page="email" title="Reminders &amp; Email">' +
-            '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>' +
+            '<svg class="zf-ic i" width="19" height="19" aria-hidden="true"><use href="#i-bell"/></svg>' +
             '<span class="notif-dot"></span>' +
           '</button>' +
           '<div class="invo-user-avatar" data-act="nav" data-page="settings" title="' + esc(getAuthBadgeText()) + ' · Account Settings: ' + esc(biz) + '">' + esc(userInit) + '</div>' +
@@ -13610,7 +14212,7 @@ dialog.zf-closing::backdrop {
         '<div>' +
           '<button type="button" class="zf-back-to-top" data-act="scroll-top" title="Scroll smoothly to the top of the page">' +
             '<span>Back to top</span>' +
-            '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="18 15 12 9 6 15"/></svg>' +
+            '<svg class="zf-ic i" width="12" height="12" aria-hidden="true"><use href="#i-chevron-up"/></svg>' +
           '</button>' +
         '</div>' +
       '</div>' +
@@ -13874,9 +14476,9 @@ dialog.zf-closing::backdrop {
           '<td><strong>' + esc(fmtMoney(c.total, i.currency)) + '</strong></td>' +
           '<td><span class="invo-status-badge ' + badgeCls + '" data-act="dash-cycle-status" data-id="' + esc(i.id) + '" role="button" tabindex="0" aria-label="Status: ' + badgeLbl + '. Click to cycle status" title="Click to cycle status (Draft → Sent → Paid)" style="cursor:pointer">' + badgeLbl + '</span></td>' +
           '<td style="text-align:right;white-space:nowrap">' +
-            '<button type="button" class="invo-action-btn" data-act="open-remind" data-id="' + esc(i.id) + '" title="Remind / WhatsApp">💬</button>' +
+            '<button type="button" class="invo-action-btn" data-act="open-remind" data-id="' + esc(i.id) + '" title="Remind / WhatsApp"><svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-chat"/></svg></button>' +
             '<button type="button" class="invo-action-btn" data-act="edit-inv" data-id="' + esc(i.id) + '" title="Edit">✏️</button>' +
-            '<button type="button" class="invo-action-btn" data-act="del" data-id="' + esc(i.id) + '" title="Delete">🗑️</button>' +
+            '<button type="button" class="invo-action-btn" data-act="del" data-id="' + esc(i.id) + '" title="Delete"><svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-trash"/></svg></button>' +
           '</td>' +
         '</tr>';
       }).join('');
@@ -13890,8 +14492,8 @@ dialog.zf-closing::backdrop {
         '<span>' + dashSelected.size + ' selected</span>' +
         '<div style="height:18px;width:1px;background:rgba(255,255,255,0.2)"></div>' +
         '<button type="button" class="btn sm" data-act="dash-bulk-paid" style="background:#10b981;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer">✓ Mark Paid</button>' +
-        '<button type="button" class="btn sm" data-act="dash-bulk-export" style="background:#3b82f6;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer">📥 Export CSV</button>' +
-        '<button type="button" class="btn sm" data-act="dash-bulk-del" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer">🗑️ Delete</button>' +
+        '<button type="button" class="btn sm" data-act="dash-bulk-export" style="background:#3b82f6;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer">Export CSV</button>' +
+        '<button type="button" class="btn sm" data-act="dash-bulk-del" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer">Delete</button>' +
         '<button type="button" data-act="dash-bulk-clear" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:14px;padding:4px" title="Clear selection">✕</button>' +
       '</div>';
     }
@@ -13899,7 +14501,7 @@ dialog.zf-closing::backdrop {
     const hasSamples = (S.invoices || []).some(i => i.sample);
     const sampleBannerHTML = hasSamples ? (
       '<div class="demo-data-banner" style="background:rgba(255,87,51,0.06);border:1px solid rgba(255,87,51,0.22);color:var(--text);padding:10px 16px;border-radius:12px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:600">' +
-        '<span>💡 <b>Demo Data Active:</b> Dashboard figures include sample demo invoices.</span>' +
+        '<span><b>Demo Data Active:</b> Dashboard figures include sample demo invoices.</span>' +
         '<button type="button" class="btn sm invo-clear-demo-btn" data-act="clear-samples" style="background:#ff5733;color:#fff;border:none;border-radius:8px;padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;transition:all 0.2s">Clear Demo Data</button>' +
       '</div>'
     ) : '';
@@ -14037,7 +14639,7 @@ dialog.zf-closing::backdrop {
             /* Working Capital & DSO Velocity Gauge */
             '<div style="margin-top:14px;padding:12px 14px;background:rgba(2,132,199,0.05);border:1px solid rgba(2,132,199,0.15);border-radius:12px">' +
               '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">' +
-                '<span style="font-size:11px;font-weight:700;color:#0284c7">⚡ Cashflow Velocity &amp; DSO</span>' +
+                '<span style="font-size:11px;font-weight:700;color:#0284c7">Cashflow Velocity &amp; DSO</span>' +
                 '<span style="font-size:10.5px;font-weight:700;color:var(--text)">' + (totalBilled > 0 && overdueTotal === 0 ? 'Optimal (14 Days)' : (overdueTotal > 0 ? 'Attention Needed' : 'Healthy')) + '</span>' +
               '</div>' +
               '<div style="height:6px;width:100%;background:rgba(2,132,199,0.12);border-radius:99px;overflow:hidden">' +
@@ -14342,7 +14944,7 @@ dialog.zf-closing::backdrop {
           /* Paid Invoices */
           '<div class="invo-metric-card" data-act="nav" data-page="invoices">' +
             '<div class="invo-metric-icon coral">' +
-              '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>' +
+              '<svg class="zf-ic i" width="22" height="22" aria-hidden="true"><use href="#i-card"/></svg>' +
             '</div>' +
             '<div class="invo-metric-info">' +
               '<span class="invo-metric-lbl">Paid Invoices</span>' +
@@ -14354,7 +14956,7 @@ dialog.zf-closing::backdrop {
           /* Due Invoices */
           '<div class="invo-metric-card" data-act="nav" data-page="invoices">' +
             '<div class="invo-metric-icon amber">' +
-              '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>' +
+              '<svg class="zf-ic i" width="22" height="22" aria-hidden="true"><use href="#i-clock"/></svg>' +
             '</div>' +
             '<div class="invo-metric-info">' +
               '<span class="invo-metric-lbl">Due Invoices</span>' +
@@ -14366,7 +14968,7 @@ dialog.zf-closing::backdrop {
           /* Overdue Invoices */
           '<div class="invo-metric-card" data-act="nav" data-page="invoices">' +
             '<div class="invo-metric-icon red">' +
-              '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>' +
+              '<svg class="zf-ic i" width="22" height="22" aria-hidden="true"><use href="#i-alert"/></svg>' +
             '</div>' +
             '<div class="invo-metric-info">' +
               '<span class="invo-metric-lbl">Overdue Invoices</span>' +
@@ -14381,7 +14983,7 @@ dialog.zf-closing::backdrop {
       '<div class="invo-toolbar-row" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px;flex-wrap:wrap">' +
         '<div class="invo-date-pill-wrap" style="display:inline-flex;align-items:center;gap:8px">' +
           '<button type="button" class="invo-date-pill-btn ' + (isPeriodFiltered ? 'is-active' : '') + '" data-act="open-period-selector" title="Click to filter ledger by date or fiscal period" aria-haspopup="dialog">' +
-            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>' +
+            '<svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-clock"/></svg>' +
             '<span id="activeDatePeriodLabel">' + esc(isPeriodFiltered ? ui.periodFilter.label : dateRangeStr) + '</span>' +
             '<span style="font-size:10px;opacity:0.7">▾</span>' +
           '</button>' +
@@ -14390,8 +14992,8 @@ dialog.zf-closing::backdrop {
         '<div class="invo-toolbar-acts" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
           '<div class="invo-avatar-stack">' + avatarStackHTML + '</div>' +
           '<button type="button" class="btn sm ' + (ui.isCustomizingDashboard ? 'primary' : 'ghost') + ' invo-custom-btn" data-act="toggle-dash-custom" title="Customize Dashboard Tiles &amp; Layout" style="display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:10px;font-size:11.5px;font-weight:700;cursor:pointer;' + (ui.isCustomizingDashboard ? 'background:#ff5733!important;color:#fff!important;' : 'border:1px solid rgba(255,87,51,0.25);color:#ff5733;background:rgba(255,87,51,0.08);') + '">' +
-            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>' +
-            '<span>' + (ui.isCustomizingDashboard ? '✓ Done Customizing' : '⚙️ Customize Grid') + '</span>' +
+            '<svg class="zf-ic i" width="13" height="13" aria-hidden="true"><use href="#i-sliders"/></svg>' +
+            '<span>' + (ui.isCustomizingDashboard ? '✓ Done Customizing' : icon('sliders', 13) + ' <span>Customize Grid</span>') + '</span>' +
           '</button>' +
           '<button type="button" class="btn sm ghost" data-act="open-widget-catalog" title="Add Widgets from Other Pages" style="display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:10px;font-size:11.5px;font-weight:700;color:var(--text);border:1px solid var(--line-2);cursor:pointer">' +
             '<span style="color:#ff5733">+</span> <span>Add Widgets</span>' +
@@ -14403,7 +15005,7 @@ dialog.zf-closing::backdrop {
       (ui.isCustomizingDashboard ? (
         '<div style="background:rgba(255,87,51,0.08);border:1.5px dashed #ff5733;border-radius:12px;padding:12px 18px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--text);animation:fadeIn 0.2s ease;flex-wrap:wrap">' +
           '<div style="display:flex;align-items:center;gap:10px">' +
-            '<span style="font-size:20px">📱</span>' +
+            '<svg class="zf-ic i" width="20" height="20" aria-hidden="true"><use href="#i-dispatch"/></svg>' +
             '<div>' +
               '<div style="font-size:12.5px;font-weight:700;color:#ff5733">Android Launcher Dynamic Widget Customizer Active</div>' +
               '<div style="font-size:11.5px;color:var(--muted)">Use <b>[ ◀ | ▶ ]</b> or drag handles to reposition tiles between columns. Click <b>4 Cardinal Dots</b> or <b>[ S | M | L ]</b> to resize. Dense auto-reflow prevents overlap!</div>' +
@@ -14460,7 +15062,7 @@ dialog.zf-closing::backdrop {
         <p>Create your first invoice in English, Arabic, Urdu or Telugu, or load the 4 sample invoices.</p>
         <div class="btns">
           <button type="button" class="btn primary" data-act="nav-new">${icon('plus')}<span>Create invoice</span></button>
-          <button type="button" class="btn" data-act="open-consultant-claim">🎓 Consultant Claim</button>
+          <button type="button" class="btn" data-act="open-consultant-claim">Consultant Claim</button>
           <button type="button" class="btn" data-act="load-sample">Load 4 sample invoices</button>
         </div>
       </div>`;
@@ -14469,9 +15071,9 @@ dialog.zf-closing::backdrop {
       <div class="page-h-title"><h1>Invoices &amp; Commercial Documents</h1><p>Manage, inspect, batch print, and track Invoices, Vendor Bills, POs, Quotations, Challans &amp; Receipts.</p></div>
       <div class="page-h-acts">
         <button type="button" class="btn sm" data-act="batch-print" style="border:1px solid var(--line);background:var(--surface-2);font-weight:600">🖨️ <span>Batch Print</span></button>
-        <button type="button" class="btn sm" data-act="open-consultant-claim" style="background:rgba(2,132,199,0.1);color:#0284c7;border:1px solid rgba(2,132,199,0.25);font-weight:700">🎓 Consultant Claim</button>
-        <button type="button" class="btn sm" data-act="open-gst-summary" style="border:1px solid rgba(16,185,129,0.3);background:rgba(16,185,129,0.1);color:#10b981;font-weight:700">📊 <span>GST &amp; CFO Summary</span></button>
-        <button type="button" class="btn sm" data-act="ai-open-prompt"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg><span>AI Generate</span></button>
+        <button type="button" class="btn sm" data-act="open-consultant-claim" style="background:rgba(2,132,199,0.1);color:#0284c7;border:1px solid rgba(2,132,199,0.25);font-weight:700">Consultant Claim</button>
+        <button type="button" class="btn sm" data-act="open-gst-summary" style="border:1px solid rgba(16,185,129,0.3);background:rgba(16,185,129,0.1);color:#10b981;font-weight:700"><span>GST &amp; CFO Summary</span></button>
+        <button type="button" class="btn sm" data-act="ai-open-prompt"><svg class="zf-ic i" width="14" height="14" style="margin-right:4px" aria-hidden="true"><use href="#i-sparkles"/></svg><span>AI Generate</span></button>
         <button type="button" class="btn sm ghost" data-act="export-csv">${icon('down')}<span>Export CSV</span></button>
         <button type="button" class="btn primary" data-act="nav-new">${icon('plus')}<span>New invoice</span></button>
       </div>
@@ -14675,7 +15277,7 @@ dialog.zf-closing::backdrop {
           <span id="edBadge"></span>
         </div>
         <div class="page-h-acts">
-          <button class="btn" type="button" data-act="toggle-design-studio" id="btnDesignStudio" style="border-color:rgba(255,87,51,0.3);color:#ff5733;background:rgba(255,87,51,0.06)">🎨 <span>Design Studio</span></button>
+          <button class="btn" type="button" data-act="toggle-design-studio" id="btnDesignStudio" style="border-color:rgba(255,87,51,0.3);color:#ff5733;background:rgba(255,87,51,0.06)"><span>Design Studio</span></button>
           ${(inv.title==='quote'||inv.title==='proforma'||inv.title==='po')?`<button class="btn primary" type="button" data-act="convert-to-inv" data-id="${esc(inv.id)}">🚀 <span>${inv.title==='po'?'Convert to Bill':'Convert to Invoice'}</span></button>`:''}
           ${(inv.title==='bill')?`<button class="btn sm" type="button" data-act="make-debit-note" data-id="${esc(inv.id)}" style="border-color:var(--line);background:var(--surface-2);font-weight:600">↩️ <span>Debit Note</span></button>`:''}
           ${(inv.title==='invoice'||inv.title==='tax')?`
@@ -14683,9 +15285,9 @@ dialog.zf-closing::backdrop {
             <button class="btn sm" type="button" data-act="make-delivery-challan" data-id="${esc(inv.id)}" style="border-color:var(--line);background:var(--surface-2);font-weight:600">📦 <span>Delivery Challan</span></button>
           `:''}
           ${(inv.title!=='receipt')?`<button class="btn" type="button" data-act="make-receipt" data-id="${esc(inv.id)}" style="background:rgba(5,150,105,0.1);color:#059669;border:1px solid rgba(5,150,105,0.25);font-weight:600">🧾 <span>Issue Receipt</span></button>`:''}
-          <button class="btn" type="button" data-act="ai-open-prompt"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg><span>AI Generate</span></button>
-          <button class="btn sm" type="button" data-act="open-dispatch-simulator" style="border-color:rgba(37,211,102,0.4);color:#16a34a;background:rgba(37,211,102,0.08);font-weight:700">📱 <span>Dispatch Simulator</span></button>
-          <button class="btn" type="button" data-act="share-whatsapp">💬 <span>WhatsApp</span></button>
+          <button class="btn" type="button" data-act="ai-open-prompt"><svg class="zf-ic i" width="14" height="14" style="margin-right:4px" aria-hidden="true"><use href="#i-sparkles"/></svg><span>AI Generate</span></button>
+          <button class="btn sm" type="button" data-act="open-dispatch-simulator" style="border-color:rgba(37,211,102,0.4);color:#16a34a;background:rgba(37,211,102,0.08);font-weight:700"><svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-dispatch"/></svg> <span>Dispatch Simulator</span></button>
+          <button class="btn" type="button" data-act="share-whatsapp"><svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-chat"/></svg> <span>WhatsApp</span></button>
           <button class="btn" type="button" data-act="print">${icon('print')}<span>Print / Save PDF</span></button>
           <button class="btn primary" type="button" data-act="save">${icon('check')}<span>Save document</span></button>
         </div>
@@ -14695,7 +15297,7 @@ dialog.zf-closing::backdrop {
       <div id="designStudioDrawer" class="design-studio-drawer" style="display:none">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:10px">
           <div>
-            <h3 style="margin:0;font-size:15px;display:flex;align-items:center;gap:6px">🎨 <span>Universal Invoice &amp; Document Design Studio</span></h3>
+            <h3 style="margin:0;font-size:15px;display:flex;align-items:center;gap:6px"><span>Universal Invoice &amp; Document Design Studio</span></h3>
             <span style="font-size:12px;color:var(--muted)">Customize typography, visual layout, and color accents in real time</span>
           </div>
           <button type="button" class="btn sm ghost" data-act="toggle-design-studio">✕ Close</button>
@@ -14706,7 +15308,7 @@ dialog.zf-closing::backdrop {
           <button type="button" class="tpl-chip ${(inv.template==='modern')?'active':''}" data-act="pick-tpl-archetype" data-tpl="modern">⚡ Modern SaaS</button>
           <button type="button" class="tpl-chip ${(inv.template==='minimal')?'active':''}" data-act="pick-tpl-archetype" data-tpl="minimal">📐 Minimal Swiss</button>
           <button type="button" class="tpl-chip ${(inv.template==='corporate')?'active':''}" data-act="pick-tpl-archetype" data-tpl="corporate">🏛️ Corporate Ledger</button>
-          <button type="button" class="tpl-chip ${(inv.template==='creative')?'active':''}" data-act="pick-tpl-archetype" data-tpl="creative">🎨 Creative Studio</button>
+          <button type="button" class="tpl-chip ${(inv.template==='creative')?'active':''}" data-act="pick-tpl-archetype" data-tpl="creative">Creative Studio</button>
           <button type="button" class="tpl-chip ${(inv.template==='claim')?'active':''}" data-act="pick-tpl-archetype" data-tpl="claim">💼 Consultant Claim</button>
           <button type="button" class="tpl-chip ${(inv.template==='compact')?'active':''}" data-act="pick-tpl-archetype" data-tpl="compact">🧾 Compact Retail POS</button>
           <button type="button" class="tpl-chip ${(!inv.template||inv.template==='classic')?'active':''}" data-act="pick-tpl-archetype" data-tpl="classic">📄 Classic Clean</button>
@@ -15077,8 +15679,8 @@ dialog.zf-closing::backdrop {
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button type="button" class="btn sm" data-act="client-filter" data-client="${esc(g.name)}">View invoices</button>
-          <button type="button" class="btn sm" data-act="client-soa" data-idx="${idx}" style="background:rgba(13,148,136,0.1);color:#0d9488;border:1px solid rgba(13,148,136,0.25);font-weight:600">📊 <span>Statement (SOA)</span></button>
-          <button type="button" class="btn sm" data-act="open-client-chat" data-name="${esc(g.name)}" data-phone="${esc(g.phone||'')}" data-email="${esc(g.email||'')}" style="background:#25d366;color:#fff;border:none;font-weight:700">💬 <span>Chat &amp; Notes</span></button>
+          <button type="button" class="btn sm" data-act="client-soa" data-idx="${idx}" style="background:rgba(13,148,136,0.1);color:#0d9488;border:1px solid rgba(13,148,136,0.25);font-weight:600"><span>Statement (SOA)</span></button>
+          <button type="button" class="btn sm" data-act="open-client-chat" data-name="${esc(g.name)}" data-phone="${esc(g.phone||'')}" data-email="${esc(g.email||'')}" style="background:#25d366;color:#fff;border:none;font-weight:700"><svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-chat"/></svg> <span>Chat &amp; Notes</span></button>
           <button type="button" class="btn sm ghost" data-act="client-new-inv" data-idx="${idx}">${icon('plus')}<span>New invoice</span></button>
         </div>
       </article>`).join('')}
@@ -15197,7 +15799,7 @@ dialog.zf-closing::backdrop {
           </div>
         </div>
         <div class="page-h-acts">
-          <button type="button" class="btn" data-act="export-reports-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700">📥 <span>Export P&amp;L (.XLSX)</span></button>
+          <button type="button" class="btn" data-act="export-reports-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700"><span>Export P&amp;L (.XLSX)</span></button>
           <button type="button" class="btn" data-act="open-branch-forecast" style="border:1px solid rgba(2,132,199,0.3);background:rgba(2,132,199,0.1);color:#0284c7;font-weight:700">📈 <span>Oversee Outlet Forecast</span></button>
           <button type="button" class="btn" data-act="export-pnl-csv">${icon('down')}<span>Export CSV</span></button>
           <button type="button" class="btn" data-act="print-financial-report">🖨️ <span>Print Statutory</span></button>
@@ -15670,11 +16272,11 @@ dialog.zf-closing::backdrop {
     return '<div class="set">' +
       '<div class="page-h">' +
         '<div class="page-h-title">' +
-          '<h1 style="font-size:24px;display:flex;align-items:center;gap:8px">🛡️ <span>Audit Logs Vault (Anti-Fraud)</span></h1>' +
+          '<h1 style="font-size:24px;display:flex;align-items:center;gap:8px"><span>Audit Logs Vault (Anti-Fraud)</span></h1>' +
           '<p style="color:var(--muted)">Cryptographic MCA &amp; GST compliance trail with immutable ISO 8601 timestamps and SHA-256 signatures.</p>' +
         '</div>' +
         '<div class="page-h-acts">' +
-          '<button type="button" class="btn sm" data-act="audit-export-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700;border-radius:8px;padding:6px 14px">📥 Export .XLSX</button>' +
+          '<button type="button" class="btn sm" data-act="audit-export-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700;border-radius:8px;padding:6px 14px">Export .XLSX</button>' +
           '<button type="button" class="btn sm" data-act="audit-export-csv" style="border:1px solid var(--line);background:var(--surface);font-weight:600;border-radius:8px;padding:6px 14px">📄 Export CSV</button>' +
         '</div>' +
       '</div>' +
@@ -15787,7 +16389,7 @@ dialog.zf-closing::backdrop {
         </div>
         <div class="page-h-acts">
           <div style="display:inline-flex;align-items:center;gap:6px;background:var(--surface);padding:4px 8px;border-radius:10px;border:1px solid var(--line-2)"><span style="font-size:11px;font-weight:700;color:var(--muted)">Ledger:</span>${renderExportPillGroup('payment')}</div>
-          <button type="button" class="btn" data-act="open-gst-summary" style="border:1px solid rgba(16,185,129,0.3);background:rgba(16,185,129,0.1);color:#10b981;font-weight:700">📊 <span>GST &amp; CFO Summary</span></button>
+          <button type="button" class="btn" data-act="open-gst-summary" style="border:1px solid rgba(16,185,129,0.3);background:rgba(16,185,129,0.1);color:#10b981;font-weight:700"><span>GST &amp; CFO Summary</span></button>
           <button type="button" class="btn primary" data-act="nav-new">${icon('plus')}<span>New invoice</span></button>
         </div>
       </div>
@@ -16080,9 +16682,9 @@ dialog.zf-closing::backdrop {
                   </td>
                   <td>
                     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-                      <button type="button" class="btn sm" data-act="dispatch-wa" data-id="${esc(i.id)}" style="background:#25d366;color:#fff;border:none;font-weight:700" title="Dispatch reminder to client via WhatsApp">💬 WhatsApp</button>
+                      <button type="button" class="btn sm" data-act="dispatch-wa" data-id="${esc(i.id)}" style="background:#25d366;color:#fff;border:none;font-weight:700" title="Dispatch reminder to client via WhatsApp">WhatsApp</button>
                       <button type="button" class="btn sm" data-act="dispatch-mail" data-id="${esc(i.id)}" style="font-weight:600" title="Open mail client with pre-drafted message">✉️ Email</button>
-                      <button type="button" class="btn sm ghost" data-act="open-remind" data-id="${esc(i.id)}" title="Compose custom tone message">⚙️ Tone</button>
+                      <button type="button" class="btn sm ghost" data-act="open-remind" data-id="${esc(i.id)}" title="Compose custom tone message">Tone</button>
                     </div>
                   </td>
                 </tr>`;
@@ -16106,7 +16708,7 @@ dialog.zf-closing::backdrop {
           </div>
           <div style="display:flex;gap:8px;align-items:center">
             ${reminderLogs.length ? `
-              <button type="button" class="btn sm" data-act="export-reminders-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700">📥 Export Log (.XLSX)</button>
+              <button type="button" class="btn sm" data-act="export-reminders-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700">Export Log (.XLSX)</button>
               <button type="button" class="btn sm ghost danger" data-act="clear-reminder-logs">Clear History</button>
             ` : ''}
           </div>
@@ -16184,7 +16786,7 @@ dialog.zf-closing::backdrop {
           <div style="background:var(--surface-2);padding:18px;border-radius:12px;border:1px solid var(--line-2)">
             <div style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#0284c7;color:#fff;font-weight:800;font-size:13px;margin-bottom:10px">3</div>
             <strong style="display:block;font-size:14px;color:var(--text);margin-bottom:4px">Print, Share or WhatsApp</strong>
-            <p style="font-size:12.5px;color:var(--muted);line-height:1.5;margin:0">Click <strong>Print / Save PDF</strong> to generate an official print-perfect A4 invoice, or tap <strong>💬 WhatsApp</strong> to deliver an instant payment link directly to your client's phone.</p>
+            <p style="font-size:12.5px;color:var(--muted);line-height:1.5;margin:0">Click <strong>Print / Save PDF</strong> to generate an official print-perfect A4 invoice, or tap <strong>WhatsApp</strong> to deliver an instant payment link directly to your client's phone.</p>
           </div>
         </div>
       </section>
@@ -16197,7 +16799,7 @@ dialog.zf-closing::backdrop {
         <div style="display:flex;flex-direction:column;gap:18px;margin-top:16px">
           <div style="border-left:4px solid #f59e0b;padding-left:16px">
             <h3 style="font-size:15px;margin:0 0 4px;color:var(--text);display:flex;align-items:center;gap:8px">
-              <span>📊</span> 1. Dashboard / Overview
+              <svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-grid"/></svg> 1. Dashboard / Overview
             </h3>
             <p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin:0">
               Your financial headquarters. Shows live Bento KPI cards (Paid, Due, and Overdue Invoices), real month-over-month revenue growth, currency selectors (USD, INR, EUR, GBP, AED, SAR, etc.), the interactive Invoices table with 1-click status cycling, receivables ageing breakdown (Current, 1-30d, 31-60d, 61-90+ days), and quick reminder dispatchers.
@@ -16215,7 +16817,7 @@ dialog.zf-closing::backdrop {
 
           <div style="border-left:4px solid #10b981;padding-left:16px">
             <h3 style="font-size:15px;margin:0 0 4px;color:var(--text);display:flex;align-items:center;gap:8px">
-              <span>💳</span> 3. Payment Center
+              <svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-payment"/></svg> 3. Payment Center
             </h3>
             <p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin:0">
               Dedicated ledger tracking incoming revenue and settlements. Record partial payments, bank transfers, credit notes, refunds, and cash settlements. Every recorded payment automatically updates invoice balances and status badges without manual calculations.
@@ -16242,7 +16844,7 @@ dialog.zf-closing::backdrop {
 
           <div style="border-left:4px solid #64748b;padding-left:16px">
             <h3 style="font-size:15px;margin:0 0 4px;color:var(--text);display:flex;align-items:center;gap:8px">
-              <span>⚙️</span> 6. Settings &amp; Reports
+              <span>' + icon('cog', 14) + '</span> 6. Settings &amp; Reports
             </h3>
             <p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin:0">
               Customize your business identity: company name, address, tax IDs (GSTIN, TRN, VAT), digital signature pad, brand logo, preferred currency, UPI ID (for Indian QR payments), ZATCA E-Invoice toggle (Saudi Arabia QR), theme customization (Dark Obsidian vs Daylight), and custom A4 paper accent color.
@@ -16254,7 +16856,7 @@ dialog.zf-closing::backdrop {
       <!-- Advanced Power Features & Non-Technical FAQs -->
       <section class="card">
         <h2 style="font-size:17px;color:var(--text);margin-top:0;border-bottom:1px solid var(--line);padding-bottom:12px">
-          💡 Power Features Made Simple (Questions &amp; Answers)
+          Power Features Made Simple (Questions &amp; Answers)
         </h2>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px;margin-top:16px">
           <div style="background:var(--surface-2);padding:16px;border-radius:12px;border:1px solid var(--line-2)">
@@ -16306,7 +16908,7 @@ dialog.zf-closing::backdrop {
           ZestFlow OS was created to break the monopoly of sluggish, subscription-bloated SaaS invoicing systems like Zoho Invoice, Stripe Invoicing, and FreshBooks. Built from the ground up as a pure-client sovereign application, ZestFlow provides enterprise-grade financial precision, dual modern UI architectures, multilingual typography (Arabic, Urdu, Telugu &amp; English), dynamic vector QR generation, and instantaneous offline vaults without ever charging recurring monthly fees or holding user data hostage.
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:10px">
-          <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:4px 12px;border-radius:99px;font-size:11.5px;font-weight:600">🛡️ 100% Offline Vault Privacy</span>
+          <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:4px 12px;border-radius:99px;font-size:11.5px;font-weight:600">100% Offline Vault Privacy</span>
           <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:4px 12px;border-radius:99px;font-size:11.5px;font-weight:600">⚡ 100/100 Torture Benchmark Passed</span>
           <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:4px 12px;border-radius:99px;font-size:11.5px;font-weight:600">🌍 4 Native Global Languages + RTL</span>
           <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:4px 12px;border-radius:99px;font-size:11.5px;font-weight:600">🇮🇳 GST Place of Supply Matrix</span>
@@ -16418,7 +17020,7 @@ dialog.zf-closing::backdrop {
           <span style="font-size:12px;color:var(--muted)">Executive &amp; Technical Inquiries:</span>
           <div style="display:flex;gap:10px">
             <a href="mailto:support@zestflow.com" class="btn sm" style="text-decoration:none">✉️ support@zestflow.com</a>
-            <a href="mailto:enterprise@zestflow.com" class="btn sm primary" style="text-decoration:none">🏢 Enterprise Inquiries</a>
+            <a href="mailto:enterprise@zestflow.com" class="btn sm primary" style="text-decoration:none">Enterprise Inquiries</a>
           </div>
         </div>
       </section>
@@ -16438,7 +17040,7 @@ dialog.zf-closing::backdrop {
     return `<div class="set">
       <div class="page-h">
         <div class="page-h-title"><h1>Settings</h1><p id="savedHint">Changes are saved automatically in this browser.</p></div>
-        <div style="display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25);font-size:12px;font-weight:600;color:#10b981"><span>🛡️</span> Sovereign Financial Core &bull; 256-Bit Vault</div>
+        <div style="display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25);font-size:12px;font-weight:600;color:#10b981"><svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-shield-check"/></svg> Sovereign Financial Core &bull; 256-Bit Vault</div>
       </div>
       <section class="card"><h2>Authentication &amp; Session Status</h2>
         <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:12px">
@@ -16474,7 +17076,7 @@ dialog.zf-closing::backdrop {
             <p style="margin:0;font-size:12px;color:var(--muted)">Choose whether your records stay in this temporary browser session, sync to your Supabase Cloud account, or remain in an offline vault.</p>
           </div>
           <button type="button" class="btn sm" data-act="open-workspace-setup" style="background:rgba(2,132,199,0.08);color:#0284c7;border:1px solid rgba(2,132,199,0.25);font-weight:600">
-            ✨ Launch Guided Profile &amp; Storage Setup
+            Launch Guided Profile &amp; Storage Setup
           </button>
         </div>
         <div style="display:grid;grid-template-columns:1fr;gap:12px">
@@ -16641,7 +17243,7 @@ dialog.zf-closing::backdrop {
           <button type="button" class="btn" data-act="export-json">${icon('down')}<span>Export JSON backup</span></button>
           <button type="button" class="btn" data-act="import-json">${icon('up')}<span>Import backup</span></button>
           <button type="button" class="btn" data-act="export-csv">${icon('down')}<span>Export CSV</span></button>
-          <button type="button" class="btn" data-act="export-audit" style="border:1px solid var(--line);background:var(--surface-2)">📋 <span>Export Audit Trail</span></button>
+          <button type="button" class="btn" data-act="export-audit" style="border:1px solid var(--line);background:var(--surface-2)"><span>Export Audit Trail</span></button>
           ${getSnapshot()?`<button type="button" class="btn" data-act="restore-snapshot">Undo / Restore last snapshot</button>`:''}
           <button type="button" class="btn danger" data-act="wipe">${icon('trash')}<span>Delete everything</span></button>
         </div>
@@ -16727,7 +17329,7 @@ dialog.zf-closing::backdrop {
     }
     if (pLogo) {
       const logoUrl = S.settings.business && S.settings.business.logo;
-      pLogo.innerHTML = logoUrl ? `<img src="${esc(logoUrl)}" style="max-width:100%;max-height:100%;object-fit:contain" alt="Logo">` : `<span style="font-size:14px;color:var(--muted)">🏢</span>`;
+      pLogo.innerHTML = logoUrl ? `<img src="${esc(logoUrl)}" style="max-width:100%;max-height:100%;object-fit:contain" alt="Logo">` : `<span style="font-size:14px;color:var(--muted)"></span>`;
     }
   }
 
@@ -16830,7 +17432,7 @@ dialog.zf-closing::backdrop {
               </div>
               <div style="background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;align-items:center;gap:10px">
                 <div id="wsLivePreviewLogo" style="width:36px;height:36px;border-radius:8px;background:var(--surface-2);border:1px dashed var(--line-2);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0">
-                  ${b.logo ? `<img src="${b.logo}" style="max-width:100%;max-height:100%;object-fit:contain" alt="Logo">` : `<span style="font-size:14px;color:var(--muted)">🏢</span>`}
+                  ${b.logo ? `<img src="${b.logo}" style="max-width:100%;max-height:100%;object-fit:contain" alt="Logo">` : `<span style="font-size:14px;color:var(--muted)"></span>`}
                 </div>
                 <div style="min-width:0;flex:1">
                   <div id="wsLivePreviewName" style="font-size:12.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
@@ -16846,7 +17448,7 @@ dialog.zf-closing::backdrop {
             <!-- 2. Interactive Brand Logo Dropzone Card -->
             <div style="background:var(--surface-2);border:1px dashed var(--line-2);border-radius:14px;padding:12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px">
               <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--text);width:100%;text-align:left;display:flex;align-items:center;gap:6px">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <svg class="zf-ic i" width="13" height="13" aria-hidden="true"><use href="#i-layout"/></svg>
                 <span>Brand Logo</span>
               </div>
               <div id="wsLogoThumb" style="width:100%;height:44px;border-radius:8px;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden">
@@ -16861,7 +17463,7 @@ dialog.zf-closing::backdrop {
             <!-- 3. Interactive Authorised Signature Card -->
             <div style="background:var(--surface-2);border:1px dashed var(--line-2);border-radius:14px;padding:12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px">
               <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--text);width:100%;text-align:left;display:flex;align-items:center;gap:6px">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+                <svg class="zf-ic i" width="13" height="13" aria-hidden="true"><use href="#i-pen"/></svg>
                 <span>Authorised Signature</span>
               </div>
               <div id="wsSigThumb" style="width:100%;height:44px;border-radius:8px;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden">
@@ -16944,7 +17546,7 @@ dialog.zf-closing::backdrop {
 
         <!-- Single-Row Balanced Studio Footer (No Wrapping on Desktop!) -->
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;background:var(--surface-2);border-top:1px solid var(--line-2);flex-wrap:nowrap">
-          <button type="button" class="btn sm ghost" data-act="setup-go-full-settings" style="font-size:12px;padding:6px 12px;white-space:nowrap">⚙️ Full Settings Page →</button>
+          <button type="button" class="btn sm ghost" data-act="setup-go-full-settings" style="font-size:12px;padding:6px 12px;white-space:nowrap">Full Settings Page →</button>
           <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
             <button type="button" class="btn sm ghost" data-act="skip-workspace-setup" style="font-size:12px;padding:6px 12px">Skip for now</button>
             <button type="button" class="btn sm primary" data-act="setup-save-step1" style="font-size:12px;padding:6px 16px;font-weight:600">Save &amp; Choose Storage →</button>
@@ -16998,7 +17600,7 @@ dialog.zf-closing::backdrop {
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
               <div style="font-weight:700;font-size:13.5px;color:var(--text);display:flex;align-items:center;gap:10px">
                 <input type="radio" name="ws_opt_mode" value="cloud" ${curMode==='cloud'?'checked':''} style="accent-color:#0284c7;width:15px;height:15px">
-                <span style="font-size:16px">☁️</span>
+                <svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-cloud"/></svg>
                 <span>Option 2: Cloud Database Account Sync</span>
               </div>
               <span style="font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(16,185,129,0.15);color:#10b981;letter-spacing:0.02em">Recommended · Supabase PostgreSQL + IndexedDB</span>
@@ -17015,7 +17617,7 @@ dialog.zf-closing::backdrop {
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
               <div style="font-weight:700;font-size:13.5px;color:var(--text);display:flex;align-items:center;gap:10px">
                 <input type="radio" name="ws_opt_mode" value="offline" ${curMode==='offline'?'checked':''} style="accent-color:#0284c7;width:15px;height:15px">
-                <span style="font-size:16px">🛡️</span>
+                <svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-shield-check"/></svg>
                 <span>Option 3: Full Offline Device Vault</span>
               </div>
               <span style="font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(245,158,11,0.15);color:#d97706;letter-spacing:0.02em">100% Offline · This Device Only</span>
@@ -17030,7 +17632,7 @@ dialog.zf-closing::backdrop {
 
         <!-- Single-Row Balanced Studio Footer -->
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;background:var(--surface-2);border-top:1px solid var(--line-2);flex-wrap:nowrap">
-          <button type="button" class="btn sm ghost" data-act="setup-go-full-settings" style="font-size:12px;padding:6px 12px;white-space:nowrap">⚙️ Full Settings Page →</button>
+          <button type="button" class="btn sm ghost" data-act="setup-go-full-settings" style="font-size:12px;padding:6px 12px;white-space:nowrap">Full Settings Page →</button>
           <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
             <button type="button" class="btn sm ghost" data-act="skip-workspace-setup" style="font-size:12px;padding:6px 12px">Skip for now</button>
             <button type="button" class="btn sm" data-act="setup-back-step1" style="font-size:12px;padding:6px 12px">← Back</button>
@@ -18113,7 +18715,7 @@ dialog.zf-closing::backdrop {
       if (actionsHost) {
         actionsHost.innerHTML = `
           <button type="button" class="btn sm" data-act="sim-open-wa" style="background:#25d366;color:#fff;border:none;font-weight:700">🚀 Open in WhatsApp Web</button>
-          <button type="button" class="btn sm" data-act="sim-copy-text" style="font-weight:600">📋 Copy Clean Text</button>
+          <button type="button" class="btn sm" data-act="sim-copy-text" style="font-weight:600">Copy Clean Text</button>
         `;
       }
     } else {
@@ -18149,7 +18751,7 @@ dialog.zf-closing::backdrop {
 
             <div style="text-align:center;margin-bottom:24px">
               <a href="https://zestflow.app/pay/${esc(inv.id)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#0284c7;color:#ffffff;text-decoration:none;font-weight:700;font-size:13.5px;padding:12px 28px;border-radius:8px;box-shadow:0 4px 12px rgba(2,132,199,0.25)">
-                💳 Pay Now Online with 1-Click
+                Pay Now Online with 1-Click
               </a>
             </div>
 
@@ -18163,7 +18765,7 @@ dialog.zf-closing::backdrop {
       if (actionsHost) {
         actionsHost.innerHTML = `
           <button type="button" class="btn sm" data-act="sim-open-mail" style="background:#0284c7;color:#fff;border:none;font-weight:700">✉️ Open in Email Client</button>
-          <button type="button" class="btn sm" data-act="sim-copy-text" style="font-weight:600">📋 Copy Email Message</button>
+          <button type="button" class="btn sm" data-act="sim-copy-text" style="font-weight:600">Copy Email Message</button>
         `;
       }
     }
