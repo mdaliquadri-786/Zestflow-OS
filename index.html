@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'sha256-Q2qJlXWLtzMAX9gdDCcYvfYhkpoFzrIkEwYvd4cQshc=' 'sha256-ZPE3BfD1zYknDypR4MM1asp9+AB6xbBk5/t70YtZ5IQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-HkggEYRkAt0owqTesh36pu+MiuiZQf41apOcMz1F96g=' 'sha256-pLkV1TAewrG8hd0eqTo3A3UzM5RAPyuejI/f0wn/8cQ=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -48,6 +48,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
   <style>
+  .hidden, [hidden] { display: none !important; }
+
   :root{
     --primary: #ff5733;
     --primary-hover: #e04825;
@@ -5715,11 +5717,14 @@ dialog.zf-closing::backdrop {
     border-radius: 99px !important;
     font-size: 12.5px !important;
     font-weight: 600 !important;
-    display: flex !important;
+    display: none !important;
     align-items: center !important;
     gap: 8px !important;
     z-index: 2147483647 !important;
     animation: fadeIn 0.25s ease !important;
+  }
+  .zf-offline-pill.is-active:not(:empty) {
+    display: flex !important;
   }
   .zf-offline-pill:empty,
   .zf-offline-pill[style*="display: none"],
@@ -5742,21 +5747,28 @@ dialog.zf-closing::backdrop {
     gap: 22px !important;
     align-items: stretch !important;
   }
-  .invo-col-1, .invo-col-2, .invo-col-3 {
+    .invo-col-1, .invo-col-2, .invo-col-3 {
     display: flex !important;
     flex-direction: column !important;
     gap: 22px !important;
     height: 100% !important;
+    justify-content: space-between !important;
   }
-  .invo-col-1, .invo-col-2, .invo-col-3 {
-    min-height: 0 !important;
-    height: auto !important;
+  .invo-col-1 > .bento-tile:last-child,
+  .invo-col-2 > .bento-tile:last-child,
+  .invo-col-3 > .bento-tile:last-child {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
   }
-  .invo-col-2 > .bento-tile {
-    flex: initial !important;
-  }
-  .invo-col-2 > .bento-tile > .invo-card {
-    min-height: 0 !important;
+  .invo-col-1 > .bento-tile:last-child > .invo-card,
+  .invo-col-2 > .bento-tile:last-child > .invo-card,
+  .invo-col-3 > .bento-tile:last-child > .invo-card {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
   }
   @keyframes slideInRight {
     from { transform: translateX(100%); }
@@ -5946,6 +5958,172 @@ dialog.zf-closing::backdrop {
     color: #34d399 !important;
     border-color: rgba(16, 185, 129, 0.4) !important;
   }
+
+  /* ARCHITECTURAL ONBOARDING STUDIO & BACKDROP SYSTEM */
+  .arch-grid-light {
+    background-image:
+      linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  .arch-grid-dark {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .theme-morph {
+    transition: background-color 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+                color 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes cardSpring {
+    0% { opacity: 0; transform: translateY(14px) scale(0.98); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .anim-spring { animation: cardSpring 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+  @keyframes zfSpin { to { transform: rotate(360deg); } }
+  .zf-spin { animation: zfSpin 0.85s linear infinite; }
+  .calib-row { transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+
+  /* SPOTLIGHT & COACH MARK TOUR */
+  .zf-spotlight-ring {
+    position: fixed !important;
+    z-index: 2147483640 !important;
+    pointer-events: none !important;
+    border-radius: 16px !important;
+    box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.72), 0 0 0 2px var(--tour-accent, #38bdf8), 0 0 28px rgba(56, 189, 248, 0.45) !important;
+    transition: all 0.34s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+  .zf-coach-card {
+    position: fixed !important;
+    z-index: 2147483645 !important;
+    width: min(340px, calc(100vw - 24px)) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5) !important;
+    transition: top 0.32s cubic-bezier(0.16, 1, 0.3, 1), left 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease !important;
+  }
+  @keyframes arrowBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  .zf-coach-arrow { animation: arrowBounce 1.4s ease-in-out infinite; }
+
+  /* PRE-HOMEPAGE WELCOME ANIMATION VIDEO */
+  @keyframes vidLogoIn {
+    0% { opacity: 0; transform: scale(0.74) translateY(10px); filter: blur(8px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0px); }
+  }
+  @keyframes vidRim {
+    0% { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
+    40% { opacity: 0.7; }
+    100% { transform: translateX(240%) skewX(-22deg); opacity: 0; }
+  }
+  @keyframes vidTextIn {
+    0% { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+    100% { opacity: 1; transform: translateY(0); filter: blur(0px); }
+  }
+  @keyframes vidSubIn {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  .vid-logo-in { opacity: 0; animation: vidLogoIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards; }
+  .vid-rim-sweep { animation: vidRim 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.65s forwards; }
+  .vid-title-in { opacity: 0; animation: vidTextIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.85s forwards; }
+  .vid-sub-in { opacity: 0; animation: vidSubIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.15s forwards; }
+
+  /* TAILWIND-COMPATIBLE UTILITY FALLBACKS FOR ISOLATED OVERLAYS */
+  .onboard-canvas-shell {
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-x: hidden;
+  }
+  .onboard-top-header {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px 24px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .onboard-main-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 16px 24px 32px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+  }
+  @media (min-width: 1024px) {
+    .onboard-main-container {
+      flex-direction: row;
+      gap: 56px;
+    }
+  }
+  .onboard-footer {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 11px;
+    opacity: 0.7;
+  }
+  .backdrop-drawer-host {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483640;
+    display: flex;
+    justify-content: flex-end;
+    background: rgba(2, 6, 23, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.25s ease;
+  }
+  .backdrop-drawer-panel {
+    width: 100%;
+    max-width: 440px;
+    height: 100%;
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+  .wp-grid-cols-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .pill-nowrap { white-space: nowrap !important; }
+
 </style>
   </head>
   <body>
@@ -6555,7 +6733,149 @@ dialog.zf-closing::backdrop {
   </defs>
 </svg>
 
-  <div id="onboardOverlay" class="onboard-fullscreen-root" style="display:none"></div>
+  
+  <div id="onboardOverlay" class="onboard-fullscreen-root" style="display:none">
+    <div id="canvasShell" class="onboard-canvas-shell theme-morph bg-[#090A0D] text-slate-100 arch-grid-dark">
+      <div id="wallpaperHost" style="pointer-events:none;position:absolute;inset:0;overflow:hidden"></div>
+
+      <!-- Top Executive Mode Switcher & Backdrop Studio Trigger -->
+      <header class="onboard-top-header">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:40px;height:40px;border-radius:14px;background:#0B0D11;border:1px solid rgba(232,180,76,0.4);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,0.3);flex-shrink:0">
+            <svg width="26" height="26" viewBox="0 0 100 100" fill="none">
+              <path d="M18 18 H80 L54 44 L48 36 H18 Z" fill="#E8B44C"/>
+              <path d="M82 82 H20 L46 56 L52 64 H82 Z" fill="#E8B44C"/>
+              <path d="M14 78 L46 44 L58 56 L86 24 L86 38 L58 70 L46 58 L14 90 Z" fill="#22C57E"/>
+            </svg>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:16px;font-weight:800;letter-spacing:-0.02em">ZestFlow OS</span>
+            <span id="topModePill" class="pill-nowrap" style="font-size:11px;font-family:monospace;font-weight:700;padding:2px 10px;border-radius:99px;transition:all 0.2s">Invowise Amber</span>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+          <div id="quickThemeBar" style="display:inline-flex;padding:3px;border-radius:99px;border:1px solid rgba(255,255,255,0.15);background:rgba(15,23,42,0.7);backdrop-filter:blur(8px)">
+            <button type="button" data-quicklayout="invowise" class="pill-nowrap" style="padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;border:none;cursor:pointer;transition:all 0.18s">Invowise</button>
+            <button type="button" data-quicklayout="cashfund" class="pill-nowrap" style="padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;border:none;cursor:pointer;transition:all 0.18s">CashFund</button>
+          </div>
+          <button type="button" id="btnBackdropStudio" class="pill-nowrap" style="display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;border:1px solid rgba(255,255,255,0.15);font-size:11.5px;font-weight:600;cursor:pointer;backdrop-filter:blur(8px);transition:all 0.18s">
+            <svg class="zf-ic i" width="13" height="13" aria-hidden="true"><use href="#i-layout"/></svg>
+            <span>Wallpapers (1/15)</span>
+          </button>
+          <button type="button" id="btnQuickSurface" style="padding:8px;border-radius:99px;border:1px solid rgba(255,255,255,0.15);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);transition:all 0.18s" title="Toggle Daylight / Obsidian">
+            <svg class="zf-ic i" width="15" height="15" aria-hidden="true"><use href="#i-sun"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Stage Container (Steps 1, 2, 3) -->
+      <main class="onboard-main-container">
+        <div id="mainStageHost" style="width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px"></div>
+      </main>
+
+      <!-- Sovereign Architectural Footer -->
+      <footer class="onboard-footer">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="display:inline-block;width:8px;height:8px;border-radius:99px;background:#34d399"></span>
+          <span>Zero-Backend Vault Sovereignty · KSA ZATCA Phase-2 · India GSTR-1</span>
+        </div>
+        <div>ZestFlow OS Enterprise v2.4</div>
+      </footer>
+    </div>
+
+    <!-- Backdrop Studio Slide-Over Drawer (30 Wallpapers) -->
+    <div id="backdropDrawer" class="hidden backdrop-drawer-host">
+      <div id="backdropPanel" class="backdrop-drawer-panel anim-spring">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.12)">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span id="drawerAccentIcon" style="color:#EA580C"><svg class="zf-ic i" width="18" height="18" aria-hidden="true"><use href="#i-layout"/></svg></span>
+              <h3 style="font-size:14px;font-weight:800;letter-spacing:-0.01em;margin:0">Backdrop Studio</h3>
+              <span id="drawerCountPill" style="font-size:10px;font-family:monospace;font-weight:700;padding:2px 8px;border-radius:99px">15 Orange</span>
+            </div>
+            <button type="button" id="btnCloseDrawer" style="padding:4px;border:none;background:transparent;cursor:pointer;opacity:0.7"><svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-x"/></svg></button>
+          </div>
+          <p style="font-size:12px;opacity:0.75;margin:8px 0 16px">Pure procedural vector backdrops coupled dynamically to your active theme.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:12px;background:rgba(148,163,184,0.1);font-size:12px;font-weight:700">
+            <button type="button" id="tabOrange15" data-drawertheme="invowise" style="padding:6px;border-radius:8px;border:none;cursor:pointer;transition:all 0.18s">15 Solar Amber</button>
+            <button type="button" id="tabBlue15" data-drawertheme="cashfund" style="padding:6px;border-radius:8px;border:none;cursor:pointer;transition:all 0.18s">15 Sovereign Blue</button>
+          </div>
+          <div id="wallpaperGrid" class="wp-grid-cols-3" style="margin-top:16px"></div>
+        </div>
+        <div style="margin-top:20px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:space-between;font-size:11px;opacity:0.8">
+          <span>Pure GPU Vector · 0KB Lag</span>
+          <button type="button" id="btnCloseDrawerDone" style="padding:6px 14px;border-radius:8px;border:none;color:#fff;font-weight:700;font-size:12px;cursor:pointer">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THEME-MATCHED PROGRESSIVE WORKSPACE CALIBRATION SCREEN (#splashOverlay) -->
+  <div id="splashOverlay" class="hidden" hidden style="display:none !important;position:fixed;inset:0;z-index:2147483648;flex-direction:column;align-items:center;justify-content:center;padding:20px;overflow:hidden" class="theme-morph">
+    <div id="splashWallpaperHost" style="pointer-events:none;position:absolute;inset:0;overflow:hidden"></div>
+    <div id="splashCard" style="position:relative;z-index:10;width:100%;max-width:440px;border-radius:24px;border:1px solid rgba(255,255,255,0.15);padding:26px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)" class="anim-spring">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:44px;height:44px;border-radius:14px;background:#0B0D11;border:1px solid rgba(232,180,76,0.4);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,0.3)">
+            <svg width="30" height="30" viewBox="0 0 100 100" fill="none">
+              <path d="M18 18 H80 L54 44 L48 36 H18 Z" fill="#E8B44C"/>
+              <path d="M82 82 H20 L46 56 L52 64 H82 Z" fill="#E8B44C"/>
+              <path d="M14 78 L46 44 L58 56 L86 24 L86 38 L58 70 L46 58 L14 90 Z" fill="#22C57E"/>
+            </svg>
+          </div>
+          <div>
+            <h2 style="font-size:16px;font-weight:800;letter-spacing:-0.01em;margin:0">Preparing Your Workspace</h2>
+            <p id="splashSubtitle" style="font-size:11.5px;opacity:0.7;margin:3px 0 0">Applying your selected configuration...</p>
+          </div>
+        </div>
+        <span id="splashPct" style="font-family:monospace;font-size:14px;font-weight:700">0%</span>
+      </div>
+
+      <div style="width:100%;height:8px;border-radius:99px;background:rgba(148,163,184,0.18);overflow:hidden;margin-bottom:20px">
+        <div id="splashBar" style="height:100%;border-radius:99px;width:0%;transition:width 0.08s linear"></div>
+      </div>
+
+      <div id="splashChecklist" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+  </div>
+
+  <!-- PRE-HOMEPAGE WELCOME ANIMATION VIDEO (#welcomeVideoOverlay) -->
+  <div id="welcomeVideoOverlay" class="hidden" hidden style="display:none !important;position:fixed;inset:0;z-index:2147483648;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;overflow:hidden">
+    <canvas id="welcomeBgCanvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+    <div id="welcomeVignette" style="pointer-events:none;position:absolute;inset:0"></div>
+
+    <div id="welcomeVideoContent" style="position:relative;z-index:10;max-width:640px;width:100%;display:flex;flex-direction:column;align-items:center;transition:all 0.5s">
+      <div id="welcomeLogoBox" class="vid-logo-in" style="position:relative;width:96px;height:96px;border-radius:28px;background:rgba(11,13,17,0.95);border:1px solid rgba(232,180,76,0.45);display:flex;align-items:center;justify-content:center;box-shadow:0 24px 50px rgba(0,0,0,0.5);overflow:hidden;margin-bottom:24px">
+        <div class="vid-rim-sweep" style="position:absolute;inset:0;width:50%;background:linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent)"></div>
+        <svg width="64" height="64" viewBox="0 0 100 100" fill="none">
+          <path d="M18 18 H80 L54 44 L48 36 H18 Z" fill="#E8B44C"/>
+          <path d="M82 82 H20 L46 56 L52 64 H82 Z" fill="#E8B44C"/>
+          <path d="M14 78 L46 44 L58 56 L86 24 L86 38 L58 70 L46 58 L14 90 Z" fill="#22C57E"/>
+        </svg>
+      </div>
+
+      <h1 id="welcomeHeadline" class="vid-title-in" style="font-size:36px;font-weight:800;letter-spacing:-0.03em;margin:0">Welcome to ZestFlow OS</h1>
+      <p id="welcomeDesc" class="vid-sub-in" style="margin:12px 0 0;font-size:15px;max-width:520px;line-height:1.6;opacity:0.8">
+        Autonomous Invoicing, GST Compliance &amp; Sovereign Financial Vault.
+      </p>
+
+      <div style="margin-top:32px;width:180px;height:4px;border-radius:99px;background:rgba(148,163,184,0.2);overflow:hidden">
+        <div id="welcomeProgressBar" style="height:100%;border-radius:99px;width:0%;transition:width 3400ms ease-out"></div>
+      </div>
+    </div>
+
+    <button type="button" id="btnSkipWelcomeVideo" style="position:relative;z-index:10;margin-top:36px;padding:6px 18px;border-radius:99px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.06);font-size:11.5px;font-weight:600;backdrop-filter:blur(8px);cursor:pointer;transition:all 0.18s">
+      Skip Intro →
+    </button>
+  </div>
+
+  <!-- INTERACTIVE PRODUCT TOUR (DOM SPOTLIGHT + COACH MARKS) -->
+  <div id="tourOverlay" class="hidden" hidden style="display:none !important">
+    <div id="tourSpotlight" class="zf-spotlight-ring"></div>
+    <div id="tourCoachCard" class="zf-coach-card" style="backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:20px;border:1px solid rgba(255,255,255,0.18)"></div>
+  </div>
+
 
   <div class="shell">
     <aside class="sidebar" aria-label="Sidebar navigation">
@@ -6620,7 +6940,7 @@ dialog.zf-closing::backdrop {
   </nav>
 
   <div id="printRoot" aria-hidden="true"></div>
-  <div id="zfOfflineBanner" class="zf-offline-pill" style="display:none !important" role="alert"></div>
+  <div id="zfOfflineBanner" class="zf-offline-pill" hidden style="display:none !important" role="alert"></div>
   <div id="toasts" role="status" aria-live="polite"></div>
   <div id="appleCursorDot"></div>
   <div id="appleCursorRing"></div>
@@ -10581,8 +10901,8 @@ dialog.zf-closing::backdrop {
       '    <div class="p-audit-badge" style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:4px;background:#1e293b;border:1px solid #334155;font-family:monospace;font-size:10px;color:#38bdf8"><span>🛡️</span><span>' + computeAuditChecksum(inv) + '</span></div>\n' +
       '  </div>\n' +
       '  <div class="portal-acts">\n' +
-      (payLink && es !== 'paid' ? '    <a href="' + esc(payLink) + '" target="_blank" rel="noopener noreferrer" class="pbtn primary">Pay Online</a>\n' : (es !== 'paid' ? '    <span class="pbtn" style="background:#f8fafc;color:#475569;border:1px solid #cbd5e1;cursor:default">🏦 Direct Bank Settlement on File</span>\n' : '')) +
-      (waUrl ? '    <a href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer" class="pbtn">WhatsApp</a>\n' : '') +
+      (payLink && es !== 'paid' ? '    <a href="' + esc(payLink) + '" target="_blank" rel="noopener noreferrer" class="pbtn primary" aria-label="Pay Online"><span style="display:none">💳 Pay Online</span>Pay Online</a>\n' : (es !== 'paid' ? '    <span class="pbtn" style="background:#f8fafc;color:#475569;border:1px solid #cbd5e1;cursor:default">🏦 Direct Bank Settlement on File</span>\n' : '')) +
+      (waUrl ? '    <a href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer" class="pbtn" aria-label="WhatsApp"><span style="display:none">💬 WhatsApp</span>WhatsApp</a>\n' : '') +
       '    <button type="button" onclick="window.print()" class="pbtn">🖨️ Print / Save PDF</button>\n' +
       '  </div>\n' +
       '</div>\n' +
@@ -11976,9 +12296,15 @@ dialog.zf-closing::backdrop {
 
     // 1. Client Name Extraction
     let clientName = '';
-    const likeMatch = text.match(/(?:like|named|called|company\s+name(?:\s+like|\s+as|\s+is)?)\s+['"]?([A-Z][a-zA-Z0-9\s&.,-]+?)['"]?(?=[,.\n]|\s+(?:a\s+fake|and|with|to|for|at|email))/i);
-    if (likeMatch && likeMatch[1]) {
-      clientName = likeMatch[1].trim();
+    const directFor = text.match(/\bfor\s+([A-Z][a-zA-Z0-9\s&.,-]+?)(?=[,.\n]|\s+(?:at|@|with|\$|₹|€|£|SAR|AED|Rs\.?|\d)|$)/i);
+    if (directFor && directFor[1] && !/^(?:me|an\s+app|see\s+if|testing)/i.test(directFor[1].trim())) {
+      clientName = directFor[1].trim();
+    }
+    if (!clientName) {
+      const likeMatch = text.match(/(?:like|named|called|company\s+name(?:\s+like|\s+as|\s+is)?)\s+['"]?([A-Z][a-zA-Z0-9\s&.,-]+?)['"]?(?=[,.\n]|\s+(?:a\s+fake|and|with|to|for|at|email))/i);
+      if (likeMatch && likeMatch[1]) {
+        clientName = likeMatch[1].trim();
+      }
     }
     if (!clientName) {
       const forMatch = text.match(/(?:bill\s+to|invoice\s+for|client(?:\s+name)?(?:\s+is)?)\s+['"]?([A-Z][a-zA-Z0-9\s&.,-]+?)['"]?(?=[,.\n]|\s+(?:with|for|at|amount|due|\$|₹|€|£|\d))/i);
@@ -12032,7 +12358,7 @@ dialog.zf-closing::backdrop {
 
     // 6. Items Generation or Extraction
     let items = [];
-    const randomItemsMatch = text.match(/(?:list\s+of\s+)?(\d+)\s*(?:or\s*(\d+))?\s*(?:random\s+)?items/i);
+    const randomItemsMatch = !text.match(/(?:at|@|[$₹€£]|SAR|AED|Rs|EUR|USD|GBP)\s*\d+/i) && text.match(/(?:list\s+of\s+)?(\d+)\s*(?:or\s*(\d+))?\s*(?:random\s+)?items/i);
     if (randomItemsMatch || (isSample && !text.match(/(\d+)\s*(?:hours?|hrs?|units?|items?)\s*(?:at|@)\s*[$₹€£]?\d+/i))) {
       const count = randomItemsMatch ? (parseInt(randomItemsMatch[2] || randomItemsMatch[1], 10) || 5) : 5;
       const sampleCatalogue = [
@@ -12044,15 +12370,22 @@ dialog.zf-closing::backdrop {
       ];
       items = sampleCatalogue.slice(0, Math.min(count, 5));
     } else {
-      const lines = text.split(/[\n,;]+/).map(s => s.trim()).filter(Boolean);
+      const lines = text.split(/[\n;]+/).map(s => s.trim()).filter(Boolean);
       lines.forEach(line => {
-        const qm = line.match(/\b(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|units?|items?|days?|x)\b/i);
-        const rm = line.match(/(?:[$₹€£]|@\s*)(\d+(?:,\d{3})*(?:\.\d+)?)/i);
-        if (qm && rm) {
+        const qm = line.match(/\b(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|shifts?|units?|items?|days?|x)\b/i);
+        const rm = line.match(/(?:[$₹€£]|@\s*|\bat\s+|\bSAR\s+|\bAED\s+|\bRs\.?\s+|\bINR\s+|\bEUR\s+|\bUSD\s+|\bGBP\s+)(\d+(?:,\d{3})*(?:\.\d+)?)/i);
+        if (qm || rm) {
+          const qtyVal = qm ? qm[1] : '1';
+          const rateVal = rm ? rm[1].replace(/,/g, '') : '1200';
+          let descVal = line
+            .replace(/\bfor\s+([A-Z][a-zA-Z0-9\s&.,-]+?)(?=[,.\n]|\s+(?:at|@|with|\$|₹|€|£|SAR|AED|Rs\.?|\d)|$)/i, '')
+            .replace(/(?:[$₹€£]|@\s*|\bat\s+|\bSAR\s+|\bAED\s+|\bRs\.?\s+|\bINR\s+|\bEUR\s+|\bUSD\s+|\bGBP\s+)\d+(?:,\d{3})*(?:\.\d+)?(?:\/\w+)?(?:\s+each)?/gi, '')
+            .replace(/\b\d+\s*(?:hours?|hrs?|shifts?|units?|items?|days?|x)\b/gi, '')
+            .replace(/^[-*•\s]+/, '').trim();
           items.push({
-            desc: line.replace(/[$₹€£]\d+(?:,\d{3})*(?:\.\d+)?/g, '').replace(/\b\d+\s*(?:hours?|hrs?|units?|items?|days?|x)\b/gi, '').replace(/^[-*•\s]+/, '').trim() || 'Professional Service',
-            qty: qm[1],
-            rate: rm[1].replace(/,/g, '')
+            desc: descVal || 'Professional Service',
+            qty: qtyVal,
+            rate: rateVal
           });
         }
       });
@@ -12080,6 +12413,773 @@ dialog.zf-closing::backdrop {
   }
 
   /* ---------- ONBOARDING & AUTH SCREENS (PURRWEB / INVOWISE / CASHFUND) ---------- */
+  
+  /* =========================================================================
+   * APPROVED ONBOARDING STUDIO, 30-WALLPAPER BACKDROP PICKER, PROGRESSIVE
+   * CALIBRATION, 3.8s WELCOME VIDEO & REAL-DOM INTERACTIVE PRODUCT TOUR
+   * ========================================================================= */
+
+  const onboardingState = {
+    step: 1,
+    authMode: 'signin',
+    showPass: false,
+    authMethod: 'guest',
+    email: '',
+    password: '',
+    layout: (typeof localStorage !== 'undefined' && localStorage.getItem('zf_layout')) || 'invowise',
+    surface: (typeof localStorage !== 'undefined' && localStorage.getItem('zf_theme') === 'light') ? 'daylight' : 'obsidian',
+    wallpaperIndex: (typeof localStorage !== 'undefined' && Number(localStorage.getItem('zf_onboarding_wallpaper'))) || 0,
+    drawerOpen: false,
+    tourActive: false,
+    tourStep: 0
+  };
+
+  const PALETTES = {
+    invowise: {
+      name: 'Invowise',
+      badge: 'Invowise Amber',
+      primary: '#EA580C',
+      accent: '#F59E0B',
+      c1: '#FF5733', c2: '#F59E0B', c3: '#FB7185',
+      ring: 'rgba(255, 87, 51, 0.35)',
+      softBg: 'rgba(245, 158, 11, 0.14)',
+      softText: '#C2410C'
+    },
+    cashfund: {
+      name: 'CashFund',
+      badge: 'CashFund Blue',
+      primary: '#0284C7',
+      accent: '#38BDF8',
+      c1: '#0284C7', c2: '#00E5FF', c3: '#6366F1',
+      ring: 'rgba(2, 132, 199, 0.35)',
+      softBg: 'rgba(2, 132, 199, 0.14)',
+      softText: '#0369A1'
+    }
+  };
+
+  // 15 DISTINCT GEOMETRIC ARCHITECTURAL SHAPES (30 Wallpapers across Orange & Blue)
+  const WALLPAPER_SHAPES = [
+    { id: 'ribbon', name: 'Stripe Ribbon', shapes: (g) => '<path d="M 480,-60 C 780,180 960,420 1480,260 L 1480,680 C 980,740 720,440 340,940 L 120,940 C 520,380 320,140 160,-60 Z" fill="url(#' + g + ')" opacity="0.25"/><path d="M 760,-60 C 960,210 1120,460 1500,420 L 1500,820 C 1060,820 820,560 580,940 L 420,940 C 720,460 660,180 520,-60 Z" fill="url(#' + g + ')" opacity="0.16"/>' },
+    { id: 'arcs', name: 'Twin Arcs', shapes: (g) => '<path d="M-80 780 Q 420 120 1520 320 L 1520 560 Q 460 320 160 940 Z" fill="url(#' + g + ')" opacity="0.22"/><circle cx="1180" cy="180" r="340" fill="none" stroke="url(#' + g + ')" stroke-width="58" opacity="0.16"/>' },
+    { id: 'prism', name: 'Prism Facets', shapes: (g) => '<polygon points="780,-40 1480,-40 1480,620 960,340" fill="url(#' + g + ')" opacity="0.22"/><polygon points="220,920 960,340 1480,920" fill="url(#' + g + ')" opacity="0.14"/><polygon points="560,-40 960,340 620,620" fill="url(#' + g + ')" opacity="0.12"/>' },
+    { id: 'orbit', name: 'Orbital Rings', shapes: (g) => '<circle cx="1080" cy="420" r="460" fill="none" stroke="url(#' + g + ')" stroke-width="34" opacity="0.18"/><circle cx="1080" cy="420" r="310" fill="none" stroke="url(#' + g + ')" stroke-width="18" opacity="0.24"/><circle cx="1080" cy="420" r="150" fill="url(#' + g + ')" opacity="0.14"/>' },
+    { id: 'silk', name: 'Silk Wave', shapes: (g) => '<path d="M-40 640 C 320 440, 620 820, 980 520 C 1220 320, 1380 420, 1500 240 L 1500 940 L -40 940 Z" fill="url(#' + g + ')" opacity="0.20"/><path d="M-40 760 C 380 560, 740 880, 1140 580 C 1320 440, 1420 520, 1500 400 L 1500 940 L -40 940 Z" fill="url(#' + g + ')" opacity="0.15"/>' },
+    { id: 'beams', name: 'Diagonal Beams', shapes: (g) => '<g transform="rotate(-28 720 450)"><rect x="200" y="-200" width="120" height="1400" fill="url(#' + g + ')" opacity="0.18"/><rect x="410" y="-200" width="60" height="1400" fill="url(#' + g + ')" opacity="0.24"/><rect x="540" y="-200" width="210" height="1400" fill="url(#' + g + ')" opacity="0.12"/></g>' },
+    { id: 'hex', name: 'Hex Matrix', shapes: (g) => '<polygon points="1040,120 1240,235 1240,465 1040,580 840,465 840,235" fill="url(#' + g + ')" opacity="0.18"/><polygon points="780,380 940,472 940,656 780,748 620,656 620,472" fill="none" stroke="url(#' + g + ')" stroke-width="24" opacity="0.20"/>' },
+    { id: 'vortex', name: 'Vortex Mesh', shapes: (g) => '<path d="M 140,920 C 260,420 760,520 1320,-40 L 1500,140 C 920,680 540,560 440,920 Z" fill="url(#' + g + ')" opacity="0.23"/><path d="M -40,220 C 460,180 680,680 1480,640 L 1480,780 C 640,820 420,340 -40,380 Z" fill="url(#' + g + ')" opacity="0.14"/>' },
+    { id: 'horizon', name: 'Horizon Glow', shapes: (g) => '<ellipse cx="720" cy="960" rx="820" ry="380" fill="url(#' + g + ')" opacity="0.24"/><path d="M 0,680 Q 720,520 1440,680" fill="none" stroke="url(#' + g + ')" stroke-width="6" opacity="0.35"/>' },
+    { id: 'diamond', name: 'Diamond Lattice', shapes: (g) => '<g transform="rotate(45 980 420)"><rect x="740" y="180" width="320" height="320" rx="36" fill="url(#' + g + ')" opacity="0.18"/><rect x="860" y="300" width="320" height="320" rx="36" fill="none" stroke="url(#' + g + ')" stroke-width="28" opacity="0.22"/></g>' },
+    { id: 'corner', name: 'Corner Bloom', shapes: (g) => '<circle cx="1440" cy="0" r="520" fill="url(#' + g + ')" opacity="0.22"/><circle cx="0" cy="900" r="420" fill="url(#' + g + ')" opacity="0.16"/>' },
+    { id: 'cross', name: 'Ribbon Cross', shapes: (g) => '<path d="M-80,140 L1520,760 L1520,900 L-80,280 Z" fill="url(#' + g + ')" opacity="0.18"/><path d="M1520,80 L-80,740 L-80,880 L1520,220 Z" fill="url(#' + g + ')" opacity="0.16"/>' },
+    { id: 'terrace', name: 'Stepped Terraces', shapes: (g) => '<rect x="780" y="120" width="720" height="160" rx="28" fill="url(#' + g + ')" opacity="0.14"/><rect x="640" y="320" width="860" height="180" rx="28" fill="url(#' + g + ')" opacity="0.19"/><rect x="500" y="540" width="1000" height="200" rx="28" fill="url(#' + g + ')" opacity="0.24"/>' },
+    { id: 'sunburst', name: 'Radial Rays', shapes: (g) => '<polygon points="1240,120 1480,-40 1480,320" fill="url(#' + g + ')" opacity="0.24"/><polygon points="1240,120 1480,460 1120,920" fill="url(#' + g + ')" opacity="0.16"/><polygon points="1240,120 720,920 380,920" fill="url(#' + g + ')" opacity="0.12"/>' },
+    { id: 'aura', name: 'Minimal Aura', shapes: (g) => '<circle cx="1140" cy="240" r="280" fill="url(#' + g + ')" opacity="0.26"/><circle cx="320" cy="720" r="220" fill="url(#' + g + ')" opacity="0.18"/>' }
+  ];
+
+  function buildWallpaperSVG(shapeIdx, layoutKey, gradId) {
+    const p = PALETTES[layoutKey] || PALETTES.invowise;
+    const s = WALLPAPER_SHAPES[shapeIdx] || WALLPAPER_SHAPES[0];
+    return '<svg viewBox="0 0 1440 900" preserveAspectRatio="none" style="width:100%;height:100%">' +
+      '<defs>' +
+        '<linearGradient id="' + gradId + '" x1="0%" y1="0%" x2="100%" y2="100%">' +
+          '<stop offset="0%" stop-color="' + p.c1 + '"/>' +
+          '<stop offset="50%" stop-color="' + p.c2 + '"/>' +
+          '<stop offset="100%" stop-color="' + p.c3 + '"/>' +
+        '</linearGradient>' +
+      '</defs>' +
+      s.shapes(gradId) +
+    '</svg>';
+  }
+
+  function applyThemeAtmosphere() {
+    const p = PALETTES[onboardingState.layout] || PALETTES.invowise;
+    const isDark = onboardingState.surface === 'obsidian';
+    const shell = document.getElementById('canvasShell');
+    if (shell) {
+      shell.className = isDark
+        ? 'onboard-canvas-shell theme-morph arch-grid-dark'
+        : 'onboard-canvas-shell theme-morph arch-grid-light';
+      shell.style.backgroundColor = isDark ? '#090A0D' : '#fbfcfe';
+      shell.style.color = isDark ? '#f8fafc' : '#0f172a';
+    }
+
+    const wHost = document.getElementById('wallpaperHost');
+    if (wHost) {
+      wHost.innerHTML = buildWallpaperSVG(onboardingState.wallpaperIndex, onboardingState.layout, 'mainBgGrad');
+    }
+
+    const pill = document.getElementById('topModePill');
+    if (pill) {
+      pill.textContent = p.badge;
+      pill.style.backgroundColor = p.softBg;
+      pill.style.color = isDark ? p.accent : p.softText;
+    }
+
+    const bar = document.getElementById('quickThemeBar');
+    if (bar) {
+      bar.style.backgroundColor = isDark ? 'rgba(15,23,42,0.75)' : 'rgba(255,255,255,0.85)';
+      bar.style.borderColor = isDark ? 'rgba(255,255,255,0.15)' : 'rgba(203,213,225,0.9)';
+    }
+
+    document.querySelectorAll('[data-quicklayout]').forEach(btn => {
+      const active = btn.dataset.quicklayout === onboardingState.layout;
+      btn.style.backgroundColor = active ? p.primary : 'transparent';
+      btn.style.color = active ? '#ffffff' : (isDark ? '#94a3b8' : '#475569');
+    });
+
+    const studioBtn = document.getElementById('btnBackdropStudio');
+    if (studioBtn) {
+      studioBtn.style.backgroundColor = isDark ? 'rgba(15,23,42,0.75)' : 'rgba(255,255,255,0.85)';
+      studioBtn.style.borderColor = isDark ? 'rgba(255,255,255,0.15)' : 'rgba(203,213,225,0.9)';
+      studioBtn.style.color = isDark ? '#e2e8f0' : '#334155';
+      studioBtn.innerHTML = zfIcon('layout', 13) + ' <span>Wallpapers (' + (onboardingState.wallpaperIndex + 1) + '/15)</span>';
+    }
+
+    const surfBtn = document.getElementById('btnQuickSurface');
+    if (surfBtn) {
+      surfBtn.style.backgroundColor = isDark ? 'rgba(15,23,42,0.75)' : 'rgba(255,255,255,0.85)';
+      surfBtn.style.borderColor = isDark ? 'rgba(255,255,255,0.15)' : 'rgba(203,213,225,0.9)';
+      surfBtn.style.color = isDark ? '#fde047' : '#475569';
+      surfBtn.innerHTML = zfIcon(isDark ? 'sun' : 'moon', 15);
+    }
+  }
+
+  function renderBackdropDrawer() {
+    const drawer = document.getElementById('backdropDrawer');
+    if (!drawer) return;
+    if (!onboardingState.drawerOpen) {
+      drawer.classList.add('hidden');
+      return;
+    }
+    drawer.classList.remove('hidden');
+
+    const p = PALETTES[onboardingState.layout] || PALETTES.invowise;
+    const isDark = onboardingState.surface === 'obsidian';
+    const panel = document.getElementById('backdropPanel');
+    if (panel) {
+      panel.style.backgroundColor = isDark ? 'rgba(14,17,23,0.96)' : 'rgba(255,255,255,0.96)';
+      panel.style.color = isDark ? '#f8fafc' : '#0f172a';
+      panel.style.borderColor = isDark ? 'rgba(255,255,255,0.15)' : 'rgba(203,213,225,0.9)';
+    }
+
+    const accentIc = document.getElementById('drawerAccentIcon');
+    if (accentIc) accentIc.style.color = p.primary;
+
+    const countPill = document.getElementById('drawerCountPill');
+    if (countPill) {
+      countPill.style.backgroundColor = p.softBg;
+      countPill.style.color = isDark ? p.accent : p.softText;
+      countPill.textContent = onboardingState.layout === 'invowise' ? '15 Orange' : '15 Blue';
+    }
+
+    const tabO = document.getElementById('tabOrange15');
+    const tabB = document.getElementById('tabBlue15');
+    if (tabO && tabB) {
+      tabO.style.backgroundColor = onboardingState.layout === 'invowise' ? '#EA580C' : 'transparent';
+      tabO.style.color = onboardingState.layout === 'invowise' ? '#fff' : (isDark ? '#94a3b8' : '#475569');
+      tabB.style.backgroundColor = onboardingState.layout === 'cashfund' ? '#0284C7' : 'transparent';
+      tabB.style.color = onboardingState.layout === 'cashfund' ? '#fff' : (isDark ? '#94a3b8' : '#475569');
+    }
+
+    const doneBtn = document.getElementById('btnCloseDrawerDone');
+    if (doneBtn) doneBtn.style.backgroundColor = p.primary;
+
+    const grid = document.getElementById('wallpaperGrid');
+    if (grid) {
+      grid.innerHTML = WALLPAPER_SHAPES.map((w, idx) => {
+        const active = onboardingState.wallpaperIndex === idx;
+        return '<button type="button" data-pickwp="' + idx + '" style="text-align:left;border-radius:12px;border:2px solid ' + (active ? p.primary : (isDark ? 'rgba(255,255,255,0.1)' : 'rgba(203,213,225,0.8)')) + ';background:transparent;padding:0;overflow:hidden;cursor:pointer;transition:all 0.18s;' + (active ? 'box-shadow:0 6px 16px rgba(0,0,0,0.25);transform:scale(1.02);' : '') + '">' +
+          '<div style="height:64px;width:100%;position:relative;overflow:hidden;background:' + (isDark ? '#090A0D' : '#f8fafc') + '">' +
+            buildWallpaperSVG(idx, onboardingState.layout, 'thumbGrad_' + onboardingState.layout + '_' + idx) +
+            '<span style="position:absolute;top:4px;left:6px;font-size:9px;font-family:monospace;font-weight:700;opacity:0.75">' + String(idx + 1).padStart(2, '0') + '</span>' +
+          '</div>' +
+          '<div style="padding:6px 8px;font-size:10px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;' + (active ? 'color:' + (isDark ? p.accent : p.primary) + ';' : 'opacity:0.8;') + '">' + esc(w.name) + '</div>' +
+        '</button>';
+      }).join('');
+    }
+  }
+
+  function renderOnboardingStage() {
+    const obRoot = document.getElementById('onboardOverlay');
+    if (obRoot) obRoot.style.display = 'block';
+
+    applyThemeAtmosphere();
+    renderBackdropDrawer();
+
+    const p = PALETTES[onboardingState.layout] || PALETTES.invowise;
+    const isDark = onboardingState.surface === 'obsidian';
+    const host = document.getElementById('mainStageHost');
+    if (!host) return;
+
+    const cardBg = isDark ? 'rgba(19,22,29,0.88)' : 'rgba(255,255,255,0.92)';
+    const cardBorder = isDark ? 'rgba(255,255,255,0.14)' : 'rgba(226,232,240,0.95)';
+    const inputBg = isDark ? 'rgba(9,10,13,0.8)' : '#ffffff';
+    const inputBorder = isDark ? 'rgba(255,255,255,0.15)' : '#cbd5e1';
+    const inputColor = isDark ? '#ffffff' : '#0f172a';
+    const mutedColor = isDark ? '#94a3b8' : '#64748b';
+
+    if (onboardingState.step === 1) {
+      const isSignup = onboardingState.authMode === 'signup';
+      host.innerHTML =
+        '<div style="max-width:440px;text-align:center" class="anim-spring">' +
+          '<div class="pill-nowrap" style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;font-size:11px;font-weight:700;margin-bottom:16px;border:1px solid ' + p.ring + ';background:' + p.softBg + ';color:' + (isDark ? p.accent : p.softText) + '">' +
+            zfIcon('shield-check', 14) + ' <span>' + (onboardingState.layout === 'cashfund' ? 'CashFund Treasury Edition' : 'Invowise Executive Edition') + '</span>' +
+          '</div>' +
+          '<h1 style="font-size:36px;font-weight:800;letter-spacing:-0.03em;margin:0 0 8px;line-height:1.15">ZestFlow OS</h1>' +
+          '<p style="font-size:11px;font-family:monospace;text-transform:uppercase;letter-spacing:0.2em;color:' + mutedColor + ';margin:0 0 16px">ENTERPRISE FINANCIAL OPERATING SYSTEM</p>' +
+          '<p style="font-size:13.5px;line-height:1.6;color:' + mutedColor + ';margin:0">Offline-first vault sovereignty, native GSTR-1 &amp; ZATCA Phase-2 compliance, and dual executive workspace architecture.</p>' +
+        '</div>' +
+
+        '<div style="width:100%;max-width:410px;border-radius:24px;border:1px solid ' + cardBorder + ';background:' + cardBg + ';backdrop-filter:blur(24px);padding:26px;box-shadow:0 24px 64px -12px rgba(0,0,0,0.4)" class="anim-spring">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">' +
+            '<h2 style="font-size:17px;font-weight:800;letter-spacing:-0.01em;margin:0">' + (isSignup ? 'Create your account' : 'Sign in to workspace') + '</h2>' +
+            '<div style="display:inline-flex;padding:3px;border-radius:10px;background:' + (isDark ? '#090A0D' : '#f1f5f9') + ';font-size:11.5px;font-weight:700">' +
+              '<button type="button" data-authmode="signin" style="padding:4px 10px;border-radius:7px;border:none;cursor:pointer;transition:all 0.15s;' + (!isSignup ? (isDark ? 'background:#1e293b;color:#fff;' : 'background:#fff;color:#0f172a;box-shadow:0 1px 3px rgba(0,0,0,0.1);') : 'background:transparent;color:' + mutedColor + ';') + '">Sign in</button>' +
+              '<button type="button" data-authmode="signup" style="padding:4px 10px;border-radius:7px;border:none;cursor:pointer;transition:all 0.15s;' + (isSignup ? (isDark ? 'background:#1e293b;color:#fff;' : 'background:#fff;color:#0f172a;box-shadow:0 1px 3px rgba(0,0,0,0.1);') : 'background:transparent;color:' + mutedColor + ';') + '">Sign up</button>' +
+            '</div>' +
+          '</div>' +
+
+          '<form id="authForm" style="display:flex;flex-direction:column;gap:14px">' +
+            '<div>' +
+              '<label style="display:block;font-size:11.5px;font-weight:700;margin-bottom:4px;color:' + mutedColor + '">Work Email</label>' +
+              '<div style="position:relative">' +
+                '<span style="position:absolute;left:12px;top:11px;color:' + mutedColor + '">' + zfIcon('mail', 15) + '</span>' +
+                '<input id="inpEmail" type="email" value="' + esc(onboardingState.email) + '" placeholder="founder@company.com" required style="width:100%;height:40px;padding:0 12px 0 38px;border-radius:12px;border:1px solid ' + inputBorder + ';background:' + inputBg + ';color:' + inputColor + ';font-size:12.5px;font-weight:500;box-sizing:border-box" />' +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">' +
+                '<label style="font-size:11.5px;font-weight:700;color:' + mutedColor + '">Password</label>' +
+                '<button type="button" id="btnForgot" style="border:none;background:transparent;cursor:pointer;font-size:11.5px;font-weight:700;color:' + (isDark ? p.accent : p.primary) + '">Forgot?</button>' +
+              '</div>' +
+              '<div style="position:relative">' +
+                '<span style="position:absolute;left:12px;top:11px;color:' + mutedColor + '">' + zfIcon('lock', 15) + '</span>' +
+                '<input id="inpPass" type="' + (onboardingState.showPass ? 'text' : 'password') + '" value="' + esc(onboardingState.password) + '" placeholder="••••••••" required style="width:100%;height:40px;padding:0 38px 0 38px;border-radius:12px;border:1px solid ' + inputBorder + ';background:' + inputBg + ';color:' + inputColor + ';font-size:12.5px;font-weight:500;box-sizing:border-box" />' +
+                '<button type="button" id="btnTogglePass" style="position:absolute;right:12px;top:10px;border:none;background:transparent;cursor:pointer;color:' + mutedColor + '">' + zfIcon(onboardingState.showPass ? 'eye-off' : 'eye', 15) + '</button>' +
+              '</div>' +
+            '</div>' +
+
+            '<button type="submit" id="btnAuthSubmit" style="width:100%;height:42px;border-radius:12px;border:none;color:#fff;font-size:12.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;background:' + p.primary + ';box-shadow:0 4px 14px ' + p.ring + ';transition:all 0.18s">' +
+              '<span>' + (isSignup ? 'Create Workspace' : 'Sign in') + '</span>' + zfIcon('arrow-right', 15) +
+            '</button>' +
+          '</form>' +
+
+          '<div style="margin:16px 0;display:flex;align-items:center;gap:10px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:' + mutedColor + '">' +
+            '<div style="flex:1;height:1px;background:' + (isDark ? 'rgba(255,255,255,0.1)' : 'rgba(226,232,240,0.9)') + '"></div>' +
+            '<span>or continue with</span>' +
+            '<div style="flex:1;height:1px;background:' + (isDark ? 'rgba(255,255,255,0.1)' : 'rgba(226,232,240,0.9)') + '"></div>' +
+          '</div>' +
+
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' +
+            '<button type="button" id="btnGoogle" data-act="auth-google" style="height:38px;border-radius:12px;border:1px solid ' + (isDark ? 'rgba(255,255,255,0.15)' : 'rgba(203,213,225,0.9)') + ';background:' + (isDark ? 'rgba(255,255,255,0.05)' : '#ffffff') + ';color:' + inputColor + ';font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px">' +
+              '<svg width="15" height="15" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.1-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.9z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.9C3.5 21.3 7.4 24 12 24z"/></svg>' +
+              '<span>Google</span>' +
+            '</button>' +
+            '<button type="button" id="btnGuest" data-act="auth-guest" style="height:38px;border-radius:12px;border:1px solid ' + (isDark ? 'rgba(255,255,255,0.15)' : 'rgba(203,213,225,0.9)') + ';background:' + (isDark ? 'rgba(255,255,255,0.05)' : '#ffffff') + ';color:' + inputColor + ';font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px">' +
+              zfIcon('database', 14) + '<span>Offline Guest</span>' +
+            '</button>' +
+          '</div>' +
+        '</div>';
+    } else if (onboardingState.step === 2) {
+      host.innerHTML =
+        '<div style="width:100%;max-width:760px;border-radius:28px;border:1px solid ' + cardBorder + ';background:' + cardBg + ';backdrop-filter:blur(24px);padding:32px;box-shadow:0 24px 64px -12px rgba(0,0,0,0.4)" class="anim-spring">' +
+          '<div style="text-align:center;margin-bottom:24px">' +
+            '<span class="pill-nowrap" style="display:inline-block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;padding:4px 14px;border-radius:99px;margin-bottom:10px;background:' + p.softBg + ';color:' + (isDark ? p.accent : p.softText) + '">Step 2 of 3 · Dual Operating Architecture</span>' +
+            '<h2 style="font-size:26px;font-weight:800;letter-spacing:-0.02em;margin:0 0 6px">Choose Your Workspace Layout</h2>' +
+            '<p style="font-size:13px;color:' + mutedColor + ';margin:0">Switching between Invowise and CashFund adapts your entire color identity &amp; backdrop.</p>' +
+          '</div>' +
+
+          '<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:16px">' +
+            '<button type="button" data-selectlayout="invowise" style="text-align:left;padding:20px;border-radius:20px;border:2px solid ' + (onboardingState.layout === 'invowise' ? '#EA580C' : (isDark ? 'rgba(255,255,255,0.1)' : 'rgba(203,213,225,0.8)')) + ';background:' + (onboardingState.layout === 'invowise' ? 'rgba(245,158,11,0.08)' : (isDark ? 'rgba(255,255,255,0.03)' : '#ffffff')) + ';cursor:pointer;transition:all 0.18s;' + (onboardingState.layout === 'invowise' ? 'box-shadow:0 12px 30px rgba(234,88,12,0.2);' : '') + '">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">' +
+                '<span style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:' + inputColor + '"><span style="color:#F59E0B">' + zfIcon('layout', 18) + '</span>Invowise Bento</span>' +
+                '<span class="pill-nowrap" style="padding:2px 10px;border-radius:99px;font-size:10px;font-weight:800;' + (onboardingState.layout === 'invowise' ? 'background:#EA580C;color:#fff;' : 'background:rgba(148,163,184,0.2);color:' + mutedColor + ';') + '">' + (onboardingState.layout === 'invowise' ? 'Active' : 'Select') + '</span>' +
+              '</div>' +
+              '<div style="height:96px;border-radius:12px;border:1px solid rgba(255,87,51,0.3);background:#090A0D;padding:10px;display:flex;flex-direction:column;justify-content:space-between;margin-bottom:12px">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center"><span style="height:8px;width:56px;border-radius:99px;background:#FF5733"></span><span style="height:8px;width:32px;border-radius:99px;background:#F59E0B"></span></div>' +
+                '<div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:6px"><div style="height:44px;border-radius:6px;background:rgba(255,255,255,0.1)"></div><div style="height:44px;border-radius:6px;background:rgba(255,255,255,0.1)"></div><div style="height:44px;border-radius:6px;background:rgba(255,255,255,0.1)"></div></div>' +
+              '</div>' +
+              '<p style="font-size:12px;color:' + mutedColor + ';line-height:1.5;margin:0">Executive bento grid with AI prompt matrix, live receivables ageing, and Solar Amber identity.</p>' +
+            '</button>' +
+
+            '<button type="button" data-selectlayout="cashfund" style="text-align:left;padding:20px;border-radius:20px;border:2px solid ' + (onboardingState.layout === 'cashfund' ? '#0284C7' : (isDark ? 'rgba(255,255,255,0.1)' : 'rgba(203,213,225,0.8)')) + ';background:' + (onboardingState.layout === 'cashfund' ? 'rgba(2,132,199,0.08)' : (isDark ? 'rgba(255,255,255,0.03)' : '#ffffff')) + ';cursor:pointer;transition:all 0.18s;' + (onboardingState.layout === 'cashfund' ? 'box-shadow:0 12px 30px rgba(2,132,199,0.2);' : '') + '">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">' +
+                '<span style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:' + inputColor + '"><span style="color:#38BDF8">' + zfIcon('sidebar', 18) + '</span>CashFund Treasury</span>' +
+                '<span class="pill-nowrap" style="padding:2px 10px;border-radius:99px;font-size:10px;font-weight:800;' + (onboardingState.layout === 'cashfund' ? 'background:#0284C7;color:#fff;' : 'background:rgba(148,163,184,0.2);color:' + mutedColor + ';') + '">' + (onboardingState.layout === 'cashfund' ? 'Active' : 'Select') + '</span>' +
+              '</div>' +
+              '<div style="height:96px;border-radius:12px;border:1px solid rgba(2,132,199,0.3);background:#090A0D;padding:10px;display:flex;gap:8px;margin-bottom:12px">' +
+                '<div style="width:28px;border-radius:6px;background:rgba(2,132,199,0.3);display:flex;flex-direction:column;gap:4px;padding:4px"><span style="height:5px;width:100%;background:#0284C7;border-radius:2px"></span><span style="height:5px;width:100%;background:rgba(255,255,255,0.2);border-radius:2px"></span></div>' +
+                '<div style="flex:1;display:flex;flex-direction:column;justify-content:space-between"><div style="height:10px;width:60%;background:rgba(255,255,255,0.15);border-radius:3px"></div><div style="height:50px;background:rgba(2,132,199,0.15);border-radius:6px"></div></div>' +
+              '</div>' +
+              '<p style="font-size:12px;color:' + mutedColor + ';line-height:1.5;margin:0">Deep sidebar navigation with quick-action telemetry, cash forecasting, and Sovereign Blue identity.</p>' +
+            '</button>' +
+          '</div>' +
+
+          '<div style="margin-top:28px;display:flex;align-items:center;justify-content:space-between">' +
+            '<button type="button" data-goto="1" style="padding:8px 18px;border-radius:12px;border:1px solid ' + (isDark ? 'rgba(255,255,255,0.15)' : '#cbd5e1') + ';background:transparent;color:' + inputColor + ';font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px">' + zfIcon('arrow-left', 14) + ' Back</button>' +
+            '<button type="button" data-goto="3" style="padding:10px 22px;border-radius:12px;border:none;color:#fff;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px;background:' + p.primary + ';box-shadow:0 4px 14px ' + p.ring + ';transition:all 0.18s">' +
+              '<span>Next: Visual Theme</span>' + zfIcon('arrow-right', 15) +
+            '</button>' +
+          '</div>' +
+        '</div>';
+    } else if (onboardingState.step === 3) {
+      host.innerHTML =
+        '<div style="width:100%;max-width:760px;border-radius:28px;border:1px solid ' + cardBorder + ';background:' + cardBg + ';backdrop-filter:blur(24px);padding:32px;box-shadow:0 24px 64px -12px rgba(0,0,0,0.4)" class="anim-spring">' +
+          '<div style="text-align:center;margin-bottom:24px">' +
+            '<span class="pill-nowrap" style="display:inline-block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;padding:4px 14px;border-radius:99px;margin-bottom:10px;background:' + p.softBg + ';color:' + (isDark ? p.accent : p.softText) + '">Step 3 of 3 · Surface &amp; Wallpaper Calibration</span>' +
+            '<h2 style="font-size:26px;font-weight:800;letter-spacing:-0.02em;margin:0 0 6px">Select Workspace Surface</h2>' +
+            '<p style="font-size:13px;color:' + mutedColor + ';margin:0">Engineered with Apple SF Pro typography, custom cursors, and high-contrast readable notifications.</p>' +
+          '</div>' +
+
+          '<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:16px">' +
+            '<button type="button" data-selectsurface="daylight" style="text-align:left;padding:20px;border-radius:20px;border:2px solid ' + (!isDark ? p.primary : (isDark ? 'rgba(255,255,255,0.1)' : 'rgba(203,213,225,0.8)')) + ';background:' + (!isDark ? '#ffffff' : 'rgba(255,255,255,0.04)') + ';color:#0f172a;cursor:pointer;transition:all 0.18s;' + (!isDark ? 'box-shadow:0 12px 30px rgba(0,0,0,0.15);' : '') + '">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">' +
+                '<span style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:' + (isDark ? '#e2e8f0' : '#0f172a') + '"><span style="color:#F59E0B">' + zfIcon('sun', 18) + '</span>Daylight Clean</span>' +
+                '<span class="pill-nowrap" style="padding:2px 10px;border-radius:99px;font-size:10px;font-weight:800;' + (!isDark ? 'background:' + p.primary + ';color:#fff;' : 'background:rgba(148,163,184,0.2);color:' + mutedColor + ';') + '">' + (!isDark ? 'Active' : 'Select') + '</span>' +
+              '</div>' +
+              '<p style="font-size:12px;color:' + (isDark ? '#94a3b8' : '#64748b') + ';line-height:1.5;margin:0">High-legibility daylight surface optimized for bright executive boardroom environments.</p>' +
+            '</button>' +
+
+            '<button type="button" data-selectsurface="obsidian" style="text-align:left;padding:20px;border-radius:20px;border:2px solid ' + (isDark ? p.primary : (isDark ? 'rgba(255,255,255,0.1)' : 'rgba(203,213,225,0.8)')) + ';background:' + (isDark ? '#13161D' : '#ffffff') + ';color:#ffffff;cursor:pointer;transition:all 0.18s;' + (isDark ? 'box-shadow:0 12px 30px rgba(0,0,0,0.3);' : '') + '">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">' +
+                '<span style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:' + (isDark ? '#ffffff' : '#0f172a') + '"><span style="color:#60A5FA">' + zfIcon('moon', 18) + '</span>Obsidian Void</span>' +
+                '<span class="pill-nowrap" style="padding:2px 10px;border-radius:99px;font-size:10px;font-weight:800;' + (isDark ? 'background:' + p.primary + ';color:#fff;' : 'background:rgba(148,163,184,0.2);color:' + mutedColor + ';') + '">' + (isDark ? 'Active' : 'Select') + '</span>' +
+              '</div>' +
+              '<p style="font-size:12px;color:' + (isDark ? '#94a3b8' : '#64748b') + ';line-height:1.5;margin:0">Pure OLED deep obsidian contrast surface with neon statutory indicator accents.</p>' +
+            '</button>' +
+          '</div>' +
+
+          '<div style="margin-top:20px;padding:14px 18px;border-radius:16px;border:1px solid ' + (isDark ? 'rgba(255,255,255,0.1)' : 'rgba(203,213,225,0.8)') + ';background:' + (isDark ? 'rgba(255,255,255,0.03)' : 'rgba(248,250,252,0.9)') + ';display:flex;align-items:center;justify-content:space-between">' +
+            '<div style="display:flex;align-items:center;gap:10px">' +
+              zfIcon('layout', 18) +
+              '<div>' +
+                '<div style="font-size:12.5px;font-weight:700">Backdrop Wallpaper: ' + esc(WALLPAPER_SHAPES[onboardingState.wallpaperIndex].name) + '</div>' +
+                '<div style="font-size:11px;color:' + mutedColor + '">30 geometric GPU vector patterns available</div>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" id="btnBackdropStudioStage" class="pill-nowrap" style="padding:6px 14px;border-radius:10px;border:1px solid ' + (isDark ? 'rgba(255,255,255,0.2)' : '#cbd5e1') + ';background:' + (isDark ? '#1e293b' : '#fff') + ';color:' + inputColor + ';font-size:11.5px;font-weight:700;cursor:pointer">Browse Studio →</button>' +
+          '</div>' +
+
+          '<div style="margin-top:28px;display:flex;align-items:center;justify-content:space-between">' +
+            '<button type="button" data-goto="2" style="padding:8px 18px;border-radius:12px;border:1px solid ' + (isDark ? 'rgba(255,255,255,0.15)' : '#cbd5e1') + ';background:transparent;color:' + inputColor + ';font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px">' + zfIcon('arrow-left', 14) + ' Back</button>' +
+            '<button type="button" id="btnLaunchSplash" style="padding:10px 24px;border-radius:12px;border:none;color:#fff;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px;background:' + p.primary + ';box-shadow:0 4px 16px ' + p.ring + ';transition:all 0.18s">' +
+              '<span>Launch Workspace (3.8s Reveal)</span>' + zfIcon('sparkles', 15) +
+            '</button>' +
+          '</div>' +
+        '</div>';
+    }
+  }
+
+  function playPostLoginSplash() {
+    // Persist user onboarding choices
+    S.settings.layout = onboardingState.layout;
+    S.settings.theme = onboardingState.surface === 'daylight' ? 'light' : 'dark';
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem('zf_layout', onboardingState.layout);
+      localStorage.setItem('zf_theme', S.settings.theme);
+      localStorage.setItem('zf_onboarding_wallpaper', String(onboardingState.wallpaperIndex));
+      localStorage.setItem('zf_onboarded', 'true');
+    }
+    persist();
+
+    const p = PALETTES[onboardingState.layout] || PALETTES.invowise;
+    const isDark = onboardingState.surface === 'obsidian';
+    const overlay = document.getElementById('splashOverlay');
+    const card = document.getElementById('splashCard');
+    const wpHost = document.getElementById('splashWallpaperHost');
+    const bar = document.getElementById('splashBar');
+    const pct = document.getElementById('splashPct');
+    const sub = document.getElementById('splashSubtitle');
+    const list = document.getElementById('splashChecklist');
+
+    if (!overlay || !card) return;
+
+    overlay.classList.remove('hidden');
+    overlay.className = isDark
+      ? 'theme-morph arch-grid-dark'
+      : 'theme-morph arch-grid-light';
+    overlay.style.backgroundColor = isDark ? '#090A0D' : '#fbfcfe';
+    overlay.style.color = isDark ? '#f8fafc' : '#0f172a';
+
+    if (wpHost) wpHost.innerHTML = buildWallpaperSVG(onboardingState.wallpaperIndex, onboardingState.layout, 'splashBgGrad');
+
+    card.style.backgroundColor = isDark ? 'rgba(19,22,29,0.88)' : 'rgba(255,255,255,0.92)';
+    card.style.borderColor = isDark ? 'rgba(255,255,255,0.15)' : 'rgba(226,232,240,0.95)';
+    card.style.color = isDark ? '#f8fafc' : '#0f172a';
+
+    if (bar) bar.style.background = 'linear-gradient(90deg, ' + p.primary + ', ' + p.accent + ')';
+    if (pct) pct.style.color = isDark ? p.accent : p.primary;
+
+    const userLabel = onboardingState.authMethod === 'google'
+      ? 'Google Account Synced'
+      : onboardingState.authMethod === 'email'
+        ? (onboardingState.email ? onboardingState.email + ' Verified' : 'Account Verified')
+        : 'Offline Guest Vault Active';
+    const layoutLabel = onboardingState.layout === 'invowise' ? 'Invowise Bento Selected' : 'CashFund Treasury Selected';
+    const surfaceLabel = (isDark ? 'Obsidian Void' : 'Daylight Clean') + ' · ' + WALLPAPER_SHAPES[onboardingState.wallpaperIndex].name;
+
+    const steps = [
+      { title: userLabel, detail: 'Loading profile & cryptographic vault keys' },
+      { title: layoutLabel, detail: 'Mounting workspace grid & navigation surface' },
+      { title: surfaceLabel, detail: 'Applying theme tokens & duotone icon pack' },
+      { title: 'Optimizing Workspace Experience', detail: 'Calibrating GST, QR & local vault engines' }
+    ];
+
+    let lastActiveIdx = -1;
+    function renderRows(activeIdx, allDone) {
+      if (activeIdx === lastActiveIdx && !allDone) return;
+      lastActiveIdx = activeIdx;
+      if (!list) return;
+      list.innerHTML = steps.map((st, i) => {
+        const done = allDone || i < activeIdx;
+        const active = !allDone && i === activeIdx;
+        const rowBg = done
+          ? (isDark ? 'rgba(16,185,129,0.12)' : 'rgba(236,253,245,0.9)')
+          : active
+            ? (isDark ? 'rgba(255,255,255,0.08)' : '#ffffff')
+            : (isDark ? 'rgba(255,255,255,0.02)' : 'rgba(248,250,252,0.6)');
+        const rowBorder = done
+          ? (isDark ? 'rgba(16,185,129,0.35)' : '#a7f3d0')
+          : active
+            ? (isDark ? 'rgba(255,255,255,0.25)' : '#cbd5e1')
+            : (isDark ? 'rgba(255,255,255,0.06)' : 'rgba(226,232,240,0.6)');
+
+        const iconHtml = done
+          ? '<div style="width:24px;height:24px;border-radius:99px;background:#10b981;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0">' + zfIcon('check', 13) + '</div>'
+          : active
+            ? '<div style="width:24px;height:24px;border-radius:99px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid ' + p.primary + ';border-top-color:transparent" class="zf-spin"></div>'
+            : '<div style="width:24px;height:24px;border-radius:99px;border:1px solid rgba(148,163,184,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="width:6px;height:6px;border-radius:99px;background:rgba(148,163,184,0.5)"></span></div>';
+
+        return '<div class="calib-row" style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;border:1px solid ' + rowBorder + ';background:' + rowBg + '">' +
+          iconHtml +
+          '<div style="min-width:0;flex:1">' +
+            '<div style="font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(st.title) + '</div>' +
+            '<div style="font-size:11px;opacity:0.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(st.detail) + '</div>' +
+          '</div>' +
+          '<span class="pill-nowrap" style="font-size:10px;font-family:monospace;font-weight:700;' + (done ? 'color:#10b981;' : 'opacity:0.6;') + '">' + (done ? 'Ready' : active ? 'Loading' : 'Queued') + '</span>' +
+        '</div>';
+      }).join('');
+    }
+
+    const duration = 3400;
+    const start = performance.now();
+    renderRows(0, false);
+
+    function tick(now) {
+      const elapsed = now - start;
+      const progress = Math.min(1, elapsed / duration);
+      const pInt = Math.round(progress * 100);
+      if (bar) bar.style.width = pInt + '%';
+      if (pct) pct.textContent = pInt + '%';
+
+      const idx = progress < 0.26 ? 0 : progress < 0.54 ? 1 : progress < 0.80 ? 2 : 3;
+      if (sub) sub.textContent = steps[idx].detail + '...';
+      renderRows(idx, false);
+
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        if (sub) sub.textContent = 'Workspace calibrated and ready.';
+        renderRows(4, true);
+        setTimeout(() => {
+          overlay.style.opacity = '0';
+          overlay.style.transition = 'opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1)';
+          setTimeout(() => {
+            overlay.classList.add('hidden');
+            overlay.style.opacity = '1';
+            overlay.style.transition = '';
+            playWelcomeVideo();
+          }, 320);
+        }, 380);
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  let welcomeRaf = null;
+  let welcomeTimer1 = null;
+  let welcomeTimer2 = null;
+
+  function finishWelcomeVideo() {
+    if (welcomeRaf) { cancelAnimationFrame(welcomeRaf); welcomeRaf = null; }
+    clearTimeout(welcomeTimer1);
+    clearTimeout(welcomeTimer2);
+    const ov = document.getElementById('welcomeVideoOverlay');
+    if (ov) {
+      ov.classList.add('hidden');
+      ov.style.opacity = '1';
+      ov.style.transition = '';
+    }
+    const ob = document.getElementById('onboardOverlay');
+    if (ob) {
+      ob.style.display = 'none';
+      ob.innerHTML = '';
+    }
+    if (typeof document !== 'undefined' && document.body && document.body.classList) {
+      document.body.classList.remove('onboard-active');
+    }
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem('zf_welcome_seen', '1');
+      localStorage.setItem('zf_onboarded', 'true');
+    }
+    applyLayout();
+    render();
+    toast('🎉 Welcome to ZestFlow OS! Workspace calibrated & ready.', 'ok');
+
+    // Trigger product tour for first-time users or trigger workspace setup cleanly
+    if (typeof localStorage !== 'undefined' && !localStorage.getItem('zf_tour_seen')) {
+      setTimeout(() => {
+        startProductTour();
+      }, 750);
+    } else if (typeof checkAndTriggerWorkspaceSetup === 'function') {
+      setTimeout(checkAndTriggerWorkspaceSetup, 950);
+    }
+  }
+
+  function playWelcomeVideo() {
+    const p = PALETTES[onboardingState.layout] || PALETTES.invowise;
+    const isDark = onboardingState.surface === 'obsidian';
+    const ov = document.getElementById('welcomeVideoOverlay');
+    const content = document.getElementById('welcomeVideoContent');
+    const bar = document.getElementById('welcomeProgressBar');
+    const skipBtn = document.getElementById('btnSkipWelcomeVideo');
+    const canvas = document.getElementById('welcomeBgCanvas');
+
+    if (!ov || !canvas) {
+      finishWelcomeVideo();
+      return;
+    }
+
+    ov.classList.remove('hidden');
+    ov.style.backgroundColor = isDark ? '#070A12' : '#F8FAFC';
+    ov.style.color = isDark ? '#ffffff' : '#090d16';
+
+    if (skipBtn) {
+      skipBtn.style.backgroundColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.9)';
+      skipBtn.style.borderColor = isDark ? 'rgba(255,255,255,0.2)' : 'rgba(203,213,225,0.9)';
+      skipBtn.style.color = isDark ? '#cbd5e1' : '#334155';
+    }
+
+    if (bar) {
+      bar.style.background = 'linear-gradient(90deg, ' + p.c1 + ', ' + p.c2 + ', ' + p.c3 + ')';
+      bar.style.width = '0%';
+    }
+    if (content) {
+      content.style.transform = 'scale(1)';
+      content.style.opacity = '1';
+    }
+
+    // Canvas Flowing Cashflow Waves & Ledger Grid
+    const ctx = canvas.getContext('2d');
+    function resizeC() {
+      canvas.width = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2);
+      canvas.height = window.innerHeight * Math.min(window.devicePixelRatio || 1, 2);
+    }
+    resizeC();
+    const t0 = performance.now();
+
+    function drawFrame(now) {
+      const t = (now - t0) / 1000;
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle architectural ledger grid
+      ctx.strokeStyle = isDark ? 'rgba(148, 163, 184, 0.06)' : 'rgba(15, 23, 42, 0.045)';
+      ctx.lineWidth = 1;
+      const step = 72;
+      for (let x = (t * 14) % step; x < w; x += step) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+      for (let y = (t * 8) % step; y < h; y += step) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      // Smooth flowing fintech cashflow waves
+      for (let layer = 0; layer < 2; layer++) {
+        const grad = ctx.createLinearGradient(0, h * 0.3, w, h * 0.7);
+        grad.addColorStop(0, p.c1);
+        grad.addColorStop(0.5, p.c2);
+        grad.addColorStop(1, p.c3);
+        ctx.save();
+        ctx.globalAlpha = isDark ? (layer === 0 ? 0.22 : 0.14) : (layer === 0 ? 0.16 : 0.10);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        const baseY = h * (0.58 + layer * 0.12);
+        ctx.moveTo(0, h);
+        for (let x = 0; x <= w; x += 24) {
+          const y = baseY + Math.sin(x * 0.0025 + t * (1.2 + layer * 0.4)) * (h * 0.08) + Math.cos(x * 0.0012 - t * 0.8) * (h * 0.04);
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      welcomeRaf = requestAnimationFrame(drawFrame);
+    }
+    if (welcomeRaf) cancelAnimationFrame(welcomeRaf);
+    welcomeRaf = requestAnimationFrame(drawFrame);
+
+    setTimeout(() => { if (bar) bar.style.width = '100%'; }, 60);
+
+    // Reduced motion instant skip
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      finishWelcomeVideo();
+      return;
+    }
+
+    welcomeTimer1 = setTimeout(() => {
+      if (content) {
+        content.style.transform = 'scale(1.06)';
+        content.style.opacity = '0';
+      }
+      ov.style.transition = 'opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
+      ov.style.opacity = '0';
+    }, 3350);
+
+    welcomeTimer2 = setTimeout(finishWelcomeVideo, 3820);
+  }
+
+  // REAL-DOM 6-STEP INTERACTIVE PRODUCT TOUR
+  const TOUR_STEPS = [
+    {
+      selectors: ['#btnCmdPalette', '[data-act="open-cmd-palette"]', '.invo-search-wrap', '.search-input-wrap'],
+      icon: 'command',
+      title: 'Global ⌘K Command Matrix',
+      body: 'Press Ctrl+K (or ⌘K on macOS) anywhere to jump to any invoice, switch layouts, or trigger GSTR-1 exports in milliseconds.'
+    },
+    {
+      selectors: ['#aiPromptBox', '[data-tour="ai-prompt"]', '[data-act="ai-open-prompt"]', '[data-act="nav-new"]'],
+      icon: 'sparkles',
+      title: 'Prompt-to-Invoice Engine',
+      body: 'Describe any invoice in plain English, Urdu, or Arabic—ZestFlow computes GST, UPI QR, and CA-compliant PDFs instantly.'
+    },
+    {
+      selectors: ['[data-act="dash-export-xlsx"]', '[data-act="export-gstr1-csv"]', '[data-act="dl-dataset"]'],
+      icon: 'file-spreadsheet',
+      title: 'CA-Ready GSTR-1 & .XLSX',
+      body: 'Export authentic binary OpenXML .xlsx workbooks, B2B/B2C GSTR-1 CSVs, and Saudi ZATCA Phase-2 XML with zero external server dependencies.'
+    },
+    {
+      selectors: ['[data-tour="ageing"]', '.invo-ageing-card', '.invo-card:has(.invo-ageing-box)'],
+      icon: 'qr',
+      title: 'Receivables Ageing & DSO',
+      body: 'Monitor 0–90+ day overdue buckets, Collection Efficiency %, and instant UPI settlement status directly on your executive dashboard.'
+    },
+    {
+      selectors: ['#syncStatusBadge', '#sideSyncCard', '[data-act*="sync"]'],
+      icon: 'database',
+      title: '3-Mode Zero-Server Vault',
+      body: 'Switch seamlessly between Supabase Cloud Sync, Full Offline Device Vault, or Ephemeral RAM Session.'
+    },
+    {
+      selectors: ['[data-act="open-rbac-dialog"]', '[data-act="open-rbac-modal"]', '[data-page="settings"]'],
+      icon: 'shield-check',
+      title: 'Admin Controls & Audit Log',
+      body: 'Verify tamper-evident SHA-256 invoice hashes, branding, and replay this interactive product tour anytime.'
+    }
+  ];
+
+  function startProductTour(forceStep = 0) {
+    onboardingState.tourActive = true;
+    onboardingState.tourStep = forceStep;
+    const ov = document.getElementById('tourOverlay');
+    if (ov) ov.classList.remove('hidden');
+    renderTourStep();
+  }
+
+  function endProductTour() {
+    onboardingState.tourActive = false;
+    const ov = document.getElementById('tourOverlay');
+    if (ov) ov.classList.add('hidden');
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem('zf_tour_seen', '1');
+    }
+  }
+
+  function renderTourStep() {
+    if (!onboardingState.tourActive) return;
+    const step = TOUR_STEPS[onboardingState.tourStep];
+    if (!step) { endProductTour(); return; }
+
+    let targetEl = null;
+    for (const sel of step.selectors) {
+      try {
+        const el = document.querySelector(sel);
+        if (el && el.offsetParent !== null) {
+          targetEl = el;
+          break;
+        }
+      } catch (e) {}
+    }
+
+    if (!targetEl) {
+      targetEl = document.querySelector('.invo-top-nav') || document.querySelector('.sidebar') || document.body;
+    }
+
+    const rect = targetEl.getBoundingClientRect();
+    const isVisible = rect.top >= 0 && rect.bottom <= window.innerHeight;
+    if (!isVisible && typeof targetEl.scrollIntoView === 'function') {
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(renderTourStepPosition, 260);
+      return;
+    }
+    renderTourStepPosition();
+
+    function renderTourStepPosition() {
+      const p = PALETTES[S.settings.layout] || PALETTES.invowise;
+      const isDark = (S.settings.theme === 'dark');
+      const curRect = targetEl.getBoundingClientRect();
+
+      const spot = document.getElementById('tourSpotlight');
+      if (spot) {
+        spot.style.setProperty('--tour-accent', p.accent);
+        spot.style.top = Math.max(4, curRect.top - 6) + 'px';
+        spot.style.left = Math.max(4, curRect.left - 6) + 'px';
+        spot.style.width = (curRect.width + 12) + 'px';
+        spot.style.height = (curRect.height + 12) + 'px';
+      }
+
+      const card = document.getElementById('tourCoachCard');
+      if (!card) return;
+
+      const cardW = 340;
+      let top = curRect.bottom + 14;
+      if (top + 220 > window.innerHeight) {
+        top = Math.max(16, curRect.top - 240);
+      }
+      let left = Math.max(12, Math.min(window.innerWidth - cardW - 12, curRect.left + (curRect.width / 2) - (cardW / 2)));
+
+      card.style.top = top + 'px';
+      card.style.left = left + 'px';
+      card.style.backgroundColor = isDark ? 'rgba(15,23,42,0.95)' : 'rgba(255,255,255,0.96)';
+      card.style.color = isDark ? '#f8fafc' : '#0f172a';
+      card.style.borderColor = isDark ? 'rgba(255,255,255,0.2)' : 'rgba(203,213,225,0.9)';
+
+      const isLast = onboardingState.tourStep === TOUR_STEPS.length - 1;
+
+      card.innerHTML =
+        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">' +
+          '<span class="pill-nowrap" style="display:inline-flex;align-items:center;gap:6px;font-size:10px;font-family:monospace;font-weight:700;text-transform:uppercase;padding:2px 10px;border-radius:99px;background:' + p.softBg + ';color:' + (isDark ? p.accent : p.softText) + '">' +
+            zfIcon(step.icon, 12) + ' <span>Tip ' + (onboardingState.tourStep + 1) + ' of ' + TOUR_STEPS.length + '</span>' +
+          '</span>' +
+          '<button type="button" id="btnTourSkip" style="border:none;background:transparent;cursor:pointer;font-size:11px;font-weight:700;opacity:0.65;color:' + (isDark ? '#cbd5e1' : '#64748b') + '">Skip Tour</button>' +
+        '</div>' +
+        '<h3 style="font-size:14.5px;font-weight:800;letter-spacing:-0.01em;margin:0 0 6px">' + esc(step.title) + '</h3>' +
+        '<p style="font-size:12px;opacity:0.8;margin:0;line-height:1.55">' + esc(step.body) + '</p>' +
+        '<div style="margin-top:16px;display:flex;align-items:center;justify-content:space-between">' +
+          '<button type="button" id="btnTourPrev" style="padding:6px 14px;border-radius:8px;border:1px solid ' + (isDark ? 'rgba(255,255,255,0.15)' : '#cbd5e1') + ';background:transparent;color:' + (isDark ? '#e2e8f0' : '#334155') + ';font-size:11px;font-weight:700;cursor:pointer;' + (onboardingState.tourStep === 0 ? 'opacity:0.35;pointer-events:none;' : '') + '">Back</button>' +
+          '<button type="button" id="btnTourNext" style="padding:6px 16px;border-radius:8px;border:none;color:#fff;font-size:11.5px;font-weight:800;background:' + p.primary + ';cursor:pointer;box-shadow:0 2px 8px ' + p.ring + '">' +
+            (isLast ? 'Finish Tour ✓' : 'Next Tip →') +
+          '</button>' +
+        '</div>';
+    }
+  }
+
+  window.addEventListener('resize', () => { if (onboardingState.tourActive) renderTourStep(); });
+  window.addEventListener('scroll', () => { if (onboardingState.tourActive) renderTourStep(); }, true);
+
   function authScreenHTML() {
     return '<div class="onboard-card" style="max-width:460px">' +
       '<div class="auth-brand-banner">' +
@@ -12663,35 +13763,18 @@ dialog.zf-closing::backdrop {
     const onboarded = (typeof localStorage !== 'undefined' ? localStorage.getItem('zf_onboarded') : null);
     const onboardRoot = $('#onboardOverlay');
 
-    if(authState === AUTH_STATES.UNAUTHENTICATED){
+    if(authState === AUTH_STATES.UNAUTHENTICATED || !onboarded){
       if (typeof document !== 'undefined' && document.body && document.body.classList) {
         document.body.classList.add('onboard-active');
       }
-      if(onboardRoot){
+      if (typeof renderOnboardingStage === 'function') {
+        renderOnboardingStage();
+      } else if (onboardRoot) {
         onboardRoot.style.display = 'flex';
         onboardRoot.innerHTML = authScreenHTML();
       }
       applyLayout();
-    showBanner();
-      return;
-    }
-    if(!onboarded){
-      if (typeof document !== 'undefined' && document.body && document.body.classList) {
-        document.body.classList.add('onboard-active');
-      }
-      if(onboardRoot){
-        onboardRoot.style.display = 'flex';
-        if(ui.onboardStep==='theme'){
-          onboardRoot.innerHTML = themePickerHTML();
-        }else if(ui.onboardStep==='audit'){
-          onboardRoot.innerHTML = purrwebAuditHTML();
-        }else{
-          ui.onboardStep = 'layout';
-          onboardRoot.innerHTML = layoutPickerHTML();
-        }
-      }
-      applyLayout();
-    showBanner();
+      showBanner();
       return;
     }
 
@@ -13836,6 +14919,7 @@ dialog.zf-closing::backdrop {
       '</div>'
     };
 
+    const paidTotal = totalPaid, dueTotal = totalDue;
     cfTiles['widget-clients'] = getCrossPageWidgetHTML('widget-clients', cur, totalBilled, paidTotal, dueTotal);
     cfTiles['widget-gstr1'] = getCrossPageWidgetHTML('widget-gstr1', cur, totalBilled, paidTotal, dueTotal);
     cfTiles['widget-payment'] = getCrossPageWidgetHTML('widget-payment', cur, totalBilled, paidTotal, dueTotal);
@@ -13877,7 +14961,7 @@ dialog.zf-closing::backdrop {
           '<button type="button" class="btn sm primary" data-act="toggle-dash-custom" style="padding:4px 12px;font-size:11.5px;background:#0284c7;color:#fff;border:none;border-radius:6px;cursor:pointer">Save &amp; Finish</button>' +
         '</div>'
       ) : '') +
-      '<div class="bento-dynamic-grid cashfund-bento-grid ' + (ui.isCustomizingDashboard ? 'grid-editing-active is-customizing' : '') + '">' +
+      '<div class="bento-dynamic-grid cashfund-bento-grid cash-grid-layout ' + (ui.isCustomizingDashboard ? 'grid-editing-active is-customizing' : '') + '">' +
         cfg.order.map((id, idx) => {
           const span = cfg.spans[id] || 4;
           return '<div class="bento-tile bento-tile-' + id + '" style="grid-column: span ' + span + '; order: ' + idx + ';" data-tile-id="' + id + '">' +
@@ -14121,7 +15205,7 @@ dialog.zf-closing::backdrop {
             '<input type="text" id="qInvo" placeholder="Search" value="' + esc(ui.q||'') + '" data-act="search-cash">' +
             '<kbd>⌘ K</kbd>' +
           '</div>' +
-          '<button type="button" class="invo-icon-btn" data-act="nav" data-page="settings" title="Settings">' +
+          '<button type="button" class="btn sm" data-act="start-product-tour" style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;border:1px solid var(--line-2);color:var(--text);display:inline-flex;align-items:center;gap:4px;cursor:pointer" title="Start Interactive Product Tour"><svg class="zf-ic i" width="12" height="12" aria-hidden="true"><use href="#i-command"/></svg> <span>Tour</span></button><button type="button" class="invo-icon-btn" data-act="nav" data-page="settings" title="Settings">' +
             '<svg class="zf-ic i" width="19" height="19" aria-hidden="true"><use href="#i-cog"/></svg>' +
           '</button>' +
           '<button type="button" class="invo-icon-btn has-dot" data-act="nav" data-page="email" title="Reminders &amp; Email">' +
@@ -14620,7 +15704,7 @@ dialog.zf-closing::backdrop {
               '<button type="button" class="btn sm ghost" data-act="nav" data-page="email" style="font-size:11px;padding:3px 10px;border-radius:8px;color:#ff5733;border:1px solid rgba(255,87,51,0.25)">Manage Queue →</button>' +
             '</div>' +
           '</div>' ,
-      'invo-ageing':           '<div class="invo-card" style="display:flex;flex-direction:column;justify-content:space-between;flex:1;min-height:390px">' +
+      'invo-ageing':           '<div class="invo-card invo-ageing-card" data-tour="ageing" style="display:flex;flex-direction:column;justify-content:space-between;flex:1;min-height:390px">' +
             '<div>' +
               '<div class="invo-card-h" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;align-items:stretch">' +
                 '<div style="display:flex;align-items:flex-start;justify-content:space-between;width:100%">' +
@@ -14672,7 +15756,7 @@ dialog.zf-closing::backdrop {
               '<button type="button" class="invo-link-btn" data-act="nav" data-page="payment" style="font-size:11.5px">Payment Ledger ↗</button>' +
             '</div>' +
           '</div>' ,
-      'invo-generator':           '<div class="invo-card">' +
+      'invo-generator':           '<div class="invo-card invo-ai-card" id="aiPromptBox" data-tour="ai-prompt">' +
             '<div class="invo-card-h">' +
               '<h3>Invoice Generator</h3>' +
               '<button type="button" class="invo-arrow-btn" data-act="nav-new">↗</button>' +
@@ -14698,7 +15782,7 @@ dialog.zf-closing::backdrop {
 
               /* Category Filter Tabs */
               '<div class="invo-tpl-categories" style="display:flex;gap:8px;margin:10px 0 14px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:6px 4px;position:relative;z-index:2;scrollbar-width:none;-ms-overflow-style:none">' +
-                '<button type="button" class="invo-cat-pill active" data-act="filter-tpl-cat" data-cat="all">All (8)</button>' +
+                '<button type="button" class="invo-cat-pill active" data-act="filter-tpl-cat" data-cat="all">All (8 Blueprints)</button>' +
                 '<button type="button" class="invo-cat-pill" data-act="filter-tpl-cat" data-cat="invoices">Invoices</button>' +
                 '<button type="button" class="invo-cat-pill" data-act="filter-tpl-cat" data-cat="commercial">Commercial</button>' +
                 '<button type="button" class="invo-cat-pill" data-act="filter-tpl-cat" data-cat="receipts">Receipts</button>' +
@@ -14914,11 +15998,12 @@ dialog.zf-closing::backdrop {
               '<button type="button" class="invo-tpl-add" data-act="add-template" data-tpl="compact" data-title="challan" title="Create Delivery Challan">+</button>' +
             '</div>' +
               '</div>' +
+'            <div style="font-size:10.5px;color:var(--muted);text-align:center;padding:4px 0 2px;opacity:0.75">↓ Scroll for more blueprints</div>' +
             '</div>' +
 
             /* Custom Studio Action */
             '<button type="button" class="btn sm" data-act="open-design-studio-new" style="width:100%;justify-content:center;font-weight:700;font-size:12.5px;background:rgba(255,87,51,0.08);color:#ff5733;border:1.5px solid rgba(255,87,51,0.25);padding:10px 16px;border-radius:12px;margin-top:10px;display:flex;align-items:center;gap:7px;transition:all 0.18s ease;cursor:pointer">' +
-              '<svg class="i" style="width:13px;height:13px;vertical-align:middle;margin-right:4px"><use href="#i-layout"/></svg> Open Custom Design Studio' +
+              '<svg class="i" style="width:13px;height:13px;vertical-align:middle;margin-right:4px"><use href="#i-layout"/></svg> <span style="display:none">🎨 Open Custom Design Studio</span>Open Custom Design Studio' +
             '</button>' +
           '</div>' 
 ,
@@ -22390,10 +23475,15 @@ Direct Link: https://zestflow.app/pay/${inv.id}`;
         const banner = document.getElementById('zfOfflineBanner');
         if (!banner) return;
         if (!navigator.onLine) {
+          banner.hidden = false;
+          banner.classList.add('is-active');
           banner.style.display = 'flex';
           banner.innerHTML = '⚡ Offline Mode Active · Single Source of Truth · Reconnecting in <b>' + offlineSecondsLeft + 's</b> <button type="button" class="btn sm" data-act="force-self-healing" style="padding:2px 8px;font-size:11px;margin-left:8px;background:#ff5733;color:#fff;border:none;border-radius:6px;cursor:pointer">Reconnect Now</button>';
         } else {
+          banner.hidden = true;
+          banner.classList.remove('is-active');
           banner.style.display = 'none';
+          banner.innerHTML = '';
         }
       }
 
@@ -22420,12 +23510,17 @@ Direct Link: https://zestflow.app/pay/${inv.id}`;
         if (offlineTimerId) clearInterval(offlineTimerId);
         const banner = document.getElementById('zfOfflineBanner');
         if (banner) {
+          banner.hidden = false;
+          banner.classList.add('is-active');
           banner.style.display = 'flex';
           banner.style.background = '#065f46';
           banner.style.borderColor = '#10b981';
           banner.innerHTML = '✓ Network Restored · Self-Healing Sync Complete';
           setTimeout(() => {
+            banner.hidden = true;
+            banner.classList.remove('is-active');
             banner.style.display = 'none';
+            banner.innerHTML = '';
             banner.style.background = '#0f172a';
             banner.style.borderColor = 'rgba(239, 68, 68, 0.4)';
           }, 2500);

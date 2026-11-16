@@ -14,6 +14,9 @@ const codeStart = startIdx + scriptStartTag.length;
 const codeEnd = html.indexOf(scriptEndTag, codeStart);
 const rawScript = html.substring(codeStart, codeEnd);
 
+// Compute hash for exact rawScript as read
+const currentHash = crypto.createHash('sha256').update(rawScript, 'utf8').digest('base64');
+
 // Compute hash for rawScript with LF
 const scriptLF = rawScript.replace(/\r\n/g, '\n');
 const hashLF = crypto.createHash('sha256').update(scriptLF, 'utf8').digest('base64');
@@ -22,6 +25,9 @@ const hashLF = crypto.createHash('sha256').update(scriptLF, 'utf8').digest('base
 const scriptCRLF = rawScript.replace(/\r?\n/g, '\r\n');
 const hashCRLF = crypto.createHash('sha256').update(scriptCRLF, 'utf8').digest('base64');
 
+const otherHash = currentHash === hashLF ? hashCRLF : hashLF;
+
+console.log('Current script length:', rawScript.length, 'Hash:', `'sha256-${currentHash}'`);
 console.log('Script length (LF):', scriptLF.length, 'Hash:', `'sha256-${hashLF}'`);
 console.log('Script length (CRLF):', scriptCRLF.length, 'Hash:', `'sha256-${hashCRLF}'`);
 
@@ -33,7 +39,7 @@ if (!cspMatch) {
 }
 
 let cspContent = cspMatch[1];
-const newScriptSrc = `script-src 'self' 'sha256-${hashLF}' 'sha256-${hashCRLF}'`;
+const newScriptSrc = `script-src 'sha256-${currentHash}' 'sha256-${otherHash}' 'self'`;
 cspContent = cspContent.replace(/script-src\s+[^;]+/, newScriptSrc);
 
 console.log('\nUpdated CSP Content:\n', cspContent);
