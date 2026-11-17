@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-t+TIQHdMsnvwZeIYaiZF1N2THpYBpeApW7W1257RY9I=' 'sha256-Fqy3CS9ODsssjx80AFazY75DHewndxEj7kcypGdA0sk=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-c6R7+ZwnPLFacaXVYxsDima9sUtmR2iB8iaf942XGh4=' 'sha256-tIiD+aR/0T7vGNGwP5BPBfqmAtgz9Xt4lqEXIeTqHSg=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -1464,7 +1464,7 @@ dialog.zf-closing::backdrop {
   .dlg p{margin:0 0 14px;color:var(--muted)}
   .dlg .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
   #sigCanvas{display:block;width:100%;height:200px;background:#fff;border-radius:10px;touch-action:none;cursor:crosshair}
-  #toasts{position:fixed;bottom:24px;inset-inline-end:24px;display:grid;gap:8px;z-index:100000005;pointer-events:none}
+  #toasts{position:fixed;bottom:56px !important;right:20px !important;display:grid;gap:8px;z-index:100000005;pointer-events:none}
   .toast{background:#1e222b;border:1px solid var(--line-2);padding:11px 16px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.55);max-width:360px;animation:in .16s ease-out}
   .toast.err{border-color:rgba(239,107,83,.55)}
   .toast.ok{border-color:rgba(56,199,134,.5)}
@@ -2346,6 +2346,14 @@ dialog.zf-closing::backdrop {
   /* ==========================================================================
     STRICT ZERO-LEAKAGE FULLSCREEN ONBOARDING & ARCHITECTURE STYLES
     ========================================================================== */
+  html.onboard-active,
+  body.onboard-active {
+    background: #090A0D !important;
+    background-color: #090A0D !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
   body.onboard-active .shell,
   body.onboard-active .mob-nav,
   body.onboard-active #bannerWrap,
@@ -2360,8 +2368,8 @@ dialog.zf-closing::backdrop {
   .onboard-fullscreen-root {
     position: fixed !important;
     inset: 0 !important;
-    width: 100vw !important;
-    height: 100vh !important;
+    width: 100% !important;
+    height: 100% !important;
     z-index: 99999999 !important;
     background: #090A0D !important;
     overflow-y: auto !important;
@@ -2373,6 +2381,18 @@ dialog.zf-closing::backdrop {
     padding: 0 !important;
     margin: 0 !important;
     box-sizing: border-box !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: rgba(255, 255, 255, 0.2) #090A0D !important;
+  }
+  .onboard-fullscreen-root::-webkit-scrollbar {
+    width: 6px !important;
+  }
+  .onboard-fullscreen-root::-webkit-scrollbar-track {
+    background: #090A0D !important;
+  }
+  .onboard-fullscreen-root::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border-radius: 99px !important;
   }
 
   .onboard-card {
@@ -5992,10 +6012,18 @@ dialog.zf-closing::backdrop {
   .calib-row { transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
 
   /* SPOTLIGHT & COACH MARK TOUR */
+  #tourOverlay {
+    position: fixed !important;
+    inset: 0 !important;
+    background: transparent !important;
+    pointer-events: none !important;
+    z-index: 2147483640 !important;
+  }
   .zf-spotlight-ring {
     position: fixed !important;
     z-index: 2147483640 !important;
     pointer-events: none !important;
+    background: transparent !important;
     border-radius: 16px !important;
     box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.72), 0 0 0 2px var(--tour-accent, #38bdf8), 0 0 28px rgba(56, 189, 248, 0.45) !important;
     transition: all 0.34s cubic-bezier(0.16, 1, 0.3, 1) !important;
@@ -6003,6 +6031,7 @@ dialog.zf-closing::backdrop {
   .zf-coach-card {
     position: fixed !important;
     z-index: 2147483645 !important;
+    pointer-events: auto !important;
     width: min(340px, calc(100vw - 24px)) !important;
     border-radius: 16px !important;
     box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5) !important;
@@ -6732,11 +6761,35 @@ dialog.zf-closing::backdrop {
       <path d="M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5"/>
       <path d="M12 17h.01"/>
     </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+    </symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>
+    </symbol>
+    <symbol id="i-sidebar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/>
+    </symbol>
+    <symbol id="i-panel-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/>
+    </symbol>
+    <symbol id="i-command" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/>
+    </symbol>
+    <symbol id="i-qr-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/>
+    </symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/>
+    </symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>
+    </symbol>
   </defs>
 </svg>
 
   
-  <div id="onboardOverlay" class="onboard-fullscreen-root" style="display:none;position:fixed;inset:0;width:100vw;height:100vh;background:#090A0D;padding:0;margin:0">
+  <div id="onboardOverlay" class="onboard-fullscreen-root" style="display:none;position:fixed;inset:0;width:100%;height:100%;background:#090A0D;padding:0;margin:0">
     <div id="canvasShell" class="onboard-canvas-shell theme-morph bg-[#090A0D] text-slate-100 arch-grid-dark">
       <div id="wallpaperHost" style="pointer-events:none;position:absolute;inset:0;overflow:hidden"></div>
 
@@ -12924,8 +12977,15 @@ dialog.zf-closing::backdrop {
       ov.style.opacity = '1';
       ov.style.transition = '';
     }
+    const sp = document.getElementById('splashOverlay');
+    if (sp) {
+      sp.hidden = true;
+      sp.classList.add('hidden');
+      sp.style.display = 'none';
+    }
     const ob = document.getElementById('onboardOverlay');
     if (ob) {
+      ob.hidden = true;
       ob.style.display = 'none';
       ob.innerHTML = '';
     }
@@ -12935,8 +12995,9 @@ dialog.zf-closing::backdrop {
     if (typeof localStorage !== 'undefined') {
       localStorage.setItem('zf_welcome_seen', '1');
       localStorage.setItem('zf_onboarded', 'true');
+      localStorage.setItem('zf_session_active', 'true');
     }
-    applyLayout();
+    applyTheme();
     render();
     toast('🎉 Welcome to ZestFlow OS! Workspace calibrated & ready.', 'ok');
 
@@ -12958,6 +13019,13 @@ dialog.zf-closing::backdrop {
     const bar = document.getElementById('welcomeProgressBar');
     const skipBtn = document.getElementById('btnSkipWelcomeVideo');
     const canvas = document.getElementById('welcomeBgCanvas');
+
+    const splash = document.getElementById('splashOverlay');
+    if (splash) {
+      splash.hidden = true;
+      splash.classList.add('hidden');
+      splash.style.display = 'none';
+    }
 
     if (!ov || !canvas) {
       finishWelcomeVideo();
