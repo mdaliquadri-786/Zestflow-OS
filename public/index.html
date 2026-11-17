@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-c6R7+ZwnPLFacaXVYxsDima9sUtmR2iB8iaf942XGh4=' 'sha256-tIiD+aR/0T7vGNGwP5BPBfqmAtgz9Xt4lqEXIeTqHSg=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-8Zeps9oeER5fBlxk6K2pDVPDIc2QH1Rhni4xodon8p4=' 'sha256-7wc/cRxlZob8ilU9qNmv0tXCZdcFPqsMfkCl0kzHpWE=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -48,7 +48,151 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
   <style>
-  .hidden, [hidden] { display: none !important; }
+  /* ==========================================================================
+     EXECUTIVE FULL-SCREEN OVERLAYS & WORKSPACE LIFECYCLE (100% VANILLA CSS)
+     ========================================================================== */
+  .hidden, [hidden] {
+    display: none !important;
+  }
+
+  #onboardOverlay {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 9000 !important;
+    background: #090A0D !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+  #onboardOverlay.hidden,
+  #onboardOverlay[style*="display: none"],
+  #onboardOverlay[style*="display:none"] {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  #backdropDrawer {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 9200 !important;
+    background: rgba(2, 6, 23, 0.72) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+  }
+  #backdropDrawer.hidden,
+  #backdropDrawer[style*="display: none"],
+  #backdropDrawer[style*="display:none"] {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  #splashOverlay,
+  #zfCalibrationOverlay {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 9400 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 20px !important;
+    overflow: hidden !important;
+  }
+  #splashOverlay.hidden,
+  #splashOverlay[style*="display: none"],
+  #splashOverlay[style*="display:none"],
+  #zfCalibrationOverlay.hidden,
+  #zfCalibrationOverlay[style*="display: none"],
+  #zfCalibrationOverlay[style*="display:none"] {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  #welcomeVideoOverlay {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 9500 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 24px !important;
+    text-align: center !important;
+    overflow: hidden !important;
+  }
+  #welcomeVideoOverlay.hidden,
+  #welcomeVideoOverlay[style*="display: none"],
+  #welcomeVideoOverlay[style*="display:none"] {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  #welcomeBgCanvas {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+  }
+  #welcomeVignette {
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 2 !important;
+  }
+  #welcomeVideoContent {
+    position: relative !important;
+    z-index: 10 !important;
+    max-width: 640px !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    opacity: 1 !important;
+  }
+
+  #tourOverlay {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 9800 !important;
+    pointer-events: none !important;
+    background: transparent !important;
+  }
+  #tourOverlay.hidden,
+  #tourOverlay[style*="display: none"],
+  #tourOverlay[style*="display:none"] {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  .zf-spotlight-ring {
+    position: fixed !important;
+    z-index: 9805 !important;
+    pointer-events: none !important;
+    background: transparent !important;
+    border-radius: 14px !important;
+    box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.52), 0 0 0 2px var(--tour-accent, #ea580c), 0 0 24px rgba(234, 88, 12, 0.35) !important;
+    transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+  .zf-coach-card {
+    position: fixed !important;
+    z-index: 9810 !important;
+    pointer-events: auto !important;
+    width: min(340px, calc(100vw - 24px)) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5) !important;
+    transition: top 0.32s cubic-bezier(0.16, 1, 0.3, 1), left 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease !important;
+  }
 
   :root{
     --primary: #ff5733;
@@ -6061,10 +6205,10 @@ dialog.zf-closing::backdrop {
     0% { opacity: 0; transform: translateY(10px); }
     100% { opacity: 1; transform: translateY(0); }
   }
-  .vid-logo-in { opacity: 0; animation: vidLogoIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards; }
-  .vid-rim-sweep { animation: vidRim 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.65s forwards; }
-  .vid-title-in { opacity: 0; animation: vidTextIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.85s forwards; }
-  .vid-sub-in { opacity: 0; animation: vidSubIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.15s forwards; }
+  .vid-logo-in { opacity: 0; animation: vidLogoIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards; }
+  .vid-rim-sweep { animation: vidRim 1.0s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards; }
+  .vid-title-in { opacity: 0; animation: vidTextIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards; }
+  .vid-sub-in { opacity: 0; animation: vidSubIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards; }
 
   /* TAILWIND-COMPATIBLE UTILITY FALLBACKS FOR ISOLATED OVERLAYS */
   .onboard-canvas-shell {
@@ -6790,7 +6934,7 @@ dialog.zf-closing::backdrop {
 
   
   <div id="onboardOverlay" class="onboard-fullscreen-root" style="display:none;position:fixed;inset:0;width:100%;height:100%;background:#090A0D;padding:0;margin:0">
-    <div id="canvasShell" class="onboard-canvas-shell theme-morph bg-[#090A0D] text-slate-100 arch-grid-dark">
+    <div id="canvasShell" class="onboard-canvas-shell theme-morph arch-grid-dark" style="background-color:#090A0D;color:#f8fafc;">
       <div id="wallpaperHost" style="pointer-events:none;position:absolute;inset:0;overflow:hidden"></div>
 
       <!-- Top Executive Mode Switcher & Backdrop Studio Trigger -->
@@ -12855,6 +12999,13 @@ dialog.zf-closing::backdrop {
 
     if (!overlay || !card) return;
 
+    const obClose = document.getElementById('onboardOverlay');
+    if (obClose) {
+      obClose.hidden = true;
+      obClose.classList.add('hidden');
+      obClose.style.display = 'none';
+    }
+
     overlay.hidden = false;
     overlay.classList.remove('hidden');
     overlay.style.display = 'flex';
@@ -12983,9 +13134,16 @@ dialog.zf-closing::backdrop {
       sp.classList.add('hidden');
       sp.style.display = 'none';
     }
+    const calib = document.getElementById('zfCalibrationOverlay');
+    if (calib) {
+      calib.hidden = true;
+      calib.classList.add('hidden');
+      calib.style.display = 'none';
+    }
     const ob = document.getElementById('onboardOverlay');
     if (ob) {
       ob.hidden = true;
+      ob.classList.add('hidden');
       ob.style.display = 'none';
       ob.innerHTML = '';
     }
@@ -13020,11 +13178,17 @@ dialog.zf-closing::backdrop {
     const skipBtn = document.getElementById('btnSkipWelcomeVideo');
     const canvas = document.getElementById('welcomeBgCanvas');
 
-    const splash = document.getElementById('splashOverlay');
+    const splash = document.getElementById('splashOverlay') || document.getElementById('zfCalibrationOverlay');
     if (splash) {
       splash.hidden = true;
       splash.classList.add('hidden');
       splash.style.display = 'none';
+    }
+    const obClose = document.getElementById('onboardOverlay');
+    if (obClose) {
+      obClose.hidden = true;
+      obClose.classList.add('hidden');
+      obClose.style.display = 'none';
     }
 
     if (!ov || !canvas) {
@@ -13035,6 +13199,7 @@ dialog.zf-closing::backdrop {
     ov.hidden = false;
     ov.classList.remove('hidden');
     ov.style.display = 'flex';
+    ov.style.opacity = '1';
     ov.style.backgroundColor = isDark ? '#070A12' : '#F8FAFC';
     ov.style.color = isDark ? '#ffffff' : '#090d16';
 
