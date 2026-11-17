@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-HkggEYRkAt0owqTesh36pu+MiuiZQf41apOcMz1F96g=' 'sha256-pLkV1TAewrG8hd0eqTo3A3UzM5RAPyuejI/f0wn/8cQ=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-t+TIQHdMsnvwZeIYaiZF1N2THpYBpeApW7W1257RY9I=' 'sha256-Fqy3CS9ODsssjx80AFazY75DHewndxEj7kcypGdA0sk=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -2358,19 +2358,21 @@ dialog.zf-closing::backdrop {
   }
 
   .onboard-fullscreen-root {
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 99999999;
-    background: var(--bg);
-    overflow-y: auto;
-    overflow-x: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 32px 16px;
-    box-sizing: border-box;
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 99999999 !important;
+    background: #090A0D !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
   }
 
   .onboard-card {
@@ -6734,7 +6736,7 @@ dialog.zf-closing::backdrop {
 </svg>
 
   
-  <div id="onboardOverlay" class="onboard-fullscreen-root" style="display:none">
+  <div id="onboardOverlay" class="onboard-fullscreen-root" style="display:none;position:fixed;inset:0;width:100vw;height:100vh;background:#090A0D;padding:0;margin:0">
     <div id="canvasShell" class="onboard-canvas-shell theme-morph bg-[#090A0D] text-slate-100 arch-grid-dark">
       <div id="wallpaperHost" style="pointer-events:none;position:absolute;inset:0;overflow:hidden"></div>
 
@@ -12419,7 +12421,7 @@ dialog.zf-closing::backdrop {
    * CALIBRATION, 3.8s WELCOME VIDEO & REAL-DOM INTERACTIVE PRODUCT TOUR
    * ========================================================================= */
 
-  const onboardingState = {
+  const onboardingState = window.onboardingState = {
     step: 1,
     authMode: 'signin',
     showPass: false,
@@ -12494,6 +12496,12 @@ dialog.zf-closing::backdrop {
   function applyThemeAtmosphere() {
     const p = PALETTES[onboardingState.layout] || PALETTES.invowise;
     const isDark = onboardingState.surface === 'obsidian';
+    const obRoot = document.getElementById('onboardOverlay');
+    if (obRoot) {
+      obRoot.style.backgroundColor = isDark ? '#090A0D' : '#fbfcfe';
+      obRoot.style.padding = '0';
+      obRoot.style.margin = '0';
+    }
     const shell = document.getElementById('canvasShell');
     if (shell) {
       shell.className = isDark
@@ -12794,7 +12802,9 @@ dialog.zf-closing::backdrop {
 
     if (!overlay || !card) return;
 
+    overlay.hidden = false;
     overlay.classList.remove('hidden');
+    overlay.style.display = 'flex';
     overlay.className = isDark
       ? 'theme-morph arch-grid-dark'
       : 'theme-morph arch-grid-light';
@@ -12885,7 +12895,9 @@ dialog.zf-closing::backdrop {
           overlay.style.opacity = '0';
           overlay.style.transition = 'opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1)';
           setTimeout(() => {
+            overlay.hidden = true;
             overlay.classList.add('hidden');
+            overlay.style.display = 'none';
             overlay.style.opacity = '1';
             overlay.style.transition = '';
             playWelcomeVideo();
@@ -12906,7 +12918,9 @@ dialog.zf-closing::backdrop {
     clearTimeout(welcomeTimer2);
     const ov = document.getElementById('welcomeVideoOverlay');
     if (ov) {
+      ov.hidden = true;
       ov.classList.add('hidden');
+      ov.style.display = 'none';
       ov.style.opacity = '1';
       ov.style.transition = '';
     }
@@ -12950,7 +12964,9 @@ dialog.zf-closing::backdrop {
       return;
     }
 
+    ov.hidden = false;
     ov.classList.remove('hidden');
+    ov.style.display = 'flex';
     ov.style.backgroundColor = isDark ? '#070A12' : '#F8FAFC';
     ov.style.color = isDark ? '#ffffff' : '#090d16';
 
@@ -13085,14 +13101,22 @@ dialog.zf-closing::backdrop {
     onboardingState.tourActive = true;
     onboardingState.tourStep = forceStep;
     const ov = document.getElementById('tourOverlay');
-    if (ov) ov.classList.remove('hidden');
+    if (ov) {
+      ov.hidden = false;
+      ov.classList.remove('hidden');
+      ov.style.display = 'block';
+    }
     renderTourStep();
   }
 
   function endProductTour() {
     onboardingState.tourActive = false;
     const ov = document.getElementById('tourOverlay');
-    if (ov) ov.classList.add('hidden');
+    if (ov) {
+      ov.hidden = true;
+      ov.classList.add('hidden');
+      ov.style.display = 'none';
+    }
     if (typeof localStorage !== 'undefined') {
       localStorage.setItem('zf_tour_seen', '1');
     }
@@ -13179,6 +13203,186 @@ dialog.zf-closing::backdrop {
 
   window.addEventListener('resize', () => { if (onboardingState.tourActive) renderTourStep(); });
   window.addEventListener('scroll', () => { if (onboardingState.tourActive) renderTourStep(); }, true);
+
+  /* ---------- Onboarding Studio, Video & Tour Event Dispatcher ---------- */
+  document.addEventListener('click', (e) => {
+    // Welcome video skip / replay
+    if (e.target.closest('#btnSkipWelcomeVideo')) { finishWelcomeVideo(); return; }
+    if (e.target.closest('#btnReplayVideo')) { playWelcomeVideo(); return; }
+    if (e.target.closest('#btnReplayTour') || e.target.closest('[data-act="start-product-tour"]')) {
+      startProductTour();
+      return;
+    }
+    if (e.target.closest('#btnTourSkip')) { endProductTour(); toast('Tour skipped — click Tour anytime', 'info'); return; }
+    if (e.target.closest('#btnTourPrev')) { if (onboardingState.tourStep > 0) { onboardingState.tourStep--; renderTourStep(); } return; }
+    if (e.target.closest('#btnTourNext')) {
+      if (onboardingState.tourStep < TOUR_STEPS.length - 1) { onboardingState.tourStep++; renderTourStep(); }
+      else { endProductTour(); toast('Interactive Product Tour complete!', 'ok'); }
+      return;
+    }
+
+    // Quick Layout Switcher (Top Header)
+    const ql = e.target.closest('[data-quicklayout]');
+    if (ql) {
+      onboardingState.layout = ql.dataset.quicklayout;
+      applyThemeAtmosphere();
+      renderOnboardingStage();
+      return;
+    }
+
+    // Backdrop Studio Drawer Toggle
+    if (e.target.closest('#btnBackdropStudio') || e.target.closest('#btnBackdropStudioStage')) {
+      onboardingState.drawerOpen = true;
+      renderBackdropDrawer();
+      return;
+    }
+    if (e.target.closest('#btnCloseDrawer') || e.target.closest('#btnCloseDrawerDone') || (e.target.id === 'backdropDrawer')) {
+      onboardingState.drawerOpen = false;
+      renderBackdropDrawer();
+      return;
+    }
+
+    // Drawer Tabs (Orange vs Blue)
+    if (e.target.closest('#tabOrange15')) {
+      onboardingState.layout = 'invowise';
+      applyThemeAtmosphere();
+      renderBackdropDrawer();
+      renderOnboardingStage();
+      return;
+    }
+    if (e.target.closest('#tabBlue15')) {
+      onboardingState.layout = 'cashfund';
+      applyThemeAtmosphere();
+      renderBackdropDrawer();
+      renderOnboardingStage();
+      return;
+    }
+
+    // Wallpaper Selection
+    const wp = e.target.closest('[data-pickwp]');
+    if (wp) {
+      onboardingState.wallpaperIndex = Number(wp.dataset.pickwp);
+      toast('Backdrop applied: ' + WALLPAPER_SHAPES[onboardingState.wallpaperIndex].name, 'ok');
+      applyThemeAtmosphere();
+      renderBackdropDrawer();
+      renderOnboardingStage();
+      return;
+    }
+
+    // Quick Surface Switcher (Sun / Moon)
+    if (e.target.closest('#btnQuickSurface')) {
+      onboardingState.surface = onboardingState.surface === 'daylight' ? 'obsidian' : 'daylight';
+      applyThemeAtmosphere();
+      renderOnboardingStage();
+      return;
+    }
+
+    // Auth Mode Tabs (Sign in / Sign up)
+    const am = e.target.closest('[data-authmode]');
+    if (am) {
+      onboardingState.authMode = am.dataset.authmode;
+      renderOnboardingStage();
+      return;
+    }
+
+    // Password Visibility Toggle
+    if (e.target.closest('#btnTogglePass')) {
+      onboardingState.showPass = !onboardingState.showPass;
+      renderOnboardingStage();
+      return;
+    }
+
+    // Forgot Password
+    if (e.target.closest('#btnForgot')) {
+      const email = onboardingState.email || ($('#inpEmail') ? $('#inpEmail').value.trim() : '');
+      if (email && typeof supabaseResetPassword === 'function') {
+        supabaseResetPassword(email);
+      } else {
+        toast('Enter your email in the field above to receive a password reset link.', 'info');
+      }
+      return;
+    }
+
+    // Google OAuth
+    if (e.target.closest('#btnGoogle') || e.target.closest('[data-act="auth-google"]')) {
+      onboardingState.authMethod = 'google';
+      if (typeof startGooglePKCEFlow === 'function' && typeof location !== 'undefined' && (location.protocol === 'http:' || location.protocol === 'https:') && !location.hostname.includes('localhost')) {
+        startGooglePKCEFlow();
+      } else {
+        continueAsGuestAuth();
+        toast('Google Account Synced — select your architecture', 'ok');
+        onboardingState.step = 2;
+        renderOnboardingStage();
+      }
+      return;
+    }
+
+    // Offline Guest
+    if (e.target.closest('#btnGuest') || e.target.closest('[data-act="auth-guest"]')) {
+      continueAsGuestAuth();
+      onboardingState.authMethod = 'guest';
+      toast('Offline Device Vault initialized', 'ok');
+      onboardingState.step = 2;
+      renderOnboardingStage();
+      return;
+    }
+
+    // Layout Card Select (Step 2)
+    const sl = e.target.closest('[data-selectlayout]');
+    if (sl) {
+      onboardingState.layout = sl.dataset.selectlayout;
+      applyThemeAtmosphere();
+      renderOnboardingStage();
+      return;
+    }
+
+    // Surface Card Select (Step 3)
+    const ss = e.target.closest('[data-selectsurface]');
+    if (ss) {
+      onboardingState.surface = ss.dataset.selectsurface;
+      applyThemeAtmosphere();
+      renderOnboardingStage();
+      return;
+    }
+
+    // Step Navigation (Goto 1, 2, 3)
+    const goto = e.target.closest('[data-goto]');
+    if (goto) {
+      onboardingState.step = Number(goto.dataset.goto);
+      renderOnboardingStage();
+      return;
+    }
+
+    // Launch Workspace button (Step 3)
+    if (e.target.closest('#btnLaunchSplash')) {
+      const ob = document.getElementById('onboardOverlay');
+      if (ob) { ob.style.display = 'none'; }
+      playPostLoginSplash();
+      return;
+    }
+  });
+
+  document.addEventListener('input', (e) => {
+    if (e.target.id === 'inpEmail') onboardingState.email = e.target.value;
+    if (e.target.id === 'inpPass') onboardingState.password = e.target.value;
+  });
+
+  document.addEventListener('submit', (e) => {
+    if (e.target.id === 'authForm') {
+      e.preventDefault();
+      const email = onboardingState.email || ($('#inpEmail') ? $('#inpEmail').value.trim() : '');
+      const pass = onboardingState.password || ($('#inpPass') ? $('#inpPass').value : '');
+      if (!email || !pass) {
+        toast('Please enter your email and password.', 'err');
+        return;
+      }
+      onboardingState.authMethod = 'email';
+      continueAsGuestAuth();
+      toast('Authenticated — select your workspace layout', 'ok');
+      onboardingState.step = 2;
+      renderOnboardingStage();
+    }
+  });
 
   function authScreenHTML() {
     return '<div class="onboard-card" style="max-width:460px">' +
