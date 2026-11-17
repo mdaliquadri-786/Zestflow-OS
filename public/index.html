@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-8Zeps9oeER5fBlxk6K2pDVPDIc2QH1Rhni4xodon8p4=' 'sha256-7wc/cRxlZob8ilU9qNmv0tXCZdcFPqsMfkCl0kzHpWE=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-3CFmVqYD42G1DM3TBPILeI5kpoPEkJ+2Q2vh4vmAGQ4=' 'sha256-o4l9eySP1Fz71Q4FDugAoElOAxe3PP/44CW+GyuQsmU=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -61,10 +61,73 @@
     width: 100% !important;
     height: 100% !important;
     z-index: 9000 !important;
-    background: #090A0D !important;
+    background: #fbfcfe;
     overflow-y: auto !important;
     overflow-x: hidden !important;
     box-sizing: border-box !important;
+  }
+
+  .onboard-stage-host,
+  #mainStageHost {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 32px;
+    box-sizing: border-box;
+  }
+  @media (min-width: 1024px) {
+    .onboard-stage-host.step-1-stage,
+    #mainStageHost.step-1-stage {
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      text-align: left !important;
+      gap: 56px !important;
+      max-width: 1040px !important;
+      margin: 0 auto !important;
+    }
+    .onboard-stage-host.step-other-stage,
+    #mainStageHost.step-other-stage {
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      text-align: center !important;
+      gap: 32px !important;
+      max-width: 1040px !important;
+      margin: 0 auto !important;
+    }
+  }
+  .onboard-brand-col {
+    width: 100%;
+    max-width: 440px;
+    flex: 1;
+    text-align: center;
+    box-sizing: border-box;
+  }
+  @media (min-width: 1024px) {
+    .onboard-brand-col {
+      text-align: left !important;
+    }
+  }
+  .onboard-signin-card {
+    width: 100%;
+    max-width: 410px;
+    flex-shrink: 0;
+    border-radius: 20px !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-sizing: border-box;
+  }
+
+  #toasts, #toastHost {
+    position: fixed !important;
+    bottom: 56px !important;
+    right: 20px !important;
+    display: grid !important;
+    gap: 8px !important;
+    z-index: 10000 !important;
   }
   #onboardOverlay.hidden,
   #onboardOverlay[style*="display: none"],
@@ -175,15 +238,17 @@
     pointer-events: none !important;
   }
 
+  #tourSpotlight,
   .zf-spotlight-ring {
     position: fixed !important;
     z-index: 9805 !important;
     pointer-events: none !important;
     background: transparent !important;
     border-radius: 14px !important;
-    box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.52), 0 0 0 2px var(--tour-accent, #ea580c), 0 0 24px rgba(234, 88, 12, 0.35) !important;
+    box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.72), 0 0 0 2px var(--tour-accent, #ea580c) !important;
     transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1) !important;
   }
+  #tourCoachCard,
   .zf-coach-card {
     position: fixed !important;
     z-index: 9810 !important;
@@ -6933,8 +6998,8 @@ dialog.zf-closing::backdrop {
 </svg>
 
   
-  <div id="onboardOverlay" class="onboard-fullscreen-root" style="display:none;position:fixed;inset:0;width:100%;height:100%;background:#090A0D;padding:0;margin:0">
-    <div id="canvasShell" class="onboard-canvas-shell theme-morph arch-grid-dark" style="background-color:#090A0D;color:#f8fafc;">
+  <div id="onboardOverlay" class="onboard-fullscreen-root" style="display:none;position:fixed;inset:0;width:100%;height:100%;background:#fbfcfe;padding:0;margin:0">
+    <div id="canvasShell" class="onboard-canvas-shell theme-morph arch-grid-light" style="background-color:#fbfcfe;color:#0f172a;">
       <div id="wallpaperHost" style="pointer-events:none;position:absolute;inset:0;overflow:hidden"></div>
 
       <!-- Top Executive Mode Switcher & Backdrop Studio Trigger -->
@@ -6970,7 +7035,7 @@ dialog.zf-closing::backdrop {
 
       <!-- Main Stage Container (Steps 1, 2, 3) -->
       <main class="onboard-main-container">
-        <div id="mainStageHost" style="width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px"></div>
+        <div id="mainStageHost" class="onboard-stage-host step-1-stage"></div>
       </main>
 
       <!-- Sovereign Architectural Footer -->
@@ -12626,7 +12691,7 @@ dialog.zf-closing::backdrop {
     email: '',
     password: '',
     layout: (typeof localStorage !== 'undefined' && localStorage.getItem('zf_layout')) || 'invowise',
-    surface: (typeof localStorage !== 'undefined' && localStorage.getItem('zf_theme') === 'light') ? 'daylight' : 'obsidian',
+    surface: (typeof localStorage !== 'undefined' && localStorage.getItem('zf_theme') === 'dark') ? 'obsidian' : 'daylight',
     wallpaperIndex: (typeof localStorage !== 'undefined' && Number(localStorage.getItem('zf_onboarding_wallpaper'))) || 0,
     drawerOpen: false,
     tourActive: false,
@@ -12824,9 +12889,10 @@ dialog.zf-closing::backdrop {
     const mutedColor = isDark ? '#94a3b8' : '#64748b';
 
     if (onboardingState.step === 1) {
+      host.className = 'onboard-stage-host step-1-stage';
       const isSignup = onboardingState.authMode === 'signup';
       host.innerHTML =
-        '<div style="max-width:440px;text-align:center" class="anim-spring">' +
+        '<div class="onboard-brand-col anim-spring">' +
           '<div class="pill-nowrap" style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;font-size:11px;font-weight:700;margin-bottom:16px;border:1px solid ' + p.ring + ';background:' + p.softBg + ';color:' + (isDark ? p.accent : p.softText) + '">' +
             zfIcon('shield-check', 14) + ' <span>' + (onboardingState.layout === 'cashfund' ? 'CashFund Treasury Edition' : 'Invowise Executive Edition') + '</span>' +
           '</div>' +
@@ -12835,7 +12901,7 @@ dialog.zf-closing::backdrop {
           '<p style="font-size:13.5px;line-height:1.6;color:' + mutedColor + ';margin:0">Offline-first vault sovereignty, native GSTR-1 &amp; ZATCA Phase-2 compliance, and dual executive workspace architecture.</p>' +
         '</div>' +
 
-        '<div style="width:100%;max-width:410px;border-radius:24px;border:1px solid ' + cardBorder + ';background:' + cardBg + ';backdrop-filter:blur(24px);padding:26px;box-shadow:0 24px 64px -12px rgba(0,0,0,0.4)" class="anim-spring">' +
+        '<div class="onboard-signin-card anim-spring" style="border:1px solid ' + cardBorder + ';background:' + cardBg + ';padding:26px;box-shadow:0 24px 64px -12px rgba(0,0,0,0.4)">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">' +
             '<h2 style="font-size:17px;font-weight:800;letter-spacing:-0.01em;margin:0">' + (isSignup ? 'Create your account' : 'Sign in to workspace') + '</h2>' +
             '<div style="display:inline-flex;padding:3px;border-radius:10px;background:' + (isDark ? '#090A0D' : '#f1f5f9') + ';font-size:11.5px;font-weight:700">' +
@@ -12886,6 +12952,7 @@ dialog.zf-closing::backdrop {
           '</div>' +
         '</div>';
     } else if (onboardingState.step === 2) {
+      host.className = 'onboard-stage-host step-other-stage';
       host.innerHTML =
         '<div style="width:100%;max-width:760px;border-radius:28px;border:1px solid ' + cardBorder + ';background:' + cardBg + ';backdrop-filter:blur(24px);padding:32px;box-shadow:0 24px 64px -12px rgba(0,0,0,0.4)" class="anim-spring">' +
           '<div style="text-align:center;margin-bottom:24px">' +
@@ -12928,6 +12995,7 @@ dialog.zf-closing::backdrop {
           '</div>' +
         '</div>';
     } else if (onboardingState.step === 3) {
+      host.className = 'onboard-stage-host step-other-stage';
       host.innerHTML =
         '<div style="width:100%;max-width:760px;border-radius:28px;border:1px solid ' + cardBorder + ';background:' + cardBg + ';backdrop-filter:blur(24px);padding:32px;box-shadow:0 24px 64px -12px rgba(0,0,0,0.4)" class="anim-spring">' +
           '<div style="text-align:center;margin-bottom:24px">' +
@@ -13155,8 +13223,9 @@ dialog.zf-closing::backdrop {
       localStorage.setItem('zf_onboarded', 'true');
       localStorage.setItem('zf_session_active', 'true');
     }
-    applyTheme();
-    render();
+    if (typeof applyLayout === 'function') applyLayout(onboardingState.layout);
+    if (typeof applyTheme === 'function') applyTheme();
+    if (typeof render === 'function') render();
     toast('🎉 Welcome to ZestFlow OS! Workspace calibrated & ready.', 'ok');
 
     // Trigger product tour for first-time users or trigger workspace setup cleanly
