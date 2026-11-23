@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-R1lqetbVo4hwMN7rsocp/fYuOhBeOv3CPPQJnq797+w=' 'sha256-69Liq4F2Ukv3hh9HcwrauuoBk2e99acX4w+iDUyZuPQ=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-ECXSHO5AYAcgFgn4/xQ0Iv8OqMYWxxmSamAM45HEMJ4=' 'sha256-IMBuzXHL2ulGN0aY1zuHGT9IuJTJUaS0y+YaH+/WZFA=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -7392,6 +7392,60 @@ dialog.zf-closing::backdrop {
         </div>
       </div>
 
+      <!-- Team & Member Access (Supabase RBAC) -->
+      <div style="border-top:1px solid var(--line-2);padding-top:14px;margin-top:14px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+          <div>
+            <h3 style="margin:0 0 2px;font-size:15px;display:flex;align-items:center;gap:6px">
+              <svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-users"/></svg>
+              <span>Team &amp; Member Access (Supabase RBAC)</span>
+            </h3>
+            <div style="font-size:11.5px;color:var(--muted)">Server-enforced access governance &amp; multi-user branch scoping</div>
+          </div>
+          <div id="rbacStatusPillContainer">
+            <span id="rbacStatusPill" class="badge" style="font-size:10.5px;padding:3px 8px;border-radius:99px;background:rgba(2,132,199,0.12);color:#0284c7;font-weight:700">
+              Offline Local Preview
+            </span>
+          </div>
+        </div>
+
+        <div id="rbacInviteFormWrap" style="background:var(--surface);border:1px solid var(--line-2);border-radius:10px;padding:12px;margin-bottom:14px">
+          <div style="font-size:12px;font-weight:700;margin-bottom:8px;color:var(--text)">Authorize New Team Member</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));gap:8px;margin-bottom:8px">
+            <div>
+              <label style="font-size:10.5px;color:var(--muted);display:block;margin-bottom:3px">Member Email</label>
+              <input type="email" id="rbacInviteEmail" placeholder="colleague@company.com" style="width:100%;height:30px;font-size:12px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text)">
+            </div>
+            <div>
+              <label style="font-size:10.5px;color:var(--muted);display:block;margin-bottom:3px">Role Tier</label>
+              <select id="rbacInviteTier" style="width:100%;height:30px;font-size:12px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text)">
+                <option value="1">Tier 1 · Super-Admin</option>
+                <option value="2">Tier 2 · Finance Manager</option>
+                <option value="3" selected>Tier 3 · Branch Staff</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:10.5px;color:var(--muted);display:block;margin-bottom:3px">Assigned Branch</label>
+              <select id="rbacInviteBranch" style="width:100%;height:30px;font-size:12px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text)">
+                <option value="all">all · Enterprise Consolidated</option>
+                <option value="HO-HYD">HO-HYD · Head Office (Hyderabad)</option>
+                <option value="BR-BLR" selected>BR-BLR · Tech Hub (Bangalore)</option>
+                <option value="BR-DXB">BR-DXB · Cross-Border Hub (Dubai)</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn sm primary" data-act="rbac-invite-member" style="font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:6px;display:inline-flex;align-items:center;gap:6px">
+            <svg class="zf-ic i" width="12" height="12" aria-hidden="true"><use href="#i-plus"/></svg>
+            <span>Authorize &amp; Invite Member</span>
+          </button>
+        </div>
+
+        <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--text)">Active &amp; Invited Members</div>
+        <div id="rbacMembersList" style="max-height:160px;overflow-y:auto;border:1px solid var(--line-2);border-radius:8px;background:var(--surface-2);padding:4px">
+          <!-- Populated dynamically via renderRbacMembersList() -->
+        </div>
+      </div>
+
       <div class="acts" style="border-top:1px solid var(--line-2);padding-top:12px;display:flex;justify-content:flex-end">
         <button type="button" class="btn" data-act="close-rbac-dialog">Close</button>
       </div>
@@ -11878,6 +11932,7 @@ dialog.zf-closing::backdrop {
               syncEngine.updateUI();
             }
           }
+          syncServerRbacContext(token);
           applyLayout();
           showBanner();
           if (typeof ui !== 'undefined' && ui && ui.currentPage === 'settings') render();
@@ -12105,8 +12160,57 @@ dialog.zf-closing::backdrop {
   }
 
   /* ---------- ENTERPRISE RBAC MULTI-TIER HIERARCHY & MULTI-BRANCH ENGINE ---------- */
+  async function syncServerRbacContext(accessToken) {
+    if (!accessToken) return null;
+    const conf = (typeof getPersistenceConfig === 'function') ? getPersistenceConfig() : (typeof SUPABASE_CONFIG !== 'undefined' ? SUPABASE_CONFIG : null);
+    if (!conf || !conf.url) return null;
+
+    try {
+      const fetchFn = (typeof zfFetchWithTimeout === 'function') ? zfFetchWithTimeout : fetch;
+      const res = await fetchFn(`${conf.url}/rest/v1/rpc/rbac_bootstrap_org`, {
+        method: 'POST',
+        headers: {
+          'apikey': conf.anonKey || '',
+          'Authorization': 'Bearer ' + accessToken,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({})
+      }, 10000);
+
+      if (res && res.ok) {
+        const data = await res.json();
+        if (data && (data.success || data.org_id || data.role_tier)) {
+          if (!S.settings) S.settings = {};
+          if (!S.settings.rbac) S.settings.rbac = {};
+
+          S.settings.rbac.serverEnforced = true;
+          S.settings.rbac.serverRoleTier = Number(data.role_tier) || 1;
+          S.settings.rbac.activeTier = Number(data.role_tier) || 1;
+          S.settings.rbac.assignedBranchId = data.assigned_branch_id || 'all';
+          S.settings.rbac.activeBranchId = (data.role_tier === 3 ? (data.assigned_branch_id || 'HO-HYD') : (S.settings.rbac.activeBranchId || 'all'));
+          S.settings.rbac.orgId = data.org_id;
+          S.settings.rbac.orgName = data.org_name || 'ZestFlow Enterprise';
+          S.settings.rbac.members = Array.isArray(data.members) ? data.members : [];
+
+          if (typeof persist === 'function') persist();
+          if (typeof renderRbacMembersList === 'function') renderRbacMembersList();
+          return data;
+        }
+      }
+    } catch (err) {
+      // Graceful offline fallback
+    }
+    return null;
+  }
+
   function getActiveRbacTier() {
-    return (S && S.settings && S.settings.rbac && S.settings.rbac.activeTier) || 1;
+    if (S && S.settings && S.settings.rbac) {
+      if (S.settings.rbac.serverEnforced && S.settings.rbac.serverRoleTier != null) {
+        return Number(S.settings.rbac.serverRoleTier) || 1;
+      }
+      return Number(S.settings.rbac.activeTier) || 1;
+    }
+    return 1;
   }
 
   function getRbacRoleMeta(tier) {
@@ -12164,6 +12268,7 @@ dialog.zf-closing::backdrop {
     window.openRemindModal = openRemindModal;
     window.toSqlInvoicePayload = toSqlInvoicePayload;
     window.zfFetchWithTimeout = zfFetchWithTimeout;
+    window.syncServerRbacContext = syncServerRbacContext;
   }
 
   async function supabaseEmailAuth(email, password, isSignUp) {
@@ -21662,6 +21767,72 @@ dialog.zf-closing::backdrop {
     }
   });
 
+  function renderRbacMembersList() {
+    const listEl = document.getElementById('rbacMembersList');
+    const pillEl = document.getElementById('rbacStatusPill');
+    const formWrap = document.getElementById('rbacInviteFormWrap');
+    const curTier = typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 1;
+    const isServer = Boolean(S && S.settings && S.settings.rbac && S.settings.rbac.serverEnforced);
+
+    if (pillEl) {
+      if (isServer) {
+        const meta = typeof getRbacRoleMeta === 'function' ? getRbacRoleMeta(curTier) : { label: 'Admin' };
+        pillEl.style.background = '#fee2e2';
+        pillEl.style.color = '#b91c1c';
+        pillEl.textContent = 'Server-Enforced Tier ' + curTier + ' · ' + meta.label;
+      } else {
+        pillEl.style.background = 'rgba(2,132,199,0.12)';
+        pillEl.style.color = '#0284c7';
+        pillEl.textContent = 'Offline Local Preview';
+      }
+    }
+
+    if (formWrap) {
+      if (curTier === 1) {
+        formWrap.style.opacity = '1';
+        formWrap.style.pointerEvents = 'auto';
+      } else {
+        formWrap.style.opacity = '0.6';
+        formWrap.style.pointerEvents = 'none';
+      }
+    }
+
+    if (!listEl) return;
+    const members = (S && S.settings && S.settings.rbac && Array.isArray(S.settings.rbac.members) && S.settings.rbac.members.length > 0)
+      ? S.settings.rbac.members
+      : [
+          {
+            email: (S && S.settings && S.settings.business && S.settings.business.email) || 'founder@company.com',
+            role_tier: 1,
+            assigned_branch_id: 'all',
+            status: 'active'
+          }
+        ];
+
+    const tierLabels = { 1: 'Tier 1 · Super-Admin', 2: 'Tier 2 · Finance Manager', 3: 'Tier 3 · Branch Staff' };
+    const tierColors = { 1: '#b91c1c', 2: '#0284c7', 3: '#15803d' };
+    const tierBgs = { 1: '#fee2e2', 2: '#e0f2fe', 3: '#dcfce7' };
+
+    listEl.innerHTML = members.map(m => {
+      const t = m.role_tier || 3;
+      const isOwner = (m.role_tier === 1 && m.email === ((S && S.settings && S.settings.business && S.settings.business.email) || 'founder@company.com'));
+      return '<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line-2);font-size:12px;gap:8px">' +
+        '<div style="min-width:0;flex:1">' +
+          '<div style="font-weight:700;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(m.email) + '</div>' +
+          '<div style="display:flex;align-items:center;gap:6px;margin-top:2px;font-size:10.5px">' +
+            '<span class="badge" style="background:' + (tierBgs[t] || '#f1f5f9') + ';color:' + (tierColors[t] || '#475569') + ';font-size:10px;padding:1px 6px">' + esc(tierLabels[t] || ('Tier ' + t)) + '</span>' +
+            '<span style="color:var(--muted)">Branch: <b>' + esc(m.assigned_branch_id || 'all') + '</b></span>' +
+            '<span style="color:' + (m.status === 'active' ? '#10b981' : '#f59e0b') + '">● ' + esc(m.status || 'active') + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div>' +
+          ((curTier === 1 && !isOwner) ? ('<button type="button" class="btn sm" data-act="rbac-revoke-member" data-email="' + esc(m.email) + '" style="font-size:10px;padding:2px 8px;color:#ef4444;border:1px solid rgba(239,68,68,0.3);background:transparent;border-radius:4px;cursor:pointer">Revoke</button>') : '') +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+  if (typeof window !== 'undefined') window.renderRbacMembersList = renderRbacMembersList;
+
   document.addEventListener('click',async e=>{
     const b=e.target.closest('[data-act]');
     if(!b)return;
@@ -22780,6 +22951,10 @@ dialog.zf-closing::backdrop {
         break;
       }
       case 'del':{
+        if (typeof getActiveRbacTier === 'function' && getActiveRbacTier() === 3) {
+          toast('Permission denied: Branch Staff cannot delete invoices', 'warn');
+          break;
+        }
         const inv=S.invoices.find(x=>x.id===id);if(!inv)break;
         const isPaid = effStatus(inv) === 'paid';
         const msg = isPaid 
@@ -23212,6 +23387,7 @@ dialog.zf-closing::backdrop {
         break;
       }
       case 'open-rbac-dialog':{
+        if (typeof renderRbacMembersList === 'function') renderRbacMembersList();
         openDialogSmooth($('#rbacSwitcherDlg'));
         break;
       }
@@ -23222,10 +23398,16 @@ dialog.zf-closing::backdrop {
       case 'set-rbac-tier':{
         const tier = Number(b.dataset.tier) || 1;
         S.settings.rbac = S.settings.rbac || {};
+        if (S.settings.rbac.serverEnforced === true && S.settings.rbac.serverRoleTier > 1) {
+          if (tier < S.settings.rbac.serverRoleTier) {
+            toast('Role locked by Organization Super-Admin', 'warn');
+            return;
+          }
+        }
         S.settings.rbac.activeTier = tier;
         if (tier === 3) {
           const assignSel = $('#rbacAssignedBranchSelect');
-          const branchVal = assignSel ? assignSel.value : 'BR-BLR';
+          const branchVal = assignSel ? assignSel.value : (S.settings.rbac.assignedBranchId || 'BR-BLR');
           S.settings.rbac.assignedBranchId = branchVal;
           S.settings.rbac.activeBranchId = branchVal;
         }
@@ -23234,6 +23416,110 @@ dialog.zf-closing::backdrop {
         const meta = getRbacRoleMeta(tier);
         toast(meta.label + ' activated!', 'ok');
         render();
+        break;
+      }
+      case 'rbac-invite-member':{
+        const curTier = typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 1;
+        if (curTier !== 1) {
+          toast('Permission denied: Only Tier 1 Super-Admin can invite team members', 'warn');
+          break;
+        }
+        const emailInput = $('#rbacInviteEmail');
+        const tierSelect = $('#rbacInviteTier');
+        const branchSelect = $('#rbacInviteBranch');
+
+        const email = emailInput ? emailInput.value.trim().toLowerCase() : '';
+        const roleTier = tierSelect ? Number(tierSelect.value) : 3;
+        const assignedBranch = branchSelect ? branchSelect.value : 'all';
+
+        if (!email || !email.includes('@') || !email.includes('.')) {
+          toast('Please enter a valid member email address.', 'warn');
+          if (emailInput) emailInput.focus();
+          break;
+        }
+
+        S.settings.rbac = S.settings.rbac || {};
+        S.settings.rbac.members = S.settings.rbac.members || [];
+
+        const existingIdx = S.settings.rbac.members.findIndex(m => m.email.toLowerCase() === email);
+        const newMemberObj = {
+          email: email,
+          role_tier: roleTier,
+          assigned_branch_id: assignedBranch,
+          status: 'active',
+          updated_at: todayISO()
+        };
+
+        if (existingIdx >= 0) {
+          S.settings.rbac.members[existingIdx] = Object.assign({}, S.settings.rbac.members[existingIdx], newMemberObj);
+        } else {
+          S.settings.rbac.members.push(newMemberObj);
+        }
+        persist();
+
+        if (S.storageMode === 'cloud' && S.auth && S.auth.user && typeof SUPABASE_CONFIG !== 'undefined' && SUPABASE_CONFIG.url) {
+          try {
+            const fetchFn = (typeof zfFetchWithTimeout === 'function') ? zfFetchWithTimeout : fetch;
+            fetchFn(`${SUPABASE_CONFIG.url}/rest/v1/rpc/rbac_invite_member`, {
+              method: 'POST',
+              headers: {
+                'apikey': SUPABASE_CONFIG.anonKey || '',
+                'Authorization': `Bearer ${S.auth.session ? S.auth.session.access_token : SUPABASE_CONFIG.anonKey}`,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                p_email: email,
+                p_role_tier: roleTier,
+                p_assigned_branch_id: assignedBranch
+              })
+            }, 8000).catch(() => {});
+          } catch (_) {}
+        }
+
+        if (typeof logAuditEvent === 'function') {
+          logAuditEvent('RBAC_MEMBER_INVITED', email, 'Authorized Tier ' + roleTier + ' membership assigned to branch ' + assignedBranch);
+        }
+
+        renderRbacMembersList();
+        if (emailInput) emailInput.value = '';
+        toast('✓ Member authorized! They can now sign in with ' + email + ' and their password.', 'ok');
+        break;
+      }
+      case 'rbac-revoke-member':{
+        const curTier = typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 1;
+        if (curTier !== 1) {
+          toast('Permission denied: Only Tier 1 Super-Admin can revoke members', 'warn');
+          break;
+        }
+        const email = (b.getAttribute('data-email') || (b.dataset && b.dataset.email) || '').trim().toLowerCase();
+        if (!email) break;
+
+        S.settings.rbac = S.settings.rbac || {};
+        S.settings.rbac.members = S.settings.rbac.members || [];
+        S.settings.rbac.members = S.settings.rbac.members.filter(m => m.email.toLowerCase() !== email);
+        persist();
+
+        if (S.storageMode === 'cloud' && S.auth && S.auth.user && typeof SUPABASE_CONFIG !== 'undefined' && SUPABASE_CONFIG.url) {
+          try {
+            const fetchFn = (typeof zfFetchWithTimeout === 'function') ? zfFetchWithTimeout : fetch;
+            fetchFn(`${SUPABASE_CONFIG.url}/rest/v1/rpc/rbac_revoke_member`, {
+              method: 'POST',
+              headers: {
+                'apikey': SUPABASE_CONFIG.anonKey || '',
+                'Authorization': `Bearer ${S.auth.session ? S.auth.session.access_token : SUPABASE_CONFIG.anonKey}`,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({ p_email: email })
+            }, 8000).catch(() => {});
+          } catch (_) {}
+        }
+
+        if (typeof logAuditEvent === 'function') {
+          logAuditEvent('RBAC_MEMBER_REVOKED', email, 'Revoked team membership');
+        }
+
+        renderRbacMembersList();
+        toast('Member access revoked for ' + email, 'info');
         break;
       }
       case 'period-quick-range':{

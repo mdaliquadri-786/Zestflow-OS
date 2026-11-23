@@ -284,6 +284,7 @@
               syncEngine.updateUI();
             }
           }
+          syncServerRbacContext(token);
           applyLayout();
           showBanner();
           if (typeof ui !== 'undefined' && ui && ui.currentPage === 'settings') render();
@@ -511,8 +512,57 @@
   }
 
   /* ---------- ENTERPRISE RBAC MULTI-TIER HIERARCHY & MULTI-BRANCH ENGINE ---------- */
+  async function syncServerRbacContext(accessToken) {
+    if (!accessToken) return null;
+    const conf = (typeof getPersistenceConfig === 'function') ? getPersistenceConfig() : (typeof SUPABASE_CONFIG !== 'undefined' ? SUPABASE_CONFIG : null);
+    if (!conf || !conf.url) return null;
+
+    try {
+      const fetchFn = (typeof zfFetchWithTimeout === 'function') ? zfFetchWithTimeout : fetch;
+      const res = await fetchFn(`${conf.url}/rest/v1/rpc/rbac_bootstrap_org`, {
+        method: 'POST',
+        headers: {
+          'apikey': conf.anonKey || '',
+          'Authorization': 'Bearer ' + accessToken,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({})
+      }, 10000);
+
+      if (res && res.ok) {
+        const data = await res.json();
+        if (data && (data.success || data.org_id || data.role_tier)) {
+          if (!S.settings) S.settings = {};
+          if (!S.settings.rbac) S.settings.rbac = {};
+
+          S.settings.rbac.serverEnforced = true;
+          S.settings.rbac.serverRoleTier = Number(data.role_tier) || 1;
+          S.settings.rbac.activeTier = Number(data.role_tier) || 1;
+          S.settings.rbac.assignedBranchId = data.assigned_branch_id || 'all';
+          S.settings.rbac.activeBranchId = (data.role_tier === 3 ? (data.assigned_branch_id || 'HO-HYD') : (S.settings.rbac.activeBranchId || 'all'));
+          S.settings.rbac.orgId = data.org_id;
+          S.settings.rbac.orgName = data.org_name || 'ZestFlow Enterprise';
+          S.settings.rbac.members = Array.isArray(data.members) ? data.members : [];
+
+          if (typeof persist === 'function') persist();
+          if (typeof renderRbacMembersList === 'function') renderRbacMembersList();
+          return data;
+        }
+      }
+    } catch (err) {
+      // Graceful offline fallback
+    }
+    return null;
+  }
+
   function getActiveRbacTier() {
-    return (S && S.settings && S.settings.rbac && S.settings.rbac.activeTier) || 1;
+    if (S && S.settings && S.settings.rbac) {
+      if (S.settings.rbac.serverEnforced && S.settings.rbac.serverRoleTier != null) {
+        return Number(S.settings.rbac.serverRoleTier) || 1;
+      }
+      return Number(S.settings.rbac.activeTier) || 1;
+    }
+    return 1;
   }
 
   function getRbacRoleMeta(tier) {
@@ -570,6 +620,7 @@
     window.openRemindModal = openRemindModal;
     window.toSqlInvoicePayload = toSqlInvoicePayload;
     window.zfFetchWithTimeout = zfFetchWithTimeout;
+    window.syncServerRbacContext = syncServerRbacContext;
   }
 
   async function supabaseEmailAuth(email, password, isSignUp) {

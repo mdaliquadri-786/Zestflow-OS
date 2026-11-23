@@ -393,6 +393,72 @@
     }
   });
 
+  function renderRbacMembersList() {
+    const listEl = document.getElementById('rbacMembersList');
+    const pillEl = document.getElementById('rbacStatusPill');
+    const formWrap = document.getElementById('rbacInviteFormWrap');
+    const curTier = typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 1;
+    const isServer = Boolean(S && S.settings && S.settings.rbac && S.settings.rbac.serverEnforced);
+
+    if (pillEl) {
+      if (isServer) {
+        const meta = typeof getRbacRoleMeta === 'function' ? getRbacRoleMeta(curTier) : { label: 'Admin' };
+        pillEl.style.background = '#fee2e2';
+        pillEl.style.color = '#b91c1c';
+        pillEl.textContent = 'Server-Enforced Tier ' + curTier + ' · ' + meta.label;
+      } else {
+        pillEl.style.background = 'rgba(2,132,199,0.12)';
+        pillEl.style.color = '#0284c7';
+        pillEl.textContent = 'Offline Local Preview';
+      }
+    }
+
+    if (formWrap) {
+      if (curTier === 1) {
+        formWrap.style.opacity = '1';
+        formWrap.style.pointerEvents = 'auto';
+      } else {
+        formWrap.style.opacity = '0.6';
+        formWrap.style.pointerEvents = 'none';
+      }
+    }
+
+    if (!listEl) return;
+    const members = (S && S.settings && S.settings.rbac && Array.isArray(S.settings.rbac.members) && S.settings.rbac.members.length > 0)
+      ? S.settings.rbac.members
+      : [
+          {
+            email: (S && S.settings && S.settings.business && S.settings.business.email) || 'founder@company.com',
+            role_tier: 1,
+            assigned_branch_id: 'all',
+            status: 'active'
+          }
+        ];
+
+    const tierLabels = { 1: 'Tier 1 · Super-Admin', 2: 'Tier 2 · Finance Manager', 3: 'Tier 3 · Branch Staff' };
+    const tierColors = { 1: '#b91c1c', 2: '#0284c7', 3: '#15803d' };
+    const tierBgs = { 1: '#fee2e2', 2: '#e0f2fe', 3: '#dcfce7' };
+
+    listEl.innerHTML = members.map(m => {
+      const t = m.role_tier || 3;
+      const isOwner = (m.role_tier === 1 && m.email === ((S && S.settings && S.settings.business && S.settings.business.email) || 'founder@company.com'));
+      return '<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line-2);font-size:12px;gap:8px">' +
+        '<div style="min-width:0;flex:1">' +
+          '<div style="font-weight:700;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(m.email) + '</div>' +
+          '<div style="display:flex;align-items:center;gap:6px;margin-top:2px;font-size:10.5px">' +
+            '<span class="badge" style="background:' + (tierBgs[t] || '#f1f5f9') + ';color:' + (tierColors[t] || '#475569') + ';font-size:10px;padding:1px 6px">' + esc(tierLabels[t] || ('Tier ' + t)) + '</span>' +
+            '<span style="color:var(--muted)">Branch: <b>' + esc(m.assigned_branch_id || 'all') + '</b></span>' +
+            '<span style="color:' + (m.status === 'active' ? '#10b981' : '#f59e0b') + '">● ' + esc(m.status || 'active') + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div>' +
+          ((curTier === 1 && !isOwner) ? ('<button type="button" class="btn sm" data-act="rbac-revoke-member" data-email="' + esc(m.email) + '" style="font-size:10px;padding:2px 8px;color:#ef4444;border:1px solid rgba(239,68,68,0.3);background:transparent;border-radius:4px;cursor:pointer">Revoke</button>') : '') +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+  if (typeof window !== 'undefined') window.renderRbacMembersList = renderRbacMembersList;
+
   document.addEventListener('click',async e=>{
     const b=e.target.closest('[data-act]');
     if(!b)return;
@@ -1511,6 +1577,10 @@
         break;
       }
       case 'del':{
+        if (typeof getActiveRbacTier === 'function' && getActiveRbacTier() === 3) {
+          toast('Permission denied: Branch Staff cannot delete invoices', 'warn');
+          break;
+        }
         const inv=S.invoices.find(x=>x.id===id);if(!inv)break;
         const isPaid = effStatus(inv) === 'paid';
         const msg = isPaid 
@@ -1943,6 +2013,7 @@
         break;
       }
       case 'open-rbac-dialog':{
+        if (typeof renderRbacMembersList === 'function') renderRbacMembersList();
         openDialogSmooth($('#rbacSwitcherDlg'));
         break;
       }
@@ -1953,10 +2024,16 @@
       case 'set-rbac-tier':{
         const tier = Number(b.dataset.tier) || 1;
         S.settings.rbac = S.settings.rbac || {};
+        if (S.settings.rbac.serverEnforced === true && S.settings.rbac.serverRoleTier > 1) {
+          if (tier < S.settings.rbac.serverRoleTier) {
+            toast('Role locked by Organization Super-Admin', 'warn');
+            return;
+          }
+        }
         S.settings.rbac.activeTier = tier;
         if (tier === 3) {
           const assignSel = $('#rbacAssignedBranchSelect');
-          const branchVal = assignSel ? assignSel.value : 'BR-BLR';
+          const branchVal = assignSel ? assignSel.value : (S.settings.rbac.assignedBranchId || 'BR-BLR');
           S.settings.rbac.assignedBranchId = branchVal;
           S.settings.rbac.activeBranchId = branchVal;
         }
@@ -1965,6 +2042,110 @@
         const meta = getRbacRoleMeta(tier);
         toast(meta.label + ' activated!', 'ok');
         render();
+        break;
+      }
+      case 'rbac-invite-member':{
+        const curTier = typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 1;
+        if (curTier !== 1) {
+          toast('Permission denied: Only Tier 1 Super-Admin can invite team members', 'warn');
+          break;
+        }
+        const emailInput = $('#rbacInviteEmail');
+        const tierSelect = $('#rbacInviteTier');
+        const branchSelect = $('#rbacInviteBranch');
+
+        const email = emailInput ? emailInput.value.trim().toLowerCase() : '';
+        const roleTier = tierSelect ? Number(tierSelect.value) : 3;
+        const assignedBranch = branchSelect ? branchSelect.value : 'all';
+
+        if (!email || !email.includes('@') || !email.includes('.')) {
+          toast('Please enter a valid member email address.', 'warn');
+          if (emailInput) emailInput.focus();
+          break;
+        }
+
+        S.settings.rbac = S.settings.rbac || {};
+        S.settings.rbac.members = S.settings.rbac.members || [];
+
+        const existingIdx = S.settings.rbac.members.findIndex(m => m.email.toLowerCase() === email);
+        const newMemberObj = {
+          email: email,
+          role_tier: roleTier,
+          assigned_branch_id: assignedBranch,
+          status: 'active',
+          updated_at: todayISO()
+        };
+
+        if (existingIdx >= 0) {
+          S.settings.rbac.members[existingIdx] = Object.assign({}, S.settings.rbac.members[existingIdx], newMemberObj);
+        } else {
+          S.settings.rbac.members.push(newMemberObj);
+        }
+        persist();
+
+        if (S.storageMode === 'cloud' && S.auth && S.auth.user && typeof SUPABASE_CONFIG !== 'undefined' && SUPABASE_CONFIG.url) {
+          try {
+            const fetchFn = (typeof zfFetchWithTimeout === 'function') ? zfFetchWithTimeout : fetch;
+            fetchFn(`${SUPABASE_CONFIG.url}/rest/v1/rpc/rbac_invite_member`, {
+              method: 'POST',
+              headers: {
+                'apikey': SUPABASE_CONFIG.anonKey || '',
+                'Authorization': `Bearer ${S.auth.session ? S.auth.session.access_token : SUPABASE_CONFIG.anonKey}`,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                p_email: email,
+                p_role_tier: roleTier,
+                p_assigned_branch_id: assignedBranch
+              })
+            }, 8000).catch(() => {});
+          } catch (_) {}
+        }
+
+        if (typeof logAuditEvent === 'function') {
+          logAuditEvent('RBAC_MEMBER_INVITED', email, 'Authorized Tier ' + roleTier + ' membership assigned to branch ' + assignedBranch);
+        }
+
+        renderRbacMembersList();
+        if (emailInput) emailInput.value = '';
+        toast('✓ Member authorized! They can now sign in with ' + email + ' and their password.', 'ok');
+        break;
+      }
+      case 'rbac-revoke-member':{
+        const curTier = typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 1;
+        if (curTier !== 1) {
+          toast('Permission denied: Only Tier 1 Super-Admin can revoke members', 'warn');
+          break;
+        }
+        const email = (b.getAttribute('data-email') || (b.dataset && b.dataset.email) || '').trim().toLowerCase();
+        if (!email) break;
+
+        S.settings.rbac = S.settings.rbac || {};
+        S.settings.rbac.members = S.settings.rbac.members || [];
+        S.settings.rbac.members = S.settings.rbac.members.filter(m => m.email.toLowerCase() !== email);
+        persist();
+
+        if (S.storageMode === 'cloud' && S.auth && S.auth.user && typeof SUPABASE_CONFIG !== 'undefined' && SUPABASE_CONFIG.url) {
+          try {
+            const fetchFn = (typeof zfFetchWithTimeout === 'function') ? zfFetchWithTimeout : fetch;
+            fetchFn(`${SUPABASE_CONFIG.url}/rest/v1/rpc/rbac_revoke_member`, {
+              method: 'POST',
+              headers: {
+                'apikey': SUPABASE_CONFIG.anonKey || '',
+                'Authorization': `Bearer ${S.auth.session ? S.auth.session.access_token : SUPABASE_CONFIG.anonKey}`,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({ p_email: email })
+            }, 8000).catch(() => {});
+          } catch (_) {}
+        }
+
+        if (typeof logAuditEvent === 'function') {
+          logAuditEvent('RBAC_MEMBER_REVOKED', email, 'Revoked team membership');
+        }
+
+        renderRbacMembersList();
+        toast('Member access revoked for ' + email, 'info');
         break;
       }
       case 'period-quick-range':{
