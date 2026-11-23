@@ -1382,7 +1382,7 @@
       });
     }
     const hasChartData = monthBuckets.some(b => b.total > 0);
-    const maxMonthVal = hasChartData ? Math.max(...monthBuckets.map(b => b.total)) : 100000;
+    const maxMonthVal = hasChartData ? Math.max(...monthBuckets.map(b => b.total)) : 0;
     const currentMonthBucket = monthBuckets[monthBuckets.length - 1];
     const firstMonthBucket = monthBuckets[0];
     const dateRangeStr = firstMonthBucket.label + ' ' + firstMonthBucket.key.split('-')[0] + ' — ' + currentMonthBucket.label + ' ' + currentMonthBucket.key.split('-')[0];
@@ -1511,7 +1511,7 @@
           '<span class="invo-chevron">' + zfIcon('chevron-down', 12) + '</span>' +
         '</div>' +
         '<div class="invo-quote-box">' +
-          '“Friendly reminder: your invoice will be processed seamlessly via UPI / Bank auto-recon…”' +
+          '“Friendly reminder: your invoice will be processed seamlessly via UPI / Bank auto-reconciles…”' +
         '</div>' +
         '<div class="invo-remind-foot">' +
           '<span style="color:#10b981;font-weight:700">✓ All accounts current (0 overdue)</span>' +
@@ -1614,7 +1614,7 @@
 
             /* Diagonal Striped Matching Matrix Bar Chart */
             '<div class="invo-striped-chart">' +
-              '<div class="invo-chart-target-line">' +
+              '<div class="invo-chart-target-line" style="' + ((currentMonthBucket.total > 0 && maxMonthVal > 0) ? ('top:' + Math.max(34, Math.round(174 - (currentMonthBucket.total / maxMonthVal) * 130)) + 'px;bottom:auto;') : 'top:auto;bottom:22px;') + '">' +
                 '<span class="invo-target-tag">' + esc(currentMonthBucket.fullLabel + ': ' + fmtMoney(currentMonthBucket.total, cur)) + '</span>' +
               '</div>' +
               '<div class="invo-striped-chart-flex">' +
@@ -1623,7 +1623,7 @@
                 '</div>' +
                 '<div class="invo-bars-row" style="flex:1">' +
                   monthBuckets.map(b => {
-                    const pct = b.total > 0 ? Math.max(8, Math.round((b.total / maxMonthVal) * 90)) : 4;
+                    const pct = (b.total > 0 && maxMonthVal > 0) ? Math.max(8, Math.round((b.total / maxMonthVal) * 90)) : 4;
                     const isActive = b.isCurrent;
                     return '<div class="invo-bar-col ' + (isActive ? 'active' : '') + '">' +
                       '<div class="invo-bar-track" title="' + esc(b.fullLabel + ': ' + fmtMoney(b.total, cur)) + '"><div class="invo-bar striped ' + (isActive ? 'orange-active' : '') + '" style="height:' + pct + '%"></div></div>' +
@@ -1645,7 +1645,6 @@
                 '<button type="button" class="invo-filter-pill ' + (isClientFiltered ? 'active' : '') + '" data-act="dash-filter-client">' + curClientLbl + '</button>' +
                 '<button type="button" class="invo-filter-pill ' + (ui.dashStatusFilter && ui.dashStatusFilter !== 'all' ? 'active' : '') + '" data-act="dash-filter-status">' + curFilterLbl + '</button>' +
                 '<button type="button" class="invo-filter-pill ' + (sortCol === 'issue' ? 'active' : '') + '" data-act="dash-sort" data-col="issue">' + ('<svg class="i" style="width:12px;height:12px;vertical-align:middle;margin-right:4px"><use href="#i-clock"/></svg>' + esc(fmtDate(todayISO(), 'en')) + sortIcon('issue')) + '</button>' +
-                '<button type="button" class="btn sm ghost" data-act="dash-export-xlsx" style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;color:#10b981;border:1px solid rgba(16,185,129,0.3);margin-right:6px" title="Export Invoices as Microsoft Excel spreadsheet"><svg class="i" style="width:11px;height:11px;vertical-align:middle;margin-right:3px"><use href="#i-file-spreadsheet"/></svg> XLSX</button>' +
                 '<div class="invo-mini-search">' +
                   '<svg class="i" style="width:12px;height:12px;color:#94a3b8"><use href="#i-search"/></svg>' +
                   '<input type="text" id="qInvoMini" placeholder="Search" data-act="search-cash">' +
@@ -1658,12 +1657,12 @@
                 '<thead>' +
                   '<tr>' +
                     '<th width="32"><input type="checkbox" data-act="dash-check-all" ' + (allChecked ? 'checked' : '') + '></th>' +
-                    '<th style="cursor:pointer;user-select:none" data-act="dash-sort" data-col="number">Invoice ID' + sortIcon('number') + '</th>' +
-                    '<th style="cursor:pointer;user-select:none" data-act="dash-sort" data-col="client">Client' + sortIcon('client') + '</th>' +
-                    '<th style="cursor:pointer;user-select:none" data-act="dash-sort" data-col="issue">Date' + sortIcon('issue') + '</th>' +
-                    '<th style="cursor:pointer;user-select:none" data-act="dash-sort" data-col="amount">Total Amount' + sortIcon('amount') + '</th>' +
-                    '<th style="cursor:pointer;user-select:none" data-act="dash-sort" data-col="status">Status' + sortIcon('status') + '</th>' +
-                    '<th style="text-align:right">Action</th>' +
+                    '<th style="cursor:pointer;user-select:none;white-space:nowrap" data-act="dash-sort" data-col="number">Invoice ID' + sortIcon('number') + '</th>' +
+                    '<th style="cursor:pointer;user-select:none;white-space:nowrap" data-act="dash-sort" data-col="client">Client' + sortIcon('client') + '</th>' +
+                    '<th style="cursor:pointer;user-select:none;white-space:nowrap" data-act="dash-sort" data-col="issue">Date' + sortIcon('issue') + '</th>' +
+                    '<th style="cursor:pointer;user-select:none;white-space:nowrap" data-act="dash-sort" data-col="amount">Total Amount' + sortIcon('amount') + '</th>' +
+                    '<th style="cursor:pointer;user-select:none;white-space:nowrap" data-act="dash-sort" data-col="status">Status' + sortIcon('status') + '</th>' +
+                    '<th style="text-align:right;white-space:nowrap">Action</th>' +
                   '</tr>' +
                 '</thead>' +
                 '<tbody>' +
@@ -1686,8 +1685,10 @@
               '</div>' +
             '</div>' +
             '<div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px">' +
-              '<span style="font-size:11px;color:var(--muted);font-weight:600"><svg class="i" style="width:12px;height:12px;vertical-align:middle;margin-right:4px"><use href="#i-zap"/></svg> Escalation: <b style="color:#10b981">Multi-Channel Active</b></span>' +
-              '<button type="button" class="btn sm ghost" data-act="nav" data-page="email" style="font-size:11px;padding:3px 10px;border-radius:8px;color:#ff5733;border:1px solid rgba(255,87,51,0.25)">Manage Queue →</button>' +
+              '<div style="font-size:11px;color:var(--muted);font-weight:600;display:inline-flex;align-items:center;gap:4px;min-width:0;white-space:nowrap">' +
+                '<svg class="i" style="width:12px;height:12px;flex-shrink:0"><use href="#i-zap"/></svg> <span>Escalation: <b style="color:#10b981">Multi-Channel Active</b></span>' +
+              '</div>' +
+              '<button type="button" class="btn sm ghost" data-act="nav" data-page="email" style="font-size:11px;padding:3px 10px;border-radius:8px;color:#ff5733;border:1px solid rgba(255,87,51,0.25);white-space:nowrap;flex-shrink:0">Manage Queue →</button>' +
             '</div>' +
           '</div>' ,
       'invo-ageing':           '<div class="invo-card invo-ageing-card" data-tour="ageing" style="display:flex;flex-direction:column;justify-content:space-between;flex:1;min-height:390px">' +

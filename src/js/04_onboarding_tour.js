@@ -193,14 +193,58 @@
 
   function renderOnboardingStage() {
     const obRoot = document.getElementById('onboardOverlay');
-    if (obRoot) obRoot.style.display = 'block';
+    if (obRoot) {
+      obRoot.hidden = false;
+      obRoot.classList.remove('hidden');
+      obRoot.style.display = 'block';
+      obRoot.style.opacity = '1';
+      obRoot.style.visibility = 'visible';
+      obRoot.style.pointerEvents = 'auto';
+    }
+
+    // Guard against invalid or completed step values
+    if (onboardingState.step !== 1 && onboardingState.step !== 2 && onboardingState.step !== 3) {
+      onboardingState.step = 1;
+    }
 
     applyThemeAtmosphere();
     renderBackdropDrawer();
 
     const p = PALETTES[onboardingState.layout] || PALETTES.invowise;
     const isDark = onboardingState.surface === 'obsidian';
-    const host = document.getElementById('mainStageHost');
+    let host = document.getElementById('mainStageHost');
+    if (!host && obRoot) {
+      // Reconstitute onboarding canvas shell if innerHTML was previously cleared
+      obRoot.innerHTML =
+        '<div id="canvasShell" class="onboard-canvas-shell theme-morph ' + (isDark ? 'arch-grid-dark' : 'arch-grid-light') + '" style="background-color:' + (isDark ? '#090A0D' : '#fbfcfe') + ';color:' + (isDark ? '#f8fafc' : '#0f172a') + ';">' +
+          '<div id="wallpaperHost" style="pointer-events:none;position:absolute;inset:0;overflow:hidden"></div>' +
+          '<header class="onboard-top-header">' +
+            '<div style="display:flex;align-items:center;gap:12px">' +
+              '<div style="width:40px;height:40px;border-radius:14px;background:#0B0D11;border:1px solid rgba(232,180,76,0.4);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,0.3);flex-shrink:0">' +
+                '<svg width="26" height="26" viewBox="0 0 100 100" fill="none"><path d="M18 18 H80 L54 44 L48 36 H18 Z" fill="#E8B44C"/><path d="M82 82 H20 L46 56 L52 64 H82 Z" fill="#E8B44C"/><path d="M14 78 L46 44 L58 56 L86 24 L86 38 L58 70 L46 58 L14 90 Z" fill="#22C57E"/></svg>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;gap:8px">' +
+                '<span style="font-size:16px;font-weight:800;letter-spacing:-0.02em">ZestFlow OS</span>' +
+                '<span id="topModePill" class="pill-nowrap" style="font-size:11px;font-family:monospace;font-weight:700;padding:2px 10px;border-radius:99px;transition:all 0.2s">Invowise Amber</span>' +
+              '</div>' +
+            '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">' +
+              '<div id="quickThemeBar" style="display:inline-flex;padding:3px;border-radius:99px;border:1px solid rgba(255,255,255,0.15);background:rgba(15,23,42,0.7);backdrop-filter:blur(8px)">' +
+                '<button type="button" data-quicklayout="invowise" class="pill-nowrap" style="padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;border:none;cursor:pointer;transition:all 0.18s">Invowise</button>' +
+                '<button type="button" data-quicklayout="cashfund" class="pill-nowrap" style="padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;border:none;cursor:pointer;transition:all 0.18s">CashFund</button>' +
+              '</div>' +
+              '<button type="button" id="btnBackdropStudio" class="pill-nowrap" style="display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;border:1px solid rgba(255,255,255,0.15);font-size:11.5px;font-weight:600;cursor:pointer;backdrop-filter:blur(8px);transition:all 0.18s"><svg class="zf-ic i" width="13" height="13" aria-hidden="true"><use href="#i-layout"/></svg><span>Wallpapers</span></button>' +
+              '<button type="button" id="btnQuickSurface" style="padding:8px;border-radius:99px;border:1px solid rgba(255,255,255,0.15);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);transition:all 0.18s" title="Toggle Daylight / Obsidian"><svg class="zf-ic i" width="15" height="15" aria-hidden="true"><use href="#i-sun"/></svg></button>' +
+            '</div>' +
+          '</header>' +
+          '<main class="onboard-main-container">' +
+            '<div id="mainStageHost" class="onboard-stage-host step-1-stage"></div>' +
+          '</main>' +
+          '<footer class="onboard-footer"><div style="display:flex;align-items:center;gap:8px"><span style="display:inline-block;width:8px;height:8px;border-radius:99px;background:#34d399"></span><span>Zero-Backend Vault Sovereignty · KSA ZATCA Phase-2 · India GSTR-1</span></div><div>ZestFlow OS Enterprise v2.4</div></footer>' +
+        '</div>';
+      applyThemeAtmosphere();
+      host = document.getElementById('mainStageHost');
+    }
     if (!host) return;
 
     const cardBg = isDark ? 'rgba(19,22,29,0.88)' : 'rgba(255,255,255,0.92)';
@@ -535,7 +579,6 @@
       ob.hidden = true;
       ob.classList.add('hidden');
       ob.style.display = 'none';
-      ob.innerHTML = '';
     }
     if (typeof document !== 'undefined' && document.body && document.body.classList) {
       document.body.classList.remove('onboard-active');

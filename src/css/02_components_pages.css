@@ -541,6 +541,7 @@
     display: flex;
     justify-content: flex-end;
     pointer-events: none;
+    transition: top 0.25s ease, bottom 0.25s ease;
   }
   .invo-target-tag {
     background: #ffffff;
@@ -644,9 +645,9 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 16px;
+    margin-bottom: 8px;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
   }
   .invo-table-header h3 {
     font-size: 16px;
@@ -778,6 +779,7 @@
     font-weight: 600;
     border-bottom: 1px solid rgba(15, 23, 42, 0.06);
     transition: color 0.18s ease, background 0.18s ease;
+    white-space: nowrap;
   }
   html[data-theme="dark"] .invo-tbl th { border-bottom-color: rgba(255, 255, 255, 0.06); }
   .invo-tbl th[data-act="dash-sort"] {

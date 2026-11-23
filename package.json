@@ -8,7 +8,7 @@
     "dev": "node server.js",
     "build": "node build.js",
     "lint": "node -e \"const fs=require('fs'),vm=require('vm'),p=require('path');const d=p.join(__dirname,'src','js');const code=fs.readdirSync(d).sort().map(f=>fs.readFileSync(p.join(d,f),'utf8')).join('');new vm.Script(code);console.log('Real Lint OK: All 11 src/js modules compile with zero syntax errors.');\"",
-    "test": "node test-all.js && node massive_100_stress_benchmark.js && node ceo_grade_rea_and_dom_torture_audit.js && node test_360_zero_defect_overhaul.js && node test_phase1_enterprise_upgrade.js && node test_phase2_rbac.js && node tests/test_sprint1_control_plane.js && node tests/test_sprint2_consoles.js",
+    "test": "node test-all.js && node massive_100_stress_benchmark.js && node ceo_grade_rea_and_dom_torture_audit.js && node test_360_zero_defect_overhaul.js && node test_phase1_enterprise_upgrade.js && node test_phase2_rbac.js && node tests/test_sprint1_control_plane.js && node tests/test_sprint2_consoles.js && node tests/test_hotfix_signout_fouc.js",
     "test:ceo": "node ceo_grade_rea_and_dom_torture_audit.js",
     "test:360": "node test_360_zero_defect_overhaul.js",
     "test:stress": "node massive_100_stress_benchmark.js",

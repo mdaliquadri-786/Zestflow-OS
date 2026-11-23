@@ -5,6 +5,17 @@
     display: none !important;
   }
 
+  /* Zero-FOUC Boot Cloak: hides legacy shell/sidebar until JS layout engine initializes */
+  body.zf-booting .shell,
+  body.zf-booting .sidebar,
+  body.zf-booting .topbar,
+  body.zf-booting #app,
+  body.zf-booting #invoTopNavHost,
+  body.zf-booting #appFooterHost {
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+
   #onboardOverlay {
     position: fixed !important;
     inset: 0 !important;

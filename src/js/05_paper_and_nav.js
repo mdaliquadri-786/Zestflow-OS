@@ -320,6 +320,14 @@
       if (typeof document !== 'undefined' && document.body && document.body.classList) {
         document.body.classList.add('onboard-active');
       }
+      if (onboardRoot) {
+        onboardRoot.hidden = false;
+        onboardRoot.classList.remove('hidden');
+        onboardRoot.style.display = 'block';
+        onboardRoot.style.opacity = '1';
+        onboardRoot.style.visibility = 'visible';
+        onboardRoot.style.pointerEvents = 'auto';
+      }
       if (typeof renderOnboardingStage === 'function') {
         renderOnboardingStage();
       } else if (onboardRoot) {
@@ -328,6 +336,13 @@
       }
       applyLayout();
       showBanner();
+      if (typeof requestAnimationFrame !== 'undefined') {
+        requestAnimationFrame(() => {
+          if (typeof document !== 'undefined' && document.body && document.body.classList) {
+            document.body.classList.remove('zf-booting');
+          }
+        });
+      }
       return;
     }
 
@@ -336,8 +351,9 @@
       document.body.classList.remove('onboard-active');
     }
     if(onboardRoot){
+      onboardRoot.hidden = true;
+      onboardRoot.classList.add('hidden');
       onboardRoot.style.display = 'none';
-      onboardRoot.innerHTML = '';
     }
     applyLayout();
     showBanner();
@@ -417,6 +433,15 @@
     origTitle=document.title;
     if (typeof applyRoleAdaptiveUI === 'function') {
       applyRoleAdaptiveUI();
+    }
+    if (typeof requestAnimationFrame !== 'undefined') {
+      requestAnimationFrame(() => {
+        if (typeof document !== 'undefined' && document.body && document.body.classList) {
+          document.body.classList.remove('zf-booting');
+        }
+      });
+    } else if (typeof document !== 'undefined' && document.body && document.body.classList) {
+      document.body.classList.remove('zf-booting');
     }
     if(typeof window !== 'undefined' && window.scrollTo) window.scrollTo(0,0);
   }

@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-zTc1xIiSl1kqZ+JFNtmUWCQIQvI2xqL3Vb9QgwrH9wA=' 'sha256-/tpj9WjHoivZMzpGfWR61uGb+wabz+mj6GS/KJz/orw=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-yrAK7REuNpyhwA8/ez+LfIaMHxXV0IJAqDnEiRJxzyQ=' 'sha256-KL/isiVkhdw6nCZZ//mLBhwyH83fIjp1ddKPSmGdm58=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -53,6 +53,17 @@
      ========================================================================== */
   .hidden, [hidden] {
     display: none !important;
+  }
+
+  /* Zero-FOUC Boot Cloak: hides legacy shell/sidebar until JS layout engine initializes */
+  body.zf-booting .shell,
+  body.zf-booting .sidebar,
+  body.zf-booting .topbar,
+  body.zf-booting #app,
+  body.zf-booting #invoTopNavHost,
+  body.zf-booting #appFooterHost {
+    opacity: 0 !important;
+    visibility: hidden !important;
   }
 
   #onboardOverlay {
@@ -3741,6 +3752,7 @@ dialog.zf-closing::backdrop {
     display: flex;
     justify-content: flex-end;
     pointer-events: none;
+    transition: top 0.25s ease, bottom 0.25s ease;
   }
   .invo-target-tag {
     background: #ffffff;
@@ -3844,9 +3856,9 @@ dialog.zf-closing::backdrop {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 16px;
+    margin-bottom: 8px;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
   }
   .invo-table-header h3 {
     font-size: 16px;
@@ -3978,6 +3990,7 @@ dialog.zf-closing::backdrop {
     font-weight: 600;
     border-bottom: 1px solid rgba(15, 23, 42, 0.06);
     transition: color 0.18s ease, background 0.18s ease;
+    white-space: nowrap;
   }
   html[data-theme="dark"] .invo-tbl th { border-bottom-color: rgba(255, 255, 255, 0.06); }
   .invo-tbl th[data-act="dash-sort"] {
@@ -6483,7 +6496,7 @@ dialog.zf-closing::backdrop {
 
 
 </style>
-  <body>
+  <body class="zf-booting">
   <noscript>
     <div style="font-family:system-ui,-apple-system,sans-serif;max-width:960px;margin:24px auto;padding:28px;line-height:1.6;background:#ffffff;color:#0f172a;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,0.12)">
       <h1 style="color:#0f172a;font-size:26px;font-weight:800;margin-bottom:8px">ZestFlow OS — Industrial Multi-Currency Invoicing &amp; Financial Operating System</h1>
@@ -12126,7 +12139,64 @@ dialog.zf-closing::backdrop {
     if (typeof enforceOrgStatusLockout === 'function') {
       enforceOrgStatusLockout(_platformContext);
     }
-    ui.onboardStep = 'auth';
+
+    // Reset onboarding and auth state for fresh sign-in presentation
+    if (typeof onboardingState !== 'undefined' && onboardingState) {
+      onboardingState.step = 1;
+      onboardingState.authMode = 'signin';
+      onboardingState.drawerOpen = false;
+      onboardingState.tourActive = false;
+    }
+    if (typeof window !== 'undefined' && window.onboardingState) {
+      window.onboardingState.step = 1;
+      window.onboardingState.authMode = 'signin';
+      window.onboardingState.drawerOpen = false;
+      window.onboardingState.tourActive = false;
+    }
+    if (typeof ui !== 'undefined' && ui) {
+      ui.onboardStep = 'auth';
+      ui.currentPage = 'dashboard';
+    }
+
+    // Remove any previous session overlays and force onboardOverlay visible
+    if (typeof document !== 'undefined') {
+      const susp = document.getElementById('zfOrgSuspendedOverlay');
+      if (susp && susp.parentNode) susp.parentNode.removeChild(susp);
+      const warn = document.getElementById('zfOrgWarningBanner');
+      if (warn && warn.parentNode) warn.parentNode.removeChild(warn);
+      const splash = document.getElementById('splashOverlay');
+      if (splash) {
+        splash.style.display = 'none';
+        splash.hidden = true;
+        splash.classList.add('hidden');
+      }
+      const calib = document.getElementById('zfCalibrationOverlay');
+      if (calib) {
+        calib.style.display = 'none';
+        calib.hidden = true;
+        calib.classList.add('hidden');
+      }
+
+      const ob = document.getElementById('onboardOverlay');
+      if (ob) {
+        ob.hidden = false;
+        ob.classList.remove('hidden');
+        ob.style.display = 'block';
+        ob.style.opacity = '1';
+        ob.style.visibility = 'visible';
+        ob.style.pointerEvents = 'auto';
+      }
+    }
+
+    // Reset URL hash to clean dashboard
+    try {
+      if (typeof window !== 'undefined' && window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', '#/');
+      } else if (typeof window !== 'undefined' && window.location) {
+        window.location.hash = '#/';
+      }
+    } catch (_) {}
+
     render();
     if (token) {
       try {
@@ -13575,14 +13645,58 @@ dialog.zf-closing::backdrop {
 
   function renderOnboardingStage() {
     const obRoot = document.getElementById('onboardOverlay');
-    if (obRoot) obRoot.style.display = 'block';
+    if (obRoot) {
+      obRoot.hidden = false;
+      obRoot.classList.remove('hidden');
+      obRoot.style.display = 'block';
+      obRoot.style.opacity = '1';
+      obRoot.style.visibility = 'visible';
+      obRoot.style.pointerEvents = 'auto';
+    }
+
+    // Guard against invalid or completed step values
+    if (onboardingState.step !== 1 && onboardingState.step !== 2 && onboardingState.step !== 3) {
+      onboardingState.step = 1;
+    }
 
     applyThemeAtmosphere();
     renderBackdropDrawer();
 
     const p = PALETTES[onboardingState.layout] || PALETTES.invowise;
     const isDark = onboardingState.surface === 'obsidian';
-    const host = document.getElementById('mainStageHost');
+    let host = document.getElementById('mainStageHost');
+    if (!host && obRoot) {
+      // Reconstitute onboarding canvas shell if innerHTML was previously cleared
+      obRoot.innerHTML =
+        '<div id="canvasShell" class="onboard-canvas-shell theme-morph ' + (isDark ? 'arch-grid-dark' : 'arch-grid-light') + '" style="background-color:' + (isDark ? '#090A0D' : '#fbfcfe') + ';color:' + (isDark ? '#f8fafc' : '#0f172a') + ';">' +
+          '<div id="wallpaperHost" style="pointer-events:none;position:absolute;inset:0;overflow:hidden"></div>' +
+          '<header class="onboard-top-header">' +
+            '<div style="display:flex;align-items:center;gap:12px">' +
+              '<div style="width:40px;height:40px;border-radius:14px;background:#0B0D11;border:1px solid rgba(232,180,76,0.4);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,0.3);flex-shrink:0">' +
+                '<svg width="26" height="26" viewBox="0 0 100 100" fill="none"><path d="M18 18 H80 L54 44 L48 36 H18 Z" fill="#E8B44C"/><path d="M82 82 H20 L46 56 L52 64 H82 Z" fill="#E8B44C"/><path d="M14 78 L46 44 L58 56 L86 24 L86 38 L58 70 L46 58 L14 90 Z" fill="#22C57E"/></svg>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;gap:8px">' +
+                '<span style="font-size:16px;font-weight:800;letter-spacing:-0.02em">ZestFlow OS</span>' +
+                '<span id="topModePill" class="pill-nowrap" style="font-size:11px;font-family:monospace;font-weight:700;padding:2px 10px;border-radius:99px;transition:all 0.2s">Invowise Amber</span>' +
+              '</div>' +
+            '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">' +
+              '<div id="quickThemeBar" style="display:inline-flex;padding:3px;border-radius:99px;border:1px solid rgba(255,255,255,0.15);background:rgba(15,23,42,0.7);backdrop-filter:blur(8px)">' +
+                '<button type="button" data-quicklayout="invowise" class="pill-nowrap" style="padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;border:none;cursor:pointer;transition:all 0.18s">Invowise</button>' +
+                '<button type="button" data-quicklayout="cashfund" class="pill-nowrap" style="padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;border:none;cursor:pointer;transition:all 0.18s">CashFund</button>' +
+              '</div>' +
+              '<button type="button" id="btnBackdropStudio" class="pill-nowrap" style="display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;border:1px solid rgba(255,255,255,0.15);font-size:11.5px;font-weight:600;cursor:pointer;backdrop-filter:blur(8px);transition:all 0.18s"><svg class="zf-ic i" width="13" height="13" aria-hidden="true"><use href="#i-layout"/></svg><span>Wallpapers</span></button>' +
+              '<button type="button" id="btnQuickSurface" style="padding:8px;border-radius:99px;border:1px solid rgba(255,255,255,0.15);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);transition:all 0.18s" title="Toggle Daylight / Obsidian"><svg class="zf-ic i" width="15" height="15" aria-hidden="true"><use href="#i-sun"/></svg></button>' +
+            '</div>' +
+          '</header>' +
+          '<main class="onboard-main-container">' +
+            '<div id="mainStageHost" class="onboard-stage-host step-1-stage"></div>' +
+          '</main>' +
+          '<footer class="onboard-footer"><div style="display:flex;align-items:center;gap:8px"><span style="display:inline-block;width:8px;height:8px;border-radius:99px;background:#34d399"></span><span>Zero-Backend Vault Sovereignty · KSA ZATCA Phase-2 · India GSTR-1</span></div><div>ZestFlow OS Enterprise v2.4</div></footer>' +
+        '</div>';
+      applyThemeAtmosphere();
+      host = document.getElementById('mainStageHost');
+    }
     if (!host) return;
 
     const cardBg = isDark ? 'rgba(19,22,29,0.88)' : 'rgba(255,255,255,0.92)';
@@ -13917,7 +14031,6 @@ dialog.zf-closing::backdrop {
       ob.hidden = true;
       ob.classList.add('hidden');
       ob.style.display = 'none';
-      ob.innerHTML = '';
     }
     if (typeof document !== 'undefined' && document.body && document.body.classList) {
       document.body.classList.remove('onboard-active');
@@ -15007,6 +15120,14 @@ dialog.zf-closing::backdrop {
       if (typeof document !== 'undefined' && document.body && document.body.classList) {
         document.body.classList.add('onboard-active');
       }
+      if (onboardRoot) {
+        onboardRoot.hidden = false;
+        onboardRoot.classList.remove('hidden');
+        onboardRoot.style.display = 'block';
+        onboardRoot.style.opacity = '1';
+        onboardRoot.style.visibility = 'visible';
+        onboardRoot.style.pointerEvents = 'auto';
+      }
       if (typeof renderOnboardingStage === 'function') {
         renderOnboardingStage();
       } else if (onboardRoot) {
@@ -15015,6 +15136,13 @@ dialog.zf-closing::backdrop {
       }
       applyLayout();
       showBanner();
+      if (typeof requestAnimationFrame !== 'undefined') {
+        requestAnimationFrame(() => {
+          if (typeof document !== 'undefined' && document.body && document.body.classList) {
+            document.body.classList.remove('zf-booting');
+          }
+        });
+      }
       return;
     }
 
@@ -15023,8 +15151,9 @@ dialog.zf-closing::backdrop {
       document.body.classList.remove('onboard-active');
     }
     if(onboardRoot){
+      onboardRoot.hidden = true;
+      onboardRoot.classList.add('hidden');
       onboardRoot.style.display = 'none';
-      onboardRoot.innerHTML = '';
     }
     applyLayout();
     showBanner();
@@ -15104,6 +15233,15 @@ dialog.zf-closing::backdrop {
     origTitle=document.title;
     if (typeof applyRoleAdaptiveUI === 'function') {
       applyRoleAdaptiveUI();
+    }
+    if (typeof requestAnimationFrame !== 'undefined') {
+      requestAnimationFrame(() => {
+        if (typeof document !== 'undefined' && document.body && document.body.classList) {
+          document.body.classList.remove('zf-booting');
+        }
+      });
+    } else if (typeof document !== 'undefined' && document.body && document.body.classList) {
+      document.body.classList.remove('zf-booting');
     }
     if(typeof window !== 'undefined' && window.scrollTo) window.scrollTo(0,0);
   }
@@ -16676,7 +16814,7 @@ dialog.zf-closing::backdrop {
       });
     }
     const hasChartData = monthBuckets.some(b => b.total > 0);
-    const maxMonthVal = hasChartData ? Math.max(...monthBuckets.map(b => b.total)) : 100000;
+    const maxMonthVal = hasChartData ? Math.max(...monthBuckets.map(b => b.total)) : 0;
     const currentMonthBucket = monthBuckets[monthBuckets.length - 1];
     const firstMonthBucket = monthBuckets[0];
     const dateRangeStr = firstMonthBucket.label + ' ' + firstMonthBucket.key.split('-')[0] + ' — ' + currentMonthBucket.label + ' ' + currentMonthBucket.key.split('-')[0];
@@ -16805,7 +16943,7 @@ dialog.zf-closing::backdrop {
           '<span class="invo-chevron">' + zfIcon('chevron-down', 12) + '</span>' +
         '</div>' +
         '<div class="invo-quote-box">' +
-          '“Friendly reminder: your invoice will be processed seamlessly via UPI / Bank auto-recon…”' +
+          '“Friendly reminder: your invoice will be processed seamlessly via UPI / Bank auto-reconciles…”' +
         '</div>' +
         '<div class="invo-remind-foot">' +
           '<span style="color:#10b981;font-weight:700">✓ All accounts current (0 overdue)</span>' +
@@ -16908,7 +17046,7 @@ dialog.zf-closing::backdrop {
 
             /* Diagonal Striped Matching Matrix Bar Chart */
             '<div class="invo-striped-chart">' +
-              '<div class="invo-chart-target-line">' +
+              '<div class="invo-chart-target-line" style="' + ((currentMonthBucket.total > 0 && maxMonthVal > 0) ? ('top:' + Math.max(34, Math.round(174 - (currentMonthBucket.total / maxMonthVal) * 130)) + 'px;bottom:auto;') : 'top:auto;bottom:22px;') + '">' +
                 '<span class="invo-target-tag">' + esc(currentMonthBucket.fullLabel + ': ' + fmtMoney(currentMonthBucket.total, cur)) + '</span>' +
               '</div>' +
               '<div class="invo-striped-chart-flex">' +
@@ -16917,7 +17055,7 @@ dialog.zf-closing::backdrop {
                 '</div>' +
                 '<div class="invo-bars-row" style="flex:1">' +
                   monthBuckets.map(b => {
-                    const pct = b.total > 0 ? Math.max(8, Math.round((b.total / maxMonthVal) * 90)) : 4;
+                    const pct = (b.total > 0 && maxMonthVal > 0) ? Math.max(8, Math.round((b.total / maxMonthVal) * 90)) : 4;
                     const isActive = b.isCurrent;
                     return '<div class="invo-bar-col ' + (isActive ? 'active' : '') + '">' +
                       '<div class="invo-bar-track" title="' + esc(b.fullLabel + ': ' + fmtMoney(b.total, cur)) + '"><div class="invo-bar striped ' + (isActive ? 'orange-active' : '') + '" style="height:' + pct + '%"></div></div>' +
@@ -16939,7 +17077,6 @@ dialog.zf-closing::backdrop {
                 '<button type="button" class="invo-filter-pill ' + (isClientFiltered ? 'active' : '') + '" data-act="dash-filter-client">' + curClientLbl + '</button>' +
                 '<button type="button" class="invo-filter-pill ' + (ui.dashStatusFilter && ui.dashStatusFilter !== 'all' ? 'active' : '') + '" data-act="dash-filter-status">' + curFilterLbl + '</button>' +
                 '<button type="button" class="invo-filter-pill ' + (sortCol === 'issue' ? 'active' : '') + '" data-act="dash-sort" data-col="issue">' + ('<svg class="i" style="width:12px;height:12px;vertical-align:middle;margin-right:4px"><use href="#i-clock"/></svg>' + esc(fmtDate(todayISO(), 'en')) + sortIcon('issue')) + '</button>' +
-                '<button type="button" class="btn sm ghost" data-act="dash-export-xlsx" style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;color:#10b981;border:1px solid rgba(16,185,129,0.3);margin-right:6px" title="Export Invoices as Microsoft Excel spreadsheet"><svg class="i" style="width:11px;height:11px;vertical-align:middle;margin-right:3px"><use href="#i-file-spreadsheet"/></svg> XLSX</button>' +
                 '<div class="invo-mini-search">' +
                   '<svg class="i" style="width:12px;height:12px;color:#94a3b8"><use href="#i-search"/></svg>' +
                   '<input type="text" id="qInvoMini" placeholder="Search" data-act="search-cash">' +
@@ -16952,12 +17089,12 @@ dialog.zf-closing::backdrop {
                 '<thead>' +
                   '<tr>' +
                     '<th width="32"><input type="checkbox" data-act="dash-check-all" ' + (allChecked ? 'checked' : '') + '></th>' +
-                    '<th style="cursor:pointer;user-select:none" data-act="dash-sort" data-col="number">Invoice ID' + sortIcon('number') + '</th>' +
-                    '<th style="cursor:pointer;user-select:none" data-act="dash-sort" data-col="client">Client' + sortIcon('client') + '</th>' +
-                    '<th style="cursor:pointer;user-select:none" data-act="dash-sort" data-col="issue">Date' + sortIcon('issue') + '</th>' +
-                    '<th style="cursor:pointer;user-select:none" data-act="dash-sort" data-col="amount">Total Amount' + sortIcon('amount') + '</th>' +
-                    '<th style="cursor:pointer;user-select:none" data-act="dash-sort" data-col="status">Status' + sortIcon('status') + '</th>' +
-                    '<th style="text-align:right">Action</th>' +
+                    '<th style="cursor:pointer;user-select:none;white-space:nowrap" data-act="dash-sort" data-col="number">Invoice ID' + sortIcon('number') + '</th>' +
+                    '<th style="cursor:pointer;user-select:none;white-space:nowrap" data-act="dash-sort" data-col="client">Client' + sortIcon('client') + '</th>' +
+                    '<th style="cursor:pointer;user-select:none;white-space:nowrap" data-act="dash-sort" data-col="issue">Date' + sortIcon('issue') + '</th>' +
+                    '<th style="cursor:pointer;user-select:none;white-space:nowrap" data-act="dash-sort" data-col="amount">Total Amount' + sortIcon('amount') + '</th>' +
+                    '<th style="cursor:pointer;user-select:none;white-space:nowrap" data-act="dash-sort" data-col="status">Status' + sortIcon('status') + '</th>' +
+                    '<th style="text-align:right;white-space:nowrap">Action</th>' +
                   '</tr>' +
                 '</thead>' +
                 '<tbody>' +
@@ -16980,8 +17117,10 @@ dialog.zf-closing::backdrop {
               '</div>' +
             '</div>' +
             '<div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px">' +
-              '<span style="font-size:11px;color:var(--muted);font-weight:600"><svg class="i" style="width:12px;height:12px;vertical-align:middle;margin-right:4px"><use href="#i-zap"/></svg> Escalation: <b style="color:#10b981">Multi-Channel Active</b></span>' +
-              '<button type="button" class="btn sm ghost" data-act="nav" data-page="email" style="font-size:11px;padding:3px 10px;border-radius:8px;color:#ff5733;border:1px solid rgba(255,87,51,0.25)">Manage Queue →</button>' +
+              '<div style="font-size:11px;color:var(--muted);font-weight:600;display:inline-flex;align-items:center;gap:4px;min-width:0;white-space:nowrap">' +
+                '<svg class="i" style="width:12px;height:12px;flex-shrink:0"><use href="#i-zap"/></svg> <span>Escalation: <b style="color:#10b981">Multi-Channel Active</b></span>' +
+              '</div>' +
+              '<button type="button" class="btn sm ghost" data-act="nav" data-page="email" style="font-size:11px;padding:3px 10px;border-radius:8px;color:#ff5733;border:1px solid rgba(255,87,51,0.25);white-space:nowrap;flex-shrink:0">Manage Queue →</button>' +
             '</div>' +
           '</div>' ,
       'invo-ageing':           '<div class="invo-card invo-ageing-card" data-tour="ageing" style="display:flex;flex-direction:column;justify-content:space-between;flex:1;min-height:390px">' +

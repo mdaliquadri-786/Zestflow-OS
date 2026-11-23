@@ -398,7 +398,64 @@
     if (typeof enforceOrgStatusLockout === 'function') {
       enforceOrgStatusLockout(_platformContext);
     }
-    ui.onboardStep = 'auth';
+
+    // Reset onboarding and auth state for fresh sign-in presentation
+    if (typeof onboardingState !== 'undefined' && onboardingState) {
+      onboardingState.step = 1;
+      onboardingState.authMode = 'signin';
+      onboardingState.drawerOpen = false;
+      onboardingState.tourActive = false;
+    }
+    if (typeof window !== 'undefined' && window.onboardingState) {
+      window.onboardingState.step = 1;
+      window.onboardingState.authMode = 'signin';
+      window.onboardingState.drawerOpen = false;
+      window.onboardingState.tourActive = false;
+    }
+    if (typeof ui !== 'undefined' && ui) {
+      ui.onboardStep = 'auth';
+      ui.currentPage = 'dashboard';
+    }
+
+    // Remove any previous session overlays and force onboardOverlay visible
+    if (typeof document !== 'undefined') {
+      const susp = document.getElementById('zfOrgSuspendedOverlay');
+      if (susp && susp.parentNode) susp.parentNode.removeChild(susp);
+      const warn = document.getElementById('zfOrgWarningBanner');
+      if (warn && warn.parentNode) warn.parentNode.removeChild(warn);
+      const splash = document.getElementById('splashOverlay');
+      if (splash) {
+        splash.style.display = 'none';
+        splash.hidden = true;
+        splash.classList.add('hidden');
+      }
+      const calib = document.getElementById('zfCalibrationOverlay');
+      if (calib) {
+        calib.style.display = 'none';
+        calib.hidden = true;
+        calib.classList.add('hidden');
+      }
+
+      const ob = document.getElementById('onboardOverlay');
+      if (ob) {
+        ob.hidden = false;
+        ob.classList.remove('hidden');
+        ob.style.display = 'block';
+        ob.style.opacity = '1';
+        ob.style.visibility = 'visible';
+        ob.style.pointerEvents = 'auto';
+      }
+    }
+
+    // Reset URL hash to clean dashboard
+    try {
+      if (typeof window !== 'undefined' && window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', '#/');
+      } else if (typeof window !== 'undefined' && window.location) {
+        window.location.hash = '#/';
+      }
+    } catch (_) {}
+
     render();
     if (token) {
       try {
