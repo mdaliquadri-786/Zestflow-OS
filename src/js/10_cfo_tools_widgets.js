@@ -1160,6 +1160,7 @@
       { id: 'act-filter-period', title: 'Filter Ledger by Date & Fiscal Period', category: 'Quick Actions', icon: 'clock', handler: () => { openPeriodSelectorDlg(); } },
       { id: 'act-gst-summary', title: 'Open GST & CFO Tax Summary', category: 'Tax & Compliance', icon: 'chart', handler: () => { openGstSummaryDlg(); } },
       { id: 'act-export-gstr1', title: 'Export CA-Ready GSTR-1 CSV', category: 'Tax & Compliance', icon: 'down', handler: () => { exportGstr1Csv(); } },
+      { id: 'act-audit-logs', title: 'Audit Logs Vault (SHA-512 Hash Chain)', category: 'Security & Compliance', icon: 'shield', handler: () => { navigate('audit-logs', {}); } },
       { id: 'act-switch-layout', title: 'Switch UI Layout (Invowise ↔ CashFund)', category: 'Preferences', icon: 'layout', handler: () => { const l = (S.settings.layout === 'cashfund' ? 'invowise' : 'cashfund'); applyLayout(l); persist(); } },
       { id: 'act-toggle-theme', title: 'Toggle Theme (Light ↔ Dark)', category: 'Preferences', icon: 'sun', handler: () => { const th = (S.settings.theme === 'dark' ? 'light' : 'dark'); applyTheme(th); persist(); } },
       { id: 'act-storage-studio', title: 'Open Workspace Storage Studio', category: 'System', icon: 'settings', handler: () => { openWorkspaceSetupDlg(); } },

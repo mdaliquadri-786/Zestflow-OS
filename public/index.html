@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-H//RLyrl0ieBczQ7LSFH/VsLxBYa64KCqR4qs5mONfQ=' 'sha256-xaXJKDpxtQdUMLRby3jd2Kf63OzILUDhBkZG9gZ1/4E=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-R1lqetbVo4hwMN7rsocp/fYuOhBeOv3CPPQJnq797+w=' 'sha256-69Liq4F2Ukv3hh9HcwrauuoBk2e99acX4w+iDUyZuPQ=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -14835,6 +14835,10 @@ dialog.zf-closing::backdrop {
         '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-users"/></svg>' +
         '<span>Customers</span>' +
       '</button>' +
+      '<button type="button" class="cash-nav-item ' + (curPage==='audit-logs'?'active':'') + '" data-act="nav" data-page="audit-logs">' +
+        '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-shield-check"/></svg>' +
+        '<span>Audit Logs</span>' +
+      '</button>' +
       '<button type="button" class="cash-nav-item" data-act="sync-now">' +
         '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-refresh"/></svg>' +
         '<span>Integrations (Sync)</span>' +
@@ -15806,6 +15810,10 @@ dialog.zf-closing::backdrop {
           '<button type="button" class="cash-nav-item ' + (curPage==='clients'?'active':'') + '" data-act="nav" data-page="clients">' +
             '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-users"/></svg>' +
             '<span>Customers &amp; Directory</span>' +
+          '</button>' +
+          '<button type="button" class="cash-nav-item ' + (curPage==='audit-logs'?'active':'') + '" data-act="nav" data-page="audit-logs">' +
+            '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-shield-check"/></svg>' +
+            '<span>Audit Logs</span>' +
           '</button>' +
           '<button type="button" class="cash-nav-item" data-act="sync-now">' +
             '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-refresh"/></svg>' +
@@ -17243,9 +17251,9 @@ dialog.zf-closing::backdrop {
                 return `<label class="f">
                   <span style="display:flex;align-items:center;justify-content:space-between">
                     <span>Payment terms</span>
-                    ${isTermsLocked ? '<span style="font-size:10px;font-weight:700;color:#f59e0b;background:rgba(245,158,11,0.12);padding:1px 6px;border-radius:4px;border:1px solid rgba(245,158,11,0.25)">Locked on Sent/Paid invoice</span>' : ''}
+                    <span id="fPayTermsLockBadge" style="font-size:10px;font-weight:700;color:#f59e0b;background:rgba(245,158,11,0.12);padding:1px 6px;border-radius:4px;border:1px solid rgba(245,158,11,0.25);display:${isTermsLocked ? 'inline-block' : 'none'}">Locked on Sent/Paid invoice</span>
                   </span>
-                  <select data-act-change="terms" ${isTermsLocked ? 'disabled title="Payment terms cannot be altered on issued or paid invoices"' : ''}>
+                  <select id="fPayTerms" data-act-change="terms" ${isTermsLocked ? 'disabled title="Payment terms cannot be altered on issued or paid invoices"' : ''}>
                     <option value="" ${!inv.paymentTerms?'selected':''}>Custom Date</option>
                     <option value="0" ${inv.paymentTerms==='0'?'selected':''}>Due on receipt</option>
                     <option value="7" ${inv.paymentTerms==='7'?'selected':''}>Net 7 days</option>
@@ -19078,6 +19086,9 @@ dialog.zf-closing::backdrop {
                 <svg class="zf-ic i" width="11" height="11" aria-hidden="true"><use href="#i-shield-check"/></svg>
                 <span>${(typeof window !== 'undefined' && window.zfVaultCrypto && window.zfVaultCrypto.isSupported()) ? 'AES-256-GCM Active' : 'AES-256-GCM Ready'}</span>
               </span>
+              <button type="button" class="btn sm" data-act="nav" data-page="audit-logs" style="font-size:11px;font-weight:700;padding:2px 10px;border-radius:99px;background:rgba(2,132,199,0.1);color:#0284c7;border:1px solid rgba(2,132,199,0.3);cursor:pointer;display:inline-flex;align-items:center;gap:4px">
+                <span>View SHA-512 Audit Logs →</span>
+              </button>
             </div>
             <p style="margin:0;font-size:12px;color:var(--muted)">Choose whether your records stay in this temporary browser session, sync to your Supabase Cloud account, or remain in an offline vault.</p>
           </div>
@@ -20827,6 +20838,7 @@ dialog.zf-closing::backdrop {
       { id: 'act-filter-period', title: 'Filter Ledger by Date & Fiscal Period', category: 'Quick Actions', icon: 'clock', handler: () => { openPeriodSelectorDlg(); } },
       { id: 'act-gst-summary', title: 'Open GST & CFO Tax Summary', category: 'Tax & Compliance', icon: 'chart', handler: () => { openGstSummaryDlg(); } },
       { id: 'act-export-gstr1', title: 'Export CA-Ready GSTR-1 CSV', category: 'Tax & Compliance', icon: 'down', handler: () => { exportGstr1Csv(); } },
+      { id: 'act-audit-logs', title: 'Audit Logs Vault (SHA-512 Hash Chain)', category: 'Security & Compliance', icon: 'shield', handler: () => { navigate('audit-logs', {}); } },
       { id: 'act-switch-layout', title: 'Switch UI Layout (Invowise ↔ CashFund)', category: 'Preferences', icon: 'layout', handler: () => { const l = (S.settings.layout === 'cashfund' ? 'invowise' : 'cashfund'); applyLayout(l); persist(); } },
       { id: 'act-toggle-theme', title: 'Toggle Theme (Light ↔ Dark)', category: 'Preferences', icon: 'sun', handler: () => { const th = (S.settings.theme === 'dark' ? 'light' : 'dark'); applyTheme(th); persist(); } },
       { id: 'act-storage-studio', title: 'Open Workspace Storage Studio', category: 'System', icon: 'settings', handler: () => { openWorkspaceSetupDlg(); } },
@@ -21400,7 +21412,23 @@ dialog.zf-closing::backdrop {
           const tl=$('[data-f="taxLabel"]');if(tl)tl.value=ed.inv.taxLabel;
         }
       }
-      if(path==='status'){ed.inv.paidDate=v==='paid'?(ed.inv.paidDate||todayISO()):''}
+      if(path==='status'){
+        ed.inv.paidDate=v==='paid'?(ed.inv.paidDate||todayISO()):'';
+        const payTermsEl = $('#fPayTerms');
+        const lockBadgeEl = $('#fPayTermsLockBadge');
+        const isLocked = (v === 'sent' || v === 'paid');
+        if (payTermsEl) {
+          payTermsEl.disabled = isLocked;
+          if (isLocked) {
+            payTermsEl.setAttribute('title', 'Payment terms cannot be altered on issued or paid invoices');
+          } else {
+            payTermsEl.removeAttribute('title');
+          }
+        }
+        if (lockBadgeEl) {
+          lockBadgeEl.style.display = isLocked ? 'inline-block' : 'none';
+        }
+      }
       if(path==='currency'||path==='secondaryCurrency'){
         const base = ed.inv.currency || (S.settings.defaults && S.settings.defaults.currency) || 'INR';
         const sec = ed.inv.secondaryCurrency;
@@ -21468,6 +21496,27 @@ dialog.zf-closing::backdrop {
 
   document.addEventListener('change',e=>{
     const t=e.target;
+    if(ed && t.dataset && t.dataset.f === 'status'){
+      const v = t.value;
+      ed.inv.status = v;
+      ed.inv.paidDate = v === 'paid' ? (ed.inv.paidDate || todayISO()) : '';
+      ed.dirty = true;
+      const payTermsEl = $('#fPayTerms');
+      const lockBadgeEl = $('#fPayTermsLockBadge');
+      const isLocked = (v === 'sent' || v === 'paid');
+      if (payTermsEl) {
+        payTermsEl.disabled = isLocked;
+        if (isLocked) {
+          payTermsEl.setAttribute('title', 'Payment terms cannot be altered on issued or paid invoices');
+        } else {
+          payTermsEl.removeAttribute('title');
+        }
+      }
+      if (lockBadgeEl) {
+        lockBadgeEl.style.display = isLocked ? 'inline-block' : 'none';
+      }
+      updatePreview();
+    }
     if(t.closest && t.closest('#workspaceSetupDlg')){ if(typeof updateWsLivePreview==='function') updateWsLivePreview(); }
     if(t.closest('#consultantClaimForm')){ calcClaimLive(); return; }
     if(t.id==='sortSel'){ui.sort=t.value;renderInvoicesSplit();return}

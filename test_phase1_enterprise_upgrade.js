@@ -40,6 +40,14 @@ console.log('  ✅ [4/5] Supabase heartbeat self-healing engine intact');
 assert.ok(html.includes('Locked on Sent/Paid invoice'), 'Locked on Sent/Paid invoice label present');
 assert.ok(html.includes('isTermsLocked'), 'isTermsLocked logic present in editor');
 assert.ok(html.includes('Payment terms are locked on sent or paid invoices'), 'Event guard toast present');
+assert.ok(html.includes('id="fPayTerms"'), '#fPayTerms explicit id present');
+assert.ok(html.includes('id="fPayTermsLockBadge"'), '#fPayTermsLockBadge explicit id present');
 console.log('  ✅ [5/5] Sent/Paid invoice payment terms locking intact');
 
-console.log('\n🏆 ALL 5 PHASE 1 ENTERPRISE UPGRADE REQUIREMENTS VERIFIED (100% OK)');
+// 6. Phase 1 UX Refinements (1-Click Audit Logs & Live DOM Lock)
+assert.ok(html.includes('act-audit-logs'), 'act-audit-logs present in Command Palette');
+assert.ok(html.includes('data-page="audit-logs"'), 'data-page="audit-logs" present in CashFund navigation');
+assert.ok(html.includes('View SHA-512 Audit Logs →'), 'View SHA-512 Audit Logs button present on Settings');
+console.log('  ✅ [6/6] Phase 1 UX refinements (1-click navigation & live terms lock) verified');
+
+console.log('\n🏆 ALL PHASE 1 ENTERPRISE UPGRADE & UX REQUIREMENTS VERIFIED (100% OK)');

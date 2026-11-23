@@ -55,6 +55,10 @@
         '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-users"/></svg>' +
         '<span>Customers</span>' +
       '</button>' +
+      '<button type="button" class="cash-nav-item ' + (curPage==='audit-logs'?'active':'') + '" data-act="nav" data-page="audit-logs">' +
+        '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-shield-check"/></svg>' +
+        '<span>Audit Logs</span>' +
+      '</button>' +
       '<button type="button" class="cash-nav-item" data-act="sync-now">' +
         '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-refresh"/></svg>' +
         '<span>Integrations (Sync)</span>' +
@@ -1026,6 +1030,10 @@
           '<button type="button" class="cash-nav-item ' + (curPage==='clients'?'active':'') + '" data-act="nav" data-page="clients">' +
             '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-users"/></svg>' +
             '<span>Customers &amp; Directory</span>' +
+          '</button>' +
+          '<button type="button" class="cash-nav-item ' + (curPage==='audit-logs'?'active':'') + '" data-act="nav" data-page="audit-logs">' +
+            '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-shield-check"/></svg>' +
+            '<span>Audit Logs</span>' +
           '</button>' +
           '<button type="button" class="cash-nav-item" data-act="sync-now">' +
             '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-refresh"/></svg>' +

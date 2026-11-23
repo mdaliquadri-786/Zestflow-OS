@@ -739,6 +739,9 @@
                 <svg class="zf-ic i" width="11" height="11" aria-hidden="true"><use href="#i-shield-check"/></svg>
                 <span>${(typeof window !== 'undefined' && window.zfVaultCrypto && window.zfVaultCrypto.isSupported()) ? 'AES-256-GCM Active' : 'AES-256-GCM Ready'}</span>
               </span>
+              <button type="button" class="btn sm" data-act="nav" data-page="audit-logs" style="font-size:11px;font-weight:700;padding:2px 10px;border-radius:99px;background:rgba(2,132,199,0.1);color:#0284c7;border:1px solid rgba(2,132,199,0.3);cursor:pointer;display:inline-flex;align-items:center;gap:4px">
+                <span>View SHA-512 Audit Logs →</span>
+              </button>
             </div>
             <p style="margin:0;font-size:12px;color:var(--muted)">Choose whether your records stay in this temporary browser session, sync to your Supabase Cloud account, or remain in an offline vault.</p>
           </div>

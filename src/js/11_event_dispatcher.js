@@ -143,7 +143,23 @@
           const tl=$('[data-f="taxLabel"]');if(tl)tl.value=ed.inv.taxLabel;
         }
       }
-      if(path==='status'){ed.inv.paidDate=v==='paid'?(ed.inv.paidDate||todayISO()):''}
+      if(path==='status'){
+        ed.inv.paidDate=v==='paid'?(ed.inv.paidDate||todayISO()):'';
+        const payTermsEl = $('#fPayTerms');
+        const lockBadgeEl = $('#fPayTermsLockBadge');
+        const isLocked = (v === 'sent' || v === 'paid');
+        if (payTermsEl) {
+          payTermsEl.disabled = isLocked;
+          if (isLocked) {
+            payTermsEl.setAttribute('title', 'Payment terms cannot be altered on issued or paid invoices');
+          } else {
+            payTermsEl.removeAttribute('title');
+          }
+        }
+        if (lockBadgeEl) {
+          lockBadgeEl.style.display = isLocked ? 'inline-block' : 'none';
+        }
+      }
       if(path==='currency'||path==='secondaryCurrency'){
         const base = ed.inv.currency || (S.settings.defaults && S.settings.defaults.currency) || 'INR';
         const sec = ed.inv.secondaryCurrency;
@@ -211,6 +227,27 @@
 
   document.addEventListener('change',e=>{
     const t=e.target;
+    if(ed && t.dataset && t.dataset.f === 'status'){
+      const v = t.value;
+      ed.inv.status = v;
+      ed.inv.paidDate = v === 'paid' ? (ed.inv.paidDate || todayISO()) : '';
+      ed.dirty = true;
+      const payTermsEl = $('#fPayTerms');
+      const lockBadgeEl = $('#fPayTermsLockBadge');
+      const isLocked = (v === 'sent' || v === 'paid');
+      if (payTermsEl) {
+        payTermsEl.disabled = isLocked;
+        if (isLocked) {
+          payTermsEl.setAttribute('title', 'Payment terms cannot be altered on issued or paid invoices');
+        } else {
+          payTermsEl.removeAttribute('title');
+        }
+      }
+      if (lockBadgeEl) {
+        lockBadgeEl.style.display = isLocked ? 'inline-block' : 'none';
+      }
+      updatePreview();
+    }
     if(t.closest && t.closest('#workspaceSetupDlg')){ if(typeof updateWsLivePreview==='function') updateWsLivePreview(); }
     if(t.closest('#consultantClaimForm')){ calcClaimLive(); return; }
     if(t.id==='sortSel'){ui.sort=t.value;renderInvoicesSplit();return}

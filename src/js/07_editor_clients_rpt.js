@@ -161,9 +161,9 @@
                 return `<label class="f">
                   <span style="display:flex;align-items:center;justify-content:space-between">
                     <span>Payment terms</span>
-                    ${isTermsLocked ? '<span style="font-size:10px;font-weight:700;color:#f59e0b;background:rgba(245,158,11,0.12);padding:1px 6px;border-radius:4px;border:1px solid rgba(245,158,11,0.25)">Locked on Sent/Paid invoice</span>' : ''}
+                    <span id="fPayTermsLockBadge" style="font-size:10px;font-weight:700;color:#f59e0b;background:rgba(245,158,11,0.12);padding:1px 6px;border-radius:4px;border:1px solid rgba(245,158,11,0.25);display:${isTermsLocked ? 'inline-block' : 'none'}">Locked on Sent/Paid invoice</span>
                   </span>
-                  <select data-act-change="terms" ${isTermsLocked ? 'disabled title="Payment terms cannot be altered on issued or paid invoices"' : ''}>
+                  <select id="fPayTerms" data-act-change="terms" ${isTermsLocked ? 'disabled title="Payment terms cannot be altered on issued or paid invoices"' : ''}>
                     <option value="" ${!inv.paymentTerms?'selected':''}>Custom Date</option>
                     <option value="0" ${inv.paymentTerms==='0'?'selected':''}>Due on receipt</option>
                     <option value="7" ${inv.paymentTerms==='7'?'selected':''}>Net 7 days</option>
