@@ -671,6 +671,9 @@
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
   }
   .invo-filter-pill:hover {
     border-color: #ff5733;
@@ -944,6 +947,9 @@
   .invo-chevron {
     font-size: 12px;
     color: #94a3b8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
   .invo-status-dot {
     width: 8px;
@@ -2902,23 +2908,61 @@
     margin-bottom: 24px;
     gap: 12px;
   }
+  .invo-top-nav {
+    flex-wrap: nowrap !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    gap: clamp(8px, 1vw, 14px) !important;
+  }
   .invo-brand-and-pills {
-    gap: clamp(10px, 1.2vw, 18px) !important;
+    gap: clamp(8px, 1vw, 16px) !important;
+    min-width: 0 !important;
+    flex-shrink: 1 !important;
   }
   .invo-pill-menu {
-    gap: 4px !important;
+    gap: 3px !important;
+    min-width: 0 !important;
   }
   .invo-pill {
-    padding: 6px clamp(8px, 0.9vw, 14px) !important;
-    font-size: 12px !important;
+    padding: 5px clamp(6px, 0.75vw, 12px) !important;
+    font-size: 11.5px !important;
+    white-space: nowrap !important;
   }
   .invo-top-right {
-    gap: 6px !important;
+    gap: clamp(4px, 0.5vw, 6px) !important;
+    flex-wrap: nowrap !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex-shrink: 0 !important;
+  }
+  .invo-branch-selector-pill {
+    gap: 4px !important;
+    flex-shrink: 1 !important;
+    min-width: 0 !important;
+  }
+  @media (max-width: 1366px) {
+    body.layout-invowise .shell {
+      padding-left: clamp(14px, 1.8vw, 24px) !important;
+      padding-right: clamp(14px, 1.8vw, 24px) !important;
+    }
+    .invo-search-wrap {
+      width: clamp(105px, 8.5vw, 140px) !important;
+      min-width: 105px !important;
+      padding: 4px 8px !important;
+    }
+    .invo-branch-selector-pill .btn {
+      padding: 3px 7px !important;
+      font-size: 10.5px !important;
+    }
+    .invo-top-right {
+      gap: 4px !important;
+    }
   }
   @media (max-width: 1440px) {
     .invo-search-wrap {
-      width: clamp(150px, 13vw, 190px) !important;
-      min-width: 150px !important;
+      width: clamp(120px, 9.5vw, 160px) !important;
+      min-width: 115px !important;
     }
   }
   

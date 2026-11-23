@@ -22,7 +22,7 @@
     '</div>' +
 
     '<div class="cash-nav-sec">' +
-      '<div class="cash-nav-title"><span>TRANSACTIONS</span><span style="font-size:10px">⌄</span></div>' +
+      '<div class="cash-nav-title"><span>TRANSACTIONS</span><span style="font-size:10px;display:inline-flex;align-items:center">' + zfIcon('chevron-down', 10) + '</span></div>' +
       '<button type="button" class="cash-nav-item" data-act="nav-new" style="color:#0284c7!important;font-weight:700">' +
         '<svg class="zf-ic i" width="15" height="15" aria-hidden="true"><use href="#i-plus"/></svg>' +
         '<span>New Invoice</span>' +
@@ -104,7 +104,7 @@
         '<strong>' + esc(biz) + '</strong>' +
         '<span>' + esc(getAuthBadgeText()) + '</span>' +
       '</div>' +
-      '<span style="font-size:12px;color:#94a3b8">⌄</span>' +
+      '<span style="font-size:12px;color:#94a3b8;display:inline-flex;align-items:center">' + zfIcon('chevron-down', 12) + '</span>' +
     '</div>';
   }
 
@@ -1389,11 +1389,13 @@
 
     // Dynamic Filter Pills & Inline Table Sorting
     const dashSelected = ui.dashSelectedIds = ui.dashSelectedIds || new Set();
-    const filterLabels = { all: 'All Status ⌄', paid: 'Paid Only ⌄', due: 'Due Only ⌄', overdue: 'Overdue Only ⌄' };
-    const curFilterLbl = filterLabels[ui.dashStatusFilter || 'all'] || 'All Status ⌄';
+    const filterLabels = { all: 'All Status', paid: 'Paid Only', due: 'Due Only', overdue: 'Overdue Only' };
+    const curFilterText = filterLabels[ui.dashStatusFilter || 'all'] || 'All Status';
+    const curFilterLbl = '<span>' + curFilterText + '</span> ' + zfIcon('chevron-down', 12);
     const clientNames = Array.from(new Set(inv.map(i => (i.client && i.client.name) || '').filter(Boolean)));
     const isClientFiltered = ui.dashClientFilter && ui.dashClientFilter !== 'all';
-    const curClientLbl = isClientFiltered ? esc(ui.dashClientFilter) + ' ⌄' : 'All Client ⌄';
+    const curClientText = isClientFiltered ? esc(ui.dashClientFilter) : 'All Client';
+    const curClientLbl = '<span>' + curClientText + '</span> ' + zfIcon('chevron-down', 12);
     const sortCol = ui.dashSortCol || 'issue';
     const sortDir = ui.dashSortDir || 'desc';
 
@@ -1453,7 +1455,7 @@
                 '<strong>' + esc(clName) + '</strong>' +
                 '<span>' + esc(clEmail) + '</span>' +
               '</div>' +
-              '<span class="invo-chevron">⌃</span>' +
+              '<span class="invo-chevron">' + zfIcon('chevron-down', 12) + '</span>' +
             '</div>' +
             '<div class="invo-quote-box">' +
               '“' + esc(reminderText(i, 'polite').slice(0, 95)) + '…”' +
@@ -1471,7 +1473,7 @@
             '<strong>' + esc(clName) + '</strong>' +
             '<span>' + esc(clEmail) + ' · ' + days + 'd overdue</span>' +
           '</div>' +
-          '<span class="invo-chevron">⌄</span>' +
+          '<span class="invo-chevron">' + zfIcon('chevron-right', 13) + '</span>' +
         '</div>';
       }).join('');
     } else {
@@ -1482,7 +1484,7 @@
             '<strong>Automated Escalation Rule</strong>' +
             '<span>Auto-dispatches WhatsApp &amp; Email on due date</span>' +
           '</div>' +
-          '<span class="invo-chevron">⌃</span>' +
+          '<span class="invo-chevron">' + zfIcon('chevron-down', 12) + '</span>' +
         '</div>' +
         '<div class="invo-quote-box">' +
           '“Friendly reminder: your invoice will be processed seamlessly via UPI / Bank auto-recon…”' +
@@ -1499,7 +1501,7 @@
           '<strong>WhatsApp 1-Click Dispatch</strong>' +
           '<span>wa.me automated template ready</span>' +
         '</div>' +
-        '<span class="invo-chevron">⌄</span>' +
+        '<span class="invo-chevron">' + zfIcon('chevron-right', 13) + '</span>' +
       '</div>';
     }
 
