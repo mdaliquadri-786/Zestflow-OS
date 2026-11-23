@@ -733,7 +733,13 @@
       <section class="card">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px">
           <div>
-            <h2 style="margin:0 0 4px">Workspace Storage &amp; Persistence Mode</h2>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;flex-wrap:wrap">
+              <h2 style="margin:0">Workspace Storage &amp; Persistence Mode</h2>
+              <span class="pill-nowrap" style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(16,185,129,0.12);color:#10b981;border:1px solid rgba(16,185,129,0.3);display:inline-flex;align-items:center;gap:4px">
+                <svg class="zf-ic i" width="11" height="11" aria-hidden="true"><use href="#i-shield-check"/></svg>
+                <span>${(typeof window !== 'undefined' && window.zfVaultCrypto && window.zfVaultCrypto.isSupported()) ? 'AES-256-GCM Active' : 'AES-256-GCM Ready'}</span>
+              </span>
+            </div>
             <p style="margin:0;font-size:12px;color:var(--muted)">Choose whether your records stay in this temporary browser session, sync to your Supabase Cloud account, or remain in an offline vault.</p>
           </div>
           <button type="button" class="btn sm" data-act="open-workspace-setup" style="background:rgba(2,132,199,0.08);color:#0284c7;border:1px solid rgba(2,132,199,0.25);font-weight:600">

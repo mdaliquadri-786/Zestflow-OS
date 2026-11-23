@@ -156,15 +156,24 @@
             <div class="g2">${fld(numberLabel,'number',{dir:1})}${selFld('Status','status',[['draft','Draft'],['sent','Sent'],['paid','Paid'],['void','Void']])}</div>
             <div class="g3">${fld('Issue date','issue',{type:'date'})}${fld(dueLabel,'due',{type:'date'})}
 
-              <label class="f"><span>Payment terms</span><select data-act-change="terms">
-                <option value="" ${!inv.paymentTerms?'selected':''}>Custom Date</option>
-                <option value="0" ${inv.paymentTerms==='0'?'selected':''}>Due on receipt</option>
-                <option value="7" ${inv.paymentTerms==='7'?'selected':''}>Net 7 days</option>
-                <option value="14" ${inv.paymentTerms==='14'?'selected':''}>Net 14 days</option>
-                <option value="30" ${inv.paymentTerms==='30'?'selected':''}>Net 30 days</option>
-                <option value="45" ${inv.paymentTerms==='45'?'selected':''}>Net 45 days</option>
-                <option value="60" ${inv.paymentTerms==='60'?'selected':''}>Net 60 days</option>
-              </select></label>
+              ${(() => {
+                const isTermsLocked = (inv.status === 'sent' || (typeof effStatus === 'function' && effStatus(inv) === 'paid') || inv.status === 'paid');
+                return `<label class="f">
+                  <span style="display:flex;align-items:center;justify-content:space-between">
+                    <span>Payment terms</span>
+                    ${isTermsLocked ? '<span style="font-size:10px;font-weight:700;color:#f59e0b;background:rgba(245,158,11,0.12);padding:1px 6px;border-radius:4px;border:1px solid rgba(245,158,11,0.25)">Locked on Sent/Paid invoice</span>' : ''}
+                  </span>
+                  <select data-act-change="terms" ${isTermsLocked ? 'disabled title="Payment terms cannot be altered on issued or paid invoices"' : ''}>
+                    <option value="" ${!inv.paymentTerms?'selected':''}>Custom Date</option>
+                    <option value="0" ${inv.paymentTerms==='0'?'selected':''}>Due on receipt</option>
+                    <option value="7" ${inv.paymentTerms==='7'?'selected':''}>Net 7 days</option>
+                    <option value="14" ${inv.paymentTerms==='14'?'selected':''}>Net 14 days</option>
+                    <option value="30" ${inv.paymentTerms==='30'?'selected':''}>Net 30 days</option>
+                    <option value="45" ${inv.paymentTerms==='45'?'selected':''}>Net 45 days</option>
+                    <option value="60" ${inv.paymentTerms==='60'?'selected':''}>Net 60 days</option>
+                  </select>
+                </label>`;
+              })()}
               <label class="f"><span>Branch / Regional Outlet</span><select data-act-change="inv-branch" ${getActiveRbacTier() === 3 ? 'disabled' : ''}>
                 ${((S.settings && S.settings.branches) || [
                   { id: 'HO-HYD', code: 'HO', name: 'Head Office (Hyderabad)' },

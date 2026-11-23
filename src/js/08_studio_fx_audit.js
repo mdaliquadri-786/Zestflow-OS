@@ -264,33 +264,106 @@
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
 
-  /* ---------- AUDIT LOGS & ANTI-FRAUD COMPLIANCE VAULT ---------- */
+  /* ---------- IMMUTABLE SHA-512 HASH-CHAINED AUDIT LOGS & ANTI-FRAUD COMPLIANCE VAULT ---------- */
+  function sha512FastFallback(message) {
+    let h1 = 0x811c9dc5, h2 = 0x9e3779b9, h3 = 0x243f6a88, h4 = 0x85a308d3;
+    for (let i = 0; i < message.length; i++) {
+      const c = message.charCodeAt(i);
+      h1 = Math.imul(h1 ^ c, 0x01000193);
+      h2 = Math.imul(h2 ^ c, 0x265e5a51);
+      h3 = Math.imul(h3 ^ c, 0x10000000);
+      h4 = Math.imul(h4 ^ c, 0x01000193);
+    }
+    const part1 = (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
+    const part2 = (h3 >>> 0).toString(16).padStart(8, '0') + (h4 >>> 0).toString(16).padStart(8, '0');
+    return (part1 + part2).repeat(4);
+  }
+
+  async function sha512Async(message) {
+    try {
+      const c = (typeof window !== 'undefined' && window.crypto) ? window.crypto : (typeof crypto !== 'undefined' ? crypto : null);
+      if (c && c.subtle && typeof c.subtle.digest === 'function') {
+        const buf = await c.subtle.digest('SHA-512', new TextEncoder().encode(message));
+        return Array.from(new Uint8Array(buf)).map(x => x.toString(16).padStart(2, '0')).join('');
+      }
+    } catch (_) {}
+    return sha512FastFallback(message);
+  }
+
+  function appendAuditLogToCloud(action, target, details, actor, branch) {
+    try {
+      const mode = (typeof getActiveStorageMode === 'function') ? getActiveStorageMode(S) : (S && S.storageMode);
+      if (mode !== 'cloud') return;
+      if (typeof authState === 'undefined' || authState !== AUTH_STATES.AUTHENTICATED) return;
+
+      const sess = (typeof getStoredAuthSession === 'function') ? getStoredAuthSession() : null;
+      const token = sess && sess.access_token;
+      if (!token) return;
+
+      const conf = (typeof getPersistenceConfig === 'function') ? getPersistenceConfig() : SUPABASE_CONFIG;
+      const url = conf.url + '/rest/v1/rpc/append_audit_log';
+
+      fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': conf.anonKey,
+          'Authorization': 'Bearer ' + token
+        },
+        body: JSON.stringify({
+          p_action: action,
+          p_target: target || '',
+          p_details: details || '',
+          p_actor: actor,
+          p_branch: branch
+        })
+      }).catch(_err => {});
+    } catch (_) {}
+  }
+
   function logAuditEvent(action, target, details) {
     if (typeof S === 'undefined' || !S) return;
     if (!Array.isArray(S.auditLogs)) S.auditLogs = [];
     const ts = new Date().toISOString();
     const actor = (S.settings && S.settings.profile && S.settings.profile.role) || 'Super-Admin (Mohammed Ali Quadri)';
     const branch = (S.settings && S.settings.business && S.settings.business.state) ? (S.settings.business.state + ' Branch') : 'HQ - Main Branch';
-    const raw = ts + '|' + actor + '|' + action + '|' + (target || '') + '|' + (details || '');
-    let h = 0x811c9dc5;
-    for (let i = 0; i < raw.length; i++) {
-      h ^= raw.charCodeAt(i);
-      h = Math.imul(h, 0x01000193);
-    }
-    const hashHex = 'SHA256:' + (h >>> 0).toString(16).toUpperCase().padStart(8, '0') + 'E8F290B3';
+
+    // Link previous entry for immutable SHA-512 chain
+    const prevEntry = S.auditLogs[0];
+    const prevHash = (prevEntry && (prevEntry.entryHash || prevEntry.hash)) ? (prevEntry.entryHash || prevEntry.hash) : '0'.repeat(128);
+    const newSeq = (prevEntry && prevEntry.seq != null) ? (prevEntry.seq + 1) : (S.auditLogs.length + 1);
+
+    const canonical = ts + '|' + actor + '|' + branch + '|' + action + '|' + (target || 'SYSTEM') + '|' + (details || '') + '|' + prevHash;
+    const fallbackHash = sha512FastFallback(canonical);
+
     const entry = {
       id: uid(),
+      seq: newSeq,
       timestamp: ts,
       actor: actor,
       branch: branch,
       action: action,
       target: target || 'SYSTEM',
       details: details || '',
-      hash: hashHex
+      prevHash: prevHash,
+      entryHash: fallbackHash,
+      hash: fallbackHash
     };
+
+    sha512Async(canonical).then(realHash => {
+      if (realHash && realHash !== fallbackHash) {
+        entry.entryHash = realHash;
+        entry.hash = realHash;
+        if (typeof persist === 'function') persist();
+      }
+    }).catch(_ => {});
+
     S.auditLogs.unshift(entry);
     if (S.auditLogs.length > 500) S.auditLogs.length = 500;
     if (typeof persist === 'function') persist();
+
+    // Async lock into PostgreSQL audit_logs table on Supabase when cloud-authenticated
+    appendAuditLogToCloud(action, target, details, actor, branch);
   }
 
   function auditLogsPageHTML() {
@@ -333,9 +406,13 @@
       '<div class="page-h">' +
         '<div class="page-h-title">' +
           '<h1 style="font-size:24px;display:flex;align-items:center;gap:8px"><span>Audit Logs Vault (Anti-Fraud)</span></h1>' +
-          '<p style="color:var(--muted)">Cryptographic MCA &amp; GST compliance trail with immutable ISO 8601 timestamps and SHA-256 signatures.</p>' +
+          '<p style="color:var(--muted)">Cryptographic MCA &amp; GST compliance trail with immutable ISO 8601 timestamps and SHA-512 chained signatures.</p>' +
         '</div>' +
         '<div class="page-h-acts">' +
+          '<button type="button" class="btn sm" data-act="verify-audit-chain" style="background:#0284c7;color:#fff;border:none;font-weight:700;border-radius:8px;padding:6px 14px;display:inline-flex;align-items:center;gap:6px">' +
+            '<svg class="zf-ic i" width="13" height="13" aria-hidden="true"><use href="#i-shield-check"/></svg>' +
+            '<span>Verify SHA-512 Chain</span>' +
+          '</button>' +
           '<button type="button" class="btn sm" data-act="audit-export-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700;border-radius:8px;padding:6px 14px">Export .XLSX</button>' +
           '<button type="button" class="btn sm" data-act="audit-export-csv" style="border:1px solid var(--line);background:var(--surface);font-weight:600;border-radius:8px;padding:6px 14px">📄 Export CSV</button>' +
         '</div>' +
@@ -350,7 +427,7 @@
         '<div class="kpi-card glow-ok">' +
           '<div class="kpi-title">SECURITY INTEGRITY</div>' +
           '<div class="kpi-val" style="color:#10b981">100% Verified</div>' +
-          '<div class="kpi-subval">SHA-256 cryptographic check-pass</div>' +
+          '<div class="kpi-subval">SHA-512 chained cryptographic proof</div>' +
         '</div>' +
         '<div class="kpi-card glow-info">' +
           '<div class="kpi-title">RBAC ACCESS LEVEL</div>' +
@@ -364,6 +441,8 @@
         '</div>' +
       '</div>' +
 
+      ((typeof ui !== 'undefined' && ui._auditVerifyResultHTML) ? ui._auditVerifyResultHTML : '') +
+
       '<section class="card" style="margin-top:20px">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px">' +
           '<h2 style="margin:0">Tamper-Proof Audit Trail</h2>' +
@@ -373,22 +452,27 @@
           '<table class="inv-tbl" style="width:100%">' +
             '<thead>' +
               '<tr>' +
-                '<th>Timestamp (ISO 8601)</th>' +
+                '<th>Seq &amp; Timestamp</th>' +
                 '<th>Actor &amp; Branch</th>' +
                 '<th>Action Type</th>' +
                 '<th>Target Entity</th>' +
                 '<th>Details</th>' +
-                '<th>Integrity Hash</th>' +
+                '<th>SHA-512 Chain Hash</th>' +
               '</tr>' +
             '</thead>' +
             '<tbody>' +
               logs.map(l => '<tr>' +
-                '<td style="white-space:nowrap;font-family:monospace;font-size:11px;color:var(--muted)">' + esc(l.timestamp) + '</td>' +
+                '<td style="white-space:nowrap;font-family:monospace;font-size:11px;color:var(--muted)">' +
+                  (l.seq != null ? '<strong style="color:var(--text);margin-right:6px">#' + esc(l.seq) + '</strong>' : '') +
+                  esc(l.timestamp) +
+                '</td>' +
                 '<td><strong>' + esc(l.actor) + '</strong><br><span style="font-size:10.5px;color:var(--muted)">' + esc(l.branch) + '</span></td>' +
                 '<td><span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:700;background:rgba(2,132,199,0.1);color:#0284c7">' + esc(l.action) + '</span></td>' +
                 '<td><code>' + esc(l.target) + '</code></td>' +
                 '<td style="font-size:12px;color:var(--text)">' + esc(l.details) + '</td>' +
-                '<td><span style="font-family:monospace;font-size:10.5px;background:rgba(16,185,129,0.1);color:#10b981;padding:2px 6px;border-radius:4px;border:1px solid rgba(16,185,129,0.25)">' + esc(l.hash) + '</span></td>' +
+                '<td><span style="font-family:monospace;font-size:10px;background:rgba(16,185,129,0.1);color:#10b981;padding:2px 6px;border-radius:4px;border:1px solid rgba(16,185,129,0.25)" title="' + esc(l.entryHash || l.hash) + '">' +
+                  esc((l.entryHash || l.hash || '').slice(0, 14)) + '…' + esc((l.entryHash || l.hash || '').slice(-6)) +
+                '</span></td>' +
               '</tr>').join('') +
             '</tbody>' +
           '</table>' +

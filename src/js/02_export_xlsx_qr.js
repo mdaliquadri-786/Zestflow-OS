@@ -604,6 +604,9 @@
           sessionStorage.removeItem('zf_session_vault');
           sessionStorage.removeItem('zf_storage_mode');
         }
+        if (typeof zfVaultCrypto !== 'undefined' && typeof zfVaultCrypto.encryptAndSave === 'function') {
+          zfVaultCrypto.encryptAndSave(S);
+        }
         return true;
       }
 
@@ -616,6 +619,9 @@
       }
       if (authState === AUTH_STATES.AUTHENTICATED && typeof syncEngine !== 'undefined') {
         syncEngine.enqueueProfileMutation(syncEngine.profileVersion || 1, S.settings);
+      }
+      if (typeof zfVaultCrypto !== 'undefined' && typeof zfVaultCrypto.encryptAndSave === 'function') {
+        zfVaultCrypto.encryptAndSave(S);
       }
       return true;
     }catch(e){storageOK=false;showBanner();toast('Could not save (storage full or blocked). Please export a backup.','err');return false;}

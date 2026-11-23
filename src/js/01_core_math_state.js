@@ -331,11 +331,196 @@
 
   /* ---------- storage, schemaVersion: 3 migration & rollback snapshots ---------- */
   const KEY='zestflow.v2';
+  const ENC_KEY='zestflow.v2.enc';
   const SNAP_KEY='zestflow.v2.backupSnapshot';
   const RECOVERY_KEY='zestflow.v2.corrupted_recovery';
   const SCHEMA_VERSION=3;
   let storageOK=true,multiTabConflict=false,recoveryPending=false;
   let rawCorruptedString=null;
+
+  /* ---------- ENTERPRISE WEBCRYPTO AES-256-GCM LOCAL VAULT ENCRYPTION ENGINE ---------- */
+  const zfVaultCrypto = (function() {
+    let _cachedKey = null;
+    const DB_NAME = 'zf_vault_keystore';
+    const STORE_NAME = 'keys';
+    const KEY_ID = 'master_aes_gcm_256';
+
+    function isSupported() {
+      return typeof window !== 'undefined' &&
+             typeof window.crypto !== 'undefined' &&
+             typeof window.crypto.subtle !== 'undefined' &&
+             typeof window.crypto.subtle.encrypt === 'function';
+    }
+
+    function bufToB64(buf) {
+      const bytes = new Uint8Array(buf);
+      let bin = '';
+      for (let i = 0; i < bytes.byteLength; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return (typeof btoa === 'function') ? btoa(bin) : Buffer.from(bytes).toString('base64');
+    }
+
+    function b64ToBuf(b64) {
+      const bin = (typeof atob === 'function') ? atob(b64) : Buffer.from(b64, 'base64').toString('binary');
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      return bytes;
+    }
+
+    function openDb() {
+      return new Promise((resolve, reject) => {
+        if (typeof indexedDB === 'undefined') return reject(new Error('IndexedDB unavailable'));
+        try {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = e => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME);
+            }
+          };
+          req.onsuccess = e => resolve(e.target.result);
+          req.onerror = () => reject(req.error || new Error('Failed to open keystore DB'));
+        } catch (e) {
+          reject(e);
+        }
+      });
+    }
+
+    async function getKeyFromDb(db) {
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.get(KEY_ID);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        } catch (_) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function saveKeyToDb(db, key) {
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          const store = tx.objectStore(STORE_NAME);
+          store.put(key, KEY_ID);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (_) {
+          resolve(false);
+        }
+      });
+    }
+
+    async function getOrCreateKey() {
+      if (_cachedKey) return _cachedKey;
+      if (!isSupported()) return null;
+
+      try {
+        const db = await openDb();
+        const storedKey = await getKeyFromDb(db);
+        if (storedKey && storedKey.algorithm && storedKey.algorithm.name === 'AES-GCM') {
+          _cachedKey = storedKey;
+          return _cachedKey;
+        }
+        const newKey = await window.crypto.subtle.generateKey(
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['encrypt', 'decrypt']
+        );
+        await saveKeyToDb(db, newKey);
+        _cachedKey = newKey;
+        return _cachedKey;
+      } catch (_) {
+        if (!_cachedKey) {
+          try {
+            _cachedKey = await window.crypto.subtle.generateKey(
+              { name: 'AES-GCM', length: 256 },
+              false,
+              ['encrypt', 'decrypt']
+            );
+          } catch (_) {}
+        }
+        return _cachedKey;
+      }
+    }
+
+    async function encrypt(dataObj) {
+      if (!isSupported()) return null;
+      try {
+        const key = await getOrCreateKey();
+        if (!key) return null;
+        const iv = window.crypto.getRandomValues(new Uint8Array(12));
+        const jsonStr = typeof dataObj === 'string' ? dataObj : JSON.stringify(dataObj);
+        const encoded = new TextEncoder().encode(jsonStr);
+        const ciphertext = await window.crypto.subtle.encrypt(
+          { name: 'AES-GCM', iv: iv },
+          key,
+          encoded
+        );
+        return {
+          v: 1,
+          alg: 'AES-256-GCM',
+          iv: bufToB64(iv),
+          ct: bufToB64(ciphertext),
+          ts: Date.now()
+        };
+      } catch (err) {
+        return null;
+      }
+    }
+
+    async function decrypt(payload) {
+      if (!isSupported() || !payload || !payload.iv || !payload.ct) return null;
+      try {
+        const key = await getOrCreateKey();
+        if (!key) return null;
+        const iv = b64ToBuf(payload.iv);
+        const ct = b64ToBuf(payload.ct);
+        const decrypted = await window.crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: iv },
+          key,
+          ct
+        );
+        const jsonStr = new TextDecoder().decode(decrypted);
+        return JSON.parse(jsonStr);
+      } catch (err) {
+        return null;
+      }
+    }
+
+    async function encryptAndSave(dataObj) {
+      try {
+        if (!isSupported()) return false;
+        const payload = await encrypt(dataObj);
+        if (payload && typeof localStorage !== 'undefined') {
+          localStorage.setItem(ENC_KEY, JSON.stringify(payload));
+          return true;
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    return {
+      isSupported,
+      encrypt,
+      decrypt,
+      encryptAndSave,
+      getOrCreateKey,
+      get status() {
+        return isSupported() ? 'AES-256-GCM Active' : 'Software Fallback';
+      }
+    };
+  })();
+
+  if (typeof window !== 'undefined') {
+    window.zfVaultCrypto = zfVaultCrypto;
+  }
 
   /* ---------- authoritative authentication state architecture (Batch 3) ---------- */
   const SUPABASE_CONFIG={
