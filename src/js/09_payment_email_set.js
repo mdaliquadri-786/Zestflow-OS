@@ -6,7 +6,7 @@
     let totalCollected = 0;
     let totalPending = 0;
     let paymentRecords = [];
-    const cur = S.settings.defaults.currency || 'USD';
+    const cur = S.settings.defaults.currency || 'INR';
 
     inv.forEach(i => {
       if (i.status === 'void') return;

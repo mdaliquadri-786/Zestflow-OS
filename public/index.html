@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-XKSRcQwV8Whe68DHnhFjhDL9gn/mIpm3EsknxKq6DTw=' 'sha256-5aeU548xvIjfYcU3247MWexO7nAKoYV2vtXV8F/oUVQ=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-jRE0hYhIM033AVrKbyHXvLp9nZD0tGK8VbkOl9DbPSs=' 'sha256-0pD0joXcoo/CEeV4v1CuxDkSNIRzSHpoqT+EhpiD/88=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -7253,8 +7253,8 @@ dialog.zf-closing::backdrop {
     <form method="dialog" class="dlg" style="width:min(680px, calc(100vw - 32px));max-height:85vh;display:flex;flex-direction:column">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;border-bottom:1px solid var(--line-2);padding-bottom:12px">
         <div>
-          <h2 id="clientChatDlgName" style="margin:0 0 4px;font-size:18px">Client Communication</h2>
-          <div id="clientChatDlgMeta" style="font-size:12.5px;color:var(--muted)">Confidential CRM Chat &amp; Interaction Stream</div>
+          <h2 id="clientChatDlgName" style="margin:0 0 4px;font-size:18px">Client Interaction Log &amp; Direct Dispatch</h2>
+          <div id="clientChatDlgMeta" style="font-size:12.5px;color:var(--muted)">Direct WhatsApp / Email Dispatch &amp; Client Activity Log</div>
         </div>
         <button type="button" class="btn sm icon" data-act="close-client-chat" aria-label="Close">✕</button>
       </div>
@@ -8272,7 +8272,7 @@ dialog.zf-closing::backdrop {
       amt = amt.grand != null ? amt.grand : amt.total;
     }
     const val = Number(amt) || 0;
-    const curU = String(cur || 'USD').toUpperCase();
+    const curU = String(cur || 'INR').toUpperCase();
     const intPart = Math.floor(Math.abs(val));
     const fracPart = Math.round((Math.abs(val) - intPart) * 100);
 
@@ -10580,7 +10580,7 @@ dialog.zf-closing::backdrop {
       const accentRgb = lay === 'cashfund' ? '2, 132, 199' : '255, 87, 51';
       parts.push('<div class="invo-guide-banner" style="background:#ffffff;border:1px solid rgba(15,23,42,0.08);border-radius:18px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px;box-shadow:0 4px 20px rgba(15,23,42,0.03);flex-wrap:wrap">' +
         '<div style="display:flex;align-items:center;gap:12px">' +
-          '<div style="width:38px;height:38px;border-radius:12px;background:rgba(' + accentRgb + ',0.1);color:' + accentCol + ';display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">💡</div>' +
+          '<div style="width:38px;height:38px;border-radius:12px;background:rgba(' + accentRgb + ',0.1);color:' + accentCol + ';display:flex;align-items:center;justify-content:center;flex-shrink:0">' + zfIcon('sparkles', 18) + '</div>' +
           '<div>' +
             '<div style="font-size:13px;font-weight:700;color:var(--text,#0f172a)">New to ZestFlow OS or invoicing software?</div>' +
             '<div style="font-size:12px;color:var(--muted,#64748b)">Read our non-technical visual guide for effortless &amp; productive usage across all features and workflows.</div>' +
@@ -10588,7 +10588,7 @@ dialog.zf-closing::backdrop {
         '</div>' +
         '<div style="display:flex;align-items:center;gap:10px">' +
           '<button type="button" class="btn sm primary" data-act="nav" data-page="instructions" style="background:' + accentCol + '!important;color:#ffffff!important;border:none!important;border-radius:99px;font-weight:700;font-size:12px;padding:8px 20px;cursor:pointer;box-shadow:0 3px 12px rgba(' + accentRgb + ',0.32)">Read Instructions →</button>' +
-          '<button type="button" class="btn sm ghost" data-act="dismiss-guide-banner" style="width:30px;height:30px;border-radius:50%;border:none;background:rgba(15,23,42,0.05);color:#64748b;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center" title="Dismiss notification">✕</button>' +
+          '<button type="button" class="btn sm ghost" data-act="dismiss-guide-banner" style="width:30px;height:30px;border-radius:50%;border:none;background:rgba(15,23,42,0.05);color:#64748b;cursor:pointer;display:flex;align-items:center;justify-content:center" title="Dismiss notification">' + zfIcon('x', 14) + '</button>' +
         '</div>' +
       '</div>');
     }
@@ -11842,7 +11842,7 @@ dialog.zf-closing::backdrop {
       try {
         const rawU = JSON.parse(localStorage.getItem('zf_auth_user') || '{}');
         if (rawU && rawU.email && rawU.email !== 'guest@zestflow.local') email = rawU.email;
-        else if (rawU && rawU.name && !isStorageLabel(rawU.name) && rawU.name !== 'Mohammed Ali Quadri') return rawU.name.trim();
+        else if (rawU && rawU.name && !isStorageLabel(rawU.name) && rawU.name !== 'Mohammed Ali Quadri' && rawU.name !== 'Enterprise User') return rawU.name.trim();
       } catch (_) {}
     }
     if (email) {
@@ -11858,7 +11858,7 @@ dialog.zf-closing::backdrop {
     }
 
     // 4. Clean professional fallback (never "Client Vault" or "Offline Vault")
-    return (S && S.settings && S.settings.business && S.settings.business.name && !isStorageLabel(S.settings.business.name)) ? S.settings.business.name.trim() : 'Mohammed Ali Quadri';
+    return (S && S.settings && S.settings.business && S.settings.business.name && !isStorageLabel(S.settings.business.name)) ? S.settings.business.name.trim() : 'My Workspace';
   }
 
   function getActiveUserInitials() {
@@ -12611,7 +12611,7 @@ dialog.zf-closing::backdrop {
     }
 
     // 5. Currency Extraction
-    let cur = (S && S.settings && S.settings.defaults && S.settings.defaults.currency) || 'USD';
+    let cur = (S && S.settings && S.settings.defaults && S.settings.defaults.currency) || 'INR';
     if (/₹|\bINR\b|\brupees?\b|\brs\.?\b/i.test(text)) cur = 'INR';
     else if (/\bSAR\b|\briyals?\b|ر\.س/i.test(text)) cur = 'SAR';
     else if (/\bAED\b|\bdirhams?\b|د\.إ/i.test(text)) cur = 'AED';
@@ -14655,7 +14655,7 @@ dialog.zf-closing::backdrop {
 
   
     function getCrossPageWidgetHTML(wId, cur, totalBilled, paidTotal, dueTotal) {
-    cur = cur || (S.settings.baseCurrency || 'USD');
+    cur = cur || (S.settings.baseCurrency || 'INR');
     if (wId === 'widget-clients') {
       const topClient = (S.clients && S.clients[0]) ? S.clients[0].name : 'Acme Global';
       return '<div class="invo-card widget-tile-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:18px">' +
@@ -14953,7 +14953,7 @@ dialog.zf-closing::backdrop {
     const lay = layoutName || (S && S.settings && S.settings.layout) || 'invowise';
     const curCfg = getDashboardLayout(lay, S.settings && S.settings.dashboardLayout);
     const existingIds = curCfg.order;
-    const cur = S.settings.baseCurrency || 'USD';
+    const cur = S.settings.baseCurrency || 'INR';
     const totalBilled = S.invoices.reduce((acc, i) => acc + (calc(i).total || 0), 0);
     const btnThemeBg = lay === 'cashfund' ? '#0284c7' : '#ff5733';
 
@@ -15447,7 +15447,7 @@ dialog.zf-closing::backdrop {
           '<button type="button" class="btn sm ghost" data-act="open-widget-catalog" title="Add Widgets from Other Pages" style="display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:99px;font-size:11.5px;color:#0284c7;border:1px solid rgba(2,132,199,0.3);background:rgba(2,132,199,0.06);cursor:pointer">' +
             '<span>+ Add Widgets</span>' +
           '</button>' +
-          (ui.isCustomizingDashboard ? '<button type="button" class="btn sm ghost" data-act="reset-dash-custom" title="Reset to Factory Layout" style="display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:99px;font-size:11.5px;color:var(--muted);border:1px solid var(--line-2);cursor:pointer"><span>↺ Reset</span></button>' : '') +
+          (ui.isCustomizingDashboard ? '<button type="button" class="btn sm ghost" data-act="reset-dash-custom" title="Reset to Factory Layout" style="display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:99px;font-size:11.5px;color:var(--muted);border:1px solid var(--line-2);cursor:pointer">' + zfIcon('refresh', 13) + ' <span>Reset</span></button>' : '') +
           '<button type="button" class="btn sm ghost cmd-pill-btn" data-act="open-cmd-palette" title="Global Command Palette (Ctrl+K)" style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid rgba(15,23,42,0.1);border-radius:99px;font-size:11.5px;color:var(--text);background:var(--surface,#fff);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.04)">' +
             '<svg class="i" style="width:12px;height:12px"><use href="#i-search"/></svg>' +
             '<span>Commands</span>' +
@@ -16022,7 +16022,7 @@ dialog.zf-closing::backdrop {
     } else {
       remindersHTML = '<div class="invo-remind-item expanded" style="margin-bottom:10px">' +
         '<div class="invo-remind-top">' +
-          '<div class="invo-av" style="background:#dcfce7;color:#15803d;width:34px;height:34px;font-weight:800;font-size:12px">⚡</div>' +
+          '<div class="invo-av" style="background:#dcfce7;color:#15803d;width:34px;height:34px;display:flex;align-items:center;justify-content:center">' + zfIcon('zap', 14) + '</div>' +
           '<div class="invo-client-meta">' +
             '<strong>Automated Escalation Rule</strong>' +
             '<span>Auto-dispatches WhatsApp &amp; Email on due date</span>' +
@@ -16039,7 +16039,7 @@ dialog.zf-closing::backdrop {
       '</div>' +
       '<div class="invo-remind-item" data-act="nav" data-page="email" style="cursor:pointer">' +
         '<span class="invo-status-dot green"></span>' +
-        '<div class="invo-av" style="background:#e0e7ff;color:#4338ca;width:28px;height:28px;font-size:11px">WA</div>' +
+        '<div class="invo-av" style="background:#e0e7ff;color:#4338ca;width:28px;height:28px;display:flex;align-items:center;justify-content:center">' + zfIcon('mail', 14) + '</div>' +
         '<div class="invo-client-meta">' +
           '<strong>WhatsApp 1-Click Dispatch</strong>' +
           '<span>wa.me automated template ready</span>' +
@@ -16605,7 +16605,7 @@ dialog.zf-closing::backdrop {
           '<button type="button" class="btn sm ghost" data-act="open-widget-catalog" title="Add Widgets from Other Pages" style="display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:10px;font-size:11.5px;font-weight:700;color:var(--text);border:1px solid var(--line-2);cursor:pointer">' +
             '<span style="color:#ff5733">+</span> <span>Add Widgets</span>' +
           '</button>' +
-          '<button type="button" class="btn sm ghost invo-reset-btn" data-act="reset-dash-custom" title="Reset Dashboard to Original Factory Layout" style="padding:5px 12px;font-size:11.5px;font-weight:700;border-radius:10px;border:1px solid rgba(255,87,51,0.3);color:#ff5733;background:rgba(255,87,51,0.06);cursor:pointer">↺ <span>Reset Layout</span></button>' +
+          '<button type="button" class="btn sm ghost invo-reset-btn" data-act="reset-dash-custom" title="Reset Dashboard to Original Factory Layout" style="padding:5px 12px;font-size:11.5px;font-weight:700;border-radius:10px;border:1px solid rgba(255,87,51,0.3);color:#ff5733;background:rgba(255,87,51,0.06);cursor:pointer;display:inline-flex;align-items:center;gap:4px">' + zfIcon('refresh', 14) + ' <span>Reset Layout</span></button>' +
           '<button type="button" class="invo-create-btn" data-act="nav-new" title="New Invoice">+</button>' +
         '</div>' +
       '</div>' +
@@ -17742,10 +17742,73 @@ dialog.zf-closing::backdrop {
     'GBP_SAR': 4.74,   'SAR_GBP': 0.2110
   };
 
+  let _liveFxRates = null;
+  const FX_CACHE_KEY = 'zf_live_fx_cache';
+  const FX_CACHE_TTL = 6 * 60 * 60 * 1000; // 6 hours
+
+  function loadCachedFxRates() {
+    try {
+      if (typeof localStorage === 'undefined') return null;
+      const raw = localStorage.getItem(FX_CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.timestamp && (Date.now() - parsed.timestamp < FX_CACHE_TTL) && parsed.rates) {
+        return parsed.rates;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  _liveFxRates = loadCachedFxRates();
+
+  function syncLiveFxRates() {
+    if (typeof fetch === 'undefined') return;
+    try {
+      const hasTimeout = typeof setTimeout === 'function';
+      const controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      const timeoutId = (controller && hasTimeout) ? setTimeout(() => controller.abort(), 8000) : null;
+      fetch('https://open.er-api.com/v6/latest/USD', {
+        headers: { 'Accept': 'application/json' },
+        signal: controller ? controller.signal : undefined
+      }).then(res => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      }).then(data => {
+        if (timeoutId && typeof clearTimeout === 'function') clearTimeout(timeoutId);
+        if (data && data.rates && typeof data.rates === 'object') {
+          _liveFxRates = data.rates;
+          try {
+            if (typeof localStorage !== 'undefined') {
+              localStorage.setItem(FX_CACHE_KEY, JSON.stringify({
+                timestamp: Date.now(),
+                rates: data.rates
+              }));
+            }
+          } catch (_) {}
+        }
+      }).catch(_err => {
+        if (timeoutId && typeof clearTimeout === 'function') clearTimeout(timeoutId);
+      });
+    } catch (_) {}
+  }
+
+  if (typeof window !== 'undefined' && typeof setTimeout === 'function') {
+    setTimeout(syncLiveFxRates, 1500);
+  }
+
   function getRealTimeExchangeRate(baseCur, targetCur) {
     if (!baseCur || !targetCur || baseCur === targetCur) return '1.00';
     const b = baseCur.toUpperCase();
     const t = targetCur.toUpperCase();
+
+    // Check live / cached rates first (base: USD)
+    if (_liveFxRates && _liveFxRates[b] && _liveFxRates[t]) {
+      const rateB = _liveFxRates[b];
+      const rateT = _liveFxRates[t];
+      const r = rateT / rateB;
+      return (r >= 1 ? r.toFixed(2) : r.toFixed(4));
+    }
+
     const pair = b + '_' + t;
     if (REAL_TIME_FX_PARITY[pair]) return String(REAL_TIME_FX_PARITY[pair]);
     // Cross rate via USD
@@ -17952,7 +18015,7 @@ dialog.zf-closing::backdrop {
     let totalCollected = 0;
     let totalPending = 0;
     let paymentRecords = [];
-    const cur = S.settings.defaults.currency || 'USD';
+    const cur = S.settings.defaults.currency || 'INR';
 
     inv.forEach(i => {
       if (i.status === 'void') return;
@@ -19690,7 +19753,7 @@ dialog.zf-closing::backdrop {
       return true;
     });
 
-    const cur = (S.settings && S.settings.defaults && S.settings.defaults.currency) || 'USD';
+    const cur = (S.settings && S.settings.defaults && S.settings.defaults.currency) || 'INR';
     let billed = 0, paid = 0, due = 0;
     filtered.forEach(i => {
       const c = calc(i);
@@ -20670,7 +20733,7 @@ dialog.zf-closing::backdrop {
     try {
       if (typeof logHistory === 'function') {
         const actionStr = isRefund ? 'Refund recorded' : 'Payment recorded';
-        const noteStr = (isRefund ? 'Refund' : 'Payment') + ' of ' + fmtMoney(amountMinor, inv.currency || 'USD') + ' via ' + (entry.method || (isRefund ? 'Refund' : 'Default'));
+        const noteStr = (isRefund ? 'Refund' : 'Payment') + ' of ' + fmtMoney(amountMinor, inv.currency || 'INR') + ' via ' + (entry.method || (isRefund ? 'Refund' : 'Default'));
         logHistory(inv, actionStr, noteStr);
       }
     } catch(e) {}
@@ -21093,7 +21156,7 @@ dialog.zf-closing::backdrop {
       toast(ed.inv.showSeal ? 'Applied Official Stamp & Seal!' : 'Removed stamp', 'ok');
     }
     if(t.dataset && t.dataset.f === 'secondaryCurrency' && ed && ed.inv) {
-      const base = ed.inv.currency || 'USD';
+      const base = ed.inv.currency || 'INR';
       const sec = t.value;
       if (sec && sec !== base) {
         const rate = getRealTimeExchangeRate(base, sec);
@@ -21422,8 +21485,8 @@ dialog.zf-closing::backdrop {
       }
       case 'sync-live-fx':{
         if (ed && ed.inv) {
-          const base = ed.inv.currency || 'USD';
-          const sec = ed.inv.secondaryCurrency || (base === 'USD' ? 'INR' : 'USD');
+          const base = ed.inv.currency || 'INR';
+          const sec = ed.inv.secondaryCurrency || (base === 'INR' ? 'USD' : 'INR');
           ed.inv.secondaryCurrency = sec;
           const fxRate = getRealTimeExchangeRate(base, sec);
           ed.inv.exchangeRate = fxRate;
@@ -22252,7 +22315,7 @@ dialog.zf-closing::backdrop {
         if(!items.length){
           items.push({id:uid(),desc:'Periodic Statement of Account Ledger Balance',qty:1,rate:0,amount:0,taxRate:0});
         }
-        const curr=clientInvs[0]?.currency||S.settings.defaults.currency||'USD';
+        const curr=clientInvs[0]?.currency||S.settings.defaults.currency||'INR';
         const docNum='SOA-'+new Date().getFullYear()+'-'+String(Math.floor(Math.random()*9000)+1000);
         const soaDoc=normInvoice({
           title:'statement',
@@ -22575,7 +22638,12 @@ dialog.zf-closing::backdrop {
           }
         });
         persist();
-        toast('Escalation pipeline processed ' + pending.length + ' invoices (' + count + ' matched active rules)', 'ok');
+        const hasWebhook = !!(S && S.settings && S.settings.business && S.settings.business.emailWebhook);
+        if (hasWebhook) {
+          toast('Escalation pipeline processed ' + pending.length + ' invoices (' + count + ' matched active rules)', 'ok');
+        } else {
+          toast('Escalation Queue Prepared — click WhatsApp or Email below to dispatch', 'info');
+        }
         render();
         break;
       }
@@ -22597,7 +22665,7 @@ dialog.zf-closing::backdrop {
           csvCell(l.channel || ''),
           csvCell(l.tone || ''),
           csvCell(String(l.amount || 0)),
-          csvCell(l.currency || 'USD'),
+          csvCell(l.currency || 'INR'),
           csvCell(l.status || '')
         ]);
         const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\r\n');
@@ -22610,8 +22678,8 @@ dialog.zf-closing::backdrop {
         const clPhone = b.dataset.phone || '';
         const clEmail = b.dataset.email || '';
         activeClientChat = { name: clName, phone: clPhone, email: clEmail };
-        $('#clientChatDlgName').textContent = clName;
-        $('#clientChatDlgMeta').textContent = [clPhone ? '📞 ' + clPhone : '', clEmail ? '✉️ ' + clEmail : ''].filter(Boolean).join(' · ') || 'Confidential CRM Channel';
+        $('#clientChatDlgName').textContent = clName + ' — Client Interaction Log & Direct Dispatch';
+        $('#clientChatDlgMeta').textContent = [clPhone ? '📞 ' + clPhone : '', clEmail ? '✉️ ' + clEmail : ''].filter(Boolean).join(' · ') || 'Direct Dispatch & Activity Log';
         const waLink = $('#clientChatDlgWa');
         if (waLink) {
           const digits = isValidE164Digits(clPhone);

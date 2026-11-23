@@ -727,7 +727,7 @@
       const accentRgb = lay === 'cashfund' ? '2, 132, 199' : '255, 87, 51';
       parts.push('<div class="invo-guide-banner" style="background:#ffffff;border:1px solid rgba(15,23,42,0.08);border-radius:18px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px;box-shadow:0 4px 20px rgba(15,23,42,0.03);flex-wrap:wrap">' +
         '<div style="display:flex;align-items:center;gap:12px">' +
-          '<div style="width:38px;height:38px;border-radius:12px;background:rgba(' + accentRgb + ',0.1);color:' + accentCol + ';display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">💡</div>' +
+          '<div style="width:38px;height:38px;border-radius:12px;background:rgba(' + accentRgb + ',0.1);color:' + accentCol + ';display:flex;align-items:center;justify-content:center;flex-shrink:0">' + zfIcon('sparkles', 18) + '</div>' +
           '<div>' +
             '<div style="font-size:13px;font-weight:700;color:var(--text,#0f172a)">New to ZestFlow OS or invoicing software?</div>' +
             '<div style="font-size:12px;color:var(--muted,#64748b)">Read our non-technical visual guide for effortless &amp; productive usage across all features and workflows.</div>' +
@@ -735,7 +735,7 @@
         '</div>' +
         '<div style="display:flex;align-items:center;gap:10px">' +
           '<button type="button" class="btn sm primary" data-act="nav" data-page="instructions" style="background:' + accentCol + '!important;color:#ffffff!important;border:none!important;border-radius:99px;font-weight:700;font-size:12px;padding:8px 20px;cursor:pointer;box-shadow:0 3px 12px rgba(' + accentRgb + ',0.32)">Read Instructions →</button>' +
-          '<button type="button" class="btn sm ghost" data-act="dismiss-guide-banner" style="width:30px;height:30px;border-radius:50%;border:none;background:rgba(15,23,42,0.05);color:#64748b;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center" title="Dismiss notification">✕</button>' +
+          '<button type="button" class="btn sm ghost" data-act="dismiss-guide-banner" style="width:30px;height:30px;border-radius:50%;border:none;background:rgba(15,23,42,0.05);color:#64748b;cursor:pointer;display:flex;align-items:center;justify-content:center" title="Dismiss notification">' + zfIcon('x', 14) + '</button>' +
         '</div>' +
       '</div>');
     }

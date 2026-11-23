@@ -110,7 +110,7 @@
 
   
     function getCrossPageWidgetHTML(wId, cur, totalBilled, paidTotal, dueTotal) {
-    cur = cur || (S.settings.baseCurrency || 'USD');
+    cur = cur || (S.settings.baseCurrency || 'INR');
     if (wId === 'widget-clients') {
       const topClient = (S.clients && S.clients[0]) ? S.clients[0].name : 'Acme Global';
       return '<div class="invo-card widget-tile-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:18px">' +
@@ -408,7 +408,7 @@
     const lay = layoutName || (S && S.settings && S.settings.layout) || 'invowise';
     const curCfg = getDashboardLayout(lay, S.settings && S.settings.dashboardLayout);
     const existingIds = curCfg.order;
-    const cur = S.settings.baseCurrency || 'USD';
+    const cur = S.settings.baseCurrency || 'INR';
     const totalBilled = S.invoices.reduce((acc, i) => acc + (calc(i).total || 0), 0);
     const btnThemeBg = lay === 'cashfund' ? '#0284c7' : '#ff5733';
 
@@ -902,7 +902,7 @@
           '<button type="button" class="btn sm ghost" data-act="open-widget-catalog" title="Add Widgets from Other Pages" style="display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:99px;font-size:11.5px;color:#0284c7;border:1px solid rgba(2,132,199,0.3);background:rgba(2,132,199,0.06);cursor:pointer">' +
             '<span>+ Add Widgets</span>' +
           '</button>' +
-          (ui.isCustomizingDashboard ? '<button type="button" class="btn sm ghost" data-act="reset-dash-custom" title="Reset to Factory Layout" style="display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:99px;font-size:11.5px;color:var(--muted);border:1px solid var(--line-2);cursor:pointer"><span>↺ Reset</span></button>' : '') +
+          (ui.isCustomizingDashboard ? '<button type="button" class="btn sm ghost" data-act="reset-dash-custom" title="Reset to Factory Layout" style="display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:99px;font-size:11.5px;color:var(--muted);border:1px solid var(--line-2);cursor:pointer">' + zfIcon('refresh', 13) + ' <span>Reset</span></button>' : '') +
           '<button type="button" class="btn sm ghost cmd-pill-btn" data-act="open-cmd-palette" title="Global Command Palette (Ctrl+K)" style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid rgba(15,23,42,0.1);border-radius:99px;font-size:11.5px;color:var(--text);background:var(--surface,#fff);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.04)">' +
             '<svg class="i" style="width:12px;height:12px"><use href="#i-search"/></svg>' +
             '<span>Commands</span>' +
@@ -1477,7 +1477,7 @@
     } else {
       remindersHTML = '<div class="invo-remind-item expanded" style="margin-bottom:10px">' +
         '<div class="invo-remind-top">' +
-          '<div class="invo-av" style="background:#dcfce7;color:#15803d;width:34px;height:34px;font-weight:800;font-size:12px">⚡</div>' +
+          '<div class="invo-av" style="background:#dcfce7;color:#15803d;width:34px;height:34px;display:flex;align-items:center;justify-content:center">' + zfIcon('zap', 14) + '</div>' +
           '<div class="invo-client-meta">' +
             '<strong>Automated Escalation Rule</strong>' +
             '<span>Auto-dispatches WhatsApp &amp; Email on due date</span>' +
@@ -1494,7 +1494,7 @@
       '</div>' +
       '<div class="invo-remind-item" data-act="nav" data-page="email" style="cursor:pointer">' +
         '<span class="invo-status-dot green"></span>' +
-        '<div class="invo-av" style="background:#e0e7ff;color:#4338ca;width:28px;height:28px;font-size:11px">WA</div>' +
+        '<div class="invo-av" style="background:#e0e7ff;color:#4338ca;width:28px;height:28px;display:flex;align-items:center;justify-content:center">' + zfIcon('mail', 14) + '</div>' +
         '<div class="invo-client-meta">' +
           '<strong>WhatsApp 1-Click Dispatch</strong>' +
           '<span>wa.me automated template ready</span>' +
@@ -2060,7 +2060,7 @@
           '<button type="button" class="btn sm ghost" data-act="open-widget-catalog" title="Add Widgets from Other Pages" style="display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:10px;font-size:11.5px;font-weight:700;color:var(--text);border:1px solid var(--line-2);cursor:pointer">' +
             '<span style="color:#ff5733">+</span> <span>Add Widgets</span>' +
           '</button>' +
-          '<button type="button" class="btn sm ghost invo-reset-btn" data-act="reset-dash-custom" title="Reset Dashboard to Original Factory Layout" style="padding:5px 12px;font-size:11.5px;font-weight:700;border-radius:10px;border:1px solid rgba(255,87,51,0.3);color:#ff5733;background:rgba(255,87,51,0.06);cursor:pointer">↺ <span>Reset Layout</span></button>' +
+          '<button type="button" class="btn sm ghost invo-reset-btn" data-act="reset-dash-custom" title="Reset Dashboard to Original Factory Layout" style="padding:5px 12px;font-size:11.5px;font-weight:700;border-radius:10px;border:1px solid rgba(255,87,51,0.3);color:#ff5733;background:rgba(255,87,51,0.06);cursor:pointer;display:inline-flex;align-items:center;gap:4px">' + zfIcon('refresh', 14) + ' <span>Reset Layout</span></button>' +
           '<button type="button" class="invo-create-btn" data-act="nav-new" title="New Invoice">+</button>' +
         '</div>' +
       '</div>' +

@@ -132,10 +132,73 @@
     'GBP_SAR': 4.74,   'SAR_GBP': 0.2110
   };
 
+  let _liveFxRates = null;
+  const FX_CACHE_KEY = 'zf_live_fx_cache';
+  const FX_CACHE_TTL = 6 * 60 * 60 * 1000; // 6 hours
+
+  function loadCachedFxRates() {
+    try {
+      if (typeof localStorage === 'undefined') return null;
+      const raw = localStorage.getItem(FX_CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.timestamp && (Date.now() - parsed.timestamp < FX_CACHE_TTL) && parsed.rates) {
+        return parsed.rates;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  _liveFxRates = loadCachedFxRates();
+
+  function syncLiveFxRates() {
+    if (typeof fetch === 'undefined') return;
+    try {
+      const hasTimeout = typeof setTimeout === 'function';
+      const controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      const timeoutId = (controller && hasTimeout) ? setTimeout(() => controller.abort(), 8000) : null;
+      fetch('https://open.er-api.com/v6/latest/USD', {
+        headers: { 'Accept': 'application/json' },
+        signal: controller ? controller.signal : undefined
+      }).then(res => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      }).then(data => {
+        if (timeoutId && typeof clearTimeout === 'function') clearTimeout(timeoutId);
+        if (data && data.rates && typeof data.rates === 'object') {
+          _liveFxRates = data.rates;
+          try {
+            if (typeof localStorage !== 'undefined') {
+              localStorage.setItem(FX_CACHE_KEY, JSON.stringify({
+                timestamp: Date.now(),
+                rates: data.rates
+              }));
+            }
+          } catch (_) {}
+        }
+      }).catch(_err => {
+        if (timeoutId && typeof clearTimeout === 'function') clearTimeout(timeoutId);
+      });
+    } catch (_) {}
+  }
+
+  if (typeof window !== 'undefined' && typeof setTimeout === 'function') {
+    setTimeout(syncLiveFxRates, 1500);
+  }
+
   function getRealTimeExchangeRate(baseCur, targetCur) {
     if (!baseCur || !targetCur || baseCur === targetCur) return '1.00';
     const b = baseCur.toUpperCase();
     const t = targetCur.toUpperCase();
+
+    // Check live / cached rates first (base: USD)
+    if (_liveFxRates && _liveFxRates[b] && _liveFxRates[t]) {
+      const rateB = _liveFxRates[b];
+      const rateT = _liveFxRates[t];
+      const r = rateT / rateB;
+      return (r >= 1 ? r.toFixed(2) : r.toFixed(4));
+    }
+
     const pair = b + '_' + t;
     if (REAL_TIME_FX_PARITY[pair]) return String(REAL_TIME_FX_PARITY[pair]);
     // Cross rate via USD

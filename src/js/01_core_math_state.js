@@ -124,7 +124,7 @@
       amt = amt.grand != null ? amt.grand : amt.total;
     }
     const val = Number(amt) || 0;
-    const curU = String(cur || 'USD').toUpperCase();
+    const curU = String(cur || 'INR').toUpperCase();
     const intPart = Math.floor(Math.abs(val));
     const fracPart = Math.round((Math.abs(val) - intPart) * 100);
 

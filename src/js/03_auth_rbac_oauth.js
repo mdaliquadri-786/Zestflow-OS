@@ -483,7 +483,7 @@
       try {
         const rawU = JSON.parse(localStorage.getItem('zf_auth_user') || '{}');
         if (rawU && rawU.email && rawU.email !== 'guest@zestflow.local') email = rawU.email;
-        else if (rawU && rawU.name && !isStorageLabel(rawU.name) && rawU.name !== 'Mohammed Ali Quadri') return rawU.name.trim();
+        else if (rawU && rawU.name && !isStorageLabel(rawU.name) && rawU.name !== 'Mohammed Ali Quadri' && rawU.name !== 'Enterprise User') return rawU.name.trim();
       } catch (_) {}
     }
     if (email) {
@@ -499,7 +499,7 @@
     }
 
     // 4. Clean professional fallback (never "Client Vault" or "Offline Vault")
-    return (S && S.settings && S.settings.business && S.settings.business.name && !isStorageLabel(S.settings.business.name)) ? S.settings.business.name.trim() : 'Mohammed Ali Quadri';
+    return (S && S.settings && S.settings.business && S.settings.business.name && !isStorageLabel(S.settings.business.name)) ? S.settings.business.name.trim() : 'My Workspace';
   }
 
   function getActiveUserInitials() {
@@ -1252,7 +1252,7 @@
     }
 
     // 5. Currency Extraction
-    let cur = (S && S.settings && S.settings.defaults && S.settings.defaults.currency) || 'USD';
+    let cur = (S && S.settings && S.settings.defaults && S.settings.defaults.currency) || 'INR';
     if (/₹|\bINR\b|\brupees?\b|\brs\.?\b/i.test(text)) cur = 'INR';
     else if (/\bSAR\b|\briyals?\b|ر\.س/i.test(text)) cur = 'SAR';
     else if (/\bAED\b|\bdirhams?\b|د\.إ/i.test(text)) cur = 'AED';

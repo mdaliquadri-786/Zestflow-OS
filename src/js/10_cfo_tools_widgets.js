@@ -422,7 +422,7 @@
       return true;
     });
 
-    const cur = (S.settings && S.settings.defaults && S.settings.defaults.currency) || 'USD';
+    const cur = (S.settings && S.settings.defaults && S.settings.defaults.currency) || 'INR';
     let billed = 0, paid = 0, due = 0;
     filtered.forEach(i => {
       const c = calc(i);
@@ -1402,7 +1402,7 @@
     try {
       if (typeof logHistory === 'function') {
         const actionStr = isRefund ? 'Refund recorded' : 'Payment recorded';
-        const noteStr = (isRefund ? 'Refund' : 'Payment') + ' of ' + fmtMoney(amountMinor, inv.currency || 'USD') + ' via ' + (entry.method || (isRefund ? 'Refund' : 'Default'));
+        const noteStr = (isRefund ? 'Refund' : 'Payment') + ' of ' + fmtMoney(amountMinor, inv.currency || 'INR') + ' via ' + (entry.method || (isRefund ? 'Refund' : 'Default'));
         logHistory(inv, actionStr, noteStr);
       }
     } catch(e) {}

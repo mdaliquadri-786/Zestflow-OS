@@ -235,7 +235,7 @@
       toast(ed.inv.showSeal ? 'Applied Official Stamp & Seal!' : 'Removed stamp', 'ok');
     }
     if(t.dataset && t.dataset.f === 'secondaryCurrency' && ed && ed.inv) {
-      const base = ed.inv.currency || 'USD';
+      const base = ed.inv.currency || 'INR';
       const sec = t.value;
       if (sec && sec !== base) {
         const rate = getRealTimeExchangeRate(base, sec);
@@ -564,8 +564,8 @@
       }
       case 'sync-live-fx':{
         if (ed && ed.inv) {
-          const base = ed.inv.currency || 'USD';
-          const sec = ed.inv.secondaryCurrency || (base === 'USD' ? 'INR' : 'USD');
+          const base = ed.inv.currency || 'INR';
+          const sec = ed.inv.secondaryCurrency || (base === 'INR' ? 'USD' : 'INR');
           ed.inv.secondaryCurrency = sec;
           const fxRate = getRealTimeExchangeRate(base, sec);
           ed.inv.exchangeRate = fxRate;
@@ -1394,7 +1394,7 @@
         if(!items.length){
           items.push({id:uid(),desc:'Periodic Statement of Account Ledger Balance',qty:1,rate:0,amount:0,taxRate:0});
         }
-        const curr=clientInvs[0]?.currency||S.settings.defaults.currency||'USD';
+        const curr=clientInvs[0]?.currency||S.settings.defaults.currency||'INR';
         const docNum='SOA-'+new Date().getFullYear()+'-'+String(Math.floor(Math.random()*9000)+1000);
         const soaDoc=normInvoice({
           title:'statement',
@@ -1717,7 +1717,12 @@
           }
         });
         persist();
-        toast('Escalation pipeline processed ' + pending.length + ' invoices (' + count + ' matched active rules)', 'ok');
+        const hasWebhook = !!(S && S.settings && S.settings.business && S.settings.business.emailWebhook);
+        if (hasWebhook) {
+          toast('Escalation pipeline processed ' + pending.length + ' invoices (' + count + ' matched active rules)', 'ok');
+        } else {
+          toast('Escalation Queue Prepared — click WhatsApp or Email below to dispatch', 'info');
+        }
         render();
         break;
       }
@@ -1739,7 +1744,7 @@
           csvCell(l.channel || ''),
           csvCell(l.tone || ''),
           csvCell(String(l.amount || 0)),
-          csvCell(l.currency || 'USD'),
+          csvCell(l.currency || 'INR'),
           csvCell(l.status || '')
         ]);
         const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\r\n');
@@ -1752,8 +1757,8 @@
         const clPhone = b.dataset.phone || '';
         const clEmail = b.dataset.email || '';
         activeClientChat = { name: clName, phone: clPhone, email: clEmail };
-        $('#clientChatDlgName').textContent = clName;
-        $('#clientChatDlgMeta').textContent = [clPhone ? '📞 ' + clPhone : '', clEmail ? '✉️ ' + clEmail : ''].filter(Boolean).join(' · ') || 'Confidential CRM Channel';
+        $('#clientChatDlgName').textContent = clName + ' — Client Interaction Log & Direct Dispatch';
+        $('#clientChatDlgMeta').textContent = [clPhone ? '📞 ' + clPhone : '', clEmail ? '✉️ ' + clEmail : ''].filter(Boolean).join(' · ') || 'Direct Dispatch & Activity Log';
         const waLink = $('#clientChatDlgWa');
         if (waLink) {
           const digits = isValidE164Digits(clPhone);
