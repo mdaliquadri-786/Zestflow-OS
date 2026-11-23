@@ -1754,7 +1754,7 @@
     const items = [
       { show: isOwner, title: 'Platform Control Plane', sub: 'Create Client Orgs, Warn, Kill-Switch Suspend, Backup JSON & Delete', act: 'nav', page: 'platform-console', tag: 'Tier 0' },
       { show: canTeam, title: 'Team & Organization Branches', sub: 'Manage real company outlets, Managers & Staff access', act: 'nav', page: 'team', tag: 'Tier 1' },
-      { show: true, title: 'Forensic Audit Trail & SIEM', sub: '3-pane calendar, tier, diff & SHA-512 immutable telemetry log', act: 'nav', page: 'audit', tag: 'SHA-512' },
+      { show: true, title: 'Forensic Audit Trail & SIEM', sub: '3-pane calendar, tier, diff & SHA-512 immutable telemetry log', act: 'nav', page: 'audit-logs', tag: 'SHA-512' },
       { show: true, title: 'POS Zero-Lag Mode (Mall / Kiosk)', sub: 'Disables all 41 blurs & 21 animations for <16ms retail speed', act: 'toggle-pos-lite', page: '', tag: 'Hardware' },
       { show: true, title: 'MCA Schedule-III Statutory (.XLSX)', sub: 'Indian Companies Act 2013 Receivables Ageing & Turnover workbook', act: 'export-mca-schedule3-xlsx', page: '', tag: 'CA Ready' },
       { show: true, title: '48-Hour CA Read-Only Auditor Pass', sub: 'Time-boxed statutory pack link (GSTR-1 + MCA III + SHA-512)', act: 'open-ca-auditor-pass', page: '', tag: 'Auditor' },

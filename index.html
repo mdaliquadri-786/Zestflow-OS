@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-evru435to5GWNn93sbBM50MaOQuW/y4mY99ru3maEGc=' 'sha256-5Aib8xnm1WsszNhfkQtedUnUKdhyKIlJkpZD59IeORQ=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-tmv6BzU/GwDchINMeV6U6vjG8dqLe+hrL7wXJWVEPxE=' 'sha256-HQwQ70bdycFKTg93g3K/yhCdUwcB/F4g8qfeS2Y8boQ=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -3209,7 +3209,7 @@ dialog.zf-closing::backdrop {
     font-weight: 700;
     background: #f1f5f9;
     color: #64748b;
-
+  }
 
   /* Executive Governance Bar & Zero-Overlap Top-Nav Layout */
   body.layout-invowise .invo-top-nav {
@@ -3219,7 +3219,7 @@ dialog.zf-closing::backdrop {
     gap: 10px !important;
     padding: 8px 0 18px 0 !important;
   }
-  body.layout-invowise .invo-top-row {
+  body.layout-invowise .invo-top-row { margin-bottom: 0 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
@@ -3504,7 +3504,7 @@ dialog.zf-closing::backdrop {
     padding: 2px 6px;
     border-radius: 4px;
     border: 1px solid rgba(15, 23, 42, 0.06);
-  }
+  
   html[data-theme="dark"] .invo-search-wrap kbd {
     background: rgba(255, 255, 255, 0.08);
     color: #94a3b8;
@@ -17110,7 +17110,7 @@ dialog.zf-closing::backdrop {
           '<button type="button" class="invo-gov-btn ' + (curPage==='team'?'active':'') + '" id="invo-nav-team" data-act="nav" data-page="team" data-nav="team" style="' + (canAccessTeam ? '' : 'display:none') + '">' +
             '<svg class="i" style="width:13px;height:13px" aria-hidden="true"><use href="#i-users"/></svg> <span>Team &amp; Access</span>' +
           '</button>' +
-          '<button type="button" class="invo-gov-btn ' + (curPage==='audit'?'active':'') + '" id="invo-nav-audit" data-act="nav" data-page="audit" data-nav="audit">' +
+          '<button type="button" class="invo-gov-btn ' + (curPage==='audit-logs'?'active':'') + '" id="invo-nav-audit" data-act="nav" data-page="audit-logs" data-nav="audit">' +
             '<svg class="i" style="width:13px;height:13px" aria-hidden="true"><use href="#i-shield"/></svg> <span>SHA-512 Audit Logs</span>' +
           '</button>' +
         '</div>' +
@@ -19445,7 +19445,11 @@ dialog.zf-closing::backdrop {
         after: afterState || null
       }, extraMeta || {});
       if (typeof logAuditEvent === 'function') {
-        logAuditEvent(namespace, (target || namespace) + ' [' + code + ']', detailObj);
+        const cleanSummary = (target || namespace) + ' [' + code + ']';
+        logAuditEvent(namespace, cleanSummary, cleanSummary);
+        if (S && Array.isArray(S.auditLogs) && S.auditLogs[0]) {
+          S.auditLogs[0].meta = detailObj;
+        }
       }
     } catch (e) {}
   }
@@ -19482,7 +19486,12 @@ dialog.zf-closing::backdrop {
         : (act.includes('layout') ? 'ui.layout.switched'
         : (act === 'toggle-pos-lite' ? 'ui.pos_mode.toggled'
         : (act === 'nav' ? 'ui.route.clicked' : 'ui.action.' + act.replace(/[^a-z0-9_-]/gi, '_'))));
-      recordForensicTelemetry(ns, (el.tagName || 'BTN').toLowerCase() + '[data-act="' + act + '"]', 200, null, { label: String(el.textContent || '').trim().slice(0, 48) });
+      const _nowT = Date.now();
+      if (window.__zfLastTelTs && (_nowT - window.__zfLastTelTs) < 200) return;
+      window.__zfLastTelTs = _nowT;
+      const _lbl = String(el.textContent || '').trim().slice(0, 48);
+      const _tag = (el.tagName || 'BTN').toLowerCase() + '[data-act="' + act + '"]';
+      setTimeout(function () { recordForensicTelemetry(ns, _tag, 200, null, { label: _lbl }); }, 0);
     }, true);
   }
 
@@ -19494,7 +19503,7 @@ dialog.zf-closing::backdrop {
     const myOrg = ((typeof _platformContext !== 'undefined' && _platformContext && _platformContext.orgName) || '').toLowerCase();
 
     return raw.map((l, idx) => {
-      const m = (l && l.meta && typeof l.meta === 'object') ? l.meta : {};
+      const m = (l && l.meta && typeof l.meta === 'object') ? l.meta : ((l && l.details && typeof l.details === 'object') ? l.details : {});
       const ts = l.timestamp || new Date().toISOString();
       const dateStr = String(ts).slice(0, 10);
       const timeStr = String(ts).slice(11, 23);
@@ -19512,14 +19521,14 @@ dialog.zf-closing::backdrop {
         actorEmail: m.actor_email || myEmail || 'local',
         tier: tier,
         org: m.org_name || (S && S.settings && S.settings.business && S.settings.business.name) || 'Workspace',
-        target: m.target || l.details || l.action || '',
+        target: String(m.target || (typeof l.target === 'string' ? l.target : '') || (typeof l.details === 'string' ? l.details : '') || l.action || ''),
         sessionId: m.session_id || _zfSessionId,
         viewport: m.viewport || '',
         ua: m.ua || '',
         before: m.before || null,
         after: m.after || null,
         prevHash: l.prevHash || 'GENESIS',
-        hash: l.hash || ''
+        hash: l.entryHash || l.hash || ''
       };
     }).filter(e => {
       if (isOwner) return true;
@@ -23358,7 +23367,7 @@ dialog.zf-closing::backdrop {
     const items = [
       { show: isOwner, title: 'Platform Control Plane', sub: 'Create Client Orgs, Warn, Kill-Switch Suspend, Backup JSON & Delete', act: 'nav', page: 'platform-console', tag: 'Tier 0' },
       { show: canTeam, title: 'Team & Organization Branches', sub: 'Manage real company outlets, Managers & Staff access', act: 'nav', page: 'team', tag: 'Tier 1' },
-      { show: true, title: 'Forensic Audit Trail & SIEM', sub: '3-pane calendar, tier, diff & SHA-512 immutable telemetry log', act: 'nav', page: 'audit', tag: 'SHA-512' },
+      { show: true, title: 'Forensic Audit Trail & SIEM', sub: '3-pane calendar, tier, diff & SHA-512 immutable telemetry log', act: 'nav', page: 'audit-logs', tag: 'SHA-512' },
       { show: true, title: 'POS Zero-Lag Mode (Mall / Kiosk)', sub: 'Disables all 41 blurs & 21 animations for <16ms retail speed', act: 'toggle-pos-lite', page: '', tag: 'Hardware' },
       { show: true, title: 'MCA Schedule-III Statutory (.XLSX)', sub: 'Indian Companies Act 2013 Receivables Ageing & Turnover workbook', act: 'export-mca-schedule3-xlsx', page: '', tag: 'CA Ready' },
       { show: true, title: '48-Hour CA Read-Only Auditor Pass', sub: 'Time-boxed statutory pack link (GSTR-1 + MCA III + SHA-512)', act: 'open-ca-auditor-pass', page: '', tag: 'Auditor' },

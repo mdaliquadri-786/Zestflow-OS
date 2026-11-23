@@ -1211,7 +1211,7 @@
           '<button type="button" class="invo-gov-btn ' + (curPage==='team'?'active':'') + '" id="invo-nav-team" data-act="nav" data-page="team" data-nav="team" style="' + (canAccessTeam ? '' : 'display:none') + '">' +
             '<svg class="i" style="width:13px;height:13px" aria-hidden="true"><use href="#i-users"/></svg> <span>Team &amp; Access</span>' +
           '</button>' +
-          '<button type="button" class="invo-gov-btn ' + (curPage==='audit'?'active':'') + '" id="invo-nav-audit" data-act="nav" data-page="audit" data-nav="audit">' +
+          '<button type="button" class="invo-gov-btn ' + (curPage==='audit-logs'?'active':'') + '" id="invo-nav-audit" data-act="nav" data-page="audit-logs" data-nav="audit">' +
             '<svg class="i" style="width:13px;height:13px" aria-hidden="true"><use href="#i-shield"/></svg> <span>SHA-512 Audit Logs</span>' +
           '</button>' +
         '</div>' +

@@ -3159,7 +3159,7 @@ dialog.zf-closing::backdrop {
     font-weight: 700;
     background: #f1f5f9;
     color: #64748b;
-
+  }
 
   /* Executive Governance Bar & Zero-Overlap Top-Nav Layout */
   body.layout-invowise .invo-top-nav {
@@ -3169,7 +3169,7 @@ dialog.zf-closing::backdrop {
     gap: 10px !important;
     padding: 8px 0 18px 0 !important;
   }
-  body.layout-invowise .invo-top-row {
+  body.layout-invowise .invo-top-row { margin-bottom: 0 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;

@@ -420,7 +420,11 @@
         after: afterState || null
       }, extraMeta || {});
       if (typeof logAuditEvent === 'function') {
-        logAuditEvent(namespace, (target || namespace) + ' [' + code + ']', detailObj);
+        const cleanSummary = (target || namespace) + ' [' + code + ']';
+        logAuditEvent(namespace, cleanSummary, cleanSummary);
+        if (S && Array.isArray(S.auditLogs) && S.auditLogs[0]) {
+          S.auditLogs[0].meta = detailObj;
+        }
       }
     } catch (e) {}
   }
@@ -457,7 +461,12 @@
         : (act.includes('layout') ? 'ui.layout.switched'
         : (act === 'toggle-pos-lite' ? 'ui.pos_mode.toggled'
         : (act === 'nav' ? 'ui.route.clicked' : 'ui.action.' + act.replace(/[^a-z0-9_-]/gi, '_'))));
-      recordForensicTelemetry(ns, (el.tagName || 'BTN').toLowerCase() + '[data-act="' + act + '"]', 200, null, { label: String(el.textContent || '').trim().slice(0, 48) });
+      const _nowT = Date.now();
+      if (window.__zfLastTelTs && (_nowT - window.__zfLastTelTs) < 200) return;
+      window.__zfLastTelTs = _nowT;
+      const _lbl = String(el.textContent || '').trim().slice(0, 48);
+      const _tag = (el.tagName || 'BTN').toLowerCase() + '[data-act="' + act + '"]';
+      setTimeout(function () { recordForensicTelemetry(ns, _tag, 200, null, { label: _lbl }); }, 0);
     }, true);
   }
 
@@ -469,7 +478,7 @@
     const myOrg = ((typeof _platformContext !== 'undefined' && _platformContext && _platformContext.orgName) || '').toLowerCase();
 
     return raw.map((l, idx) => {
-      const m = (l && l.meta && typeof l.meta === 'object') ? l.meta : {};
+      const m = (l && l.meta && typeof l.meta === 'object') ? l.meta : ((l && l.details && typeof l.details === 'object') ? l.details : {});
       const ts = l.timestamp || new Date().toISOString();
       const dateStr = String(ts).slice(0, 10);
       const timeStr = String(ts).slice(11, 23);
@@ -487,14 +496,14 @@
         actorEmail: m.actor_email || myEmail || 'local',
         tier: tier,
         org: m.org_name || (S && S.settings && S.settings.business && S.settings.business.name) || 'Workspace',
-        target: m.target || l.details || l.action || '',
+        target: String(m.target || (typeof l.target === 'string' ? l.target : '') || (typeof l.details === 'string' ? l.details : '') || l.action || ''),
         sessionId: m.session_id || _zfSessionId,
         viewport: m.viewport || '',
         ua: m.ua || '',
         before: m.before || null,
         after: m.after || null,
         prevHash: l.prevHash || 'GENESIS',
-        hash: l.hash || ''
+        hash: l.entryHash || l.hash || ''
       };
     }).filter(e => {
       if (isOwner) return true;
