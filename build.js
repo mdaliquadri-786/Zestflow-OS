@@ -64,5 +64,16 @@ if (fs.existsSync(assetsSrc)) {
   fs.cpSync(assetsSrc, path.join(publicDir, 'assets'), { recursive: true, force: true });
 }
 
+// 4. Update dynamic Service Worker Cache Version with build timestamp/hash
+const cacheVersion = 'zestflow-os-v' + Date.now();
+for (const swFile of [path.join(rootDir, 'sw.js'), path.join(publicDir, 'sw.js')]) {
+  if (fs.existsSync(swFile)) {
+    let swSrc = fs.readFileSync(swFile, 'utf8');
+    swSrc = swSrc.replace(/const\s+CACHE_NAME\s*=\s*['"][^'"]+['"];/, `const CACHE_NAME = '${cacheVersion}';`);
+    fs.writeFileSync(swFile, swSrc, 'utf8');
+  }
+}
+console.log(`[BUILD] Service Worker Cache Version: ${cacheVersion}`);
+
 console.log(`[BUILD] Built public/index.html (${(finalHtml.length / 1024).toFixed(1)} KB)`);
 console.log(`[BUILD] CSP SHA-256 Locked: sha256-${hashLf}`);

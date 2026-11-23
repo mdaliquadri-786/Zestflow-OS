@@ -1,5 +1,5 @@
 // ZestFlow OS — Progressive Web App Service Worker
-const CACHE_NAME = 'zestflow-shell-v1';
+const CACHE_NAME = 'zestflow-os-v1795432043507';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -38,22 +38,37 @@ self.addEventListener('fetch', (e) => {
   // Bypass external APIs and Supabase RPCs
   if (url.origin !== self.location.origin) return;
 
+  // 1. Network-First Strategy for HTML Navigation & Page Documents
+  if (e.request.mode === 'navigate' || (e.request.headers.get('accept') && e.request.headers.get('accept').includes('text/html'))) {
+    e.respondWith(
+      fetch(e.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const resClone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(e.request, resClone));
+          }
+          return networkResponse;
+        })
+        .catch(() => {
+          return caches.match(e.request).then((cached) => {
+            return cached || caches.match('/index.html') || caches.match('/');
+          });
+        })
+    );
+    return;
+  }
+
+  // 2. Cache-First with Network Fallback for Static Assets
   e.respondWith(
-    fetch(e.request)
-      .then((networkResponse) => {
-        if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
+    caches.match(e.request).then((cached) => {
+      if (cached) return cached;
+      return fetch(e.request).then((networkResponse) => {
+        if (networkResponse && networkResponse.status === 200) {
           const resClone = networkResponse.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(e.request, resClone));
         }
         return networkResponse;
-      })
-      .catch(() => {
-        return caches.match(e.request).then((cached) => {
-          if (cached) return cached;
-          if (e.request.mode === 'navigate') {
-            return caches.match('/index.html');
-          }
-        });
-      })
+      });
+    })
   );
 });

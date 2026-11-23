@@ -236,10 +236,11 @@
     const suInit=$('#sideUserInitial');if(suInit)suInit.textContent=uInit;
     const active=ui.currentPage==='editor'?'invoices':ui.currentPage;
     ['dashboard','invoices','clients','settings','team','platform-console'].forEach(p=>{
-      const b1=$('#nav-'+p),b2=$('#mnav-'+p),b3=$('#cnav-'+p);
+      const b1=$('#nav-'+p),b2=$('#mnav-'+p),b3=$('#cnav-'+p),b4=$('#invo-nav-'+p);
       if(b1){if(p===active)b1.setAttribute('aria-current','page');else if(typeof b1.removeAttribute==='function')b1.removeAttribute('aria-current')}
       if(b2){if(p===active)b2.setAttribute('aria-current','page');else if(typeof b2.removeAttribute==='function')b2.removeAttribute('aria-current')}
       if(b3){if(p===active)b3.setAttribute('aria-current','page');else if(typeof b3.removeAttribute==='function')b3.removeAttribute('aria-current')}
+      if(b4){if(p===active){b4.setAttribute('aria-current','page');b4.classList.add('active');}else{if(typeof b4.removeAttribute==='function')b4.removeAttribute('aria-current');b4.classList.remove('active');}}
     });
     const mn=$('#mnav-new');
     if(mn){if(ui.currentPage==='editor'&&ed&&ed.isNew)mn.setAttribute('aria-current','page');else mn.removeAttribute('aria-current')}

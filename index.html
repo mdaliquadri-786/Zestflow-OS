@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-yrAK7REuNpyhwA8/ez+LfIaMHxXV0IJAqDnEiRJxzyQ=' 'sha256-KL/isiVkhdw6nCZZ//mLBhwyH83fIjp1ddKPSmGdm58=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-XJD068cOM07W8mSRAXpkoQIMAN0cGtRwvpOKLa3cJaI=' 'sha256-2vZRIYC313jQUpP3KscxB2VTW3ykKolPZzdmXwxrBbA=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -12445,8 +12445,8 @@ dialog.zf-closing::backdrop {
       return;
     }
 
-    // Sidebar: Platform Console navigation item (Tier 0 only)
-    document.querySelectorAll('#nav-platform-console, #cnav-platform-console, [data-page="platform-console"], .nav-platform-console').forEach(el => {
+    // Sidebar & Top-Nav: Platform Console navigation item (Tier 0 only)
+    document.querySelectorAll('#nav-platform-console, #cnav-platform-console, #invo-nav-platform-console, [data-page="platform-console"], .nav-platform-console').forEach(el => {
       if (!isOwner) {
         el.style.display = 'none';
       } else {
@@ -12454,9 +12454,9 @@ dialog.zf-closing::backdrop {
       }
     });
 
-    // Sidebar: Team navigation item (Tier 0 & Tier 1 only)
+    // Sidebar & Top-Nav: Team navigation item (Tier 0 & Tier 1 only)
     const canAccessTeam = isOwner || serverRole === 'org_admin' || tier <= 1;
-    document.querySelectorAll('#nav-team, #cnav-team, [data-page="team"], .nav-team').forEach(el => {
+    document.querySelectorAll('#nav-team, #cnav-team, #invo-nav-team, [data-page="team"], .nav-team').forEach(el => {
       if (!canAccessTeam) {
         el.style.display = 'none';
       } else {
@@ -12704,6 +12704,7 @@ dialog.zf-closing::backdrop {
     window.enforceOrgStatusLockout = enforceOrgStatusLockout;
     window.getPlatformAccessContext = getPlatformAccessContext;
     window.applyRoleAdaptiveUI = applyRoleAdaptiveUI;
+    window.supabaseEmailAuth = supabaseEmailAuth;
   }
 
   async function supabaseEmailAuth(email, password, isSignUp) {
@@ -13464,6 +13465,7 @@ dialog.zf-closing::backdrop {
     authMethod: 'guest',
     email: '',
     password: '',
+    authBanner: null,
     layout: (typeof localStorage !== 'undefined' && localStorage.getItem('zf_layout')) || 'invowise',
     surface: (typeof localStorage !== 'undefined' && localStorage.getItem('zf_theme') === 'dark') ? 'obsidian' : 'daylight',
     wallpaperIndex: (typeof localStorage !== 'undefined' && Number(localStorage.getItem('zf_onboarding_wallpaper'))) || 0,
@@ -13729,6 +13731,7 @@ dialog.zf-closing::backdrop {
           '</div>' +
 
           '<form id="authForm" style="display:flex;flex-direction:column;gap:14px">' +
+            (onboardingState.authBanner ? '<div id="authInlineBanner" style="background:' + (onboardingState.authBanner.type === 'ok' ? 'rgba(16,185,129,0.12)' : 'rgba(239,68,68,0.12)') + ';border:1px solid ' + (onboardingState.authBanner.type === 'ok' ? 'rgba(16,185,129,0.3)' : 'rgba(239,68,68,0.3)') + ';color:' + (onboardingState.authBanner.type === 'ok' ? '#10b981' : '#ef4444') + ';padding:10px 14px;border-radius:10px;font-size:12px;font-weight:600;margin-bottom:4px;line-height:1.4">' + esc(onboardingState.authBanner.text) + '</div>' : '') +
             '<div>' +
               '<label style="display:block;font-size:11.5px;font-weight:700;margin-bottom:4px;color:' + mutedColor + '">Work Email</label>' +
               '<div style="position:relative">' +
@@ -14400,6 +14403,7 @@ dialog.zf-closing::backdrop {
     const am = e.target.closest('[data-authmode]');
     if (am) {
       onboardingState.authMode = am.dataset.authmode;
+      onboardingState.authBanner = null;
       renderOnboardingStage();
       return;
     }
@@ -14486,20 +14490,90 @@ dialog.zf-closing::backdrop {
     if (e.target.id === 'inpPass') onboardingState.password = e.target.value;
   });
 
-  document.addEventListener('submit', (e) => {
+  document.addEventListener('submit', async (e) => {
     if (e.target.id === 'authForm') {
       e.preventDefault();
-      const email = onboardingState.email || ($('#inpEmail') ? $('#inpEmail').value.trim() : '');
-      const pass = onboardingState.password || ($('#inpPass') ? $('#inpPass').value : '');
+      const authForm = e.target;
+      const btn = document.getElementById('btnAuthSubmit');
+      const emailInp = document.getElementById('inpEmail');
+      const passInp = document.getElementById('inpPass');
+      const email = (emailInp ? emailInp.value.trim() : '') || onboardingState.email;
+      const pass = (passInp ? passInp.value : '') || onboardingState.password;
+      const isSignup = onboardingState.authMode === 'signup';
+
       if (!email || !pass) {
         toast('Please enter your email and password.', 'err');
         return;
       }
-      onboardingState.authMethod = 'email';
-      continueAsGuestAuth();
-      toast('Authenticated — select your workspace layout', 'ok');
-      onboardingState.step = 2;
-      renderOnboardingStage();
+
+      onboardingState.email = email;
+      onboardingState.password = pass;
+
+      if (btn) {
+        btn.disabled = true;
+        btn.dataset.origText = btn.innerHTML;
+        btn.innerHTML = '<span>' + (isSignup ? 'Creating account...' : 'Signing in...') + '</span>';
+      }
+
+      // Remove any existing inline auth banner
+      const existingBanner = document.getElementById('authInlineBanner');
+      if (existingBanner && existingBanner.parentNode) {
+        existingBanner.parentNode.removeChild(existingBanner);
+      }
+      onboardingState.authBanner = null;
+
+      try {
+        if (typeof supabaseEmailAuth !== 'function') throw new Error('Supabase Auth engine not initialized');
+        const result = await supabaseEmailAuth(email, pass, isSignup);
+
+        if (result && result.success && !result.confirmed) {
+          // Email confirmation pending
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = btn.dataset.origText || ((isSignup ? '<span>Create Workspace</span>' : '<span>Sign in</span>') + zfIcon('arrow-right', 15));
+          }
+          const confirmMsg = '✓ Confirmation email dispatched to ' + email + '. Check your inbox and click the confirmation link, then sign in below.';
+          onboardingState.authBanner = { text: confirmMsg, type: 'ok' };
+          onboardingState.authMode = 'signin';
+          renderOnboardingStage();
+          toast('Verification email sent to ' + email, 'info');
+          return;
+        }
+
+        // Authentication succeeded
+        if (typeof fetchPlatformAccessContext === 'function') {
+          try { await fetchPlatformAccessContext(); } catch (_) {}
+        }
+
+        if (typeof localStorage !== 'undefined') {
+          localStorage.setItem('zf_auth_user', email);
+        }
+
+        if (onboardingState.authMode === 'signin' || (typeof localStorage !== 'undefined' && localStorage.getItem('zf_onboarded'))) {
+          if (typeof localStorage !== 'undefined') localStorage.setItem('zf_onboarded', '1');
+          const ob = document.getElementById('onboardOverlay');
+          if (ob) ob.style.display = 'none';
+          if (typeof document !== 'undefined' && document.body) document.body.classList.remove('onboard-active');
+          if (typeof render === 'function') render();
+          toast('Welcome back to ZestFlow OS!', 'ok');
+        } else {
+          onboardingState.step = 2;
+          renderOnboardingStage();
+        }
+      } catch (err) {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = btn.dataset.origText || ((isSignup ? '<span>Create Workspace</span>' : '<span>Sign in</span>') + zfIcon('arrow-right', 15));
+        }
+        const errMsg = err.message || 'Authentication failed. Please verify credentials.';
+        onboardingState.authBanner = { text: errMsg, type: 'err' };
+        const banner = document.createElement('div');
+        banner.id = 'authInlineBanner';
+        banner.style.cssText = 'background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);color:#ef4444;padding:10px 14px;border-radius:10px;font-size:12px;font-weight:600;margin-bottom:12px;line-height:1.4';
+        banner.textContent = errMsg;
+        authForm.insertBefore(banner, authForm.firstChild);
+        toast(errMsg, 'err');
+      }
     }
   });
 
@@ -15036,10 +15110,11 @@ dialog.zf-closing::backdrop {
     const suInit=$('#sideUserInitial');if(suInit)suInit.textContent=uInit;
     const active=ui.currentPage==='editor'?'invoices':ui.currentPage;
     ['dashboard','invoices','clients','settings','team','platform-console'].forEach(p=>{
-      const b1=$('#nav-'+p),b2=$('#mnav-'+p),b3=$('#cnav-'+p);
+      const b1=$('#nav-'+p),b2=$('#mnav-'+p),b3=$('#cnav-'+p),b4=$('#invo-nav-'+p);
       if(b1){if(p===active)b1.setAttribute('aria-current','page');else if(typeof b1.removeAttribute==='function')b1.removeAttribute('aria-current')}
       if(b2){if(p===active)b2.setAttribute('aria-current','page');else if(typeof b2.removeAttribute==='function')b2.removeAttribute('aria-current')}
       if(b3){if(p===active)b3.setAttribute('aria-current','page');else if(typeof b3.removeAttribute==='function')b3.removeAttribute('aria-current')}
+      if(b4){if(p===active){b4.setAttribute('aria-current','page');b4.classList.add('active');}else{if(typeof b4.removeAttribute==='function')b4.removeAttribute('aria-current');b4.classList.remove('active');}}
     });
     const mn=$('#mnav-new');
     if(mn){if(ui.currentPage==='editor'&&ed&&ed.isNew)mn.setAttribute('aria-current','page');else mn.removeAttribute('aria-current')}
@@ -16600,6 +16675,8 @@ dialog.zf-closing::backdrop {
             '<button type="button" class="invo-pill ' + (curPage==='clients'?'active':'') + '" data-act="nav" data-page="clients">Clients</button>' +
             '<button type="button" class="invo-pill ' + (curPage==='report'?'active':'') + '" data-act="nav" data-page="report">Report</button>' +
             '<button type="button" class="invo-pill ' + (curPage==='email'?'active':'') + '" data-act="nav" data-page="email">Email</button>' +
+            '<button type="button" class="invo-pill ' + (curPage==='team'?'active':'') + '" id="invo-nav-team" data-act="nav" data-page="team" data-nav="team" style="display:none">Team</button>' +
+            '<button type="button" class="invo-pill ' + (curPage==='platform-console'?'active':'') + '" id="invo-nav-platform-console" data-act="nav" data-page="platform-console" data-nav="platform-console" style="display:none">Platform</button>' +
           '</nav>' +
         '</div>' +
         '<div class="invo-top-right">' +
@@ -26143,7 +26220,11 @@ Direct Link: https://zestflow.app/pay/${inv.id}`;
 
     if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof location !== 'undefined' && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch(() => {});
+        navigator.serviceWorker.register('/sw.js').then((reg) => {
+          if (reg && typeof reg.update === 'function') {
+            reg.update().catch(() => {});
+          }
+        }).catch(() => {});
       });
     }
   }

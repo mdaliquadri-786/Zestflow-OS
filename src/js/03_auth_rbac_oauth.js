@@ -704,8 +704,8 @@
       return;
     }
 
-    // Sidebar: Platform Console navigation item (Tier 0 only)
-    document.querySelectorAll('#nav-platform-console, #cnav-platform-console, [data-page="platform-console"], .nav-platform-console').forEach(el => {
+    // Sidebar & Top-Nav: Platform Console navigation item (Tier 0 only)
+    document.querySelectorAll('#nav-platform-console, #cnav-platform-console, #invo-nav-platform-console, [data-page="platform-console"], .nav-platform-console').forEach(el => {
       if (!isOwner) {
         el.style.display = 'none';
       } else {
@@ -713,9 +713,9 @@
       }
     });
 
-    // Sidebar: Team navigation item (Tier 0 & Tier 1 only)
+    // Sidebar & Top-Nav: Team navigation item (Tier 0 & Tier 1 only)
     const canAccessTeam = isOwner || serverRole === 'org_admin' || tier <= 1;
-    document.querySelectorAll('#nav-team, #cnav-team, [data-page="team"], .nav-team').forEach(el => {
+    document.querySelectorAll('#nav-team, #cnav-team, #invo-nav-team, [data-page="team"], .nav-team').forEach(el => {
       if (!canAccessTeam) {
         el.style.display = 'none';
       } else {
@@ -963,6 +963,7 @@
     window.enforceOrgStatusLockout = enforceOrgStatusLockout;
     window.getPlatformAccessContext = getPlatformAccessContext;
     window.applyRoleAdaptiveUI = applyRoleAdaptiveUI;
+    window.supabaseEmailAuth = supabaseEmailAuth;
   }
 
   async function supabaseEmailAuth(email, password, isSignUp) {

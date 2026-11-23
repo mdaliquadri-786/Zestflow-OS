@@ -1168,6 +1168,8 @@
             '<button type="button" class="invo-pill ' + (curPage==='clients'?'active':'') + '" data-act="nav" data-page="clients">Clients</button>' +
             '<button type="button" class="invo-pill ' + (curPage==='report'?'active':'') + '" data-act="nav" data-page="report">Report</button>' +
             '<button type="button" class="invo-pill ' + (curPage==='email'?'active':'') + '" data-act="nav" data-page="email">Email</button>' +
+            '<button type="button" class="invo-pill ' + (curPage==='team'?'active':'') + '" id="invo-nav-team" data-act="nav" data-page="team" data-nav="team" style="display:none">Team</button>' +
+            '<button type="button" class="invo-pill ' + (curPage==='platform-console'?'active':'') + '" id="invo-nav-platform-console" data-act="nav" data-page="platform-console" data-nav="platform-console" style="display:none">Platform</button>' +
           '</nav>' +
         '</div>' +
         '<div class="invo-top-right">' +

@@ -12,6 +12,7 @@
     authMethod: 'guest',
     email: '',
     password: '',
+    authBanner: null,
     layout: (typeof localStorage !== 'undefined' && localStorage.getItem('zf_layout')) || 'invowise',
     surface: (typeof localStorage !== 'undefined' && localStorage.getItem('zf_theme') === 'dark') ? 'obsidian' : 'daylight',
     wallpaperIndex: (typeof localStorage !== 'undefined' && Number(localStorage.getItem('zf_onboarding_wallpaper'))) || 0,
@@ -277,6 +278,7 @@
           '</div>' +
 
           '<form id="authForm" style="display:flex;flex-direction:column;gap:14px">' +
+            (onboardingState.authBanner ? '<div id="authInlineBanner" style="background:' + (onboardingState.authBanner.type === 'ok' ? 'rgba(16,185,129,0.12)' : 'rgba(239,68,68,0.12)') + ';border:1px solid ' + (onboardingState.authBanner.type === 'ok' ? 'rgba(16,185,129,0.3)' : 'rgba(239,68,68,0.3)') + ';color:' + (onboardingState.authBanner.type === 'ok' ? '#10b981' : '#ef4444') + ';padding:10px 14px;border-radius:10px;font-size:12px;font-weight:600;margin-bottom:4px;line-height:1.4">' + esc(onboardingState.authBanner.text) + '</div>' : '') +
             '<div>' +
               '<label style="display:block;font-size:11.5px;font-weight:700;margin-bottom:4px;color:' + mutedColor + '">Work Email</label>' +
               '<div style="position:relative">' +
@@ -948,6 +950,7 @@
     const am = e.target.closest('[data-authmode]');
     if (am) {
       onboardingState.authMode = am.dataset.authmode;
+      onboardingState.authBanner = null;
       renderOnboardingStage();
       return;
     }
@@ -1034,20 +1037,90 @@
     if (e.target.id === 'inpPass') onboardingState.password = e.target.value;
   });
 
-  document.addEventListener('submit', (e) => {
+  document.addEventListener('submit', async (e) => {
     if (e.target.id === 'authForm') {
       e.preventDefault();
-      const email = onboardingState.email || ($('#inpEmail') ? $('#inpEmail').value.trim() : '');
-      const pass = onboardingState.password || ($('#inpPass') ? $('#inpPass').value : '');
+      const authForm = e.target;
+      const btn = document.getElementById('btnAuthSubmit');
+      const emailInp = document.getElementById('inpEmail');
+      const passInp = document.getElementById('inpPass');
+      const email = (emailInp ? emailInp.value.trim() : '') || onboardingState.email;
+      const pass = (passInp ? passInp.value : '') || onboardingState.password;
+      const isSignup = onboardingState.authMode === 'signup';
+
       if (!email || !pass) {
         toast('Please enter your email and password.', 'err');
         return;
       }
-      onboardingState.authMethod = 'email';
-      continueAsGuestAuth();
-      toast('Authenticated — select your workspace layout', 'ok');
-      onboardingState.step = 2;
-      renderOnboardingStage();
+
+      onboardingState.email = email;
+      onboardingState.password = pass;
+
+      if (btn) {
+        btn.disabled = true;
+        btn.dataset.origText = btn.innerHTML;
+        btn.innerHTML = '<span>' + (isSignup ? 'Creating account...' : 'Signing in...') + '</span>';
+      }
+
+      // Remove any existing inline auth banner
+      const existingBanner = document.getElementById('authInlineBanner');
+      if (existingBanner && existingBanner.parentNode) {
+        existingBanner.parentNode.removeChild(existingBanner);
+      }
+      onboardingState.authBanner = null;
+
+      try {
+        if (typeof supabaseEmailAuth !== 'function') throw new Error('Supabase Auth engine not initialized');
+        const result = await supabaseEmailAuth(email, pass, isSignup);
+
+        if (result && result.success && !result.confirmed) {
+          // Email confirmation pending
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = btn.dataset.origText || ((isSignup ? '<span>Create Workspace</span>' : '<span>Sign in</span>') + zfIcon('arrow-right', 15));
+          }
+          const confirmMsg = '✓ Confirmation email dispatched to ' + email + '. Check your inbox and click the confirmation link, then sign in below.';
+          onboardingState.authBanner = { text: confirmMsg, type: 'ok' };
+          onboardingState.authMode = 'signin';
+          renderOnboardingStage();
+          toast('Verification email sent to ' + email, 'info');
+          return;
+        }
+
+        // Authentication succeeded
+        if (typeof fetchPlatformAccessContext === 'function') {
+          try { await fetchPlatformAccessContext(); } catch (_) {}
+        }
+
+        if (typeof localStorage !== 'undefined') {
+          localStorage.setItem('zf_auth_user', email);
+        }
+
+        if (onboardingState.authMode === 'signin' || (typeof localStorage !== 'undefined' && localStorage.getItem('zf_onboarded'))) {
+          if (typeof localStorage !== 'undefined') localStorage.setItem('zf_onboarded', '1');
+          const ob = document.getElementById('onboardOverlay');
+          if (ob) ob.style.display = 'none';
+          if (typeof document !== 'undefined' && document.body) document.body.classList.remove('onboard-active');
+          if (typeof render === 'function') render();
+          toast('Welcome back to ZestFlow OS!', 'ok');
+        } else {
+          onboardingState.step = 2;
+          renderOnboardingStage();
+        }
+      } catch (err) {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = btn.dataset.origText || ((isSignup ? '<span>Create Workspace</span>' : '<span>Sign in</span>') + zfIcon('arrow-right', 15));
+        }
+        const errMsg = err.message || 'Authentication failed. Please verify credentials.';
+        onboardingState.authBanner = { text: errMsg, type: 'err' };
+        const banner = document.createElement('div');
+        banner.id = 'authInlineBanner';
+        banner.style.cssText = 'background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);color:#ef4444;padding:10px 14px;border-radius:10px;font-size:12px;font-weight:600;margin-bottom:12px;line-height:1.4';
+        banner.textContent = errMsg;
+        authForm.insertBefore(banner, authForm.firstChild);
+        toast(errMsg, 'err');
+      }
     }
   });
 
