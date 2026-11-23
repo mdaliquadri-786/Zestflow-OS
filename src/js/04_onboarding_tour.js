@@ -966,10 +966,18 @@
     if (e.target.closest('#btnForgot')) {
       const emailInp = document.getElementById('inpEmail');
       const email = ((emailInp && emailInp.value) || onboardingState.email || '').trim();
-      if (email && typeof supabaseResetPassword === 'function') {
-        supabaseResetPassword(email);
-      } else {
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        onboardingState.authBanner = { type: 'err', text: 'Enter your work email above first to receive a password reset link.' };
         toast('Enter your email in the field above to receive a password reset link.', 'info');
+        renderOnboardingStage();
+        return;
+      }
+      if (typeof requestPasswordRecovery === 'function') {
+        onboardingState.authBanner = { type: 'ok', text: 'Sending password recovery link to ' + email + '...' };
+        renderOnboardingStage();
+        requestPasswordRecovery(email);
+      } else {
+        toast('Password recovery service unavailable right now.', 'err');
       }
       return;
     }

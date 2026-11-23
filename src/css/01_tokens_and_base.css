@@ -3159,3 +3159,295 @@ dialog.zf-closing::backdrop {
     font-weight: 700;
     background: #f1f5f9;
     color: #64748b;
+
+
+  /* Executive Governance Bar & Zero-Overlap Top-Nav Layout */
+  body.layout-invowise .invo-top-nav {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    padding: 8px 0 18px 0 !important;
+  }
+  body.layout-invowise .invo-top-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+  .invo-gov-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  }
+  .invo-gov-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .invo-gov-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .invo-gov-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    border: 1px solid var(--line-2);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+  .invo-gov-btn:hover {
+    border-color: #ff5733;
+    color: #ff5733;
+  }
+  .invo-gov-btn.active {
+    background: #ff5733;
+    border-color: #ff5733;
+    color: #ffffff;
+  }
+  .invo-gov-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  .invo-gov-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+    display: inline-block;
+  }
+
+
+  /* ==========================================================================
+     ZESTFLOW OS v3: ZERO-LAG MALL/POS KIOSK MODE, 3-PANE FORENSIC SIEM & HUB
+     ========================================================================== */
+  body.zf-lite-pos,
+  body.zf-lite-pos * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+  body.zf-lite-pos .card,
+  body.zf-lite-pos .invo-gov-bar,
+  body.zf-lite-pos .invo-top-nav {
+    border-width: 1.5px !important;
+  }
+
+  /* 3-Pane Datadog/Vercel-Grade Forensic Audit SIEM Workbench */
+  .zf-siem-shell {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface);
+    margin-top: 12px;
+  }
+  .zf-siem-metrics {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .zf-siem-mcell {
+    padding: 10px 14px;
+    border-right: 1px solid var(--line);
+  }
+  .zf-siem-mcell:last-child { border-right: none; }
+  .zf-siem-mlbl {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    display: block;
+  }
+  .zf-siem-mval {
+    font-size: 17px;
+    font-weight: 800;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+  .zf-siem-grid {
+    display: grid;
+    grid-template-columns: 224px 1fr 340px;
+    min-height: 520px;
+  }
+  .zf-siem-rail {
+    border-right: 1px solid var(--line);
+    padding: 12px;
+    background: var(--surface-2);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .zf-siem-ftitle {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .zf-siem-fbtn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 8px;
+    border-radius: 5px;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    margin-bottom: 2px;
+  }
+  .zf-siem-fbtn:hover { background: var(--surface); }
+  .zf-siem-fbtn.active { background: var(--surface); font-weight: 700; outline: 1px solid var(--line-2); }
+  .zf-siem-stream {
+    min-width: 0;
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .zf-siem-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+  .zf-siem-table th {
+    text-align: left;
+    padding: 8px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-2);
+    white-space: nowrap;
+  }
+  .zf-siem-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+    white-space: nowrap;
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .zf-siem-row { cursor: pointer; }
+  .zf-siem-row:hover { background: var(--surface-2); }
+  .zf-siem-row.selected { background: rgba(255, 87, 51, 0.08); }
+  .zf-siem-insp {
+    border-left: 1px solid var(--line);
+    padding: 14px;
+    background: var(--surface-2);
+    font-size: 11.5px;
+    overflow-y: auto;
+  }
+  .zf-siem-kv {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    row-gap: 6px;
+    column-gap: 8px;
+    margin-bottom: 12px;
+  }
+  .zf-siem-diff {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .zf-siem-diff-del { background: rgba(239, 68, 68, 0.12); color: #ef4444; padding: 4px 8px; word-break: break-all; }
+  .zf-siem-diff-add { background: rgba(34, 197, 94, 0.12); color: #16a34a; padding: 4px 8px; word-break: break-all; }
+  .zf-siem-hash {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 8px;
+    word-break: break-all;
+    line-height: 1.5;
+  }
+  .zf-dot-ok { display:inline-block;width:6px;height:6px;border-radius:50%;background:#22c55e;margin-right:5px; }
+  .zf-dot-err { display:inline-block;width:6px;height:6px;border-radius:50%;background:#ef4444;margin-right:5px; }
+  .zf-dot-warn { display:inline-block;width:6px;height:6px;border-radius:50%;background:#f59e0b;margin-right:5px; }
+
+  /* Capabilities Slide-Over Drawer */
+  .zf-cap-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    background: rgba(2, 6, 23, 0.6);
+    display: flex;
+    justify-content: flex-end;
+  }
+  .zf-cap-drawer {
+    width: 460px;
+    max-width: 94vw;
+    height: 100%;
+    background: var(--surface);
+    border-left: 1px solid var(--line-2);
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .zf-cap-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+  }
+  .zf-cap-row:hover { border-color: #ff5733; }
+
+  @media (max-width: 1080px) {
+    .zf-siem-grid { grid-template-columns: 1fr; }
+    .zf-siem-metrics { grid-template-columns: repeat(2, 1fr); }
+    .zf-siem-rail { border-right: none; border-bottom: 1px solid var(--line); }
+    .zf-siem-insp { border-left: none; border-top: 1px solid var(--line); }
+  }

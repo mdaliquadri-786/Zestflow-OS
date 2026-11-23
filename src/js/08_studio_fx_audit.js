@@ -366,7 +366,281 @@
     appendAuditLogToCloud(action, target, details, actor, branch);
   }
 
+
+  /* ==========================================================================
+     ZESTFLOW OS v3: 3-PANE FORENSIC AUDIT TRAIL & FULL-TELEMETRY SIEM ENGINE
+     Role-Scoped: Tier 0 sees All Orgs | Tier 1 CEO sees Own Org | Tier 2/3 Own
+     ========================================================================== */
+  const _siemUiState = {
+    cat: 'all',
+    status: 'all',
+    tier: 'all',
+    org: 'all',
+    fromDate: '',
+    toDate: '',
+    q: '',
+    selectedId: null
+  };
+  const _zfSessionId = 'ses_' + Math.random().toString(36).slice(2, 8);
+
+  function classifyAuditCategory(action) {
+    const a = String(action || '').toLowerCase();
+    if (a.includes('auth') || a.includes('login') || a.includes('logout') || a.includes('session')) return 'auth';
+    if (a.includes('route') || a.includes('nav') || a.includes('reload') || a.includes('refresh')) return 'navigation';
+    if (a.includes('ui.') || a.includes('theme') || a.includes('layout') || a.includes('wallpaper') || a.includes('pos')) return 'ui';
+    if (a.includes('rbac') || a.includes('org') || a.includes('member') || a.includes('killswitch') || a.includes('deny') || a.includes('denied') || a.includes('blocked')) return 'governance';
+    return 'finance';
+  }
+
+  function recordForensicTelemetry(namespace, target, outcomeCode, beforeState, afterState, extraMeta) {
+    try {
+      const code = outcomeCode || 200;
+      const tier = (typeof _platformContext !== 'undefined' && _platformContext && typeof _platformContext.roleTier === 'number')
+        ? _platformContext.roleTier
+        : (typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 3);
+      const actorEmail = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.userEmail)
+        || (typeof verifiedAuthUser !== 'undefined' && verifiedAuthUser && verifiedAuthUser.email)
+        || 'offline.guest@local';
+      const orgName = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.orgName)
+        || (S && S.settings && S.settings.business && S.settings.business.name)
+        || 'Workspace';
+      const detailObj = Object.assign({
+        event_id: 'evt_' + Date.now().toString(36).toUpperCase(),
+        session_id: _zfSessionId,
+        namespace: namespace,
+        category: classifyAuditCategory(namespace),
+        status_code: code,
+        tier: tier,
+        actor_email: actorEmail,
+        org_name: orgName,
+        target: target || '',
+        viewport: (typeof window !== 'undefined' ? (window.innerWidth + 'x' + window.innerHeight) : 'headless'),
+        ua: (typeof navigator !== 'undefined' ? String(navigator.userAgent || '').slice(0, 64) : 'node'),
+        before: beforeState || null,
+        after: afterState || null
+      }, extraMeta || {});
+      if (typeof logAuditEvent === 'function') {
+        logAuditEvent(namespace, (target || namespace) + ' [' + code + ']', detailObj);
+      }
+    } catch (e) {}
+  }
+
+  function initForensicTelemetry() {
+    if (typeof window === 'undefined' || window.__zfSiemTelemetryBound) return;
+    window.__zfSiemTelemetryBound = true;
+
+    // 1. Capture Page Load vs. Explicit Page Refresh (F5 / Reload)
+    try {
+      const navEntries = (typeof performance !== 'undefined' && performance.getEntriesByType) ? performance.getEntriesByType('navigation') : [];
+      const navType = (navEntries && navEntries[0] && navEntries[0].type) || 'navigate';
+      recordForensicTelemetry(
+        navType === 'reload' ? 'session.page.reloaded' : 'session.app.loaded',
+        'window.location (' + (location.hash || '#/dashboard') + ')',
+        200,
+        { navigation_type: navType },
+        { route: location.hash || '#/dashboard', pos_lite: document.body ? document.body.classList.contains('zf-lite-pos') : false }
+      );
+    } catch (e) {}
+
+    // 2. Capture Route Navigation
+    window.addEventListener('hashchange', function () {
+      recordForensicTelemetry('ui.route.navigated', 'hashchange -> ' + (location.hash || '#/dashboard'), 200, null, { route: location.hash || '#/dashboard' });
+    });
+
+    // 3. Capture Every Meaningful UI Button Interaction (throttled/clean, ignores high-frequency typing)
+    document.addEventListener('click', function (ev) {
+      const el = ev.target && ev.target.closest ? ev.target.closest('[data-act], [data-page], [data-theme], [data-selectlayout]') : null;
+      if (!el) return;
+      const act = el.getAttribute('data-act') || el.getAttribute('data-page') || el.getAttribute('data-theme') || el.getAttribute('data-selectlayout');
+      if (!act || act.startsWith('siem-')) return;
+      const ns = act.includes('theme') ? 'ui.theme.updated'
+        : (act.includes('layout') ? 'ui.layout.switched'
+        : (act === 'toggle-pos-lite' ? 'ui.pos_mode.toggled'
+        : (act === 'nav' ? 'ui.route.clicked' : 'ui.action.' + act.replace(/[^a-z0-9_-]/gi, '_'))));
+      recordForensicTelemetry(ns, (el.tagName || 'BTN').toLowerCase() + '[data-act="' + act + '"]', 200, null, { label: String(el.textContent || '').trim().slice(0, 48) });
+    }, true);
+  }
+
+  function getScopedAuditLogs() {
+    const raw = (S && Array.isArray(S.auditLogs)) ? S.auditLogs : [];
+    const isOwner = Boolean(typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner);
+    const role = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.serverRole) || 'staff';
+    const myEmail = ((typeof _platformContext !== 'undefined' && _platformContext && _platformContext.userEmail) || '').toLowerCase();
+    const myOrg = ((typeof _platformContext !== 'undefined' && _platformContext && _platformContext.orgName) || '').toLowerCase();
+
+    return raw.map((l, idx) => {
+      const m = (l && l.meta && typeof l.meta === 'object') ? l.meta : {};
+      const ts = l.timestamp || new Date().toISOString();
+      const dateStr = String(ts).slice(0, 10);
+      const timeStr = String(ts).slice(11, 23);
+      const code = Number(m.status_code || (String(l.action || '').toLowerCase().includes('denied') || String(l.action || '').toLowerCase().includes('block') ? 403 : 200));
+      const tier = (typeof m.tier === 'number') ? m.tier : (isOwner ? 0 : (role === 'org_admin' ? 1 : (role === 'branch_manager' ? 2 : 3)));
+      return {
+        id: l.id || ('evt_' + idx),
+        ts,
+        date: dateStr,
+        time: timeStr,
+        ns: m.namespace || l.action || 'system.event',
+        cat: m.category || classifyAuditCategory(l.action),
+        code: code,
+        actor: l.actor || 'System',
+        actorEmail: m.actor_email || myEmail || 'local',
+        tier: tier,
+        org: m.org_name || (S && S.settings && S.settings.business && S.settings.business.name) || 'Workspace',
+        target: m.target || l.details || l.action || '',
+        sessionId: m.session_id || _zfSessionId,
+        viewport: m.viewport || '',
+        ua: m.ua || '',
+        before: m.before || null,
+        after: m.after || null,
+        prevHash: l.prevHash || 'GENESIS',
+        hash: l.hash || ''
+      };
+    }).filter(e => {
+      if (isOwner) return true;
+      if (role === 'org_admin') return !myOrg || e.org.toLowerCase() === myOrg || e.org === 'Workspace';
+      if (!myEmail) return true;
+      return e.actorEmail.toLowerCase() === myEmail || e.actorEmail === 'local';
+    });
+  }
+
+  function renderSiemAuditWorkbenchHTML() {
+    const all = getScopedAuditLogs();
+    const isOwner = Boolean(typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner);
+    const role = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.serverRole) || 'staff';
+    const scopeLabel = isOwner
+      ? 'Tier 0 Global Scope (All Organizations)'
+      : (role === 'org_admin' ? 'Tier 1 Organization Scope (Your Company Only)' : 'Personal Activity Scope (Read-Only)');
+
+    const q = (_siemUiState.q || '').toLowerCase();
+    const list = all.filter(e => {
+      if (_siemUiState.cat !== 'all' && e.cat !== _siemUiState.cat) return false;
+      if (_siemUiState.status !== 'all' && String(e.code) !== _siemUiState.status) return false;
+      if (_siemUiState.tier !== 'all' && String(e.tier) !== _siemUiState.tier) return false;
+      if (_siemUiState.fromDate && e.date < _siemUiState.fromDate) return false;
+      if (_siemUiState.toDate && e.date > _siemUiState.toDate) return false;
+      if (q && !(e.ns + e.actor + e.actorEmail + e.org + e.target + e.hash).toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    if (!_siemUiState.selectedId || !list.some(x => x.id === _siemUiState.selectedId)) {
+      _siemUiState.selectedId = list[0] ? list[0].id : null;
+    }
+    const sel = list.find(x => x.id === _siemUiState.selectedId) || null;
+    const blockedCount = all.filter(e => e.code === 403).length;
+    const errCount = all.filter(e => e.code >= 500).length;
+
+    const statusBadge = (c) => c === 200
+      ? '<span class="zf-dot-ok"></span>200 OK'
+      : (c === 403 ? '<span class="zf-dot-err"></span>403 DENY' : '<span class="zf-dot-warn"></span>' + c + ' ERR');
+
+    return '<div class="set">' +
+      '<div class="page-h">' +
+        '<div class="page-h-title">' +
+          '<h1 style="margin:0;font-size:21px;font-weight:800;letter-spacing:-0.02em">Forensic Audit Trail &amp; SIEM Workbench</h1>' +
+          '<p style="color:var(--muted);margin:4px 0 0;font-size:12.5px">' + esc(scopeLabel) + ' · Immutable SHA-512 hash-chained telemetry capturing logins, page reloads, clicks, theme switches, RBAC blocks &amp; financial mutations.</p>' +
+        '</div>' +
+        '<div class="page-h-acts">' +
+          '<button type="button" class="btn sm" data-act="verify-audit-chain" style="font-weight:700">Verify SHA-512 Chain</button>' +
+          '<button type="button" class="btn sm primary" data-act="siem-export-ndjson" style="font-weight:700">Export NDJSON</button>' +
+        '</div>' +
+      '</div>' +
+
+      '<div id="auditVerifyResultHost"></div>' +
+
+      '<div class="zf-siem-shell">' +
+        '<div class="zf-siem-metrics">' +
+          '<div class="zf-siem-mcell"><span class="zf-siem-mlbl">Captured Events</span><span class="zf-siem-mval">' + all.length + '</span></div>' +
+          '<div class="zf-siem-mcell"><span class="zf-siem-mlbl">Security Denials (403)</span><span class="zf-siem-mval" style="color:#ef4444">' + blockedCount + '</span></div>' +
+          '<div class="zf-siem-mcell"><span class="zf-siem-mlbl">Failed Actions (5xx)</span><span class="zf-siem-mval" style="color:#f59e0b">' + errCount + '</span></div>' +
+          '<div class="zf-siem-mcell"><span class="zf-siem-mlbl">Active Session</span><span class="zf-siem-mval" style="font-size:13px">' + esc(_zfSessionId) + '</span></div>' +
+          '<div class="zf-siem-mcell"><span class="zf-siem-mlbl">Hash Chain</span><span class="zf-siem-mval" style="color:#22c55e">SHA-512</span></div>' +
+        '</div>' +
+
+        '<div class="zf-siem-grid">' +
+          '<aside class="zf-siem-rail">' +
+            '<div>' +
+              '<div class="zf-siem-ftitle">Calendar Range</div>' +
+              '<input type="date" id="siemFromDate" value="' + esc(_siemUiState.fromDate) + '" data-act-change="siem-filter" style="width:100%;height:28px;margin-bottom:6px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font-size:11.5px">' +
+              '<input type="date" id="siemToDate" value="' + esc(_siemUiState.toDate) + '" data-act-change="siem-filter" style="width:100%;height:28px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font-size:11.5px">' +
+            '</div>' +
+            '<div>' +
+              '<div class="zf-siem-ftitle">Event Category</div>' +
+              ['all:All Telemetry', 'auth:Auth & Sessions', 'navigation:Navigation & Reloads', 'ui:UI, Theme & Clicks', 'governance:RBAC & Kill-Switch', 'finance:Invoices & Tax'].map(pair => {
+                const parts = pair.split(':');
+                return '<button type="button" class="zf-siem-fbtn ' + (_siemUiState.cat === parts[0] ? 'active' : '') + '" data-act="siem-set-cat" data-val="' + parts[0] + '"><span>' + parts[1] + '</span></button>';
+              }).join('') +
+            '</div>' +
+            '<div>' +
+              '<div class="zf-siem-ftitle">Outcome Status</div>' +
+              ['all:All Status Codes', '200:200 OK Completed', '403:403 Forbidden Blocked', '500:500 Failed Error'].map(pair => {
+                const parts = pair.split(':');
+                return '<button type="button" class="zf-siem-fbtn ' + (_siemUiState.status === parts[0] ? 'active' : '') + '" data-act="siem-set-status" data-val="' + parts[0] + '"><span>' + parts[1] + '</span></button>';
+              }).join('') +
+            '</div>' +
+            '<div>' +
+              '<div class="zf-siem-ftitle">Search Telemetry</div>' +
+              '<input type="text" id="siemSearchInp" value="' + esc(_siemUiState.q) + '" placeholder="Actor, namespace, target..." data-act-input="siem-search" style="width:100%;height:28px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font-size:11.5px">' +
+            '</div>' +
+          '</aside>' +
+
+          '<div class="zf-siem-stream">' +
+            '<table class="zf-siem-table">' +
+              '<thead><tr><th>Timestamp</th><th>Status</th><th>Event Namespace</th><th>Actor &amp; Tier</th><th>Target / Detail</th></tr></thead>' +
+              '<tbody>' +
+                (list.length ? list.slice(0, 120).map(e =>
+                  '<tr class="zf-siem-row ' + (sel && sel.id === e.id ? 'selected' : '') + '" data-act="siem-select-evt" data-id="' + esc(e.id) + '">' +
+                    '<td style="font-family:monospace">' + esc(e.date.slice(5) + ' ' + e.time) + '</td>' +
+                    '<td style="font-family:monospace;font-weight:700">' + statusBadge(e.code) + '</td>' +
+                    '<td style="font-family:monospace;font-weight:700">' + esc(e.ns) + '</td>' +
+                    '<td>' + esc(e.actor) + ' <span style="font-family:monospace;font-size:10px;opacity:0.75">T' + e.tier + '</span></td>' +
+                    '<td style="color:var(--muted);font-family:monospace">' + esc(e.target) + '</td>' +
+                  '</tr>'
+                ).join('') : '<tr><td colspan="5" style="text-align:center;padding:32px;color:var(--muted)">No telemetry events match active filters.</td></tr>') +
+              '</tbody>' +
+            '</table>' +
+          '</div>' +
+
+          '<aside class="zf-siem-insp">' +
+            (sel ? (
+              '<div style="font-family:monospace;font-weight:800;font-size:13px;margin-bottom:4px">' + esc(sel.ns) + '</div>' +
+              '<div style="font-family:monospace;font-size:10.5px;color:var(--muted);margin-bottom:12px">' + esc(sel.id + ' · ' + sel.ts) + '</div>' +
+              '<div class="zf-siem-ftitle">Actor &amp; Session Context</div>' +
+              '<div class="zf-siem-kv">' +
+                '<span style="color:var(--muted)">Actor</span><strong>' + esc(sel.actor) + '</strong>' +
+                '<span style="color:var(--muted)">Email</span><span style="font-family:monospace">' + esc(sel.actorEmail) + '</span>' +
+                '<span style="color:var(--muted)">Authority</span><span style="font-family:monospace">Tier ' + sel.tier + '</span>' +
+                '<span style="color:var(--muted)">Organization</span><span>' + esc(sel.org) + '</span>' +
+                '<span style="color:var(--muted)">Session</span><span style="font-family:monospace">' + esc(sel.sessionId) + '</span>' +
+                '<span style="color:var(--muted)">Target</span><span style="font-family:monospace">' + esc(sel.target) + '</span>' +
+                '<span style="color:var(--muted)">Viewport</span><span style="font-family:monospace">' + esc(sel.viewport || 'N/A') + '</span>' +
+              '</div>' +
+              '<div class="zf-siem-ftitle">State Mutation Diff (Before → After)</div>' +
+              '<div class="zf-siem-diff">' +
+                '<div class="zf-siem-diff-del">- ' + esc(JSON.stringify(sel.before || { state: 'previous' })) + '</div>' +
+                '<div class="zf-siem-diff-add">+ ' + esc(JSON.stringify(sel.after || { target: sel.target, status: sel.code })) + '</div>' +
+              '</div>' +
+              '<div class="zf-siem-ftitle">SHA-512 Immutable Chain Proof</div>' +
+              '<div class="zf-siem-hash">' +
+                '<div style="color:var(--muted)">PREV_HASH</div><div style="margin-bottom:6px">' + esc(sel.prevHash) + '</div>' +
+                '<div style="color:var(--muted)">CURR_HASH (SEALED)</div><div style="color:#22c55e">' + esc(sel.hash) + '</div>' +
+              '</div>'
+            ) : '<div style="color:var(--muted);padding:24px 0;text-align:center">Select any event row to inspect cryptographic proof and state diff.</div>') +
+          '</aside>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+  if (typeof window !== 'undefined') {
+    window.initForensicTelemetry = initForensicTelemetry;
+    window.recordForensicTelemetry = recordForensicTelemetry;
+    window._siemUiState = _siemUiState;
+  }
+
   function auditLogsPageHTML() {
+    return renderSiemAuditWorkbenchHTML();
+  }
+  function _legacyAuditLogsPageHTML() {
     if (!Array.isArray(S.auditLogs) || S.auditLogs.length === 0) {
       S.auditLogs = [
         {

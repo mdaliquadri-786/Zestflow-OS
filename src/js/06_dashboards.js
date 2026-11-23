@@ -1156,9 +1156,10 @@
     const curPage = ui.currentPage;
     const isOwner = Boolean(typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner);
     const canAccessTeam = isOwner || (typeof _platformContext !== 'undefined' && _platformContext && (_platformContext.serverRole === 'org_admin' || _platformContext.roleTier <= 1)) || (typeof getActiveRbacTier === 'function' && getActiveRbacTier() <= 1);
+    const roleMeta = getRbacRoleMeta();
     return '<header class="invo-top-nav">' +
       '<div class="invo-top-row">' +
-        '<div class="invo-brand-and-pills" style="display:flex;align-items:center;gap:24px">' +
+        '<div class="invo-brand-and-pills" style="display:flex;align-items:center;gap:16px;min-width:0">' +
           '<div class="invo-brand" data-act="nav" data-page="dashboard" title="ZestFlow OS">' +
             '<svg class="invo-brand-asterisk" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff5733" stroke-width="2.8" stroke-linecap="round" style="flex-shrink:0"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/></svg>' +
             '<span class="invo-brand-name">ZestFlow</span>' +
@@ -1170,21 +1171,16 @@
             '<button type="button" class="invo-pill ' + (curPage==='clients'?'active':'') + '" data-act="nav" data-page="clients">Clients</button>' +
             '<button type="button" class="invo-pill ' + (curPage==='report'?'active':'') + '" data-act="nav" data-page="report">Report</button>' +
             '<button type="button" class="invo-pill ' + (curPage==='email'?'active':'') + '" data-act="nav" data-page="email">Email</button>' +
-            '<button type="button" class="invo-pill ' + (curPage==='team'?'active':'') + '" id="invo-nav-team" data-act="nav" data-page="team" data-nav="team" style="' + (canAccessTeam ? '' : 'display:none') + '">Team</button>' +
-            '<button type="button" class="invo-pill ' + (curPage==='platform-console'?'active':'') + '" id="invo-nav-platform-console" data-act="nav" data-page="platform-console" data-nav="platform-console" style="' + (isOwner ? '' : 'display:none') + '">Platform</button>' +
           '</nav>' +
         '</div>' +
         '<div class="invo-top-right">' +
           '<div class="invo-branch-selector-pill" style="display:flex;align-items:center;gap:6px">' +
-            '<button type="button" class="btn sm" data-act="open-branch-selector" style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line-2);color:var(--text);display:inline-flex;align-items:center;gap:5px" title="Active Branch / Forecast Scope: ' + esc(getActiveBranchName()) + '">' +
+            '<button type="button" class="btn sm" data-act="open-branch-selector" style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line-2);color:var(--text);display:inline-flex;align-items:center;gap:5px;white-space:nowrap" title="Active Branch / Forecast Scope: ' + esc(getActiveBranchName()) + '">' +
               '<span style="display:inline-flex;align-items:center"><svg class="i" aria-hidden="true"><use href="#i-building"/></svg></span>' +
               '<span>' + esc(getActiveBranchShortName()) + '</span>' +
               '<span style="font-size:8px;color:var(--muted)">▼</span>' +
             '</button>' +
-            '<button type="button" class="btn sm" data-act="open-rbac-dialog" style="font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:' + getRbacRoleMeta().color + '18;border:1px solid ' + getRbacRoleMeta().color + '40;color:' + getRbacRoleMeta().color + '" title="Server-Verified Role: ' + esc(getRbacRoleMeta().label) + '">' +
-              '<span style="display:inline-flex;align-items:center;gap:4px">' + icon(getRbacRoleMeta().iconName) + ' <span>' + esc(getRbacRoleMeta().label) + '</span></span>' +
-            '</button>' +
-            '<button type="button" class="btn sm ghost" data-act="open-product-registry" style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;border:1px solid var(--line-2);color:var(--text);display:inline-flex;align-items:center;gap:4px" title="Products &amp; Services SKU Registry">' +
+            '<button type="button" class="btn sm ghost" data-act="open-product-registry" style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;border:1px solid var(--line-2);color:var(--text);display:inline-flex;align-items:center;gap:4px;white-space:nowrap" title="Products &amp; Services SKU Registry">' +
               '<span style="display:inline-flex;align-items:center;gap:4px"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg> <span>Products</span></span>' +
             '</button>' +
           '</div>' +
@@ -1193,7 +1189,8 @@
             '<input type="text" id="qInvo" placeholder="Search" value="' + esc(ui.q||'') + '" data-act="search-cash">' +
             '<kbd>⌘ K</kbd>' +
           '</div>' +
-          '<button type="button" class="btn sm" data-act="start-product-tour" style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;border:1px solid var(--line-2);color:var(--text);display:inline-flex;align-items:center;gap:4px;cursor:pointer" title="Start Interactive Product Tour"><svg class="zf-ic i" width="12" height="12" aria-hidden="true"><use href="#i-command"/></svg> <span>Tour</span></button><button type="button" class="invo-icon-btn" data-act="nav" data-page="settings" title="Settings">' +
+          '<button type="button" class="btn sm" data-act="start-product-tour" style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;border:1px solid var(--line-2);color:var(--text);display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap" title="Start Interactive Product Tour"><svg class="zf-ic i" width="12" height="12" aria-hidden="true"><use href="#i-command"/></svg> <span>Tour</span></button>' +
+          '<button type="button" class="invo-icon-btn" data-act="nav" data-page="settings" title="Settings">' +
             '<svg class="zf-ic i" width="19" height="19" aria-hidden="true"><use href="#i-cog"/></svg>' +
           '</button>' +
           '<button type="button" class="invo-icon-btn has-dot" data-act="nav" data-page="email" title="Reminders &amp; Email">' +
@@ -1201,6 +1198,28 @@
             '<span class="notif-dot"></span>' +
           '</button>' +
           '<div class="invo-user-avatar" data-act="nav" data-page="settings" title="' + esc(getAuthBadgeText()) + ' · Account Settings: ' + esc(biz) + '">' + esc(userInit) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="invo-gov-bar" id="invoGovBar">' +
+        '<div class="invo-gov-left">' +
+          '<button type="button" class="btn sm" data-act="open-rbac-dialog" style="font-size:11px;font-weight:800;padding:4px 11px;border-radius:99px;background:' + roleMeta.color + '18;border:1px solid ' + roleMeta.color + '45;color:' + roleMeta.color + ';display:inline-flex;align-items:center;gap:5px;white-space:nowrap" title="Server-Verified Role: ' + esc(roleMeta.label) + '">' +
+            icon(roleMeta.iconName) + ' <span>' + esc(roleMeta.label) + '</span>' +
+          '</button>' +
+          '<button type="button" class="invo-gov-btn ' + (curPage==='platform-console'?'active':'') + '" id="invo-nav-platform-console" data-act="nav" data-page="platform-console" data-nav="platform-console" style="' + (isOwner ? '' : 'display:none') + '">' +
+            '<svg class="i" style="width:13px;height:13px" aria-hidden="true"><use href="#i-shield-check"/></svg> <span>Platform Console</span>' +
+          '</button>' +
+          '<button type="button" class="invo-gov-btn ' + (curPage==='team'?'active':'') + '" id="invo-nav-team" data-act="nav" data-page="team" data-nav="team" style="' + (canAccessTeam ? '' : 'display:none') + '">' +
+            '<svg class="i" style="width:13px;height:13px" aria-hidden="true"><use href="#i-users"/></svg> <span>Team &amp; Access</span>' +
+          '</button>' +
+          '<button type="button" class="invo-gov-btn ' + (curPage==='audit'?'active':'') + '" id="invo-nav-audit" data-act="nav" data-page="audit" data-nav="audit">' +
+            '<svg class="i" style="width:13px;height:13px" aria-hidden="true"><use href="#i-shield"/></svg> <span>SHA-512 Audit Logs</span>' +
+          '</button>' +
+        '</div>' +
+        '<div class="invo-gov-right">' +
+          '<button type="button" class="invo-gov-btn" id="invo-nav-cap-hub" data-act="open-capabilities-hub"><svg class="i" style="width:13px;height:13px" aria-hidden="true"><use href="#i-grid"/></svg> <span>All Features</span></button>' +
+          '<button type="button" class="invo-gov-btn" id="invo-pos-lite-toggle" data-act="toggle-pos-lite" title="Hardware-Aware Zero-Lag Mode for Mall/Retail POS Devices"><svg class="i" style="width:13px;height:13px" aria-hidden="true"><use href="#i-zap"/></svg> <span>POS Zero-Lag</span></button>' +
+          '<span class="invo-gov-chip"><span class="invo-gov-dot"></span>AES-256-GCM Vault</span>' +
+          '<span class="invo-gov-chip">SHA-512 Hash Chain</span>' +
         '</div>' +
       '</div>' +
     '</header>';

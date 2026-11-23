@@ -48,7 +48,7 @@
           `:''}
           ${(inv.title!=='receipt')?`<button class="btn" type="button" data-act="make-receipt" data-id="${esc(inv.id)}" style="background:rgba(5,150,105,0.1);color:#059669;border:1px solid rgba(5,150,105,0.25);font-weight:600">🧾 <span>Issue Receipt</span></button>`:''}
           <button class="btn" type="button" data-act="ai-open-prompt"><svg class="zf-ic i" width="14" height="14" style="margin-right:4px" aria-hidden="true"><use href="#i-sparkles"/></svg><span>AI Generate</span></button>
-          <button class="btn sm" type="button" data-act="open-dispatch-simulator" style="border-color:rgba(37,211,102,0.4);color:#16a34a;background:rgba(37,211,102,0.08);font-weight:700"><svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-dispatch"/></svg> <span>Dispatch Simulator</span></button>
+          <button class="btn sm" type="button" data-act="open-dispatch-simulator" style="border-color:rgba(37,211,102,0.4);color:#16a34a;background:rgba(37,211,102,0.08);font-weight:700"><svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-dispatch"/></svg> <span>Multi-Channel Dispatch</span></button>
           <button class="btn" type="button" data-act="share-whatsapp"><svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-chat"/></svg> <span>WhatsApp</span></button>
           <button class="btn" type="button" data-act="print">${icon('print')}<span>Print / Save PDF</span></button>
           <button class="btn primary" type="button" data-act="save">${icon('check')}<span>Save document</span></button>
@@ -571,6 +571,8 @@
         </div>
         <div class="page-h-acts">
           <button type="button" class="btn" data-act="export-reports-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700"><span>Export P&amp;L (.XLSX)</span></button>
+          <button type="button" class="btn" data-act="export-mca-schedule3-xlsx" style="background:#0f172a;color:#fff;border:none;font-weight:700"><span>MCA Schedule-III (.XLSX)</span></button>
+          <button type="button" class="btn" data-act="open-ca-auditor-pass" style="border:1px solid var(--line-2);background:var(--surface);color:var(--text);font-weight:700"><span>48h CA Auditor Pass</span></button>
           <button type="button" class="btn" data-act="open-branch-forecast" style="border:1px solid rgba(2,132,199,0.3);background:rgba(2,132,199,0.1);color:#0284c7;font-weight:700">📈 <span>Oversee Outlet Forecast</span></button>
           <button type="button" class="btn" data-act="export-pnl-csv">${icon('down')}<span>Export CSV</span></button>
           <button type="button" class="btn" data-act="print-financial-report">🖨️ <span>Print Statutory</span></button>

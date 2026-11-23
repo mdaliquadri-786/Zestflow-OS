@@ -250,7 +250,7 @@ console.log('  ✅ [4/5] fetchPlatformAccessContext object/array parsing & live 
 
 // 5. Forgot Password Input Resolution
 assert.ok(onboardingJs.includes("document.getElementById('inpEmail')"), 'Forgot password handler reads inpEmail from DOM');
-assert.ok(onboardingJs.includes('supabaseResetPassword(email)'), 'Forgot password triggers supabaseResetPassword');
+assert.ok(onboardingJs.includes('requestPasswordRecovery(email)'), 'Forgot password triggers requestPasswordRecovery');
 
 const forgotSandbox = {
   resetCalledWith: null,
@@ -262,7 +262,7 @@ const forgotSandbox = {
       return null;
     }
   },
-  supabaseResetPassword(email) {
+  requestPasswordRecovery(email) {
     forgotSandbox.resetCalledWith = email;
   },
   toast(msg) {
@@ -274,8 +274,8 @@ const forgotSnippet = `
 function handleForgot() {
   const emailInp = document.getElementById('inpEmail');
   const email = ((emailInp && emailInp.value) || onboardingState.email || '').trim();
-  if (email && typeof supabaseResetPassword === 'function') {
-    supabaseResetPassword(email);
+  if (email && typeof requestPasswordRecovery === 'function') {
+    requestPasswordRecovery(email);
   } else {
     toast('Enter your email in the field above to receive a password reset link.', 'info');
   }

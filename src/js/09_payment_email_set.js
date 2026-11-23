@@ -163,6 +163,81 @@
   }
 
   /* ---------- PAGE: AUTOMATED EMAIL CENTER ---------- */
+  async function dispatchLiveReminderEmail(invId, tone) {
+    const invList = S.invoices || [];
+    const inv = invId ? invList.find(i => i.id === invId) : (invList.find(i => isOverdue(i)) || invList.find(i => i.status !== 'void' && effStatus(i) !== 'paid'));
+    if (!inv) {
+      toast('No pending or overdue invoice found to email. Create an invoice first.', 'info');
+      return { ok: false, reason: 'no_invoice' };
+    }
+    const toEmail = (inv.client && inv.client.email || '').trim();
+    if (!toEmail) {
+      toast('Client email address is missing on invoice #' + (inv.number || '') + '.', 'err');
+      return { ok: false, reason: 'no_email' };
+    }
+    const useTone = tone || (isOverdue(inv) ? 'firm' : 'polite');
+    const bodyText = (typeof generateMultiToneReminder === 'function')
+      ? generateMultiToneReminder(inv, useTone)
+      : ('Payment reminder for Invoice #' + (inv.number || '') + '. Please arrange settlement at your earliest convenience.');
+    const subject = 'Payment Reminder: Invoice #' + (inv.number || '') + ' (' + useTone.toUpperCase() + ')';
+    const sess = (typeof getStoredAuthSession === 'function') ? getStoredAuthSession() : null;
+    const token = sess && sess.access_token;
+
+    if (token && typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL) {
+      try {
+        toast('Dispatching live email via ZestFlow Resend Edge Function...', 'info');
+        const res = await fetch(SUPABASE_URL + '/functions/v1/send-reminder-email', {
+          method: 'POST',
+          headers: {
+            'Authorization': 'Bearer ' + token,
+            'apikey': (typeof SUPABASE_ANON_KEY !== 'undefined' ? SUPABASE_ANON_KEY : ''),
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            to: toEmail,
+            subject: subject,
+            text: bodyText,
+            invoiceNumber: inv.number || '',
+            businessName: (S.settings && S.settings.business && S.settings.business.name) || 'ZestFlow OS',
+            tone: useTone
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          S.reminderLogs = S.reminderLogs || [];
+          S.reminderLogs.unshift({
+            id: uid(),
+            invoiceId: inv.id,
+            invoiceNumber: inv.number,
+            clientName: inv.client && inv.client.name,
+            recipient: toEmail,
+            channel: 'Resend Cloud Email',
+            tone: useTone,
+            timestamp: new Date().toISOString()
+          });
+          persist();
+          if (typeof logAuditEvent === 'function') {
+            logAuditEvent('EMAIL_DISPATCH_LIVE', 'Dispatched live Resend reminder for #' + inv.number + ' to ' + toEmail, { tone: useTone, providerId: data.id || null });
+          }
+          toast('Live email dispatched to ' + toEmail + '!', 'ok');
+          render();
+          return { ok: true, provider: 'resend', data };
+        }
+        if (data.needsConfig || res.status === 404 || res.status === 503) {
+          toast('Resend Edge Function not deployed/configured yet — opening Email Client fallback.', 'info');
+        } else {
+          toast(data.error || 'Email dispatch failed — opening Email Client fallback.', 'warn');
+        }
+      } catch (e) {
+        toast('Cloud email endpoint unreachable — opening Email Client fallback.', 'info');
+      }
+    }
+    const mailtoUrl = 'mailto:' + encodeURIComponent(toEmail) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
+    if (typeof window !== 'undefined' && window.open) window.open(mailtoUrl, '_blank');
+    return { ok: true, provider: 'mailto-fallback' };
+  }
+  if (typeof window !== 'undefined') window.dispatchLiveReminderEmail = dispatchLiveReminderEmail;
+
   function emailPageHTML(){
     const inv = S.invoices || [];
     const baseCur = getActiveCurrency();
@@ -186,7 +261,8 @@
           <p>Multi-channel escalation rules, instant WhatsApp dispatch, and verified communication audit ledger.</p>
         </div>
         <div class="page-h-acts">
-          <button type="button" class="btn" data-act="open-dispatch-simulator" style="background:rgba(37,211,102,0.12);color:#16a34a;border:1px solid rgba(37,211,102,0.3);font-weight:700">📱 <span>Live Dispatch Simulator</span></button>
+          <button type="button" class="btn" data-act="open-dispatch-simulator" style="background:rgba(37,211,102,0.12);color:#16a34a;border:1px solid rgba(37,211,102,0.3);font-weight:700">📱 <span>Multi-Channel Dispatch</span></button>
+          <button type="button" class="btn" data-act="dispatch-live-email" style="background:linear-gradient(135deg,#ea580c,#f97316);color:#fff;border:none;font-weight:700">🚀 <span>Send Live Email (Resend)</span></button>
           <button type="button" class="btn" data-act="run-escalation-pipeline" style="background:#0284c7;color:#fff;border:none;font-weight:700"><svg class="i" style="width:13px;height:13px;vertical-align:middle;margin-right:6px"><use href="#i-zap"/></svg> <span>Run Escalation Pipeline</span></button>
           <button type="button" class="btn primary" data-act="nav-new">${icon('plus')}<span>New invoice</span></button>
         </div>

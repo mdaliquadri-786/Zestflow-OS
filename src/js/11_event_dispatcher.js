@@ -2012,6 +2012,7 @@
         }
         renderClientChatNotes(clName);
         openDialogSmooth($('#clientChatDlg'));
+        if (typeof syncClientChatFromSupabase === 'function') syncClientChatFromSupabase(clName);
         break;
       }
       case 'close-client-chat':{
@@ -2587,6 +2588,53 @@ Direct Link: https://zestflow.app/pay/${inv.id}`;
         exportReportsXlsx();
         break;
       }
+      case 'export-mca-schedule3-xlsx':{
+        if (typeof exportMcaSchedule3Xlsx === 'function') exportMcaSchedule3Xlsx();
+        break;
+      }
+      case 'toggle-pos-lite':{
+        if (typeof togglePosLiteMode === 'function') togglePosLiteMode();
+        break;
+      }
+      case 'open-capabilities-hub':{
+        if (typeof openCapabilitiesDrawer === 'function') openCapabilitiesDrawer();
+        break;
+      }
+      case 'open-ca-auditor-pass':{
+        if (typeof openCaAuditorPassModal === 'function') openCaAuditorPassModal();
+        break;
+      }
+      case 'print-thermal-pos':{
+        if (typeof printThermalPosReceipt === 'function') printThermalPosReceipt(actEl && actEl.dataset ? actEl.dataset.id : null);
+        break;
+      }
+      case 'siem-set-cat':{
+        if (typeof _siemUiState !== 'undefined') { _siemUiState.cat = (actEl && actEl.dataset && actEl.dataset.val) || 'all'; render(); }
+        break;
+      }
+      case 'siem-set-status':{
+        if (typeof _siemUiState !== 'undefined') { _siemUiState.status = (actEl && actEl.dataset && actEl.dataset.val) || 'all'; render(); }
+        break;
+      }
+      case 'siem-select-evt':{
+        if (typeof _siemUiState !== 'undefined') { _siemUiState.selectedId = (actEl && actEl.dataset && actEl.dataset.id) || null; render(); }
+        break;
+      }
+      case 'siem-export-ndjson':{
+        const logs = (typeof getScopedAuditLogs === 'function') ? getScopedAuditLogs() : (S.auditLogs || []);
+        const ndjson = logs.map(x => JSON.stringify(x)).join('\n');
+        const blob = new Blob([ndjson], { type: 'application/x-ndjson' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'zestflow_siem_audit_' + todayISO() + '.ndjson';
+        a.click();
+        toast('Exported ' + logs.length + ' forensic audit records (.ndjson)', 'ok');
+        break;
+      }
+      case 'dispatch-live-email':{
+        if (typeof dispatchLiveReminderEmail === 'function') dispatchLiveReminderEmail(actEl && actEl.dataset ? actEl.dataset.id : null, actEl && actEl.dataset ? actEl.dataset.tone : null);
+        break;
+      }
       case 'export-clients-xlsx':{
         exportClientsXlsx();
         break;
@@ -2610,7 +2658,8 @@ Direct Link: https://zestflow.app/pay/${inv.id}`;
         inp.value = '';
         persist();
         renderClientChatNotes(activeClientChat.name);
-        toast('Confidential note logged', 'ok');
+        if (typeof pushClientChatMessageToSupabase === 'function') pushClientChatMessageToSupabase(activeClientChat.name, txt);
+        toast('Message logged & synced', 'ok');
         break;
       }
       case 'copy-client-contact':{

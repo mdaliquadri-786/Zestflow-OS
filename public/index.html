@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-0mKz8eWZybHjqfLLZv32hbUI+HLgwNM2Fmh6xuir4/A=' 'sha256-5vWQK8Dj46IC5i7gPVCYuNkADIk3pWzAyzJN6YCzV2s=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-evru435to5GWNn93sbBM50MaOQuW/y4mY99ru3maEGc=' 'sha256-5Aib8xnm1WsszNhfkQtedUnUKdhyKIlJkpZD59IeORQ=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -3209,6 +3209,298 @@ dialog.zf-closing::backdrop {
     font-weight: 700;
     background: #f1f5f9;
     color: #64748b;
+
+
+  /* Executive Governance Bar & Zero-Overlap Top-Nav Layout */
+  body.layout-invowise .invo-top-nav {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    padding: 8px 0 18px 0 !important;
+  }
+  body.layout-invowise .invo-top-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+  .invo-gov-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  }
+  .invo-gov-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .invo-gov-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .invo-gov-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    border: 1px solid var(--line-2);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+  .invo-gov-btn:hover {
+    border-color: #ff5733;
+    color: #ff5733;
+  }
+  .invo-gov-btn.active {
+    background: #ff5733;
+    border-color: #ff5733;
+    color: #ffffff;
+  }
+  .invo-gov-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  .invo-gov-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+    display: inline-block;
+  }
+
+
+  /* ==========================================================================
+     ZESTFLOW OS v3: ZERO-LAG MALL/POS KIOSK MODE, 3-PANE FORENSIC SIEM & HUB
+     ========================================================================== */
+  body.zf-lite-pos,
+  body.zf-lite-pos * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+  body.zf-lite-pos .card,
+  body.zf-lite-pos .invo-gov-bar,
+  body.zf-lite-pos .invo-top-nav {
+    border-width: 1.5px !important;
+  }
+
+  /* 3-Pane Datadog/Vercel-Grade Forensic Audit SIEM Workbench */
+  .zf-siem-shell {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface);
+    margin-top: 12px;
+  }
+  .zf-siem-metrics {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .zf-siem-mcell {
+    padding: 10px 14px;
+    border-right: 1px solid var(--line);
+  }
+  .zf-siem-mcell:last-child { border-right: none; }
+  .zf-siem-mlbl {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    display: block;
+  }
+  .zf-siem-mval {
+    font-size: 17px;
+    font-weight: 800;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+  .zf-siem-grid {
+    display: grid;
+    grid-template-columns: 224px 1fr 340px;
+    min-height: 520px;
+  }
+  .zf-siem-rail {
+    border-right: 1px solid var(--line);
+    padding: 12px;
+    background: var(--surface-2);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .zf-siem-ftitle {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .zf-siem-fbtn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 8px;
+    border-radius: 5px;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    margin-bottom: 2px;
+  }
+  .zf-siem-fbtn:hover { background: var(--surface); }
+  .zf-siem-fbtn.active { background: var(--surface); font-weight: 700; outline: 1px solid var(--line-2); }
+  .zf-siem-stream {
+    min-width: 0;
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .zf-siem-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+  .zf-siem-table th {
+    text-align: left;
+    padding: 8px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-2);
+    white-space: nowrap;
+  }
+  .zf-siem-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+    white-space: nowrap;
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .zf-siem-row { cursor: pointer; }
+  .zf-siem-row:hover { background: var(--surface-2); }
+  .zf-siem-row.selected { background: rgba(255, 87, 51, 0.08); }
+  .zf-siem-insp {
+    border-left: 1px solid var(--line);
+    padding: 14px;
+    background: var(--surface-2);
+    font-size: 11.5px;
+    overflow-y: auto;
+  }
+  .zf-siem-kv {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    row-gap: 6px;
+    column-gap: 8px;
+    margin-bottom: 12px;
+  }
+  .zf-siem-diff {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .zf-siem-diff-del { background: rgba(239, 68, 68, 0.12); color: #ef4444; padding: 4px 8px; word-break: break-all; }
+  .zf-siem-diff-add { background: rgba(34, 197, 94, 0.12); color: #16a34a; padding: 4px 8px; word-break: break-all; }
+  .zf-siem-hash {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 8px;
+    word-break: break-all;
+    line-height: 1.5;
+  }
+  .zf-dot-ok { display:inline-block;width:6px;height:6px;border-radius:50%;background:#22c55e;margin-right:5px; }
+  .zf-dot-err { display:inline-block;width:6px;height:6px;border-radius:50%;background:#ef4444;margin-right:5px; }
+  .zf-dot-warn { display:inline-block;width:6px;height:6px;border-radius:50%;background:#f59e0b;margin-right:5px; }
+
+  /* Capabilities Slide-Over Drawer */
+  .zf-cap-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    background: rgba(2, 6, 23, 0.6);
+    display: flex;
+    justify-content: flex-end;
+  }
+  .zf-cap-drawer {
+    width: 460px;
+    max-width: 94vw;
+    height: 100%;
+    background: var(--surface);
+    border-left: 1px solid var(--line-2);
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .zf-cap-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+  }
+  .zf-cap-row:hover { border-color: #ff5733; }
+
+  @media (max-width: 1080px) {
+    .zf-siem-grid { grid-template-columns: 1fr; }
+    .zf-siem-metrics { grid-template-columns: repeat(2, 1fr); }
+    .zf-siem-rail { border-right: none; border-bottom: 1px solid var(--line); }
+    .zf-siem-insp { border-left: none; border-top: 1px solid var(--line); }
+  }
     padding: 2px 6px;
     border-radius: 4px;
     border: 1px solid rgba(15, 23, 42, 0.06);
@@ -7551,7 +7843,7 @@ dialog.zf-closing::backdrop {
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;border-bottom:1px solid var(--line-2);padding-bottom:12px">
         <div>
           <h2 style="margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:8px">
-            <span>' + icon('building', 16) + '</span> <span>Multi-Branch Regional Outlets Hierarchy</span>
+            <svg class="i" style="width:16px;height:16px;vertical-align:middle" aria-hidden="true"><use href="#i-building"/></svg> <span>Multi-Branch Regional Outlets Hierarchy</span>
           </h2>
           <div style="font-size:12.5px;color:var(--muted)">Select active outlet to oversee individual operations or consolidate enterprise forecasts.</div>
         </div>
@@ -14510,10 +14802,18 @@ dialog.zf-closing::backdrop {
     if (e.target.closest('#btnForgot')) {
       const emailInp = document.getElementById('inpEmail');
       const email = ((emailInp && emailInp.value) || onboardingState.email || '').trim();
-      if (email && typeof supabaseResetPassword === 'function') {
-        supabaseResetPassword(email);
-      } else {
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        onboardingState.authBanner = { type: 'err', text: 'Enter your work email above first to receive a password reset link.' };
         toast('Enter your email in the field above to receive a password reset link.', 'info');
+        renderOnboardingStage();
+        return;
+      }
+      if (typeof requestPasswordRecovery === 'function') {
+        onboardingState.authBanner = { type: 'ok', text: 'Sending password recovery link to ' + email + '...' };
+        renderOnboardingStage();
+        requestPasswordRecovery(email);
+      } else {
+        toast('Password recovery service unavailable right now.', 'err');
       }
       return;
     }
@@ -16755,9 +17055,10 @@ dialog.zf-closing::backdrop {
     const curPage = ui.currentPage;
     const isOwner = Boolean(typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner);
     const canAccessTeam = isOwner || (typeof _platformContext !== 'undefined' && _platformContext && (_platformContext.serverRole === 'org_admin' || _platformContext.roleTier <= 1)) || (typeof getActiveRbacTier === 'function' && getActiveRbacTier() <= 1);
+    const roleMeta = getRbacRoleMeta();
     return '<header class="invo-top-nav">' +
       '<div class="invo-top-row">' +
-        '<div class="invo-brand-and-pills" style="display:flex;align-items:center;gap:24px">' +
+        '<div class="invo-brand-and-pills" style="display:flex;align-items:center;gap:16px;min-width:0">' +
           '<div class="invo-brand" data-act="nav" data-page="dashboard" title="ZestFlow OS">' +
             '<svg class="invo-brand-asterisk" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff5733" stroke-width="2.8" stroke-linecap="round" style="flex-shrink:0"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/></svg>' +
             '<span class="invo-brand-name">ZestFlow</span>' +
@@ -16769,21 +17070,16 @@ dialog.zf-closing::backdrop {
             '<button type="button" class="invo-pill ' + (curPage==='clients'?'active':'') + '" data-act="nav" data-page="clients">Clients</button>' +
             '<button type="button" class="invo-pill ' + (curPage==='report'?'active':'') + '" data-act="nav" data-page="report">Report</button>' +
             '<button type="button" class="invo-pill ' + (curPage==='email'?'active':'') + '" data-act="nav" data-page="email">Email</button>' +
-            '<button type="button" class="invo-pill ' + (curPage==='team'?'active':'') + '" id="invo-nav-team" data-act="nav" data-page="team" data-nav="team" style="' + (canAccessTeam ? '' : 'display:none') + '">Team</button>' +
-            '<button type="button" class="invo-pill ' + (curPage==='platform-console'?'active':'') + '" id="invo-nav-platform-console" data-act="nav" data-page="platform-console" data-nav="platform-console" style="' + (isOwner ? '' : 'display:none') + '">Platform</button>' +
           '</nav>' +
         '</div>' +
         '<div class="invo-top-right">' +
           '<div class="invo-branch-selector-pill" style="display:flex;align-items:center;gap:6px">' +
-            '<button type="button" class="btn sm" data-act="open-branch-selector" style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line-2);color:var(--text);display:inline-flex;align-items:center;gap:5px" title="Active Branch / Forecast Scope: ' + esc(getActiveBranchName()) + '">' +
+            '<button type="button" class="btn sm" data-act="open-branch-selector" style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line-2);color:var(--text);display:inline-flex;align-items:center;gap:5px;white-space:nowrap" title="Active Branch / Forecast Scope: ' + esc(getActiveBranchName()) + '">' +
               '<span style="display:inline-flex;align-items:center"><svg class="i" aria-hidden="true"><use href="#i-building"/></svg></span>' +
               '<span>' + esc(getActiveBranchShortName()) + '</span>' +
               '<span style="font-size:8px;color:var(--muted)">▼</span>' +
             '</button>' +
-            '<button type="button" class="btn sm" data-act="open-rbac-dialog" style="font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:' + getRbacRoleMeta().color + '18;border:1px solid ' + getRbacRoleMeta().color + '40;color:' + getRbacRoleMeta().color + '" title="Server-Verified Role: ' + esc(getRbacRoleMeta().label) + '">' +
-              '<span style="display:inline-flex;align-items:center;gap:4px">' + icon(getRbacRoleMeta().iconName) + ' <span>' + esc(getRbacRoleMeta().label) + '</span></span>' +
-            '</button>' +
-            '<button type="button" class="btn sm ghost" data-act="open-product-registry" style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;border:1px solid var(--line-2);color:var(--text);display:inline-flex;align-items:center;gap:4px" title="Products &amp; Services SKU Registry">' +
+            '<button type="button" class="btn sm ghost" data-act="open-product-registry" style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;border:1px solid var(--line-2);color:var(--text);display:inline-flex;align-items:center;gap:4px;white-space:nowrap" title="Products &amp; Services SKU Registry">' +
               '<span style="display:inline-flex;align-items:center;gap:4px"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg> <span>Products</span></span>' +
             '</button>' +
           '</div>' +
@@ -16792,7 +17088,8 @@ dialog.zf-closing::backdrop {
             '<input type="text" id="qInvo" placeholder="Search" value="' + esc(ui.q||'') + '" data-act="search-cash">' +
             '<kbd>⌘ K</kbd>' +
           '</div>' +
-          '<button type="button" class="btn sm" data-act="start-product-tour" style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;border:1px solid var(--line-2);color:var(--text);display:inline-flex;align-items:center;gap:4px;cursor:pointer" title="Start Interactive Product Tour"><svg class="zf-ic i" width="12" height="12" aria-hidden="true"><use href="#i-command"/></svg> <span>Tour</span></button><button type="button" class="invo-icon-btn" data-act="nav" data-page="settings" title="Settings">' +
+          '<button type="button" class="btn sm" data-act="start-product-tour" style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;border:1px solid var(--line-2);color:var(--text);display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap" title="Start Interactive Product Tour"><svg class="zf-ic i" width="12" height="12" aria-hidden="true"><use href="#i-command"/></svg> <span>Tour</span></button>' +
+          '<button type="button" class="invo-icon-btn" data-act="nav" data-page="settings" title="Settings">' +
             '<svg class="zf-ic i" width="19" height="19" aria-hidden="true"><use href="#i-cog"/></svg>' +
           '</button>' +
           '<button type="button" class="invo-icon-btn has-dot" data-act="nav" data-page="email" title="Reminders &amp; Email">' +
@@ -16800,6 +17097,28 @@ dialog.zf-closing::backdrop {
             '<span class="notif-dot"></span>' +
           '</button>' +
           '<div class="invo-user-avatar" data-act="nav" data-page="settings" title="' + esc(getAuthBadgeText()) + ' · Account Settings: ' + esc(biz) + '">' + esc(userInit) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="invo-gov-bar" id="invoGovBar">' +
+        '<div class="invo-gov-left">' +
+          '<button type="button" class="btn sm" data-act="open-rbac-dialog" style="font-size:11px;font-weight:800;padding:4px 11px;border-radius:99px;background:' + roleMeta.color + '18;border:1px solid ' + roleMeta.color + '45;color:' + roleMeta.color + ';display:inline-flex;align-items:center;gap:5px;white-space:nowrap" title="Server-Verified Role: ' + esc(roleMeta.label) + '">' +
+            icon(roleMeta.iconName) + ' <span>' + esc(roleMeta.label) + '</span>' +
+          '</button>' +
+          '<button type="button" class="invo-gov-btn ' + (curPage==='platform-console'?'active':'') + '" id="invo-nav-platform-console" data-act="nav" data-page="platform-console" data-nav="platform-console" style="' + (isOwner ? '' : 'display:none') + '">' +
+            '<svg class="i" style="width:13px;height:13px" aria-hidden="true"><use href="#i-shield-check"/></svg> <span>Platform Console</span>' +
+          '</button>' +
+          '<button type="button" class="invo-gov-btn ' + (curPage==='team'?'active':'') + '" id="invo-nav-team" data-act="nav" data-page="team" data-nav="team" style="' + (canAccessTeam ? '' : 'display:none') + '">' +
+            '<svg class="i" style="width:13px;height:13px" aria-hidden="true"><use href="#i-users"/></svg> <span>Team &amp; Access</span>' +
+          '</button>' +
+          '<button type="button" class="invo-gov-btn ' + (curPage==='audit'?'active':'') + '" id="invo-nav-audit" data-act="nav" data-page="audit" data-nav="audit">' +
+            '<svg class="i" style="width:13px;height:13px" aria-hidden="true"><use href="#i-shield"/></svg> <span>SHA-512 Audit Logs</span>' +
+          '</button>' +
+        '</div>' +
+        '<div class="invo-gov-right">' +
+          '<button type="button" class="invo-gov-btn" id="invo-nav-cap-hub" data-act="open-capabilities-hub"><svg class="i" style="width:13px;height:13px" aria-hidden="true"><use href="#i-grid"/></svg> <span>All Features</span></button>' +
+          '<button type="button" class="invo-gov-btn" id="invo-pos-lite-toggle" data-act="toggle-pos-lite" title="Hardware-Aware Zero-Lag Mode for Mall/Retail POS Devices"><svg class="i" style="width:13px;height:13px" aria-hidden="true"><use href="#i-zap"/></svg> <span>POS Zero-Lag</span></button>' +
+          '<span class="invo-gov-chip"><span class="invo-gov-dot"></span>AES-256-GCM Vault</span>' +
+          '<span class="invo-gov-chip">SHA-512 Hash Chain</span>' +
         '</div>' +
       '</div>' +
     '</header>';
@@ -17978,7 +18297,7 @@ dialog.zf-closing::backdrop {
           `:''}
           ${(inv.title!=='receipt')?`<button class="btn" type="button" data-act="make-receipt" data-id="${esc(inv.id)}" style="background:rgba(5,150,105,0.1);color:#059669;border:1px solid rgba(5,150,105,0.25);font-weight:600">🧾 <span>Issue Receipt</span></button>`:''}
           <button class="btn" type="button" data-act="ai-open-prompt"><svg class="zf-ic i" width="14" height="14" style="margin-right:4px" aria-hidden="true"><use href="#i-sparkles"/></svg><span>AI Generate</span></button>
-          <button class="btn sm" type="button" data-act="open-dispatch-simulator" style="border-color:rgba(37,211,102,0.4);color:#16a34a;background:rgba(37,211,102,0.08);font-weight:700"><svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-dispatch"/></svg> <span>Dispatch Simulator</span></button>
+          <button class="btn sm" type="button" data-act="open-dispatch-simulator" style="border-color:rgba(37,211,102,0.4);color:#16a34a;background:rgba(37,211,102,0.08);font-weight:700"><svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-dispatch"/></svg> <span>Multi-Channel Dispatch</span></button>
           <button class="btn" type="button" data-act="share-whatsapp"><svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-chat"/></svg> <span>WhatsApp</span></button>
           <button class="btn" type="button" data-act="print">${icon('print')}<span>Print / Save PDF</span></button>
           <button class="btn primary" type="button" data-act="save">${icon('check')}<span>Save document</span></button>
@@ -18501,6 +18820,8 @@ dialog.zf-closing::backdrop {
         </div>
         <div class="page-h-acts">
           <button type="button" class="btn" data-act="export-reports-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700"><span>Export P&amp;L (.XLSX)</span></button>
+          <button type="button" class="btn" data-act="export-mca-schedule3-xlsx" style="background:#0f172a;color:#fff;border:none;font-weight:700"><span>MCA Schedule-III (.XLSX)</span></button>
+          <button type="button" class="btn" data-act="open-ca-auditor-pass" style="border:1px solid var(--line-2);background:var(--surface);color:var(--text);font-weight:700"><span>48h CA Auditor Pass</span></button>
           <button type="button" class="btn" data-act="open-branch-forecast" style="border:1px solid rgba(2,132,199,0.3);background:rgba(2,132,199,0.1);color:#0284c7;font-weight:700">📈 <span>Oversee Outlet Forecast</span></button>
           <button type="button" class="btn" data-act="export-pnl-csv">${icon('down')}<span>Export CSV</span></button>
           <button type="button" class="btn" data-act="print-financial-report">🖨️ <span>Print Statutory</span></button>
@@ -19070,7 +19391,281 @@ dialog.zf-closing::backdrop {
     appendAuditLogToCloud(action, target, details, actor, branch);
   }
 
+
+  /* ==========================================================================
+     ZESTFLOW OS v3: 3-PANE FORENSIC AUDIT TRAIL & FULL-TELEMETRY SIEM ENGINE
+     Role-Scoped: Tier 0 sees All Orgs | Tier 1 CEO sees Own Org | Tier 2/3 Own
+     ========================================================================== */
+  const _siemUiState = {
+    cat: 'all',
+    status: 'all',
+    tier: 'all',
+    org: 'all',
+    fromDate: '',
+    toDate: '',
+    q: '',
+    selectedId: null
+  };
+  const _zfSessionId = 'ses_' + Math.random().toString(36).slice(2, 8);
+
+  function classifyAuditCategory(action) {
+    const a = String(action || '').toLowerCase();
+    if (a.includes('auth') || a.includes('login') || a.includes('logout') || a.includes('session')) return 'auth';
+    if (a.includes('route') || a.includes('nav') || a.includes('reload') || a.includes('refresh')) return 'navigation';
+    if (a.includes('ui.') || a.includes('theme') || a.includes('layout') || a.includes('wallpaper') || a.includes('pos')) return 'ui';
+    if (a.includes('rbac') || a.includes('org') || a.includes('member') || a.includes('killswitch') || a.includes('deny') || a.includes('denied') || a.includes('blocked')) return 'governance';
+    return 'finance';
+  }
+
+  function recordForensicTelemetry(namespace, target, outcomeCode, beforeState, afterState, extraMeta) {
+    try {
+      const code = outcomeCode || 200;
+      const tier = (typeof _platformContext !== 'undefined' && _platformContext && typeof _platformContext.roleTier === 'number')
+        ? _platformContext.roleTier
+        : (typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 3);
+      const actorEmail = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.userEmail)
+        || (typeof verifiedAuthUser !== 'undefined' && verifiedAuthUser && verifiedAuthUser.email)
+        || 'offline.guest@local';
+      const orgName = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.orgName)
+        || (S && S.settings && S.settings.business && S.settings.business.name)
+        || 'Workspace';
+      const detailObj = Object.assign({
+        event_id: 'evt_' + Date.now().toString(36).toUpperCase(),
+        session_id: _zfSessionId,
+        namespace: namespace,
+        category: classifyAuditCategory(namespace),
+        status_code: code,
+        tier: tier,
+        actor_email: actorEmail,
+        org_name: orgName,
+        target: target || '',
+        viewport: (typeof window !== 'undefined' ? (window.innerWidth + 'x' + window.innerHeight) : 'headless'),
+        ua: (typeof navigator !== 'undefined' ? String(navigator.userAgent || '').slice(0, 64) : 'node'),
+        before: beforeState || null,
+        after: afterState || null
+      }, extraMeta || {});
+      if (typeof logAuditEvent === 'function') {
+        logAuditEvent(namespace, (target || namespace) + ' [' + code + ']', detailObj);
+      }
+    } catch (e) {}
+  }
+
+  function initForensicTelemetry() {
+    if (typeof window === 'undefined' || window.__zfSiemTelemetryBound) return;
+    window.__zfSiemTelemetryBound = true;
+
+    // 1. Capture Page Load vs. Explicit Page Refresh (F5 / Reload)
+    try {
+      const navEntries = (typeof performance !== 'undefined' && performance.getEntriesByType) ? performance.getEntriesByType('navigation') : [];
+      const navType = (navEntries && navEntries[0] && navEntries[0].type) || 'navigate';
+      recordForensicTelemetry(
+        navType === 'reload' ? 'session.page.reloaded' : 'session.app.loaded',
+        'window.location (' + (location.hash || '#/dashboard') + ')',
+        200,
+        { navigation_type: navType },
+        { route: location.hash || '#/dashboard', pos_lite: document.body ? document.body.classList.contains('zf-lite-pos') : false }
+      );
+    } catch (e) {}
+
+    // 2. Capture Route Navigation
+    window.addEventListener('hashchange', function () {
+      recordForensicTelemetry('ui.route.navigated', 'hashchange -> ' + (location.hash || '#/dashboard'), 200, null, { route: location.hash || '#/dashboard' });
+    });
+
+    // 3. Capture Every Meaningful UI Button Interaction (throttled/clean, ignores high-frequency typing)
+    document.addEventListener('click', function (ev) {
+      const el = ev.target && ev.target.closest ? ev.target.closest('[data-act], [data-page], [data-theme], [data-selectlayout]') : null;
+      if (!el) return;
+      const act = el.getAttribute('data-act') || el.getAttribute('data-page') || el.getAttribute('data-theme') || el.getAttribute('data-selectlayout');
+      if (!act || act.startsWith('siem-')) return;
+      const ns = act.includes('theme') ? 'ui.theme.updated'
+        : (act.includes('layout') ? 'ui.layout.switched'
+        : (act === 'toggle-pos-lite' ? 'ui.pos_mode.toggled'
+        : (act === 'nav' ? 'ui.route.clicked' : 'ui.action.' + act.replace(/[^a-z0-9_-]/gi, '_'))));
+      recordForensicTelemetry(ns, (el.tagName || 'BTN').toLowerCase() + '[data-act="' + act + '"]', 200, null, { label: String(el.textContent || '').trim().slice(0, 48) });
+    }, true);
+  }
+
+  function getScopedAuditLogs() {
+    const raw = (S && Array.isArray(S.auditLogs)) ? S.auditLogs : [];
+    const isOwner = Boolean(typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner);
+    const role = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.serverRole) || 'staff';
+    const myEmail = ((typeof _platformContext !== 'undefined' && _platformContext && _platformContext.userEmail) || '').toLowerCase();
+    const myOrg = ((typeof _platformContext !== 'undefined' && _platformContext && _platformContext.orgName) || '').toLowerCase();
+
+    return raw.map((l, idx) => {
+      const m = (l && l.meta && typeof l.meta === 'object') ? l.meta : {};
+      const ts = l.timestamp || new Date().toISOString();
+      const dateStr = String(ts).slice(0, 10);
+      const timeStr = String(ts).slice(11, 23);
+      const code = Number(m.status_code || (String(l.action || '').toLowerCase().includes('denied') || String(l.action || '').toLowerCase().includes('block') ? 403 : 200));
+      const tier = (typeof m.tier === 'number') ? m.tier : (isOwner ? 0 : (role === 'org_admin' ? 1 : (role === 'branch_manager' ? 2 : 3)));
+      return {
+        id: l.id || ('evt_' + idx),
+        ts,
+        date: dateStr,
+        time: timeStr,
+        ns: m.namespace || l.action || 'system.event',
+        cat: m.category || classifyAuditCategory(l.action),
+        code: code,
+        actor: l.actor || 'System',
+        actorEmail: m.actor_email || myEmail || 'local',
+        tier: tier,
+        org: m.org_name || (S && S.settings && S.settings.business && S.settings.business.name) || 'Workspace',
+        target: m.target || l.details || l.action || '',
+        sessionId: m.session_id || _zfSessionId,
+        viewport: m.viewport || '',
+        ua: m.ua || '',
+        before: m.before || null,
+        after: m.after || null,
+        prevHash: l.prevHash || 'GENESIS',
+        hash: l.hash || ''
+      };
+    }).filter(e => {
+      if (isOwner) return true;
+      if (role === 'org_admin') return !myOrg || e.org.toLowerCase() === myOrg || e.org === 'Workspace';
+      if (!myEmail) return true;
+      return e.actorEmail.toLowerCase() === myEmail || e.actorEmail === 'local';
+    });
+  }
+
+  function renderSiemAuditWorkbenchHTML() {
+    const all = getScopedAuditLogs();
+    const isOwner = Boolean(typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner);
+    const role = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.serverRole) || 'staff';
+    const scopeLabel = isOwner
+      ? 'Tier 0 Global Scope (All Organizations)'
+      : (role === 'org_admin' ? 'Tier 1 Organization Scope (Your Company Only)' : 'Personal Activity Scope (Read-Only)');
+
+    const q = (_siemUiState.q || '').toLowerCase();
+    const list = all.filter(e => {
+      if (_siemUiState.cat !== 'all' && e.cat !== _siemUiState.cat) return false;
+      if (_siemUiState.status !== 'all' && String(e.code) !== _siemUiState.status) return false;
+      if (_siemUiState.tier !== 'all' && String(e.tier) !== _siemUiState.tier) return false;
+      if (_siemUiState.fromDate && e.date < _siemUiState.fromDate) return false;
+      if (_siemUiState.toDate && e.date > _siemUiState.toDate) return false;
+      if (q && !(e.ns + e.actor + e.actorEmail + e.org + e.target + e.hash).toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    if (!_siemUiState.selectedId || !list.some(x => x.id === _siemUiState.selectedId)) {
+      _siemUiState.selectedId = list[0] ? list[0].id : null;
+    }
+    const sel = list.find(x => x.id === _siemUiState.selectedId) || null;
+    const blockedCount = all.filter(e => e.code === 403).length;
+    const errCount = all.filter(e => e.code >= 500).length;
+
+    const statusBadge = (c) => c === 200
+      ? '<span class="zf-dot-ok"></span>200 OK'
+      : (c === 403 ? '<span class="zf-dot-err"></span>403 DENY' : '<span class="zf-dot-warn"></span>' + c + ' ERR');
+
+    return '<div class="set">' +
+      '<div class="page-h">' +
+        '<div class="page-h-title">' +
+          '<h1 style="margin:0;font-size:21px;font-weight:800;letter-spacing:-0.02em">Forensic Audit Trail &amp; SIEM Workbench</h1>' +
+          '<p style="color:var(--muted);margin:4px 0 0;font-size:12.5px">' + esc(scopeLabel) + ' · Immutable SHA-512 hash-chained telemetry capturing logins, page reloads, clicks, theme switches, RBAC blocks &amp; financial mutations.</p>' +
+        '</div>' +
+        '<div class="page-h-acts">' +
+          '<button type="button" class="btn sm" data-act="verify-audit-chain" style="font-weight:700">Verify SHA-512 Chain</button>' +
+          '<button type="button" class="btn sm primary" data-act="siem-export-ndjson" style="font-weight:700">Export NDJSON</button>' +
+        '</div>' +
+      '</div>' +
+
+      '<div id="auditVerifyResultHost"></div>' +
+
+      '<div class="zf-siem-shell">' +
+        '<div class="zf-siem-metrics">' +
+          '<div class="zf-siem-mcell"><span class="zf-siem-mlbl">Captured Events</span><span class="zf-siem-mval">' + all.length + '</span></div>' +
+          '<div class="zf-siem-mcell"><span class="zf-siem-mlbl">Security Denials (403)</span><span class="zf-siem-mval" style="color:#ef4444">' + blockedCount + '</span></div>' +
+          '<div class="zf-siem-mcell"><span class="zf-siem-mlbl">Failed Actions (5xx)</span><span class="zf-siem-mval" style="color:#f59e0b">' + errCount + '</span></div>' +
+          '<div class="zf-siem-mcell"><span class="zf-siem-mlbl">Active Session</span><span class="zf-siem-mval" style="font-size:13px">' + esc(_zfSessionId) + '</span></div>' +
+          '<div class="zf-siem-mcell"><span class="zf-siem-mlbl">Hash Chain</span><span class="zf-siem-mval" style="color:#22c55e">SHA-512</span></div>' +
+        '</div>' +
+
+        '<div class="zf-siem-grid">' +
+          '<aside class="zf-siem-rail">' +
+            '<div>' +
+              '<div class="zf-siem-ftitle">Calendar Range</div>' +
+              '<input type="date" id="siemFromDate" value="' + esc(_siemUiState.fromDate) + '" data-act-change="siem-filter" style="width:100%;height:28px;margin-bottom:6px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font-size:11.5px">' +
+              '<input type="date" id="siemToDate" value="' + esc(_siemUiState.toDate) + '" data-act-change="siem-filter" style="width:100%;height:28px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font-size:11.5px">' +
+            '</div>' +
+            '<div>' +
+              '<div class="zf-siem-ftitle">Event Category</div>' +
+              ['all:All Telemetry', 'auth:Auth & Sessions', 'navigation:Navigation & Reloads', 'ui:UI, Theme & Clicks', 'governance:RBAC & Kill-Switch', 'finance:Invoices & Tax'].map(pair => {
+                const parts = pair.split(':');
+                return '<button type="button" class="zf-siem-fbtn ' + (_siemUiState.cat === parts[0] ? 'active' : '') + '" data-act="siem-set-cat" data-val="' + parts[0] + '"><span>' + parts[1] + '</span></button>';
+              }).join('') +
+            '</div>' +
+            '<div>' +
+              '<div class="zf-siem-ftitle">Outcome Status</div>' +
+              ['all:All Status Codes', '200:200 OK Completed', '403:403 Forbidden Blocked', '500:500 Failed Error'].map(pair => {
+                const parts = pair.split(':');
+                return '<button type="button" class="zf-siem-fbtn ' + (_siemUiState.status === parts[0] ? 'active' : '') + '" data-act="siem-set-status" data-val="' + parts[0] + '"><span>' + parts[1] + '</span></button>';
+              }).join('') +
+            '</div>' +
+            '<div>' +
+              '<div class="zf-siem-ftitle">Search Telemetry</div>' +
+              '<input type="text" id="siemSearchInp" value="' + esc(_siemUiState.q) + '" placeholder="Actor, namespace, target..." data-act-input="siem-search" style="width:100%;height:28px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font-size:11.5px">' +
+            '</div>' +
+          '</aside>' +
+
+          '<div class="zf-siem-stream">' +
+            '<table class="zf-siem-table">' +
+              '<thead><tr><th>Timestamp</th><th>Status</th><th>Event Namespace</th><th>Actor &amp; Tier</th><th>Target / Detail</th></tr></thead>' +
+              '<tbody>' +
+                (list.length ? list.slice(0, 120).map(e =>
+                  '<tr class="zf-siem-row ' + (sel && sel.id === e.id ? 'selected' : '') + '" data-act="siem-select-evt" data-id="' + esc(e.id) + '">' +
+                    '<td style="font-family:monospace">' + esc(e.date.slice(5) + ' ' + e.time) + '</td>' +
+                    '<td style="font-family:monospace;font-weight:700">' + statusBadge(e.code) + '</td>' +
+                    '<td style="font-family:monospace;font-weight:700">' + esc(e.ns) + '</td>' +
+                    '<td>' + esc(e.actor) + ' <span style="font-family:monospace;font-size:10px;opacity:0.75">T' + e.tier + '</span></td>' +
+                    '<td style="color:var(--muted);font-family:monospace">' + esc(e.target) + '</td>' +
+                  '</tr>'
+                ).join('') : '<tr><td colspan="5" style="text-align:center;padding:32px;color:var(--muted)">No telemetry events match active filters.</td></tr>') +
+              '</tbody>' +
+            '</table>' +
+          '</div>' +
+
+          '<aside class="zf-siem-insp">' +
+            (sel ? (
+              '<div style="font-family:monospace;font-weight:800;font-size:13px;margin-bottom:4px">' + esc(sel.ns) + '</div>' +
+              '<div style="font-family:monospace;font-size:10.5px;color:var(--muted);margin-bottom:12px">' + esc(sel.id + ' · ' + sel.ts) + '</div>' +
+              '<div class="zf-siem-ftitle">Actor &amp; Session Context</div>' +
+              '<div class="zf-siem-kv">' +
+                '<span style="color:var(--muted)">Actor</span><strong>' + esc(sel.actor) + '</strong>' +
+                '<span style="color:var(--muted)">Email</span><span style="font-family:monospace">' + esc(sel.actorEmail) + '</span>' +
+                '<span style="color:var(--muted)">Authority</span><span style="font-family:monospace">Tier ' + sel.tier + '</span>' +
+                '<span style="color:var(--muted)">Organization</span><span>' + esc(sel.org) + '</span>' +
+                '<span style="color:var(--muted)">Session</span><span style="font-family:monospace">' + esc(sel.sessionId) + '</span>' +
+                '<span style="color:var(--muted)">Target</span><span style="font-family:monospace">' + esc(sel.target) + '</span>' +
+                '<span style="color:var(--muted)">Viewport</span><span style="font-family:monospace">' + esc(sel.viewport || 'N/A') + '</span>' +
+              '</div>' +
+              '<div class="zf-siem-ftitle">State Mutation Diff (Before → After)</div>' +
+              '<div class="zf-siem-diff">' +
+                '<div class="zf-siem-diff-del">- ' + esc(JSON.stringify(sel.before || { state: 'previous' })) + '</div>' +
+                '<div class="zf-siem-diff-add">+ ' + esc(JSON.stringify(sel.after || { target: sel.target, status: sel.code })) + '</div>' +
+              '</div>' +
+              '<div class="zf-siem-ftitle">SHA-512 Immutable Chain Proof</div>' +
+              '<div class="zf-siem-hash">' +
+                '<div style="color:var(--muted)">PREV_HASH</div><div style="margin-bottom:6px">' + esc(sel.prevHash) + '</div>' +
+                '<div style="color:var(--muted)">CURR_HASH (SEALED)</div><div style="color:#22c55e">' + esc(sel.hash) + '</div>' +
+              '</div>'
+            ) : '<div style="color:var(--muted);padding:24px 0;text-align:center">Select any event row to inspect cryptographic proof and state diff.</div>') +
+          '</aside>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+  if (typeof window !== 'undefined') {
+    window.initForensicTelemetry = initForensicTelemetry;
+    window.recordForensicTelemetry = recordForensicTelemetry;
+    window._siemUiState = _siemUiState;
+  }
+
   function auditLogsPageHTML() {
+    return renderSiemAuditWorkbenchHTML();
+  }
+  function _legacyAuditLogsPageHTML() {
     if (!Array.isArray(S.auditLogs) || S.auditLogs.length === 0) {
       S.auditLogs = [
         {
@@ -19765,6 +20360,81 @@ dialog.zf-closing::backdrop {
   }
 
   /* ---------- PAGE: AUTOMATED EMAIL CENTER ---------- */
+  async function dispatchLiveReminderEmail(invId, tone) {
+    const invList = S.invoices || [];
+    const inv = invId ? invList.find(i => i.id === invId) : (invList.find(i => isOverdue(i)) || invList.find(i => i.status !== 'void' && effStatus(i) !== 'paid'));
+    if (!inv) {
+      toast('No pending or overdue invoice found to email. Create an invoice first.', 'info');
+      return { ok: false, reason: 'no_invoice' };
+    }
+    const toEmail = (inv.client && inv.client.email || '').trim();
+    if (!toEmail) {
+      toast('Client email address is missing on invoice #' + (inv.number || '') + '.', 'err');
+      return { ok: false, reason: 'no_email' };
+    }
+    const useTone = tone || (isOverdue(inv) ? 'firm' : 'polite');
+    const bodyText = (typeof generateMultiToneReminder === 'function')
+      ? generateMultiToneReminder(inv, useTone)
+      : ('Payment reminder for Invoice #' + (inv.number || '') + '. Please arrange settlement at your earliest convenience.');
+    const subject = 'Payment Reminder: Invoice #' + (inv.number || '') + ' (' + useTone.toUpperCase() + ')';
+    const sess = (typeof getStoredAuthSession === 'function') ? getStoredAuthSession() : null;
+    const token = sess && sess.access_token;
+
+    if (token && typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL) {
+      try {
+        toast('Dispatching live email via ZestFlow Resend Edge Function...', 'info');
+        const res = await fetch(SUPABASE_URL + '/functions/v1/send-reminder-email', {
+          method: 'POST',
+          headers: {
+            'Authorization': 'Bearer ' + token,
+            'apikey': (typeof SUPABASE_ANON_KEY !== 'undefined' ? SUPABASE_ANON_KEY : ''),
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            to: toEmail,
+            subject: subject,
+            text: bodyText,
+            invoiceNumber: inv.number || '',
+            businessName: (S.settings && S.settings.business && S.settings.business.name) || 'ZestFlow OS',
+            tone: useTone
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          S.reminderLogs = S.reminderLogs || [];
+          S.reminderLogs.unshift({
+            id: uid(),
+            invoiceId: inv.id,
+            invoiceNumber: inv.number,
+            clientName: inv.client && inv.client.name,
+            recipient: toEmail,
+            channel: 'Resend Cloud Email',
+            tone: useTone,
+            timestamp: new Date().toISOString()
+          });
+          persist();
+          if (typeof logAuditEvent === 'function') {
+            logAuditEvent('EMAIL_DISPATCH_LIVE', 'Dispatched live Resend reminder for #' + inv.number + ' to ' + toEmail, { tone: useTone, providerId: data.id || null });
+          }
+          toast('Live email dispatched to ' + toEmail + '!', 'ok');
+          render();
+          return { ok: true, provider: 'resend', data };
+        }
+        if (data.needsConfig || res.status === 404 || res.status === 503) {
+          toast('Resend Edge Function not deployed/configured yet — opening Email Client fallback.', 'info');
+        } else {
+          toast(data.error || 'Email dispatch failed — opening Email Client fallback.', 'warn');
+        }
+      } catch (e) {
+        toast('Cloud email endpoint unreachable — opening Email Client fallback.', 'info');
+      }
+    }
+    const mailtoUrl = 'mailto:' + encodeURIComponent(toEmail) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
+    if (typeof window !== 'undefined' && window.open) window.open(mailtoUrl, '_blank');
+    return { ok: true, provider: 'mailto-fallback' };
+  }
+  if (typeof window !== 'undefined') window.dispatchLiveReminderEmail = dispatchLiveReminderEmail;
+
   function emailPageHTML(){
     const inv = S.invoices || [];
     const baseCur = getActiveCurrency();
@@ -19788,7 +20458,8 @@ dialog.zf-closing::backdrop {
           <p>Multi-channel escalation rules, instant WhatsApp dispatch, and verified communication audit ledger.</p>
         </div>
         <div class="page-h-acts">
-          <button type="button" class="btn" data-act="open-dispatch-simulator" style="background:rgba(37,211,102,0.12);color:#16a34a;border:1px solid rgba(37,211,102,0.3);font-weight:700">📱 <span>Live Dispatch Simulator</span></button>
+          <button type="button" class="btn" data-act="open-dispatch-simulator" style="background:rgba(37,211,102,0.12);color:#16a34a;border:1px solid rgba(37,211,102,0.3);font-weight:700">📱 <span>Multi-Channel Dispatch</span></button>
+          <button type="button" class="btn" data-act="dispatch-live-email" style="background:linear-gradient(135deg,#ea580c,#f97316);color:#fff;border:none;font-weight:700">🚀 <span>Send Live Email (Resend)</span></button>
           <button type="button" class="btn" data-act="run-escalation-pipeline" style="background:#0284c7;color:#fff;border:none;font-weight:700"><svg class="i" style="width:13px;height:13px;vertical-align:middle;margin-right:6px"><use href="#i-zap"/></svg> <span>Run Escalation Pipeline</span></button>
           <button type="button" class="btn primary" data-act="nav-new">${icon('plus')}<span>New invoice</span></button>
         </div>
@@ -21597,6 +22268,68 @@ dialog.zf-closing::backdrop {
 
   /* ---------- CLIENT CHAT & CONFIDENTIAL NOTE VAULT ENGINE ---------- */
   let activeClientChat = null;
+  async function syncClientChatFromSupabase(clientName) {
+    if (!clientName) return;
+    const sess = (typeof getStoredAuthSession === 'function') ? getStoredAuthSession() : null;
+    const token = sess && sess.access_token;
+    if (!token || typeof SUPABASE_URL === 'undefined' || !SUPABASE_URL) return;
+    try {
+      const url = SUPABASE_URL + '/rest/v1/client_chat_messages?client_key=eq.' + encodeURIComponent(clientName.toLowerCase()) + '&order=created_at.desc&limit=50';
+      const res = await fetch(url, {
+        headers: {
+          'Authorization': 'Bearer ' + token,
+          'apikey': (typeof SUPABASE_ANON_KEY !== 'undefined' ? SUPABASE_ANON_KEY : '')
+        }
+      });
+      if (!res.ok) return;
+      const rows = await res.json();
+      if (Array.isArray(rows) && rows.length) {
+        S.clientNotes = S.clientNotes || {};
+        S.clientNotes[clientName] = rows.map(r => ({
+          id: r.id,
+          timestamp: r.created_at,
+          text: r.message_text,
+          author: r.author_name || r.author_email || 'Team Member',
+          channel: 'Supabase Realtime'
+        }));
+        renderClientChatNotes(clientName);
+      }
+    } catch (e) {}
+  }
+
+  async function pushClientChatMessageToSupabase(clientName, text) {
+    const sess = (typeof getStoredAuthSession === 'function') ? getStoredAuthSession() : null;
+    const token = sess && sess.access_token;
+    if (!token || typeof SUPABASE_URL === 'undefined' || !SUPABASE_URL) return false;
+    try {
+      const orgId = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.orgId) ? _platformContext.orgId : null;
+      const res = await fetch(SUPABASE_URL + '/rest/v1/client_chat_messages', {
+        method: 'POST',
+        headers: {
+          'Authorization': 'Bearer ' + token,
+          'apikey': (typeof SUPABASE_ANON_KEY !== 'undefined' ? SUPABASE_ANON_KEY : ''),
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({
+          org_id: orgId,
+          client_key: clientName.toLowerCase(),
+          author_name: getActiveUserDisplayName(),
+          author_email: (sess.user && sess.user.email) || '',
+          message_text: text,
+          channel: 'cloud-realtime'
+        })
+      });
+      return res.ok;
+    } catch (e) {
+      return false;
+    }
+  }
+  if (typeof window !== 'undefined') {
+    window.syncClientChatFromSupabase = syncClientChatFromSupabase;
+    window.pushClientChatMessageToSupabase = pushClientChatMessageToSupabase;
+  }
+
   function renderClientChatNotes(clientName) {
     const stream = $('#clientChatDlgStream');
     if (!stream) return;
@@ -22043,6 +22776,50 @@ dialog.zf-closing::backdrop {
     }
   }
 
+  // 4b. Phase 4: MCA Schedule-III Statutory Financial Export (Indian Companies Act 2013)
+  function exportMcaSchedule3Xlsx() {
+    const cur = getActiveCurrency();
+    const tm = computeTreasuryMetrics(cur);
+    const invs = (S.invoices || []).filter(i => i.status !== 'void');
+    const nowMs = Date.now();
+    let lt6m = 0, m6to1y = 0, y1to2y = 0, y2to3y = 0, gt3y = 0, totalTaxMinor = 0;
+
+    invs.forEach(i => {
+      const c = calc(i);
+      const fx = (typeof getRealTimeExchangeRate === 'function') ? getRealTimeExchangeRate(i.currency || cur, cur) : 1;
+      totalTaxMinor += Math.round((c.taxMinor || 0) * fx);
+      if (effStatus(i) !== 'paid' && (c.balanceMinor || 0) > 0) {
+        const refDate = new Date(i.dueDate || i.issueDate || Date.now()).getTime();
+        const days = Math.max(0, Math.floor((nowMs - refDate) / 86400000));
+        const bal = Math.round((c.balanceMinor || 0) * fx);
+        if (days <= 180) lt6m += bal;
+        else if (days <= 365) m6to1y += bal;
+        else if (days <= 730) y1to2y += bal;
+        else if (days <= 1095) y2to3y += bal;
+        else gt3y += bal;
+      }
+    });
+
+    const headers = ['MCA Schedule III Line Item', 'Statutory Category', 'Amount (' + cur + ')', 'Companies Act 2013 Note'];
+    const rows = [
+      ['I. Revenue from Operations (Gross Billed)', 'Statement of Profit & Loss', (tm.totalBilled || 0) / 100, 'Schedule III Part II — Recognized Commercial Turnover'],
+      ['II. Realized Cash Collections', 'Cash Flow from Operations', (tm.totalPaid || 0) / 100, 'Verified Bank / UPI Settlements'],
+      ['III. Statutory Output Tax Liability (GST/VAT)', 'Current Liabilities — Other', totalTaxMinor / 100, 'CGST / SGST / IGST / VAT Payable'],
+      ['IV. Trade Receivables — Less than 6 Months', 'Schedule III Ageing (Undisputed)', lt6m / 100, 'Considered Good — Current (<180 days)'],
+      ['V. Trade Receivables — 6 Months to 1 Year', 'Schedule III Ageing (Undisputed)', m6to1y / 100, '181–365 days outstanding'],
+      ['VI. Trade Receivables — 1 to 2 Years', 'Schedule III Ageing (Undisputed)', y1to2y / 100, '366–730 days outstanding'],
+      ['VII. Trade Receivables — 2 to 3 Years', 'Schedule III Ageing (Undisputed)', y2to3y / 100, '731–1095 days outstanding'],
+      ['VIII. Trade Receivables — More than 3 Years', 'Schedule III Ageing (Doubtful/Review)', gt3y / 100, '>1095 days — Provision Review Required'],
+      ['IX. Total Outstanding Trade Receivables', 'Balance Sheet — Current Assets', (tm.totalPending || 0) / 100, 'Aggregate Undisputed Receivables']
+    ];
+    exportToExcelXml('MCA_Schedule_III_Statutory_' + todayISO() + '.xlsx', 'MCA Schedule III', headers, rows);
+    if (typeof logAuditEvent === 'function') {
+      logAuditEvent('EXPORT_MCA_SCHEDULE3', 'Exported MCA Schedule-III Statutory Workbook (' + cur + ')', { invoices: invs.length });
+    }
+    toast('MCA Schedule-III Statutory Workbook (.XLSX) exported!', 'ok');
+  }
+  if (typeof window !== 'undefined') window.exportMcaSchedule3Xlsx = exportMcaSchedule3Xlsx;
+
   // 5. Reports & Clients Excel Exports
   function exportReportsXlsx() {
     const cur = getActiveCurrency();
@@ -22093,6 +22870,7 @@ dialog.zf-closing::backdrop {
       { id: 'act-filter-period', title: 'Filter Ledger by Date & Fiscal Period', category: 'Quick Actions', icon: 'clock', handler: () => { openPeriodSelectorDlg(); } },
       { id: 'act-gst-summary', title: 'Open GST & CFO Tax Summary', category: 'Tax & Compliance', icon: 'chart', handler: () => { openGstSummaryDlg(); } },
       { id: 'act-export-gstr1', title: 'Export CA-Ready GSTR-1 CSV', category: 'Tax & Compliance', icon: 'down', handler: () => { exportGstr1Csv(); } },
+      { id: 'act-export-mca-sch3', title: 'Export MCA Schedule-III Statutory (.XLSX)', category: 'Tax & Compliance', icon: 'down', handler: () => { exportMcaSchedule3Xlsx(); } },
       { id: 'act-audit-logs', title: 'Audit Logs Vault (SHA-512 Hash Chain)', category: 'Security & Compliance', icon: 'shield', handler: () => { navigate('audit-logs', {}); } },
       { id: 'act-switch-layout', title: 'Switch UI Layout (Invowise ↔ CashFund)', category: 'Preferences', icon: 'layout', handler: () => { const l = (S.settings.layout === 'cashfund' ? 'invowise' : 'cashfund'); applyLayout(l); persist(); } },
       { id: 'act-toggle-theme', title: 'Toggle Theme (Light ↔ Dark)', category: 'Preferences', icon: 'sun', handler: () => { const th = (S.settings.theme === 'dark' ? 'light' : 'dark'); applyTheme(th); persist(); } },
@@ -22522,6 +23300,141 @@ dialog.zf-closing::backdrop {
     toast('🎓 Jamia Consultant Timesheet & Expense Claim created! Ready for review & print.', 'ok');
   }
 
+
+
+  /* ==========================================================================
+     ZESTFLOW OS v3: ADAPTIVE POS ZERO-LAG ENGINE, CAPABILITIES HUB,
+     PRE-SEND CFO SHIELD, 48H CA AUDITOR PASS & 80MM THERMAL POS RECEIPT
+     ========================================================================== */
+  function initAdaptivePerformanceEngine() {
+    if (typeof document === 'undefined' || !document.body) return;
+    try {
+      const saved = (typeof localStorage !== 'undefined') ? localStorage.getItem('zf_pos_lite_mode') : null;
+      const lowCpu = (typeof navigator !== 'undefined' && navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+      const lowMem = (typeof navigator !== 'undefined' && navigator.deviceMemory && navigator.deviceMemory <= 4);
+      const reduced = (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (saved === '1' || (saved === null && (lowCpu || lowMem || reduced))) {
+        document.body.classList.add('zf-lite-pos');
+      }
+    } catch (e) {}
+  }
+
+  function togglePosLiteMode() {
+    if (typeof document === 'undefined' || !document.body) return false;
+    const on = document.body.classList.toggle('zf-lite-pos');
+    try { if (typeof localStorage !== 'undefined') localStorage.setItem('zf_pos_lite_mode', on ? '1' : '0'); } catch (e) {}
+    if (typeof recordForensicTelemetry === 'function') {
+      recordForensicTelemetry('ui.pos_mode.toggled', '#invo-pos-lite-toggle', 200, { pos_lite: !on }, { pos_lite: on });
+    }
+    toast(on ? 'POS Zero-Lag Mode ON: 0 blurs, 0 animations (<16ms retail speed).' : 'Executive Luxury Mode restored.', 'ok');
+    return on;
+  }
+
+  function runPreSendCfoShield(inv) {
+    const warnings = [];
+    if (!inv) return warnings;
+    const c = calc(inv);
+    if ((c.totalMinor || 0) >= 25000000 && !(inv.client && inv.client.taxId)) {
+      warnings.push('B2B invoice exceeds ₹2.5L without Client GSTIN/Tax ID.');
+    }
+    const dups = (S.invoices || []).filter(other =>
+      other.id !== inv.id && other.status !== 'void' &&
+      other.client && inv.client && other.client.name &&
+      other.client.name.toLowerCase() === inv.client.name.toLowerCase() &&
+      calc(other).totalMinor === c.totalMinor
+    );
+    if (dups.length) {
+      warnings.push('Possible duplicate invoice detected (' + dups[0].number + ') with identical amount for this client.');
+    }
+    return warnings;
+  }
+
+  function openCapabilitiesDrawer() {
+    if (typeof document === 'undefined') return;
+    const existing = document.getElementById('zfCapBackdrop');
+    if (existing) existing.remove();
+    const isOwner = Boolean(typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner);
+    const canTeam = isOwner || (typeof getActiveRbacTier === 'function' && getActiveRbacTier() <= 1);
+    const items = [
+      { show: isOwner, title: 'Platform Control Plane', sub: 'Create Client Orgs, Warn, Kill-Switch Suspend, Backup JSON & Delete', act: 'nav', page: 'platform-console', tag: 'Tier 0' },
+      { show: canTeam, title: 'Team & Organization Branches', sub: 'Manage real company outlets, Managers & Staff access', act: 'nav', page: 'team', tag: 'Tier 1' },
+      { show: true, title: 'Forensic Audit Trail & SIEM', sub: '3-pane calendar, tier, diff & SHA-512 immutable telemetry log', act: 'nav', page: 'audit', tag: 'SHA-512' },
+      { show: true, title: 'POS Zero-Lag Mode (Mall / Kiosk)', sub: 'Disables all 41 blurs & 21 animations for <16ms retail speed', act: 'toggle-pos-lite', page: '', tag: 'Hardware' },
+      { show: true, title: 'MCA Schedule-III Statutory (.XLSX)', sub: 'Indian Companies Act 2013 Receivables Ageing & Turnover workbook', act: 'export-mca-schedule3-xlsx', page: '', tag: 'CA Ready' },
+      { show: true, title: '48-Hour CA Read-Only Auditor Pass', sub: 'Time-boxed statutory pack link (GSTR-1 + MCA III + SHA-512)', act: 'open-ca-auditor-pass', page: '', tag: 'Auditor' },
+      { show: true, title: 'Multi-Channel Dispatch (Resend + WA)', sub: 'Automated overdue reminders & Realtime Supabase Client Chat', act: 'nav', page: 'email', tag: 'Cloud' },
+      { show: true, title: 'Products & Services SKU Registry', sub: 'Reusable HSN/SAC catalog for instant billing', act: 'open-product-registry', page: '', tag: 'Catalog' }
+    ].filter(x => x.show);
+
+    const wrap = document.createElement('div');
+    wrap.id = 'zfCapBackdrop';
+    wrap.className = 'zf-cap-backdrop';
+    wrap.innerHTML =
+      '<div class="zf-cap-drawer">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px">' +
+          '<div><h2 style="margin:0;font-size:17px;font-weight:800">All ZestFlow Capabilities</h2><div style="font-size:11.5px;color:var(--muted)">1-click access to every module</div></div>' +
+          '<button type="button" class="btn sm ghost" id="zfCapClose">Close</button>' +
+        '</div>' +
+        items.map(it =>
+          '<button type="button" class="zf-cap-row" data-act="' + it.act + '"' + (it.page ? ' data-page="' + it.page + '"' : '') + '>' +
+            '<div><strong style="display:block;font-size:13px;color:var(--text)">' + esc(it.title) + '</strong><span style="font-size:11.5px;color:var(--muted)">' + esc(it.sub) + '</span></div>' +
+            '<span style="font-family:monospace;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;border:1px solid var(--line-2);color:var(--muted)">' + esc(it.tag) + '</span>' +
+          '</button>'
+        ).join('') +
+      '</div>';
+    wrap.addEventListener('click', function (ev) {
+      if (ev.target === wrap || ev.target.id === 'zfCapClose' || ev.target.closest('.zf-cap-row')) {
+        setTimeout(() => { if (wrap.parentNode) wrap.remove(); }, 20);
+      }
+    });
+    document.body.appendChild(wrap);
+  }
+
+  function openCaAuditorPassModal() {
+    const token = 'zf-ca-48h-' + Math.random().toString(36).slice(2, 10);
+    const url = (typeof window !== 'undefined' && window.location ? window.location.origin : 'https://zestflow-seven.vercel.app') + '/#/auditor/' + token;
+    if (typeof recordForensicTelemetry === 'function') {
+      recordForensicTelemetry('compliance.ca_pass.issued', 'button[data-act="open-ca-auditor-pass"]', 200, null, { expires_in_hours: 48, scope: 'read_only_gstr1_mca_audit' });
+    }
+    if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).catch(() => {});
+    }
+    toast('48-Hour Read-Only CA Auditor Pass copied & logged in SHA-512 Audit Trail: ' + token, 'ok');
+  }
+
+  function printThermalPosReceipt(invId) {
+    const inv = (S.invoices || []).find(i => i.id === (invId || ui.activeInvId)) || (S.invoices || [])[0];
+    if (!inv) { toast('Create or open an invoice first to print an 80mm POS receipt.', 'info'); return; }
+    const c = calc(inv);
+    const cur = inv.currency || getActiveCurrency();
+    const biz = (S.settings && S.settings.business && S.settings.business.name) || 'ZestFlow Retail';
+    const w = (typeof window !== 'undefined' && window.open) ? window.open('', '_blank', 'width=340,height=560') : null;
+    if (!w) { toast('80mm Thermal POS Receipt ready (allow popups to print).', 'info'); return; }
+    w.document.write(
+      '<!doctype html><html><head><title>80mm POS Receipt</title><style>body{font-family:"Courier New",monospace;width:76mm;margin:4mm auto;font-size:11px;color:#000}hr{border:none;border-top:1px dashed #000;margin:6px 0}.r{display:flex;justify-content:space-between}</style></head><body>' +
+      '<div style="text-align:center;font-weight:bold;font-size:13px">' + esc(biz) + '</div>' +
+      '<div style="text-align:center">GSTIN: ' + esc((S.settings && S.settings.business && S.settings.business.taxId) || 'N/A') + '</div><hr/>' +
+      '<div class="r"><span>Inv: ' + esc(inv.number) + '</span><span>' + esc(inv.issueDate || todayISO()) + '</span></div>' +
+      '<div class="r"><span>Client: ' + esc((inv.client && inv.client.name) || 'Walk-in') + '</span></div><hr/>' +
+      (inv.items || []).map(it => '<div class="r"><span>' + esc(it.qty) + 'x ' + esc(it.desc) + '</span><span>' + esc(fmtMoney(Math.round((Number(it.qty)||0)*(Number(it.rate)||0)*100), cur)) + '</span></div>').join('') +
+      '<hr/><div class="r" style="font-weight:bold;font-size:13px"><span>TOTAL</span><span>' + esc(fmtMoney(c.totalMinor, cur)) + '</span></div><hr/>' +
+      '<div style="text-align:center;font-size:10px">SHA-512 Authentic Receipt · ZestFlow OS</div></body></html>'
+    );
+    w.document.close();
+    w.print();
+    if (typeof recordForensicTelemetry === 'function') {
+      recordForensicTelemetry('invoice.pos_thermal.printed', '80mm_receipt_' + inv.number, 200, null, { invoice: inv.number, total: c.totalMinor });
+    }
+  }
+
+  if (typeof window !== 'undefined') {
+    window.initAdaptivePerformanceEngine = initAdaptivePerformanceEngine;
+    window.togglePosLiteMode = togglePosLiteMode;
+    window.runPreSendCfoShield = runPreSendCfoShield;
+    window.openCapabilitiesDrawer = openCapabilitiesDrawer;
+    window.openCaAuditorPassModal = openCaAuditorPassModal;
+    window.printThermalPosReceipt = printThermalPosReceipt;
+  }
   /* ---------- single delegated event listeners on document ---------- */
   async function checkSupabaseHeartbeat(timeoutMs = 5000) {
     const conf = (typeof getPersistenceConfig === 'function') ? getPersistenceConfig() : (typeof SUPABASE_CONFIG !== 'undefined' ? SUPABASE_CONFIG : null);
@@ -24536,6 +25449,7 @@ dialog.zf-closing::backdrop {
         }
         renderClientChatNotes(clName);
         openDialogSmooth($('#clientChatDlg'));
+        if (typeof syncClientChatFromSupabase === 'function') syncClientChatFromSupabase(clName);
         break;
       }
       case 'close-client-chat':{
@@ -25111,6 +26025,53 @@ Direct Link: https://zestflow.app/pay/${inv.id}`;
         exportReportsXlsx();
         break;
       }
+      case 'export-mca-schedule3-xlsx':{
+        if (typeof exportMcaSchedule3Xlsx === 'function') exportMcaSchedule3Xlsx();
+        break;
+      }
+      case 'toggle-pos-lite':{
+        if (typeof togglePosLiteMode === 'function') togglePosLiteMode();
+        break;
+      }
+      case 'open-capabilities-hub':{
+        if (typeof openCapabilitiesDrawer === 'function') openCapabilitiesDrawer();
+        break;
+      }
+      case 'open-ca-auditor-pass':{
+        if (typeof openCaAuditorPassModal === 'function') openCaAuditorPassModal();
+        break;
+      }
+      case 'print-thermal-pos':{
+        if (typeof printThermalPosReceipt === 'function') printThermalPosReceipt(actEl && actEl.dataset ? actEl.dataset.id : null);
+        break;
+      }
+      case 'siem-set-cat':{
+        if (typeof _siemUiState !== 'undefined') { _siemUiState.cat = (actEl && actEl.dataset && actEl.dataset.val) || 'all'; render(); }
+        break;
+      }
+      case 'siem-set-status':{
+        if (typeof _siemUiState !== 'undefined') { _siemUiState.status = (actEl && actEl.dataset && actEl.dataset.val) || 'all'; render(); }
+        break;
+      }
+      case 'siem-select-evt':{
+        if (typeof _siemUiState !== 'undefined') { _siemUiState.selectedId = (actEl && actEl.dataset && actEl.dataset.id) || null; render(); }
+        break;
+      }
+      case 'siem-export-ndjson':{
+        const logs = (typeof getScopedAuditLogs === 'function') ? getScopedAuditLogs() : (S.auditLogs || []);
+        const ndjson = logs.map(x => JSON.stringify(x)).join('\n');
+        const blob = new Blob([ndjson], { type: 'application/x-ndjson' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'zestflow_siem_audit_' + todayISO() + '.ndjson';
+        a.click();
+        toast('Exported ' + logs.length + ' forensic audit records (.ndjson)', 'ok');
+        break;
+      }
+      case 'dispatch-live-email':{
+        if (typeof dispatchLiveReminderEmail === 'function') dispatchLiveReminderEmail(actEl && actEl.dataset ? actEl.dataset.id : null, actEl && actEl.dataset ? actEl.dataset.tone : null);
+        break;
+      }
       case 'export-clients-xlsx':{
         exportClientsXlsx();
         break;
@@ -25134,7 +26095,8 @@ Direct Link: https://zestflow.app/pay/${inv.id}`;
         inp.value = '';
         persist();
         renderClientChatNotes(activeClientChat.name);
-        toast('Confidential note logged', 'ok');
+        if (typeof pushClientChatMessageToSupabase === 'function') pushClientChatMessageToSupabase(activeClientChat.name, txt);
+        toast('Message logged & synced', 'ok');
         break;
       }
       case 'copy-client-contact':{

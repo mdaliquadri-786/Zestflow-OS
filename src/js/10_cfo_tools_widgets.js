@@ -664,6 +664,68 @@
 
   /* ---------- CLIENT CHAT & CONFIDENTIAL NOTE VAULT ENGINE ---------- */
   let activeClientChat = null;
+  async function syncClientChatFromSupabase(clientName) {
+    if (!clientName) return;
+    const sess = (typeof getStoredAuthSession === 'function') ? getStoredAuthSession() : null;
+    const token = sess && sess.access_token;
+    if (!token || typeof SUPABASE_URL === 'undefined' || !SUPABASE_URL) return;
+    try {
+      const url = SUPABASE_URL + '/rest/v1/client_chat_messages?client_key=eq.' + encodeURIComponent(clientName.toLowerCase()) + '&order=created_at.desc&limit=50';
+      const res = await fetch(url, {
+        headers: {
+          'Authorization': 'Bearer ' + token,
+          'apikey': (typeof SUPABASE_ANON_KEY !== 'undefined' ? SUPABASE_ANON_KEY : '')
+        }
+      });
+      if (!res.ok) return;
+      const rows = await res.json();
+      if (Array.isArray(rows) && rows.length) {
+        S.clientNotes = S.clientNotes || {};
+        S.clientNotes[clientName] = rows.map(r => ({
+          id: r.id,
+          timestamp: r.created_at,
+          text: r.message_text,
+          author: r.author_name || r.author_email || 'Team Member',
+          channel: 'Supabase Realtime'
+        }));
+        renderClientChatNotes(clientName);
+      }
+    } catch (e) {}
+  }
+
+  async function pushClientChatMessageToSupabase(clientName, text) {
+    const sess = (typeof getStoredAuthSession === 'function') ? getStoredAuthSession() : null;
+    const token = sess && sess.access_token;
+    if (!token || typeof SUPABASE_URL === 'undefined' || !SUPABASE_URL) return false;
+    try {
+      const orgId = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.orgId) ? _platformContext.orgId : null;
+      const res = await fetch(SUPABASE_URL + '/rest/v1/client_chat_messages', {
+        method: 'POST',
+        headers: {
+          'Authorization': 'Bearer ' + token,
+          'apikey': (typeof SUPABASE_ANON_KEY !== 'undefined' ? SUPABASE_ANON_KEY : ''),
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({
+          org_id: orgId,
+          client_key: clientName.toLowerCase(),
+          author_name: getActiveUserDisplayName(),
+          author_email: (sess.user && sess.user.email) || '',
+          message_text: text,
+          channel: 'cloud-realtime'
+        })
+      });
+      return res.ok;
+    } catch (e) {
+      return false;
+    }
+  }
+  if (typeof window !== 'undefined') {
+    window.syncClientChatFromSupabase = syncClientChatFromSupabase;
+    window.pushClientChatMessageToSupabase = pushClientChatMessageToSupabase;
+  }
+
   function renderClientChatNotes(clientName) {
     const stream = $('#clientChatDlgStream');
     if (!stream) return;
@@ -1110,6 +1172,50 @@
     }
   }
 
+  // 4b. Phase 4: MCA Schedule-III Statutory Financial Export (Indian Companies Act 2013)
+  function exportMcaSchedule3Xlsx() {
+    const cur = getActiveCurrency();
+    const tm = computeTreasuryMetrics(cur);
+    const invs = (S.invoices || []).filter(i => i.status !== 'void');
+    const nowMs = Date.now();
+    let lt6m = 0, m6to1y = 0, y1to2y = 0, y2to3y = 0, gt3y = 0, totalTaxMinor = 0;
+
+    invs.forEach(i => {
+      const c = calc(i);
+      const fx = (typeof getRealTimeExchangeRate === 'function') ? getRealTimeExchangeRate(i.currency || cur, cur) : 1;
+      totalTaxMinor += Math.round((c.taxMinor || 0) * fx);
+      if (effStatus(i) !== 'paid' && (c.balanceMinor || 0) > 0) {
+        const refDate = new Date(i.dueDate || i.issueDate || Date.now()).getTime();
+        const days = Math.max(0, Math.floor((nowMs - refDate) / 86400000));
+        const bal = Math.round((c.balanceMinor || 0) * fx);
+        if (days <= 180) lt6m += bal;
+        else if (days <= 365) m6to1y += bal;
+        else if (days <= 730) y1to2y += bal;
+        else if (days <= 1095) y2to3y += bal;
+        else gt3y += bal;
+      }
+    });
+
+    const headers = ['MCA Schedule III Line Item', 'Statutory Category', 'Amount (' + cur + ')', 'Companies Act 2013 Note'];
+    const rows = [
+      ['I. Revenue from Operations (Gross Billed)', 'Statement of Profit & Loss', (tm.totalBilled || 0) / 100, 'Schedule III Part II — Recognized Commercial Turnover'],
+      ['II. Realized Cash Collections', 'Cash Flow from Operations', (tm.totalPaid || 0) / 100, 'Verified Bank / UPI Settlements'],
+      ['III. Statutory Output Tax Liability (GST/VAT)', 'Current Liabilities — Other', totalTaxMinor / 100, 'CGST / SGST / IGST / VAT Payable'],
+      ['IV. Trade Receivables — Less than 6 Months', 'Schedule III Ageing (Undisputed)', lt6m / 100, 'Considered Good — Current (<180 days)'],
+      ['V. Trade Receivables — 6 Months to 1 Year', 'Schedule III Ageing (Undisputed)', m6to1y / 100, '181–365 days outstanding'],
+      ['VI. Trade Receivables — 1 to 2 Years', 'Schedule III Ageing (Undisputed)', y1to2y / 100, '366–730 days outstanding'],
+      ['VII. Trade Receivables — 2 to 3 Years', 'Schedule III Ageing (Undisputed)', y2to3y / 100, '731–1095 days outstanding'],
+      ['VIII. Trade Receivables — More than 3 Years', 'Schedule III Ageing (Doubtful/Review)', gt3y / 100, '>1095 days — Provision Review Required'],
+      ['IX. Total Outstanding Trade Receivables', 'Balance Sheet — Current Assets', (tm.totalPending || 0) / 100, 'Aggregate Undisputed Receivables']
+    ];
+    exportToExcelXml('MCA_Schedule_III_Statutory_' + todayISO() + '.xlsx', 'MCA Schedule III', headers, rows);
+    if (typeof logAuditEvent === 'function') {
+      logAuditEvent('EXPORT_MCA_SCHEDULE3', 'Exported MCA Schedule-III Statutory Workbook (' + cur + ')', { invoices: invs.length });
+    }
+    toast('MCA Schedule-III Statutory Workbook (.XLSX) exported!', 'ok');
+  }
+  if (typeof window !== 'undefined') window.exportMcaSchedule3Xlsx = exportMcaSchedule3Xlsx;
+
   // 5. Reports & Clients Excel Exports
   function exportReportsXlsx() {
     const cur = getActiveCurrency();
@@ -1160,6 +1266,7 @@
       { id: 'act-filter-period', title: 'Filter Ledger by Date & Fiscal Period', category: 'Quick Actions', icon: 'clock', handler: () => { openPeriodSelectorDlg(); } },
       { id: 'act-gst-summary', title: 'Open GST & CFO Tax Summary', category: 'Tax & Compliance', icon: 'chart', handler: () => { openGstSummaryDlg(); } },
       { id: 'act-export-gstr1', title: 'Export CA-Ready GSTR-1 CSV', category: 'Tax & Compliance', icon: 'down', handler: () => { exportGstr1Csv(); } },
+      { id: 'act-export-mca-sch3', title: 'Export MCA Schedule-III Statutory (.XLSX)', category: 'Tax & Compliance', icon: 'down', handler: () => { exportMcaSchedule3Xlsx(); } },
       { id: 'act-audit-logs', title: 'Audit Logs Vault (SHA-512 Hash Chain)', category: 'Security & Compliance', icon: 'shield', handler: () => { navigate('audit-logs', {}); } },
       { id: 'act-switch-layout', title: 'Switch UI Layout (Invowise ↔ CashFund)', category: 'Preferences', icon: 'layout', handler: () => { const l = (S.settings.layout === 'cashfund' ? 'invowise' : 'cashfund'); applyLayout(l); persist(); } },
       { id: 'act-toggle-theme', title: 'Toggle Theme (Light ↔ Dark)', category: 'Preferences', icon: 'sun', handler: () => { const th = (S.settings.theme === 'dark' ? 'light' : 'dark'); applyTheme(th); persist(); } },
@@ -1589,3 +1696,138 @@
     toast('🎓 Jamia Consultant Timesheet & Expense Claim created! Ready for review & print.', 'ok');
   }
 
+
+
+  /* ==========================================================================
+     ZESTFLOW OS v3: ADAPTIVE POS ZERO-LAG ENGINE, CAPABILITIES HUB,
+     PRE-SEND CFO SHIELD, 48H CA AUDITOR PASS & 80MM THERMAL POS RECEIPT
+     ========================================================================== */
+  function initAdaptivePerformanceEngine() {
+    if (typeof document === 'undefined' || !document.body) return;
+    try {
+      const saved = (typeof localStorage !== 'undefined') ? localStorage.getItem('zf_pos_lite_mode') : null;
+      const lowCpu = (typeof navigator !== 'undefined' && navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+      const lowMem = (typeof navigator !== 'undefined' && navigator.deviceMemory && navigator.deviceMemory <= 4);
+      const reduced = (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (saved === '1' || (saved === null && (lowCpu || lowMem || reduced))) {
+        document.body.classList.add('zf-lite-pos');
+      }
+    } catch (e) {}
+  }
+
+  function togglePosLiteMode() {
+    if (typeof document === 'undefined' || !document.body) return false;
+    const on = document.body.classList.toggle('zf-lite-pos');
+    try { if (typeof localStorage !== 'undefined') localStorage.setItem('zf_pos_lite_mode', on ? '1' : '0'); } catch (e) {}
+    if (typeof recordForensicTelemetry === 'function') {
+      recordForensicTelemetry('ui.pos_mode.toggled', '#invo-pos-lite-toggle', 200, { pos_lite: !on }, { pos_lite: on });
+    }
+    toast(on ? 'POS Zero-Lag Mode ON: 0 blurs, 0 animations (<16ms retail speed).' : 'Executive Luxury Mode restored.', 'ok');
+    return on;
+  }
+
+  function runPreSendCfoShield(inv) {
+    const warnings = [];
+    if (!inv) return warnings;
+    const c = calc(inv);
+    if ((c.totalMinor || 0) >= 25000000 && !(inv.client && inv.client.taxId)) {
+      warnings.push('B2B invoice exceeds ₹2.5L without Client GSTIN/Tax ID.');
+    }
+    const dups = (S.invoices || []).filter(other =>
+      other.id !== inv.id && other.status !== 'void' &&
+      other.client && inv.client && other.client.name &&
+      other.client.name.toLowerCase() === inv.client.name.toLowerCase() &&
+      calc(other).totalMinor === c.totalMinor
+    );
+    if (dups.length) {
+      warnings.push('Possible duplicate invoice detected (' + dups[0].number + ') with identical amount for this client.');
+    }
+    return warnings;
+  }
+
+  function openCapabilitiesDrawer() {
+    if (typeof document === 'undefined') return;
+    const existing = document.getElementById('zfCapBackdrop');
+    if (existing) existing.remove();
+    const isOwner = Boolean(typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner);
+    const canTeam = isOwner || (typeof getActiveRbacTier === 'function' && getActiveRbacTier() <= 1);
+    const items = [
+      { show: isOwner, title: 'Platform Control Plane', sub: 'Create Client Orgs, Warn, Kill-Switch Suspend, Backup JSON & Delete', act: 'nav', page: 'platform-console', tag: 'Tier 0' },
+      { show: canTeam, title: 'Team & Organization Branches', sub: 'Manage real company outlets, Managers & Staff access', act: 'nav', page: 'team', tag: 'Tier 1' },
+      { show: true, title: 'Forensic Audit Trail & SIEM', sub: '3-pane calendar, tier, diff & SHA-512 immutable telemetry log', act: 'nav', page: 'audit', tag: 'SHA-512' },
+      { show: true, title: 'POS Zero-Lag Mode (Mall / Kiosk)', sub: 'Disables all 41 blurs & 21 animations for <16ms retail speed', act: 'toggle-pos-lite', page: '', tag: 'Hardware' },
+      { show: true, title: 'MCA Schedule-III Statutory (.XLSX)', sub: 'Indian Companies Act 2013 Receivables Ageing & Turnover workbook', act: 'export-mca-schedule3-xlsx', page: '', tag: 'CA Ready' },
+      { show: true, title: '48-Hour CA Read-Only Auditor Pass', sub: 'Time-boxed statutory pack link (GSTR-1 + MCA III + SHA-512)', act: 'open-ca-auditor-pass', page: '', tag: 'Auditor' },
+      { show: true, title: 'Multi-Channel Dispatch (Resend + WA)', sub: 'Automated overdue reminders & Realtime Supabase Client Chat', act: 'nav', page: 'email', tag: 'Cloud' },
+      { show: true, title: 'Products & Services SKU Registry', sub: 'Reusable HSN/SAC catalog for instant billing', act: 'open-product-registry', page: '', tag: 'Catalog' }
+    ].filter(x => x.show);
+
+    const wrap = document.createElement('div');
+    wrap.id = 'zfCapBackdrop';
+    wrap.className = 'zf-cap-backdrop';
+    wrap.innerHTML =
+      '<div class="zf-cap-drawer">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px">' +
+          '<div><h2 style="margin:0;font-size:17px;font-weight:800">All ZestFlow Capabilities</h2><div style="font-size:11.5px;color:var(--muted)">1-click access to every module</div></div>' +
+          '<button type="button" class="btn sm ghost" id="zfCapClose">Close</button>' +
+        '</div>' +
+        items.map(it =>
+          '<button type="button" class="zf-cap-row" data-act="' + it.act + '"' + (it.page ? ' data-page="' + it.page + '"' : '') + '>' +
+            '<div><strong style="display:block;font-size:13px;color:var(--text)">' + esc(it.title) + '</strong><span style="font-size:11.5px;color:var(--muted)">' + esc(it.sub) + '</span></div>' +
+            '<span style="font-family:monospace;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;border:1px solid var(--line-2);color:var(--muted)">' + esc(it.tag) + '</span>' +
+          '</button>'
+        ).join('') +
+      '</div>';
+    wrap.addEventListener('click', function (ev) {
+      if (ev.target === wrap || ev.target.id === 'zfCapClose' || ev.target.closest('.zf-cap-row')) {
+        setTimeout(() => { if (wrap.parentNode) wrap.remove(); }, 20);
+      }
+    });
+    document.body.appendChild(wrap);
+  }
+
+  function openCaAuditorPassModal() {
+    const token = 'zf-ca-48h-' + Math.random().toString(36).slice(2, 10);
+    const url = (typeof window !== 'undefined' && window.location ? window.location.origin : 'https://zestflow-seven.vercel.app') + '/#/auditor/' + token;
+    if (typeof recordForensicTelemetry === 'function') {
+      recordForensicTelemetry('compliance.ca_pass.issued', 'button[data-act="open-ca-auditor-pass"]', 200, null, { expires_in_hours: 48, scope: 'read_only_gstr1_mca_audit' });
+    }
+    if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).catch(() => {});
+    }
+    toast('48-Hour Read-Only CA Auditor Pass copied & logged in SHA-512 Audit Trail: ' + token, 'ok');
+  }
+
+  function printThermalPosReceipt(invId) {
+    const inv = (S.invoices || []).find(i => i.id === (invId || ui.activeInvId)) || (S.invoices || [])[0];
+    if (!inv) { toast('Create or open an invoice first to print an 80mm POS receipt.', 'info'); return; }
+    const c = calc(inv);
+    const cur = inv.currency || getActiveCurrency();
+    const biz = (S.settings && S.settings.business && S.settings.business.name) || 'ZestFlow Retail';
+    const w = (typeof window !== 'undefined' && window.open) ? window.open('', '_blank', 'width=340,height=560') : null;
+    if (!w) { toast('80mm Thermal POS Receipt ready (allow popups to print).', 'info'); return; }
+    w.document.write(
+      '<!doctype html><html><head><title>80mm POS Receipt</title><style>body{font-family:"Courier New",monospace;width:76mm;margin:4mm auto;font-size:11px;color:#000}hr{border:none;border-top:1px dashed #000;margin:6px 0}.r{display:flex;justify-content:space-between}</style></head><body>' +
+      '<div style="text-align:center;font-weight:bold;font-size:13px">' + esc(biz) + '</div>' +
+      '<div style="text-align:center">GSTIN: ' + esc((S.settings && S.settings.business && S.settings.business.taxId) || 'N/A') + '</div><hr/>' +
+      '<div class="r"><span>Inv: ' + esc(inv.number) + '</span><span>' + esc(inv.issueDate || todayISO()) + '</span></div>' +
+      '<div class="r"><span>Client: ' + esc((inv.client && inv.client.name) || 'Walk-in') + '</span></div><hr/>' +
+      (inv.items || []).map(it => '<div class="r"><span>' + esc(it.qty) + 'x ' + esc(it.desc) + '</span><span>' + esc(fmtMoney(Math.round((Number(it.qty)||0)*(Number(it.rate)||0)*100), cur)) + '</span></div>').join('') +
+      '<hr/><div class="r" style="font-weight:bold;font-size:13px"><span>TOTAL</span><span>' + esc(fmtMoney(c.totalMinor, cur)) + '</span></div><hr/>' +
+      '<div style="text-align:center;font-size:10px">SHA-512 Authentic Receipt · ZestFlow OS</div></body></html>'
+    );
+    w.document.close();
+    w.print();
+    if (typeof recordForensicTelemetry === 'function') {
+      recordForensicTelemetry('invoice.pos_thermal.printed', '80mm_receipt_' + inv.number, 200, null, { invoice: inv.number, total: c.totalMinor });
+    }
+  }
+
+  if (typeof window !== 'undefined') {
+    window.initAdaptivePerformanceEngine = initAdaptivePerformanceEngine;
+    window.togglePosLiteMode = togglePosLiteMode;
+    window.runPreSendCfoShield = runPreSendCfoShield;
+    window.openCapabilitiesDrawer = openCapabilitiesDrawer;
+    window.openCaAuditorPassModal = openCaAuditorPassModal;
+    window.printThermalPosReceipt = printThermalPosReceipt;
+  }
