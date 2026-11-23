@@ -338,6 +338,44 @@
   let storageOK=true,multiTabConflict=false,recoveryPending=false;
   let rawCorruptedString=null;
 
+  /* ---------- ACCOUNT-SCOPED MULTI-TENANT STORAGE ISOLATION ---------- */
+  function getActiveVaultUserId() {
+    try {
+      if (typeof verifiedAuthUser !== 'undefined' && verifiedAuthUser) {
+        const id = verifiedAuthUser.id || verifiedAuthUser.email;
+        if (id && id !== 'guest' && !String(id).includes('guest@')) return String(id);
+      }
+      if (typeof getStoredAuthSession === 'function') {
+        const sess = getStoredAuthSession();
+        if (sess && sess.user) {
+          const id = sess.user.id || sess.user.email;
+          if (id && id !== 'guest' && !String(id).includes('guest@')) return String(id);
+        }
+      }
+      if (typeof localStorage !== 'undefined') {
+        const authUser = localStorage.getItem('zf_auth_user');
+        if (authUser && authUser !== 'guest' && !authUser.includes('guest@')) {
+          return String(authUser);
+        }
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function getVaultStorageKey(userId) {
+    const uId = userId || getActiveVaultUserId();
+    if (uId) {
+      const safeId = String(uId).replace(/[^a-zA-Z0-9_-]/g, '_');
+      return 'zf_vault_u_' + safeId;
+    }
+    return 'zf_vault_guest';
+  }
+
+  if (typeof window !== 'undefined') {
+    window.getActiveVaultUserId = getActiveVaultUserId;
+    window.getVaultStorageKey = getVaultStorageKey;
+  }
+
   /* ---------- ENTERPRISE WEBCRYPTO AES-256-GCM LOCAL VAULT ENCRYPTION ENGINE ---------- */
   const zfVaultCrypto = (function() {
     let _cachedKey = null;
@@ -499,7 +537,11 @@
         if (!isSupported()) return false;
         const payload = await encrypt(dataObj);
         if (payload && typeof localStorage !== 'undefined') {
-          localStorage.setItem(ENC_KEY, JSON.stringify(payload));
+          const vKey = getVaultStorageKey();
+          localStorage.setItem(vKey + '.enc', JSON.stringify(payload));
+          if (vKey === 'zf_vault_guest') {
+            localStorage.setItem(ENC_KEY, JSON.stringify(payload));
+          }
           return true;
         }
       } catch (_) {}
@@ -1785,7 +1827,7 @@
       invoices:(Array.isArray(d.invoices)?d.invoices:[]).map(normInvoice)
     };
   }
-  function loadState(){
+  function loadState(targetUserId){
     let raw = null;
     try {
       if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('zf_storage_mode') === 'session') {
@@ -1799,7 +1841,11 @@
         }
       }
       const pref = (typeof localStorage !== 'undefined' && localStorage.getItem('zf_storage_mode_pref')) || 'cloud';
-      raw = localStorage.getItem(KEY);
+      const key = getVaultStorageKey(targetUserId);
+      raw = localStorage.getItem(key);
+      if (!raw && key === 'zf_vault_guest') {
+        raw = localStorage.getItem(KEY);
+      }
       if (raw) {
         const state = migratePayload(JSON.parse(raw));
         state.storageMode = pref;
@@ -1823,6 +1869,7 @@
     defaultState.settings.storageMode = pref;
     return defaultState;
   }
+  if (typeof window !== 'undefined') window.loadState = loadState;
   let S={schemaVersion:SCHEMA_VERSION,settings:normSettings({}),invoices:[]};
   S=loadState();
   const recCount = recoveryPending ? 0 : processRecurringInvoices();if(recCount>0)toast(recCount+" recurring invoice(s) generated!","info");
@@ -1832,13 +1879,17 @@
     if(!storageOK)return false;
     try{
       const snap={reason:str(reason||'manual',80),timestamp:Date.now(),state:clone(S)};
+      const snapKey = (typeof getVaultStorageKey === 'function' ? getVaultStorageKey() : KEY) + '.backupSnapshot';
+      localStorage.setItem(snapKey,JSON.stringify(snap));
       localStorage.setItem(SNAP_KEY,JSON.stringify(snap));
       return true;
     }catch(e){return false}
   }
   function getSnapshot(){
     try{
-      const raw=localStorage.getItem(SNAP_KEY);
+      const snapKey = (typeof getVaultStorageKey === 'function' ? getVaultStorageKey() : KEY) + '.backupSnapshot';
+      let raw = localStorage.getItem(snapKey);
+      if(!raw) raw = localStorage.getItem(SNAP_KEY);
       if(!raw)return null;
       const d=JSON.parse(raw);
       return d&&d.state?d:null;

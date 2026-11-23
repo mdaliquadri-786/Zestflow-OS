@@ -1154,6 +1154,8 @@
     const biz = getActiveUserDisplayName();
     const userInit = getActiveUserInitials();
     const curPage = ui.currentPage;
+    const isOwner = Boolean(typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner);
+    const canAccessTeam = isOwner || (typeof _platformContext !== 'undefined' && _platformContext && (_platformContext.serverRole === 'org_admin' || _platformContext.roleTier <= 1)) || (typeof getActiveRbacTier === 'function' && getActiveRbacTier() <= 1);
     return '<header class="invo-top-nav">' +
       '<div class="invo-top-row">' +
         '<div class="invo-brand-and-pills" style="display:flex;align-items:center;gap:24px">' +
@@ -1168,8 +1170,8 @@
             '<button type="button" class="invo-pill ' + (curPage==='clients'?'active':'') + '" data-act="nav" data-page="clients">Clients</button>' +
             '<button type="button" class="invo-pill ' + (curPage==='report'?'active':'') + '" data-act="nav" data-page="report">Report</button>' +
             '<button type="button" class="invo-pill ' + (curPage==='email'?'active':'') + '" data-act="nav" data-page="email">Email</button>' +
-            '<button type="button" class="invo-pill ' + (curPage==='team'?'active':'') + '" id="invo-nav-team" data-act="nav" data-page="team" data-nav="team" style="display:none">Team</button>' +
-            '<button type="button" class="invo-pill ' + (curPage==='platform-console'?'active':'') + '" id="invo-nav-platform-console" data-act="nav" data-page="platform-console" data-nav="platform-console" style="display:none">Platform</button>' +
+            '<button type="button" class="invo-pill ' + (curPage==='team'?'active':'') + '" id="invo-nav-team" data-act="nav" data-page="team" data-nav="team" style="' + (canAccessTeam ? '' : 'display:none') + '">Team</button>' +
+            '<button type="button" class="invo-pill ' + (curPage==='platform-console'?'active':'') + '" id="invo-nav-platform-console" data-act="nav" data-page="platform-console" data-nav="platform-console" style="' + (isOwner ? '' : 'display:none') + '">Platform</button>' +
           '</nav>' +
         '</div>' +
         '<div class="invo-top-right">' +

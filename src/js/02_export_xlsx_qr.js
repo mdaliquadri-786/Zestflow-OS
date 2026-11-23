@@ -464,7 +464,8 @@
 
   function exportConflictExternal(){
     try{
-      const raw=localStorage.getItem(KEY);
+      const vaultKey = (typeof getVaultStorageKey === 'function') ? getVaultStorageKey() : KEY;
+      const raw = localStorage.getItem(vaultKey) || localStorage.getItem(KEY);
       if(!raw){toast('No stored database found in localStorage.','err');return false;}
       const parsed=JSON.parse(raw);
       const blob=new Blob([JSON.stringify(parsed,null,2)],{type:'application/json;charset=utf-8'});
@@ -518,7 +519,8 @@
     );
     if(!step2)return false;
 
-    const rawStored=localStorage.getItem(KEY);
+    const vaultKey = (typeof getVaultStorageKey === 'function') ? getVaultStorageKey() : KEY;
+    const rawStored = localStorage.getItem(vaultKey) || localStorage.getItem(KEY);
     if(rawStored!==null){
       let parsedStored;
       try{
@@ -551,7 +553,7 @@
       }
     }
 
-    const currentStored=localStorage.getItem(KEY);
+    const currentStored = localStorage.getItem(vaultKey) || localStorage.getItem(KEY);
     if(currentStored!==rawStored){
       toast('Storage was modified by another tab while confirming. Overwrite aborted.','err');
       showBanner();
@@ -585,12 +587,15 @@
       S.storageMode = curMode;
       if (S.settings) S.settings.storageMode = curMode;
 
+      const vaultKey = (typeof getVaultStorageKey === 'function') ? getVaultStorageKey() : KEY;
+
       if (curMode === 'session') {
         if (typeof sessionStorage !== 'undefined') {
           sessionStorage.setItem('zf_session_vault', JSON.stringify(S));
           sessionStorage.setItem('zf_storage_mode', 'session');
         }
         if (typeof localStorage !== 'undefined') {
+          localStorage.removeItem(vaultKey);
           localStorage.removeItem(KEY);
           localStorage.removeItem(SNAP_KEY);
         }
@@ -598,7 +603,10 @@
       }
 
       if (curMode === 'offline') {
-        localStorage.setItem(KEY, JSON.stringify(S));
+        localStorage.setItem(vaultKey, JSON.stringify(S));
+        if (vaultKey === 'zf_vault_guest') {
+          localStorage.setItem(KEY, JSON.stringify(S));
+        }
         localStorage.setItem('zf_storage_mode_pref', 'offline');
         if (typeof sessionStorage !== 'undefined') {
           sessionStorage.removeItem('zf_session_vault');
@@ -611,7 +619,10 @@
       }
 
       // curMode === 'cloud'
-      localStorage.setItem(KEY, JSON.stringify(S));
+      localStorage.setItem(vaultKey, JSON.stringify(S));
+      if (vaultKey === 'zf_vault_guest') {
+        localStorage.setItem(KEY, JSON.stringify(S));
+      }
       localStorage.setItem('zf_storage_mode_pref', 'cloud');
       if (typeof sessionStorage !== 'undefined') {
         sessionStorage.removeItem('zf_session_vault');
@@ -639,6 +650,8 @@
           sessionStorage.setItem('zf_session_vault', JSON.stringify(S));
         }
         if (typeof localStorage !== 'undefined') {
+          const vaultKey = (typeof getVaultStorageKey === 'function') ? getVaultStorageKey() : KEY;
+          localStorage.removeItem(vaultKey);
           localStorage.removeItem(KEY);
           localStorage.removeItem(SNAP_KEY);
           localStorage.removeItem('zf_storage_mode_pref');
@@ -660,8 +673,12 @@
           sessionStorage.removeItem('zf_session_vault');
         }
         if (typeof localStorage !== 'undefined') {
+          const vaultKey = (typeof getVaultStorageKey === 'function') ? getVaultStorageKey() : KEY;
           localStorage.setItem('zf_storage_mode_pref', 'offline');
-          localStorage.setItem(KEY, JSON.stringify(S));
+          localStorage.setItem(vaultKey, JSON.stringify(S));
+          if (vaultKey === 'zf_vault_guest') {
+            localStorage.setItem(KEY, JSON.stringify(S));
+          }
         }
         if (typeof syncEngine !== 'undefined') {
           clearTimeout(syncEngine.drainTimer);
@@ -677,8 +694,12 @@
           sessionStorage.removeItem('zf_session_vault');
         }
         if (typeof localStorage !== 'undefined') {
+          const vaultKey = (typeof getVaultStorageKey === 'function') ? getVaultStorageKey() : KEY;
           localStorage.setItem('zf_storage_mode_pref', 'cloud');
-          localStorage.setItem(KEY, JSON.stringify(S));
+          localStorage.setItem(vaultKey, JSON.stringify(S));
+          if (vaultKey === 'zf_vault_guest') {
+            localStorage.setItem(KEY, JSON.stringify(S));
+          }
         }
       } catch (_) {}
       if (authState === AUTH_STATES.AUTHENTICATED && typeof syncEngine !== 'undefined') {

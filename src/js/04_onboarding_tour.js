@@ -964,7 +964,8 @@
 
     // Forgot Password
     if (e.target.closest('#btnForgot')) {
-      const email = onboardingState.email || ($('#inpEmail') ? $('#inpEmail').value.trim() : '');
+      const emailInp = document.getElementById('inpEmail');
+      const email = ((emailInp && emailInp.value) || onboardingState.email || '').trim();
       if (email && typeof supabaseResetPassword === 'function') {
         supabaseResetPassword(email);
       } else {

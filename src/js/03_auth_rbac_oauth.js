@@ -270,6 +270,10 @@
           authState = AUTH_STATES.AUTHENTICATED;
           authNetworkOffline = false;
           verifiedAuthUser = userData;
+          // Multi-tenant account isolation: load newly authenticated user's isolated local vault
+          if (typeof loadState === 'function') {
+            S = loadState(userData.id || userData.email);
+          }
           if (userData && userData.email && (!S.settings.business || !S.settings.business.email)) {
             if (!S.settings.business) S.settings.business = {};
             S.settings.business.email = userData.email;
@@ -378,9 +382,8 @@
       localStorage.removeItem('zf_auth_user');
       localStorage.removeItem('zf_onboarded');
     }
-    if (wasSessionMode) {
-      S = migratePayload({});
-    }
+    // ALWAYS reset in-memory state S to fresh empty state (multi-tenant account isolation)
+    S = migratePayload({});
     authState = AUTH_STATES.UNAUTHENTICATED;
     authNetworkOffline = false;
     verifiedAuthUser = null;
@@ -782,8 +785,9 @@
       }, 10000);
 
       if (res && res.ok) {
-        const data = await res.json();
-        if (data && data.success) {
+        let rawData = await res.json();
+        const data = Array.isArray(rawData) ? rawData[0] : rawData;
+        if (data && (data.success !== false || data.is_platform_owner !== undefined)) {
           const isOwner = Boolean(data.is_platform_owner);
           const sRole = String(data.server_role || (isOwner ? 'super_admin' : 'staff'));
           let tier = 3;
@@ -826,10 +830,17 @@
 
           enforceOrgStatusLockout(_platformContext);
           applyRoleAdaptiveUI();
+          if (typeof renderInvowiseTopNav === 'function' && typeof document !== 'undefined') {
+            const top = document.getElementById('invoTopNavHost');
+            if (top) top.innerHTML = renderInvowiseTopNav();
+          }
           if (typeof render === 'function') render();
           if (typeof renderRbacMembersList === 'function') renderRbacMembersList();
           return _platformContext;
         }
+      } else {
+        const status = res ? res.status : 'Unknown';
+        console.warn(`[ZestFlow Platform Control Plane] RPC platform_get_my_access_context returned HTTP ${status}. Ensure migration 20261123000002_platform_control_plane.sql is applied in Supabase.`);
       }
     } catch (err) {
       console.warn('[ZestFlow Control Plane] Unable to reach platform control plane RPC:', err.message);
@@ -903,7 +914,7 @@
   function getRbacRoleMeta(tier) {
     const t = (tier !== undefined && tier !== null) ? Number(tier) : getActiveRbacTier();
     if (t === 0) {
-      return { tier: 0, key: 'super_admin', label: 'Platform Super-Admin', iconName: 'shield-check', badge: 'Platform Super-Admin', color: '#8b5cf6', desc: 'Tier 0 Platform Control Plane & Global Governance' };
+      return { tier: 0, key: 'super_admin', label: 'Platform Super-Admin', iconName: 'shield-check', badge: 'Platform Super-Admin', color: '#f59e0b', desc: 'Tier 0 Platform Control Plane & Global Governance' };
     }
     if (t === 1) {
       return { tier: 1, key: 'org_admin', label: 'Org Admin', iconName: 'shield-check', badge: 'Org Admin', color: '#ff5733', desc: 'Consolidated Overseeing & Full Access' };
@@ -986,6 +997,10 @@
         };
         setStoredAuthSession(newSession);
         authState = AUTH_STATES.PENDING;
+        verifiedAuthUser = authUser;
+        if (typeof loadState === 'function') {
+          S = loadState(authUser.id || authUser.email);
+        }
         if (authUser && authUser.email && (!S.settings.business || !S.settings.business.email)) {
           if (!S.settings.business) S.settings.business = {};
           S.settings.business.email = authUser.email;
@@ -1014,6 +1029,10 @@
       };
       setStoredAuthSession(newSession);
       authState = AUTH_STATES.PENDING;
+      verifiedAuthUser = authUser;
+      if (typeof loadState === 'function') {
+        S = loadState(authUser.id || authUser.email);
+      }
       if (authUser && authUser.email && (!S.settings.business || !S.settings.business.email)) {
         if (!S.settings.business) S.settings.business = {};
         S.settings.business.email = authUser.email;

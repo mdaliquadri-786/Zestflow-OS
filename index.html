@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-XJD068cOM07W8mSRAXpkoQIMAN0cGtRwvpOKLa3cJaI=' 'sha256-2vZRIYC313jQUpP3KscxB2VTW3ykKolPZzdmXwxrBbA=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-0mKz8eWZybHjqfLLZv32hbUI+HLgwNM2Fmh6xuir4/A=' 'sha256-5vWQK8Dj46IC5i7gPVCYuNkADIk3pWzAyzJN6YCzV2s=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -8677,6 +8677,44 @@ dialog.zf-closing::backdrop {
   let storageOK=true,multiTabConflict=false,recoveryPending=false;
   let rawCorruptedString=null;
 
+  /* ---------- ACCOUNT-SCOPED MULTI-TENANT STORAGE ISOLATION ---------- */
+  function getActiveVaultUserId() {
+    try {
+      if (typeof verifiedAuthUser !== 'undefined' && verifiedAuthUser) {
+        const id = verifiedAuthUser.id || verifiedAuthUser.email;
+        if (id && id !== 'guest' && !String(id).includes('guest@')) return String(id);
+      }
+      if (typeof getStoredAuthSession === 'function') {
+        const sess = getStoredAuthSession();
+        if (sess && sess.user) {
+          const id = sess.user.id || sess.user.email;
+          if (id && id !== 'guest' && !String(id).includes('guest@')) return String(id);
+        }
+      }
+      if (typeof localStorage !== 'undefined') {
+        const authUser = localStorage.getItem('zf_auth_user');
+        if (authUser && authUser !== 'guest' && !authUser.includes('guest@')) {
+          return String(authUser);
+        }
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function getVaultStorageKey(userId) {
+    const uId = userId || getActiveVaultUserId();
+    if (uId) {
+      const safeId = String(uId).replace(/[^a-zA-Z0-9_-]/g, '_');
+      return 'zf_vault_u_' + safeId;
+    }
+    return 'zf_vault_guest';
+  }
+
+  if (typeof window !== 'undefined') {
+    window.getActiveVaultUserId = getActiveVaultUserId;
+    window.getVaultStorageKey = getVaultStorageKey;
+  }
+
   /* ---------- ENTERPRISE WEBCRYPTO AES-256-GCM LOCAL VAULT ENCRYPTION ENGINE ---------- */
   const zfVaultCrypto = (function() {
     let _cachedKey = null;
@@ -8838,7 +8876,11 @@ dialog.zf-closing::backdrop {
         if (!isSupported()) return false;
         const payload = await encrypt(dataObj);
         if (payload && typeof localStorage !== 'undefined') {
-          localStorage.setItem(ENC_KEY, JSON.stringify(payload));
+          const vKey = getVaultStorageKey();
+          localStorage.setItem(vKey + '.enc', JSON.stringify(payload));
+          if (vKey === 'zf_vault_guest') {
+            localStorage.setItem(ENC_KEY, JSON.stringify(payload));
+          }
           return true;
         }
       } catch (_) {}
@@ -10124,7 +10166,7 @@ dialog.zf-closing::backdrop {
       invoices:(Array.isArray(d.invoices)?d.invoices:[]).map(normInvoice)
     };
   }
-  function loadState(){
+  function loadState(targetUserId){
     let raw = null;
     try {
       if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('zf_storage_mode') === 'session') {
@@ -10138,7 +10180,11 @@ dialog.zf-closing::backdrop {
         }
       }
       const pref = (typeof localStorage !== 'undefined' && localStorage.getItem('zf_storage_mode_pref')) || 'cloud';
-      raw = localStorage.getItem(KEY);
+      const key = getVaultStorageKey(targetUserId);
+      raw = localStorage.getItem(key);
+      if (!raw && key === 'zf_vault_guest') {
+        raw = localStorage.getItem(KEY);
+      }
       if (raw) {
         const state = migratePayload(JSON.parse(raw));
         state.storageMode = pref;
@@ -10162,6 +10208,7 @@ dialog.zf-closing::backdrop {
     defaultState.settings.storageMode = pref;
     return defaultState;
   }
+  if (typeof window !== 'undefined') window.loadState = loadState;
   let S={schemaVersion:SCHEMA_VERSION,settings:normSettings({}),invoices:[]};
   S=loadState();
   const recCount = recoveryPending ? 0 : processRecurringInvoices();if(recCount>0)toast(recCount+" recurring invoice(s) generated!","info");
@@ -10171,13 +10218,17 @@ dialog.zf-closing::backdrop {
     if(!storageOK)return false;
     try{
       const snap={reason:str(reason||'manual',80),timestamp:Date.now(),state:clone(S)};
+      const snapKey = (typeof getVaultStorageKey === 'function' ? getVaultStorageKey() : KEY) + '.backupSnapshot';
+      localStorage.setItem(snapKey,JSON.stringify(snap));
       localStorage.setItem(SNAP_KEY,JSON.stringify(snap));
       return true;
     }catch(e){return false}
   }
   function getSnapshot(){
     try{
-      const raw=localStorage.getItem(SNAP_KEY);
+      const snapKey = (typeof getVaultStorageKey === 'function' ? getVaultStorageKey() : KEY) + '.backupSnapshot';
+      let raw = localStorage.getItem(snapKey);
+      if(!raw) raw = localStorage.getItem(SNAP_KEY);
       if(!raw)return null;
       const d=JSON.parse(raw);
       return d&&d.state?d:null;
@@ -10693,7 +10744,8 @@ dialog.zf-closing::backdrop {
 
   function exportConflictExternal(){
     try{
-      const raw=localStorage.getItem(KEY);
+      const vaultKey = (typeof getVaultStorageKey === 'function') ? getVaultStorageKey() : KEY;
+      const raw = localStorage.getItem(vaultKey) || localStorage.getItem(KEY);
       if(!raw){toast('No stored database found in localStorage.','err');return false;}
       const parsed=JSON.parse(raw);
       const blob=new Blob([JSON.stringify(parsed,null,2)],{type:'application/json;charset=utf-8'});
@@ -10747,7 +10799,8 @@ dialog.zf-closing::backdrop {
     );
     if(!step2)return false;
 
-    const rawStored=localStorage.getItem(KEY);
+    const vaultKey = (typeof getVaultStorageKey === 'function') ? getVaultStorageKey() : KEY;
+    const rawStored = localStorage.getItem(vaultKey) || localStorage.getItem(KEY);
     if(rawStored!==null){
       let parsedStored;
       try{
@@ -10780,7 +10833,7 @@ dialog.zf-closing::backdrop {
       }
     }
 
-    const currentStored=localStorage.getItem(KEY);
+    const currentStored = localStorage.getItem(vaultKey) || localStorage.getItem(KEY);
     if(currentStored!==rawStored){
       toast('Storage was modified by another tab while confirming. Overwrite aborted.','err');
       showBanner();
@@ -10814,12 +10867,15 @@ dialog.zf-closing::backdrop {
       S.storageMode = curMode;
       if (S.settings) S.settings.storageMode = curMode;
 
+      const vaultKey = (typeof getVaultStorageKey === 'function') ? getVaultStorageKey() : KEY;
+
       if (curMode === 'session') {
         if (typeof sessionStorage !== 'undefined') {
           sessionStorage.setItem('zf_session_vault', JSON.stringify(S));
           sessionStorage.setItem('zf_storage_mode', 'session');
         }
         if (typeof localStorage !== 'undefined') {
+          localStorage.removeItem(vaultKey);
           localStorage.removeItem(KEY);
           localStorage.removeItem(SNAP_KEY);
         }
@@ -10827,7 +10883,10 @@ dialog.zf-closing::backdrop {
       }
 
       if (curMode === 'offline') {
-        localStorage.setItem(KEY, JSON.stringify(S));
+        localStorage.setItem(vaultKey, JSON.stringify(S));
+        if (vaultKey === 'zf_vault_guest') {
+          localStorage.setItem(KEY, JSON.stringify(S));
+        }
         localStorage.setItem('zf_storage_mode_pref', 'offline');
         if (typeof sessionStorage !== 'undefined') {
           sessionStorage.removeItem('zf_session_vault');
@@ -10840,7 +10899,10 @@ dialog.zf-closing::backdrop {
       }
 
       // curMode === 'cloud'
-      localStorage.setItem(KEY, JSON.stringify(S));
+      localStorage.setItem(vaultKey, JSON.stringify(S));
+      if (vaultKey === 'zf_vault_guest') {
+        localStorage.setItem(KEY, JSON.stringify(S));
+      }
       localStorage.setItem('zf_storage_mode_pref', 'cloud');
       if (typeof sessionStorage !== 'undefined') {
         sessionStorage.removeItem('zf_session_vault');
@@ -10868,6 +10930,8 @@ dialog.zf-closing::backdrop {
           sessionStorage.setItem('zf_session_vault', JSON.stringify(S));
         }
         if (typeof localStorage !== 'undefined') {
+          const vaultKey = (typeof getVaultStorageKey === 'function') ? getVaultStorageKey() : KEY;
+          localStorage.removeItem(vaultKey);
           localStorage.removeItem(KEY);
           localStorage.removeItem(SNAP_KEY);
           localStorage.removeItem('zf_storage_mode_pref');
@@ -10889,8 +10953,12 @@ dialog.zf-closing::backdrop {
           sessionStorage.removeItem('zf_session_vault');
         }
         if (typeof localStorage !== 'undefined') {
+          const vaultKey = (typeof getVaultStorageKey === 'function') ? getVaultStorageKey() : KEY;
           localStorage.setItem('zf_storage_mode_pref', 'offline');
-          localStorage.setItem(KEY, JSON.stringify(S));
+          localStorage.setItem(vaultKey, JSON.stringify(S));
+          if (vaultKey === 'zf_vault_guest') {
+            localStorage.setItem(KEY, JSON.stringify(S));
+          }
         }
         if (typeof syncEngine !== 'undefined') {
           clearTimeout(syncEngine.drainTimer);
@@ -10906,8 +10974,12 @@ dialog.zf-closing::backdrop {
           sessionStorage.removeItem('zf_session_vault');
         }
         if (typeof localStorage !== 'undefined') {
+          const vaultKey = (typeof getVaultStorageKey === 'function') ? getVaultStorageKey() : KEY;
           localStorage.setItem('zf_storage_mode_pref', 'cloud');
-          localStorage.setItem(KEY, JSON.stringify(S));
+          localStorage.setItem(vaultKey, JSON.stringify(S));
+          if (vaultKey === 'zf_vault_guest') {
+            localStorage.setItem(KEY, JSON.stringify(S));
+          }
         }
       } catch (_) {}
       if (authState === AUTH_STATES.AUTHENTICATED && typeof syncEngine !== 'undefined') {
@@ -12011,6 +12083,10 @@ dialog.zf-closing::backdrop {
           authState = AUTH_STATES.AUTHENTICATED;
           authNetworkOffline = false;
           verifiedAuthUser = userData;
+          // Multi-tenant account isolation: load newly authenticated user's isolated local vault
+          if (typeof loadState === 'function') {
+            S = loadState(userData.id || userData.email);
+          }
           if (userData && userData.email && (!S.settings.business || !S.settings.business.email)) {
             if (!S.settings.business) S.settings.business = {};
             S.settings.business.email = userData.email;
@@ -12119,9 +12195,8 @@ dialog.zf-closing::backdrop {
       localStorage.removeItem('zf_auth_user');
       localStorage.removeItem('zf_onboarded');
     }
-    if (wasSessionMode) {
-      S = migratePayload({});
-    }
+    // ALWAYS reset in-memory state S to fresh empty state (multi-tenant account isolation)
+    S = migratePayload({});
     authState = AUTH_STATES.UNAUTHENTICATED;
     authNetworkOffline = false;
     verifiedAuthUser = null;
@@ -12523,8 +12598,9 @@ dialog.zf-closing::backdrop {
       }, 10000);
 
       if (res && res.ok) {
-        const data = await res.json();
-        if (data && data.success) {
+        let rawData = await res.json();
+        const data = Array.isArray(rawData) ? rawData[0] : rawData;
+        if (data && (data.success !== false || data.is_platform_owner !== undefined)) {
           const isOwner = Boolean(data.is_platform_owner);
           const sRole = String(data.server_role || (isOwner ? 'super_admin' : 'staff'));
           let tier = 3;
@@ -12567,10 +12643,17 @@ dialog.zf-closing::backdrop {
 
           enforceOrgStatusLockout(_platformContext);
           applyRoleAdaptiveUI();
+          if (typeof renderInvowiseTopNav === 'function' && typeof document !== 'undefined') {
+            const top = document.getElementById('invoTopNavHost');
+            if (top) top.innerHTML = renderInvowiseTopNav();
+          }
           if (typeof render === 'function') render();
           if (typeof renderRbacMembersList === 'function') renderRbacMembersList();
           return _platformContext;
         }
+      } else {
+        const status = res ? res.status : 'Unknown';
+        console.warn(`[ZestFlow Platform Control Plane] RPC platform_get_my_access_context returned HTTP ${status}. Ensure migration 20261123000002_platform_control_plane.sql is applied in Supabase.`);
       }
     } catch (err) {
       console.warn('[ZestFlow Control Plane] Unable to reach platform control plane RPC:', err.message);
@@ -12644,7 +12727,7 @@ dialog.zf-closing::backdrop {
   function getRbacRoleMeta(tier) {
     const t = (tier !== undefined && tier !== null) ? Number(tier) : getActiveRbacTier();
     if (t === 0) {
-      return { tier: 0, key: 'super_admin', label: 'Platform Super-Admin', iconName: 'shield-check', badge: 'Platform Super-Admin', color: '#8b5cf6', desc: 'Tier 0 Platform Control Plane & Global Governance' };
+      return { tier: 0, key: 'super_admin', label: 'Platform Super-Admin', iconName: 'shield-check', badge: 'Platform Super-Admin', color: '#f59e0b', desc: 'Tier 0 Platform Control Plane & Global Governance' };
     }
     if (t === 1) {
       return { tier: 1, key: 'org_admin', label: 'Org Admin', iconName: 'shield-check', badge: 'Org Admin', color: '#ff5733', desc: 'Consolidated Overseeing & Full Access' };
@@ -12727,6 +12810,10 @@ dialog.zf-closing::backdrop {
         };
         setStoredAuthSession(newSession);
         authState = AUTH_STATES.PENDING;
+        verifiedAuthUser = authUser;
+        if (typeof loadState === 'function') {
+          S = loadState(authUser.id || authUser.email);
+        }
         if (authUser && authUser.email && (!S.settings.business || !S.settings.business.email)) {
           if (!S.settings.business) S.settings.business = {};
           S.settings.business.email = authUser.email;
@@ -12755,6 +12842,10 @@ dialog.zf-closing::backdrop {
       };
       setStoredAuthSession(newSession);
       authState = AUTH_STATES.PENDING;
+      verifiedAuthUser = authUser;
+      if (typeof loadState === 'function') {
+        S = loadState(authUser.id || authUser.email);
+      }
       if (authUser && authUser.email && (!S.settings.business || !S.settings.business.email)) {
         if (!S.settings.business) S.settings.business = {};
         S.settings.business.email = authUser.email;
@@ -14417,7 +14508,8 @@ dialog.zf-closing::backdrop {
 
     // Forgot Password
     if (e.target.closest('#btnForgot')) {
-      const email = onboardingState.email || ($('#inpEmail') ? $('#inpEmail').value.trim() : '');
+      const emailInp = document.getElementById('inpEmail');
+      const email = ((emailInp && emailInp.value) || onboardingState.email || '').trim();
       if (email && typeof supabaseResetPassword === 'function') {
         supabaseResetPassword(email);
       } else {
@@ -16661,6 +16753,8 @@ dialog.zf-closing::backdrop {
     const biz = getActiveUserDisplayName();
     const userInit = getActiveUserInitials();
     const curPage = ui.currentPage;
+    const isOwner = Boolean(typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner);
+    const canAccessTeam = isOwner || (typeof _platformContext !== 'undefined' && _platformContext && (_platformContext.serverRole === 'org_admin' || _platformContext.roleTier <= 1)) || (typeof getActiveRbacTier === 'function' && getActiveRbacTier() <= 1);
     return '<header class="invo-top-nav">' +
       '<div class="invo-top-row">' +
         '<div class="invo-brand-and-pills" style="display:flex;align-items:center;gap:24px">' +
@@ -16675,8 +16769,8 @@ dialog.zf-closing::backdrop {
             '<button type="button" class="invo-pill ' + (curPage==='clients'?'active':'') + '" data-act="nav" data-page="clients">Clients</button>' +
             '<button type="button" class="invo-pill ' + (curPage==='report'?'active':'') + '" data-act="nav" data-page="report">Report</button>' +
             '<button type="button" class="invo-pill ' + (curPage==='email'?'active':'') + '" data-act="nav" data-page="email">Email</button>' +
-            '<button type="button" class="invo-pill ' + (curPage==='team'?'active':'') + '" id="invo-nav-team" data-act="nav" data-page="team" data-nav="team" style="display:none">Team</button>' +
-            '<button type="button" class="invo-pill ' + (curPage==='platform-console'?'active':'') + '" id="invo-nav-platform-console" data-act="nav" data-page="platform-console" data-nav="platform-console" style="display:none">Platform</button>' +
+            '<button type="button" class="invo-pill ' + (curPage==='team'?'active':'') + '" id="invo-nav-team" data-act="nav" data-page="team" data-nav="team" style="' + (canAccessTeam ? '' : 'display:none') + '">Team</button>' +
+            '<button type="button" class="invo-pill ' + (curPage==='platform-console'?'active':'') + '" id="invo-nav-platform-console" data-act="nav" data-page="platform-console" data-nav="platform-console" style="' + (isOwner ? '' : 'display:none') + '">Platform</button>' +
           '</nav>' +
         '</div>' +
         '<div class="invo-top-right">' +
