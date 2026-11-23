@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "outputDirectory": ".",
+  "outputDirectory": "public",
   "cleanUrls": true,
   "headers": [
     {
@@ -73,5 +73,6 @@
       "source": "/((?!robots\\.txt|sitemap\\.xml|manifest\\.json|assets/|favicon).*)*",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "buildCommand": "npm run build"
 }

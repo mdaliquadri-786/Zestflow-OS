@@ -502,8 +502,8 @@ BEGIN
       COALESCE(p_payload->>'notes', ''),
       COALESCE(p_payload->>'payment', ''), COALESCE(p_payload->>'upiId', ''), COALESCE(p_payload->>'paymentLink', ''),
       COALESCE((p_payload->>'showSignature')::boolean, false), COALESCE((p_payload->>'sample')::boolean, false),
-      COALESCE((p_payload->>'created')::bigint, (pg_catalog.extract(epoch from pg_catalog.now()) * 1000)::bigint),
-      COALESCE((p_payload->>'updated')::bigint, (pg_catalog.extract(epoch from pg_catalog.now()) * 1000)::bigint),
+      COALESCE((p_payload->>'created')::bigint, (pg_catalog.date_part('epoch', pg_catalog.now()) * 1000)::bigint),
+      COALESCE((p_payload->>'updated')::bigint, (pg_catalog.date_part('epoch', pg_catalog.now()) * 1000)::bigint),
       v_current_version, pg_catalog.now()
     )
     RETURNING to_jsonb(invoices) INTO v_current_record;
@@ -529,7 +529,7 @@ BEGIN
       notes = COALESCE(p_payload->>'notes', ''),
       payment_instructions = COALESCE(p_payload->>'payment', ''), upi_id = COALESCE(p_payload->>'upiId', ''),
       payment_link = COALESCE(p_payload->>'paymentLink', ''), show_signature = COALESCE((p_payload->>'showSignature')::boolean, false),
-      updated_at_ms = COALESCE((p_payload->>'updated')::bigint, (pg_catalog.extract(epoch from pg_catalog.now()) * 1000)::bigint),
+      updated_at_ms = COALESCE((p_payload->>'updated')::bigint, (pg_catalog.date_part('epoch', pg_catalog.now()) * 1000)::bigint),
       version = invoices.version + 1,
       deleted_at = NULL,
       server_updated_at = pg_catalog.now()
@@ -756,7 +756,7 @@ BEGIN
       AND change_seq > p_since_seq
       AND change_seq <= v_head_seq
     ORDER BY change_seq ASC
-    LIMIT pg_catalog.least(p_limit, 200)
+    LIMIT LEAST(p_limit, 200)
   ) l;
 
   RETURN pg_catalog.jsonb_build_object(
@@ -823,7 +823,7 @@ BEGIN
 
     IF v_max_purged_seq > 0 THEN
       UPDATE public.account_sync_state
-      SET tombstone_clean_seq = pg_catalog.greatest(tombstone_clean_seq, v_max_purged_seq),
+      SET tombstone_clean_seq = GREATEST(tombstone_clean_seq, v_max_purged_seq),
           tombstone_clean_at = pg_catalog.now()
       WHERE user_id = v_user_rec.user_id;
 

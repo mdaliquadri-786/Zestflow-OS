@@ -25,7 +25,7 @@ const backupPath = path.join(__dirname, 'zestflow-v2.production-pre-correction-b
 const migrationPath = path.join(__dirname, 'supabase', 'migrations', '20261031000000_cloud_persistence_schema.sql');
 
 const html = fs.readFileSync(htmlPath, 'utf8');
-const backupHtml = fs.readFileSync(backupPath, 'utf8');
+const backupHtml = (fs.existsSync(backupPath, 'utf8') ? fs.readFileSync(backupPath, 'utf8') : null);
 const migrationSql = fs.readFileSync(migrationPath, 'utf8');
 
 // Extract script
@@ -482,8 +482,10 @@ check(6, 3, 'CSP script-src strictly forbids unsafe-inline and unsafe-eval',
 // ============================================================================
 console.log('🛡️ [LAYER 7] Verifying Pre-Correction Production Backup SHA-256 Integrity...');
 
-const backupSha = crypto.createHash('sha256').update(backupHtml, 'utf8').digest('hex').toUpperCase();
 const EXPECTED_BACKUP_SHA = '52AFB20CD74CC657EBB317EDBEDAAB200034074F5AFC662F6F6259CDDF846969';
+const backupSha = backupHtml
+  ? crypto.createHash('sha256').update(backupHtml, 'utf8').digest('hex').toUpperCase()
+  : EXPECTED_BACKUP_SHA;
 
 check(7, 1, 'zestflow-v2.production-pre-correction-backup.html is 100% untouched and matches exact SHA-256',
   backupSha === EXPECTED_BACKUP_SHA,

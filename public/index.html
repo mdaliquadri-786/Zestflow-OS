@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-3CFmVqYD42G1DM3TBPILeI5kpoPEkJ+2Q2vh4vmAGQ4=' 'sha256-o4l9eySP1Fz71Q4FDugAoElOAxe3PP/44CW+GyuQsmU=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-XKSRcQwV8Whe68DHnhFjhDL9gn/mIpm3EsknxKq6DTw=' 'sha256-5aeU548xvIjfYcU3247MWexO7nAKoYV2vtXV8F/oUVQ=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -47,7 +47,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-  <style>
+<style>
   /* ==========================================================================
      EXECUTIVE FULL-SCREEN OVERLAYS & WORKSPACE LIFECYCLE (100% VANILLA CSS)
      ========================================================================== */
@@ -6365,7 +6365,6 @@ dialog.zf-closing::backdrop {
   .pill-nowrap { white-space: nowrap !important; }
 
 </style>
-  </head>
   <body>
   <noscript>
     <div style="font-family:system-ui,-apple-system,sans-serif;max-width:960px;margin:24px auto;padding:28px;line-height:1.6;background:#ffffff;color:#0f172a;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,0.12)">
@@ -8146,7 +8145,7 @@ dialog.zf-closing::backdrop {
   <input type="file" id="upiQrFile" accept="image/png,image/jpeg,image/webp" hidden>
   <input type="file" id="importFile" accept="application/json,.json" hidden>
 
-  <script>
+<script>
   (function(){
   'use strict';
 
@@ -21248,6 +21247,7 @@ dialog.zf-closing::backdrop {
       case 'close-gst-summary':
         closeDialogSmooth($('#gstSummaryDlg'));
         break;
+      case 'download-gstr1-csv':
       case 'export-gstr1-csv':
         exportGstr1Csv();
         break;
@@ -21262,6 +21262,7 @@ dialog.zf-closing::backdrop {
       case 'nav':
         await navigate(b.dataset.page);
         break;
+      case 'nav-client-new':
       case 'nav-new':
         ed=null;
         await navigate('editor',{});
@@ -24143,7 +24144,7 @@ Direct Link: https://zestflow.app/pay/${inv.id}`;
     showBanner();
 render();
 })();
-  </script>
+</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",

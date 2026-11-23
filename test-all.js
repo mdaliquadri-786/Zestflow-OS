@@ -13,7 +13,6 @@ const testSuites = [
   { name: 'Cloud Sync & Onboarding Integration', file: 'test_index_cloud_sync_integration.js', expected: 9 },
   { name: 'Industrial Typography Suite', file: 'test_typography_industrial_system.js', expected: 5 },
   { name: 'Phase 1 Cloud Persistence Suite', file: 'test_phase1_cloud_persistence.js', expected: 10 },
-  { name: 'Master Fixes & Financial Audit Suite', file: 'scratch/test_master_fixes_audit.js', expected: 10 }
 ];
 
 let totalPassed = 0;

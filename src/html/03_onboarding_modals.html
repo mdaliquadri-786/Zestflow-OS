@@ -1,0 +1,1148 @@
+  <div id="onboardOverlay" class="onboard-fullscreen-root" style="display:none;position:fixed;inset:0;width:100%;height:100%;background:#fbfcfe;padding:0;margin:0">
+    <div id="canvasShell" class="onboard-canvas-shell theme-morph arch-grid-light" style="background-color:#fbfcfe;color:#0f172a;">
+      <div id="wallpaperHost" style="pointer-events:none;position:absolute;inset:0;overflow:hidden"></div>
+
+      <!-- Top Executive Mode Switcher & Backdrop Studio Trigger -->
+      <header class="onboard-top-header">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:40px;height:40px;border-radius:14px;background:#0B0D11;border:1px solid rgba(232,180,76,0.4);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,0.3);flex-shrink:0">
+            <svg width="26" height="26" viewBox="0 0 100 100" fill="none">
+              <path d="M18 18 H80 L54 44 L48 36 H18 Z" fill="#E8B44C"/>
+              <path d="M82 82 H20 L46 56 L52 64 H82 Z" fill="#E8B44C"/>
+              <path d="M14 78 L46 44 L58 56 L86 24 L86 38 L58 70 L46 58 L14 90 Z" fill="#22C57E"/>
+            </svg>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:16px;font-weight:800;letter-spacing:-0.02em">ZestFlow OS</span>
+            <span id="topModePill" class="pill-nowrap" style="font-size:11px;font-family:monospace;font-weight:700;padding:2px 10px;border-radius:99px;transition:all 0.2s">Invowise Amber</span>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+          <div id="quickThemeBar" style="display:inline-flex;padding:3px;border-radius:99px;border:1px solid rgba(255,255,255,0.15);background:rgba(15,23,42,0.7);backdrop-filter:blur(8px)">
+            <button type="button" data-quicklayout="invowise" class="pill-nowrap" style="padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;border:none;cursor:pointer;transition:all 0.18s">Invowise</button>
+            <button type="button" data-quicklayout="cashfund" class="pill-nowrap" style="padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;border:none;cursor:pointer;transition:all 0.18s">CashFund</button>
+          </div>
+          <button type="button" id="btnBackdropStudio" class="pill-nowrap" style="display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;border:1px solid rgba(255,255,255,0.15);font-size:11.5px;font-weight:600;cursor:pointer;backdrop-filter:blur(8px);transition:all 0.18s">
+            <svg class="zf-ic i" width="13" height="13" aria-hidden="true"><use href="#i-layout"/></svg>
+            <span>Wallpapers (1/15)</span>
+          </button>
+          <button type="button" id="btnQuickSurface" style="padding:8px;border-radius:99px;border:1px solid rgba(255,255,255,0.15);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);transition:all 0.18s" title="Toggle Daylight / Obsidian">
+            <svg class="zf-ic i" width="15" height="15" aria-hidden="true"><use href="#i-sun"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Stage Container (Steps 1, 2, 3) -->
+      <main class="onboard-main-container">
+        <div id="mainStageHost" class="onboard-stage-host step-1-stage"></div>
+      </main>
+
+      <!-- Sovereign Architectural Footer -->
+      <footer class="onboard-footer">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="display:inline-block;width:8px;height:8px;border-radius:99px;background:#34d399"></span>
+          <span>Zero-Backend Vault Sovereignty · KSA ZATCA Phase-2 · India GSTR-1</span>
+        </div>
+        <div>ZestFlow OS Enterprise v2.4</div>
+      </footer>
+    </div>
+
+    <!-- Backdrop Studio Slide-Over Drawer (30 Wallpapers) -->
+    <div id="backdropDrawer" class="hidden backdrop-drawer-host">
+      <div id="backdropPanel" class="backdrop-drawer-panel anim-spring">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.12)">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span id="drawerAccentIcon" style="color:#EA580C"><svg class="zf-ic i" width="18" height="18" aria-hidden="true"><use href="#i-layout"/></svg></span>
+              <h3 style="font-size:14px;font-weight:800;letter-spacing:-0.01em;margin:0">Backdrop Studio</h3>
+              <span id="drawerCountPill" style="font-size:10px;font-family:monospace;font-weight:700;padding:2px 8px;border-radius:99px">15 Orange</span>
+            </div>
+            <button type="button" id="btnCloseDrawer" style="padding:4px;border:none;background:transparent;cursor:pointer;opacity:0.7"><svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-x"/></svg></button>
+          </div>
+          <p style="font-size:12px;opacity:0.75;margin:8px 0 16px">Pure procedural vector backdrops coupled dynamically to your active theme.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:12px;background:rgba(148,163,184,0.1);font-size:12px;font-weight:700">
+            <button type="button" id="tabOrange15" data-drawertheme="invowise" style="padding:6px;border-radius:8px;border:none;cursor:pointer;transition:all 0.18s">15 Solar Amber</button>
+            <button type="button" id="tabBlue15" data-drawertheme="cashfund" style="padding:6px;border-radius:8px;border:none;cursor:pointer;transition:all 0.18s">15 Sovereign Blue</button>
+          </div>
+          <div id="wallpaperGrid" class="wp-grid-cols-3" style="margin-top:16px"></div>
+        </div>
+        <div style="margin-top:20px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:space-between;font-size:11px;opacity:0.8">
+          <span>Pure GPU Vector · 0KB Lag</span>
+          <button type="button" id="btnCloseDrawerDone" style="padding:6px 14px;border-radius:8px;border:none;color:#fff;font-weight:700;font-size:12px;cursor:pointer">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THEME-MATCHED PROGRESSIVE WORKSPACE CALIBRATION SCREEN (#splashOverlay) -->
+  <div id="splashOverlay" class="hidden" hidden style="display:none !important;position:fixed;inset:0;z-index:2147483648;flex-direction:column;align-items:center;justify-content:center;padding:20px;overflow:hidden" class="theme-morph">
+    <div id="splashWallpaperHost" style="pointer-events:none;position:absolute;inset:0;overflow:hidden"></div>
+    <div id="splashCard" style="position:relative;z-index:10;width:100%;max-width:440px;border-radius:24px;border:1px solid rgba(255,255,255,0.15);padding:26px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)" class="anim-spring">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:44px;height:44px;border-radius:14px;background:#0B0D11;border:1px solid rgba(232,180,76,0.4);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,0.3)">
+            <svg width="30" height="30" viewBox="0 0 100 100" fill="none">
+              <path d="M18 18 H80 L54 44 L48 36 H18 Z" fill="#E8B44C"/>
+              <path d="M82 82 H20 L46 56 L52 64 H82 Z" fill="#E8B44C"/>
+              <path d="M14 78 L46 44 L58 56 L86 24 L86 38 L58 70 L46 58 L14 90 Z" fill="#22C57E"/>
+            </svg>
+          </div>
+          <div>
+            <h2 style="font-size:16px;font-weight:800;letter-spacing:-0.01em;margin:0">Preparing Your Workspace</h2>
+            <p id="splashSubtitle" style="font-size:11.5px;opacity:0.7;margin:3px 0 0">Applying your selected configuration...</p>
+          </div>
+        </div>
+        <span id="splashPct" style="font-family:monospace;font-size:14px;font-weight:700">0%</span>
+      </div>
+
+      <div style="width:100%;height:8px;border-radius:99px;background:rgba(148,163,184,0.18);overflow:hidden;margin-bottom:20px">
+        <div id="splashBar" style="height:100%;border-radius:99px;width:0%;transition:width 0.08s linear"></div>
+      </div>
+
+      <div id="splashChecklist" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+  </div>
+
+  <!-- PRE-HOMEPAGE WELCOME ANIMATION VIDEO (#welcomeVideoOverlay) -->
+  <div id="welcomeVideoOverlay" class="hidden" hidden style="display:none !important;position:fixed;inset:0;z-index:2147483648;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;overflow:hidden">
+    <canvas id="welcomeBgCanvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+    <div id="welcomeVignette" style="pointer-events:none;position:absolute;inset:0"></div>
+
+    <div id="welcomeVideoContent" style="position:relative;z-index:10;max-width:640px;width:100%;display:flex;flex-direction:column;align-items:center;transition:all 0.5s">
+      <div id="welcomeLogoBox" class="vid-logo-in" style="position:relative;width:96px;height:96px;border-radius:28px;background:rgba(11,13,17,0.95);border:1px solid rgba(232,180,76,0.45);display:flex;align-items:center;justify-content:center;box-shadow:0 24px 50px rgba(0,0,0,0.5);overflow:hidden;margin-bottom:24px">
+        <div class="vid-rim-sweep" style="position:absolute;inset:0;width:50%;background:linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent)"></div>
+        <svg width="64" height="64" viewBox="0 0 100 100" fill="none">
+          <path d="M18 18 H80 L54 44 L48 36 H18 Z" fill="#E8B44C"/>
+          <path d="M82 82 H20 L46 56 L52 64 H82 Z" fill="#E8B44C"/>
+          <path d="M14 78 L46 44 L58 56 L86 24 L86 38 L58 70 L46 58 L14 90 Z" fill="#22C57E"/>
+        </svg>
+      </div>
+
+      <h1 id="welcomeHeadline" class="vid-title-in" style="font-size:36px;font-weight:800;letter-spacing:-0.03em;margin:0">Welcome to ZestFlow OS</h1>
+      <p id="welcomeDesc" class="vid-sub-in" style="margin:12px 0 0;font-size:15px;max-width:520px;line-height:1.6;opacity:0.8">
+        Autonomous Invoicing, GST Compliance &amp; Sovereign Financial Vault.
+      </p>
+
+      <div style="margin-top:32px;width:180px;height:4px;border-radius:99px;background:rgba(148,163,184,0.2);overflow:hidden">
+        <div id="welcomeProgressBar" style="height:100%;border-radius:99px;width:0%;transition:width 3400ms ease-out"></div>
+      </div>
+    </div>
+
+    <button type="button" id="btnSkipWelcomeVideo" style="position:relative;z-index:10;margin-top:36px;padding:6px 18px;border-radius:99px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.06);font-size:11.5px;font-weight:600;backdrop-filter:blur(8px);cursor:pointer;transition:all 0.18s">
+      Skip Intro →
+    </button>
+  </div>
+
+  <!-- INTERACTIVE PRODUCT TOUR (DOM SPOTLIGHT + COACH MARKS) -->
+  <div id="tourOverlay" class="hidden" hidden style="display:none !important">
+    <div id="tourSpotlight" class="zf-spotlight-ring"></div>
+    <div id="tourCoachCard" class="zf-coach-card" style="backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:20px;border:1px solid rgba(255,255,255,0.18)"></div>
+  </div>
+
+
+  <div class="shell">
+    <aside class="sidebar" aria-label="Sidebar navigation">
+      <button type="button" class="brand" data-act="nav" data-page="dashboard">
+        <img src="assets/logo_2d.jpg" alt="ZestFlow" style="width:38px;height:38px;border-radius:12px;object-fit:cover;box-shadow:0 8px 18px rgba(0,0,0,0.25);">
+        <span class="brand-txt"><b>ZestFlow OS</b><span>Enterprise Edition</span></span>
+      </button>
+
+      <button type="button" class="btn primary" data-act="nav-new">
+        <svg class="i"><use href="#i-plus"/></svg>
+        <span>New invoice</span>
+      </button>
+
+      <nav class="side-nav" aria-label="Primary">
+        <button type="button" class="nav-btn" data-act="nav" data-page="dashboard" id="nav-dashboard">
+          <svg class="i"><use href="#i-grid"/></svg><span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-btn" data-act="nav" data-page="invoices" id="nav-invoices">
+          <svg class="i"><use href="#i-doc"/></svg><span>Invoices</span><span class="nav-count" id="navCountInv">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-act="nav" data-page="clients" id="nav-clients">
+          <svg class="i"><use href="#i-users"/></svg><span>Clients</span><span class="nav-count" id="navCountCli">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-act="nav" data-page="settings" id="nav-settings">
+          <svg class="i"><use href="#i-cog"/></svg><span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="side-foot">
+        <div class="side-user-account" id="sideUserAccount" data-act="nav" data-page="settings" style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--surface);border:1px solid var(--line-2);border-radius:12px;cursor:pointer">
+          <div id="sideUserInitial" style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg, #0284c7 0%, #0369a1 100%);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0">U</div>
+          <div style="display:flex;flex-direction:column;min-width:0;line-height:1.2">
+            <strong id="sideUserName" style="font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Workspace User</strong>
+            <span style="font-size:10px;color:var(--muted)">Account Settings ⌄</span>
+          </div>
+        </div>
+        <div class="side-card" id="sideSyncCard">
+          <b>Browser-only storage</b>
+          <p>Invoices stay on this device. Export a JSON backup in Settings whenever you need a copy.</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <div id="invoTopNavHost"></div>
+      <div id="bannerHost"></div>
+      <main id="app" class="wrap"></main>
+      <footer id="appFooterHost"></footer>
+    </div>
+  </div>
+
+  <div id="catalogDrawerHost"></div>
+  <div id="cashfundDrawerBackdrop" class="cash-drawer-backdrop" data-act="close-cash-drawer"></div>
+  <aside id="cashfundDrawer" class="cashfund-drawer" aria-label="CashFund Mobile Navigation Drawer"></aside>
+
+  <nav class="mob-nav" aria-label="Mobile navigation">
+    <button type="button" data-act="nav" data-page="dashboard" id="mnav-dashboard"><svg class="i"><use href="#i-grid"/></svg><span>Dashboard</span></button>
+    <button type="button" data-act="nav" data-page="invoices" id="mnav-invoices"><svg class="i"><use href="#i-doc"/></svg><span>Invoices</span></button>
+    <button type="button" data-act="nav-new" id="mnav-new"><svg class="i"><use href="#i-plus"/></svg><span>New</span></button>
+    <button type="button" data-act="nav" data-page="clients" id="mnav-clients"><svg class="i"><use href="#i-users"/></svg><span>Clients</span></button>
+    <button type="button" data-act="nav" data-page="settings" id="mnav-settings"><svg class="i"><use href="#i-cog"/></svg><span>Settings</span></button>
+  </nav>
+
+  <div id="printRoot" aria-hidden="true"></div>
+  <div id="zfOfflineBanner" class="zf-offline-pill" hidden style="display:none !important" role="alert"></div>
+  <div id="toasts" role="status" aria-live="polite"></div>
+  <div id="appleCursorDot"></div>
+  <div id="appleCursorRing"></div>
+
+  <dialog id="sigDlg">
+    <form method="dialog" class="dlg" id="sigForm">
+      <h2>Your signature</h2>
+      <p>Draw with your mouse, finger or pen. Saved in this browser as a drawn picture.</p>
+      <canvas id="sigCanvas" aria-label="Signature drawing area"></canvas>
+      <div class="acts">
+        <div style="margin:10px 0;padding:10px 14px;background:var(--surface-2,#f8fafc);border-radius:10px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px">
+        <span style="font-size:12px;color:var(--muted)">Or upload official stamp / signature scan:</span>
+        <input type="file" id="sigFileInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" style="display:none" data-act="upload-digital-signature">
+        <button type="button" class="btn sm secondary" data-act="trigger-sig-upload">📤 Upload Image (.png, .svg, .jpg)</button>
+      </div>
+      <button type="button" class="btn ghost" id="sigClear" data-act="sig-canvas-clear">Clear</button>
+        <span style="flex:1"></span>
+        <button type="button" class="btn" data-act="sig-dlg-cancel">Cancel</button>
+        <button type="button" class="btn primary" id="sigSave" data-act="sig-canvas-save">Save signature</button>
+      </div>
+    </form>
+  </dialog>
+
+
+
+  <dialog id="remindDlg">
+    <form method="dialog" class="dlg" style="width:min(640px, calc(100vw - 32px))">
+      <h2>Smart Payment Reminder</h2>
+      <p id="remindDlgSub">Written in the invoice language with executive tone intelligence.</p>
+      <div class="remind-tone-bar" style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap">
+        <button type="button" class="btn sm tone-btn active" data-act="set-remind-tone" data-tone="polite">🕊️ Polite Follow-Up</button>
+        <button type="button" class="btn sm tone-btn" data-act="set-remind-tone" data-tone="firm">⚖️ Firm Due Reminder</button>
+        <button type="button" class="btn sm tone-btn" data-act="set-remind-tone" data-tone="final">🚨 Final Overdue Notice</button>
+      </div>
+      <textarea id="remindDlgTxt" dir="auto" rows="5" readonly aria-label="Reminder message" style="font-family:inherit;line-height:1.5;resize:vertical"></textarea>
+      <div class="acts">
+        <button type="button" class="btn" data-act="remind-dlg-close">Close</button>
+        <button type="button" class="btn" data-act="remind-dlg-copy"><svg class="i"><use href="#i-copy"/></svg><span>Copy message</span></button>
+        <a class="btn" id="remindDlgMail" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-send"/></svg><span>Email Client</span></a>
+        <a class="btn primary" id="remindDlgWa" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-send"/></svg><span>Open WhatsApp</span></a>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Client Confidential Communication & Chat Vault (#clientChatDlg) -->
+  <dialog id="clientChatDlg">
+    <form method="dialog" class="dlg" style="width:min(680px, calc(100vw - 32px));max-height:85vh;display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;border-bottom:1px solid var(--line-2);padding-bottom:12px">
+        <div>
+          <h2 id="clientChatDlgName" style="margin:0 0 4px;font-size:18px">Client Communication</h2>
+          <div id="clientChatDlgMeta" style="font-size:12.5px;color:var(--muted)">Confidential CRM Chat &amp; Interaction Stream</div>
+        </div>
+        <button type="button" class="btn sm icon" data-act="close-client-chat" aria-label="Close">✕</button>
+      </div>
+
+      <div class="client-chat-channels" style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+        <a id="clientChatDlgWa" target="_blank" rel="noopener noreferrer" class="btn sm" style="background:#25d366;color:#fff;border:none;font-weight:700">Open WhatsApp Chat</a>
+        <a id="clientChatDlgMail" class="btn sm" style="border:1px solid var(--line-2);font-weight:600">✉️ Send Direct Email</a>
+        <button type="button" class="btn sm ghost" data-act="copy-client-contact">Copy Contact Info</button>
+      </div>
+
+      <div style="flex:1;overflow-y:auto;min-height:160px;max-height:300px;background:var(--surface-2);border-radius:10px;padding:12px;margin-bottom:14px;border:1px solid var(--line-2)" id="clientChatDlgStream">
+        <!-- Rendered client notes and interaction history -->
+      </div>
+
+      <div style="display:flex;gap:8px;align-items:center">
+        <input type="text" id="clientChatDlgInput" placeholder="Add confidential interaction note or call summary..." style="flex:1;height:38px;padding:0 12px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font-size:13px">
+        <button type="button" class="btn primary sm" data-act="save-client-chat-note" style="height:38px;white-space:nowrap;font-weight:700">+ Post Note</button>
+      </div>
+      
+      <div class="acts" style="margin-top:14px;padding-top:10px;border-top:1px solid var(--line-2);display:flex;justify-content:flex-end">
+        <button type="button" class="btn" data-act="close-client-chat">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Enterprise RBAC Hierarchy & God Mode Dialog (#rbacSwitcherDlg) -->
+  <dialog id="rbacSwitcherDlg">
+    <form method="dialog" class="dlg" style="width:min(680px, calc(100vw - 32px));max-height:85vh">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;border-bottom:1px solid var(--line-2);padding-bottom:12px">
+        <div>
+          <h2 style="margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:8px">
+            <span><svg class="i" style="width:18px;height:18px;vertical-align:middle;margin-right:6px"><use href="#i-shield-check"/></svg></span> <span>Enterprise RBAC Hierarchy &amp; Admin Controls</span>
+          </h2>
+          <div style="font-size:12.5px;color:var(--muted)">1-3 Tier of administrative authority &amp; multi-branch access control.</div>
+        </div>
+        <button type="button" class="btn sm icon" data-act="close-rbac-dialog" aria-label="Close">✕</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:18px">
+        <!-- Tier 1 Card: Super-Admin (Admin Controls) -->
+        <div style="background:var(--surface-2);border-radius:12px;border:1px solid var(--line-2);padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+          <div style="flex:1;min-width:240px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+              <span class="badge" style="background:#fee2e2;color:#b91c1c;font-weight:800">Tier 1 · Super-Admin</span>
+              <span style="font-size:11px;font-weight:700;color:#ff5733;display:inline-flex;align-items:center;gap:4px"><svg class="i" style="width:12px;height:12px"><use href="#i-shield-check"/></svg> Super-Admin Controls</span>
+            </div>
+            <strong style="font-size:13.5px;color:var(--text);display:block;margin-bottom:2px">Unrestricted Master Sovereign Control</strong>
+            <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.45">Oversee consolidated cross-branch revenue forecasts, manage MCA audit logs, switch branches dynamically, and configure system security.</p>
+          </div>
+          <div>
+            <button type="button" class="btn sm primary" data-act="set-rbac-tier" data-tier="1" style="font-weight:700">Switch to Admin Controls</button>
+          </div>
+        </div>
+
+        <!-- Tier 2 Card: CFO / Controller -->
+        <div style="background:var(--surface-2);border-radius:12px;border:1px solid var(--line-2);padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+          <div style="flex:1;min-width:240px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+              <span class="badge" style="background:#e0f2fe;color:#0284c7;font-weight:800">Tier 2 · CFO / Controller</span>
+              <span style="font-size:11px;font-weight:700;color:#0284c7">💼 Financial Operations</span>
+            </div>
+            <strong style="font-size:13.5px;color:var(--text);display:block;margin-bottom:2px">Financial Analytics &amp; Statutory Compliance</strong>
+            <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.45">Access executive P&amp;L forecasting, GSTR-1 &amp; MCA tax compliance drawers, payment reconciliation, and DSO velocity analytics.</p>
+          </div>
+          <div>
+            <button type="button" class="btn sm" data-act="set-rbac-tier" data-tier="2" style="background:#0284c7;color:#fff;border:none;font-weight:700">Switch to CFO</button>
+          </div>
+        </div>
+
+        <!-- Tier 3 Card: Branch Manager (Client Mode) -->
+        <div style="background:var(--surface-2);border-radius:12px;border:1px solid var(--line-2);padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+          <div style="flex:1;min-width:240px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+              <span class="badge" style="background:#dcfce7;color:#15803d;font-weight:800">Tier 3 · Branch Manager</span>
+              <span style="font-size:11px;font-weight:700;color:#10b981">Isolated Outlet Mode</span>
+            </div>
+            <strong style="font-size:13.5px;color:var(--text);display:block;margin-bottom:2px">Regional Outlet Operations</strong>
+            <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.45">Scoped strictly to designated branch. Issues invoices and records settlements without exposure to cross-outlet executive forecasts.</p>
+            <div style="margin-top:8px;display:flex;align-items:center;gap:8px">
+              <span style="font-size:11.5px;color:var(--muted)">Assigned Outlet:</span>
+              <select id="rbacAssignedBranchSelect" style="height:28px;font-size:11.5px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);color:var(--text)">
+                <option value="HO-HYD">HO-HYD · Head Office (Hyderabad)</option>
+                <option value="BR-BLR" selected>BR-BLR · Southern Tech Hub (Bangalore)</option>
+                <option value="BR-DXB">BR-DXB · Cross-Border Hub (Dubai)</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="btn sm" data-act="set-rbac-tier" data-tier="3" style="background:#10b981;color:#fff;border:none;font-weight:700">Switch to Branch Manager</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="acts" style="border-top:1px solid var(--line-2);padding-top:12px;display:flex;justify-content:flex-end">
+        <button type="button" class="btn" data-act="close-rbac-dialog">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Multi-Branch Outlets & Regional Hierarchy Dialog (#branchSelectorDlg) -->
+  <dialog id="branchSelectorDlg">
+    <form method="dialog" class="dlg" style="width:min(640px, calc(100vw - 32px))">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;border-bottom:1px solid var(--line-2);padding-bottom:12px">
+        <div>
+          <h2 style="margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:8px">
+            <span>' + icon('building', 16) + '</span> <span>Multi-Branch Regional Outlets Hierarchy</span>
+          </h2>
+          <div style="font-size:12.5px;color:var(--muted)">Select active outlet to oversee individual operations or consolidate enterprise forecasts.</div>
+        </div>
+        <button type="button" class="btn sm icon" data-act="close-branch-selector" aria-label="Close">✕</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+        <!-- Consolidated Option -->
+        <div style="background:var(--surface-2);border-radius:10px;border:1px solid var(--line-2);padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <strong style="font-size:13.5px;color:var(--text);display:flex;align-items:center;gap:6px">
+              <span>🌐</span> <span>All Outlets Consolidated Forecast</span>
+            </strong>
+            <span style="font-size:12px;color:var(--muted)">Aggregated real-time metrics across all domestic and cross-border outlets.</span>
+          </div>
+          <button type="button" class="btn sm primary" data-act="set-active-branch" data-branch="all" style="font-weight:700">Select All</button>
+        </div>
+
+        <!-- Individual Outlets -->
+        <div style="background:var(--surface-2);border-radius:10px;border:1px solid var(--line-2);padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <strong style="font-size:13.5px;color:var(--text);display:flex;align-items:center;gap:6px">
+              <svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-building"/></svg> <span>HO-HYD · Head Office (Hyderabad, Telangana)</span>
+            </strong>
+            <span style="font-size:12px;color:var(--muted)">GSTIN: 36AAAAZ0000A1Z5 · State: Telangana · Base: INR (₹)</span>
+          </div>
+          <button type="button" class="btn sm" data-act="set-active-branch" data-branch="HO-HYD" style="font-weight:700">Select HO</button>
+        </div>
+
+        <div style="background:var(--surface-2);border-radius:10px;border:1px solid var(--line-2);padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <strong style="font-size:13.5px;color:var(--text);display:flex;align-items:center;gap:6px">
+              <svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-building"/></svg> <span>BR-BLR · Southern Tech Hub (Bangalore, Karnataka)</span>
+            </strong>
+            <span style="font-size:12px;color:var(--muted)">GSTIN: 29AAAAZ0000A1Z5 · State: Karnataka · Base: INR (₹)</span>
+          </div>
+          <button type="button" class="btn sm" data-act="set-active-branch" data-branch="BR-BLR" style="font-weight:700">Select Hub</button>
+        </div>
+
+        <div style="background:var(--surface-2);border-radius:10px;border:1px solid var(--line-2);padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <strong style="font-size:13.5px;color:var(--text);display:flex;align-items:center;gap:6px">
+              <svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-building"/></svg> <span>BR-DXB · Cross-Border Hub (Dubai Internet City)</span>
+            </strong>
+            <span style="font-size:12px;color:var(--muted)">Cross-Border GCC · Dubai, UAE · Base: AED (د.إ)</span>
+          </div>
+          <button type="button" class="btn sm" data-act="set-active-branch" data-branch="BR-DXB" style="font-weight:700">Select Dubai</button>
+        </div>
+
+        <!-- Multi-Branch Forecasting Launcher Card -->
+        <div style="background:rgba(2,132,199,0.08);border:1px solid rgba(2,132,199,0.25);border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+          <div>
+            <strong style="font-size:13px;color:#0284c7;display:flex;align-items:center;gap:6px">
+              <span>📈</span> <span>Multi-Branch Outlet Forecast Engine</span>
+            </strong>
+            <span style="font-size:11.5px;color:var(--muted)">Run-rate projections, collection velocity &amp; statutory tax reserves for HO-HYD, BR-BLR, and BR-DXB.</span>
+          </div>
+          <button type="button" class="btn sm" data-act="open-branch-forecast" style="background:#0284c7;color:#fff;border:none;font-weight:700">Open Forecast Model ↗</button>
+        </div>
+      </div>
+
+      <div class="acts" style="border-top:1px solid var(--line-2);padding-top:12px;display:flex;justify-content:flex-end">
+        <button type="button" class="btn" data-act="close-branch-selector">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Executive Multi-Branch Outlet Forecasting Engine (#branchForecastDlg) -->
+  <dialog id="branchForecastDlg">
+    <form method="dialog" class="dlg" style="width:min(940px, calc(100vw - 32px));max-height:92vh;display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;border-bottom:1px solid var(--line-2);padding-bottom:12px">
+        <div>
+          <h2 style="margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:8px">
+            <span style="display:inline-flex;align-items:center"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span> <span>Executive Multi-Branch Outlet Forecasting Engine</span>
+          </h2>
+          <div style="font-size:12.5px;color:var(--muted)">Dynamic Q+1 revenue run-rate, collection velocity, and statutory tax reserves across regional outlets.</div>
+        </div>
+        <button type="button" class="btn sm icon" data-act="close-branch-forecast" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Scenario Selector Bar -->
+      <div style="display:flex;align-items:center;justify-content:space-between;background:var(--surface-2);padding:10px 14px;border-radius:10px;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:12px;font-weight:700;color:var(--muted)">Scenario Model:</span>
+          <div class="seg" role="group" aria-label="Forecasting Scenario" style="display:inline-flex;gap:4px">
+            <button type="button" class="btn sm primary" id="btnScenarioBase" data-act="set-forecast-scenario" data-scenario="base" style="font-size:11.5px;font-weight:700">Base Run-Rate (100%)</button>
+            <button type="button" class="btn sm ghost" id="btnScenarioBull" data-act="set-forecast-scenario" data-scenario="bull" style="font-size:11.5px;font-weight:700">Bull Expansion (+20%)</button>
+            <button type="button" class="btn sm ghost" id="btnScenarioStress" data-act="set-forecast-scenario" data-scenario="stress" style="font-size:11.5px;font-weight:700">Stress Liquidity (-15%)</button>
+          </div>
+        </div>
+        <div style="display:inline-flex;align-items:center;gap:6px"><button type="button" class="btn sm" data-act="export-forecast-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700">Export Forecast (.XLSX)</button><button type="button" class="btn sm outline" data-act="dl-dataset" data-ds="forecast" data-fmt="csv" title="CSV" style="font-size:11px;padding:3px 8px;border-radius:6px;font-weight:700">CSV</button><button type="button" class="btn sm outline" data-act="dl-dataset" data-ds="forecast" data-fmt="xml" title="XML" style="font-size:11px;padding:3px 8px;border-radius:6px;font-weight:700;color:#0284c7">XML</button></div>
+      </div>
+
+      <!-- Forecast Content Area -->
+      <div id="branchForecastContent" style="flex:1;overflow-y:auto;padding-right:4px">
+        <!-- Rendered dynamically by renderBranchForecast() -->
+      </div>
+
+      <div class="acts" style="border-top:1px solid var(--line-2);padding-top:12px;display:flex;justify-content:flex-end;margin-top:12px">
+        <button type="button" class="btn" data-act="close-branch-forecast">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Enterprise Products & Services Registry Dialog (#productRegistryDlg) -->
+  <dialog id="productRegistryDlg">
+    <form method="dialog" class="dlg" style="width:min(900px, calc(100vw - 32px));max-height:92vh;display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;border-bottom:1px solid var(--line-2);padding-bottom:12px">
+        <div>
+          <h2 style="margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:8px">
+            <span style="display:inline-flex;align-items:center"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg></span> <span>Enterprise Products &amp; Services Registry</span>
+          </h2>
+          <div style="font-size:12.5px;color:var(--muted)">Master catalog of goods &amp; services with HSN/SAC codes, pricing &amp; GST tax rates.</div>
+        </div>
+        <button type="button" class="btn sm icon" data-act="close-product-registry" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Search & Action Bar -->
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap">
+        <div style="flex:1;min-width:240px;position:relative">
+          <input type="text" id="prodSearchInput" placeholder="Search by SKU, Description, or HSN/SAC..." style="width:100%;height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);font-size:12.5px;color:var(--text)">
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button type="button" class="btn sm primary" data-act="toggle-add-product" style="font-weight:700">+ Add New SKU</button>
+          <div style="display:inline-flex;align-items:center;gap:6px"><button type="button" class="btn sm" data-act="export-products-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700">Export (.XLSX)</button><button type="button" class="btn sm outline" data-act="dl-dataset" data-ds="products" data-fmt="csv" title="CSV" style="font-size:11px;padding:3px 8px;border-radius:6px;font-weight:700">CSV</button><button type="button" class="btn sm outline" data-act="dl-dataset" data-ds="products" data-fmt="xml" title="XML" style="font-size:11px;padding:3px 8px;border-radius:6px;font-weight:700;color:#0284c7">XML</button></div>
+        </div>
+      </div>
+
+      <!-- Add New Product Form (Collapsible) -->
+      <div id="newProductFormBox" style="display:none;background:var(--surface-2);border:1px solid var(--line-2);border-radius:10px;padding:12px 14px;margin-bottom:14px">
+        <strong style="font-size:12.5px;color:var(--text);display:block;margin-bottom:8px">Create Catalog Item / Service SKU</strong>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:10px">
+          <div>
+            <label style="font-size:11px;font-weight:600;color:var(--muted);display:block;margin-bottom:3px">Description *</label>
+            <input type="text" id="newProdDesc" placeholder="e.g. Cloud Security Architecture Retainer" style="width:100%;height:32px;font-size:12px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);box-sizing:border-box">
+          </div>
+          <div>
+            <label style="font-size:11px;font-weight:600;color:var(--muted);display:block;margin-bottom:3px">HSN / SAC Code</label>
+            <input type="text" id="newProdHsn" placeholder="e.g. 998313" style="width:100%;height:32px;font-size:12px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);box-sizing:border-box">
+          </div>
+          <div>
+            <label style="font-size:11px;font-weight:600;color:var(--muted);display:block;margin-bottom:3px">Unit Rate / Price *</label>
+            <input type="number" id="newProdRate" placeholder="e.g. 75000" min="0" step="any" style="width:100%;height:32px;font-size:12px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);box-sizing:border-box">
+          </div>
+          <div>
+            <label style="font-size:11px;font-weight:600;color:var(--muted);display:block;margin-bottom:3px">Tax Rate %</label>
+            <select id="newProdTax" style="width:100%;height:32px;font-size:12px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);box-sizing:border-box">
+              <option value="18">18% (Standard GST)</option>
+              <option value="12">12% (Intermediate GST)</option>
+              <option value="5">5% (Concessional GST / VAT)</option>
+              <option value="28">28% (Luxury GST)</option>
+              <option value="0">0% (Nil / Exempt)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:11px;font-weight:600;color:var(--muted);display:block;margin-bottom:3px">Category</label>
+            <input type="text" id="newProdCat" placeholder="e.g. Consulting, SaaS, Cloud" style="width:100%;height:32px;font-size:12px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);box-sizing:border-box">
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px">
+          <button type="button" class="btn sm" data-act="cancel-add-product">Cancel</button>
+          <button type="button" class="btn sm primary" data-act="save-product-item" style="font-weight:700">Save SKU to Registry</button>
+        </div>
+      </div>
+
+      <!-- Products Table View -->
+      <div id="productRegistryTableBox" style="flex:1;overflow-y:auto;border:1px solid var(--line-2);border-radius:10px;background:var(--surface)">
+        <!-- Rendered dynamically by renderProductRegistryTable() -->
+      </div>
+
+      <div class="acts" style="border-top:1px solid var(--line-2);padding-top:12px;display:flex;justify-content:flex-end;margin-top:12px">
+        <button type="button" class="btn" data-act="close-product-registry">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Live Multi-Channel Dispatch Preview Simulator (#dispatchSimulatorDlg) -->
+  <dialog id="dispatchSimulatorDlg">
+    <form method="dialog" class="dlg" style="width:min(900px, calc(100vw - 32px));max-height:92vh;display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;border-bottom:1px solid var(--line-2);padding-bottom:12px">
+        <div>
+          <h2 style="margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:8px">
+            <svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-dispatch"/></svg> <span>Live Multi-Channel Dispatch Preview Simulator</span>
+          </h2>
+          <div style="font-size:12.5px;color:var(--muted)">Test real-time client presentation across WhatsApp Web Enterprise &amp; Branded Corporate Email.</div>
+        </div>
+        <button type="button" class="btn sm icon" data-act="close-dispatch-simulator" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Channel Switcher & Invoice Selector -->
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap">
+        <div class="seg" role="group" aria-label="Dispatch Channel" style="display:inline-flex;gap:4px">
+          <button type="button" class="btn sm primary" id="simTabWa" data-act="sim-switch-channel" data-ch="wa" style="font-weight:700">WhatsApp Business Preview</button>
+          <button type="button" class="btn sm ghost" id="simTabMail" data-act="sim-switch-channel" data-ch="email" style="font-weight:700">✉️ Branded Corporate Email Preview</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <label style="font-size:12px;font-weight:600;color:var(--muted)">Target Document:</label>
+          <select id="simInvoiceSelect" data-act-change="sim-pick-invoice" style="height:32px;font-size:12px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface)">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+      </div>
+
+      <!-- Simulator Stage -->
+      <div id="dispatchSimulatorStage" style="flex:1;overflow-y:auto;background:var(--surface-2);border:1px solid var(--line-2);border-radius:12px;padding:16px;min-height:360px">
+        <!-- Rendered dynamically by renderDispatchSimulator() -->
+      </div>
+
+      <!-- Bottom Actions -->
+      <div style="border-top:1px solid var(--line-2);padding-top:12px;display:flex;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap;gap:8px">
+        <div id="simQuickActions" style="display:flex;gap:8px">
+          <!-- WhatsApp or Email dispatch buttons rendered here -->
+        </div>
+        <button type="button" class="btn" data-act="close-dispatch-simulator">Close Simulator</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Global Command Palette (#cmdPaletteDlg) -->
+  <dialog id="cmdPaletteDlg">
+    <div class="cmd-palette-box">
+      <div class="cmd-palette-head">
+        <svg class="i" style="width:18px;height:18px;color:var(--muted)"><use href="#i-search"/></svg>
+        <input type="text" id="cmdPaletteInput" placeholder="Type a command or search invoices/clients..." autocomplete="off" spellcheck="false">
+        <button type="button" class="btn sm ghost icon" data-act="close-cmd-palette" aria-label="Close Command Palette" style="padding:2px 6px"><kbd class="cmd-kbd">Esc</kbd></button>
+      </div>
+      <div id="cmdPaletteResults" class="cmd-palette-results" role="listbox">
+        <!-- Rendered dynamically -->
+      </div>
+      <div class="cmd-palette-foot">
+        <span><kbd class="cmd-kbd-sm">↑</kbd><kbd class="cmd-kbd-sm">↓</kbd> navigate</span>
+        <span><kbd class="cmd-kbd-sm">↵</kbd> execute</span>
+        <span><kbd class="cmd-kbd-sm">esc</kbd> close</span>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Indian GSTR-1 & CFO Tax Audit Summary Drawer (#gstSummaryDlg) -->
+  <dialog id="gstSummaryDlg">
+    <div class="dlg" style="width:min(780px, calc(100vw - 32px));max-height:88vh;display:flex;flex-direction:column;padding:24px;box-sizing:border-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:12px">
+        <div>
+          <h2 style="margin:0;font-size:18px;display:flex;align-items:center;gap:8px">
+            <span style="display:inline-flex;align-items:center"><svg class="i" aria-hidden="true"><use href="#i-file-spreadsheet"/></svg></span><span>GSTR-1 &amp; CFO Tax Compliance Summary</span>
+          </h2>
+          <p style="margin:4px 0 0;font-size:12px;color:var(--muted)">Statutory Indian GST breakdown (B2B vs B2C) &amp; CA-ready audit schedules</p>
+        </div>
+        <button type="button" class="btn sm ghost icon" data-act="close-gst-summary" style="font-size:16px;padding:4px 8px">✕</button>
+      </div>
+      <div id="gstSummaryContent" style="overflow-y:auto;flex:1;padding-right:4px">
+        <!-- Rendered dynamically -->
+      </div>
+      <div class="acts" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <button type="button" class="btn" data-act="close-gst-summary">Close</button>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button type="button" class="btn primary" data-act="export-gstr1-csv">${icon('file-spreadsheet')}<span>Export CSV</span></button>
+          <button type="button" class="btn" data-act="export-gstr1-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg> <span>Export GSTR-1 (.XLSX)</span></button>
+          <button type="button" class="btn outline" data-act="dl-dataset" data-ds="gstr1" data-fmt="xml" style="color:#0284c7;border-color:rgba(2,132,199,0.3);font-weight:700">${icon('file-code')} <span>XML</span></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Interactive Financial Reporting Period & Date Range Selector Table (#invoPeriodSelectorDlg) -->
+  <dialog id="invoPeriodSelectorDlg" class="period-selector-dialog">
+    <div class="dlg" style="width:min(860px, calc(100vw - 32px));max-height:90vh;display:flex;flex-direction:column;padding:24px;box-sizing:border-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:12px">
+        <div>
+          <h2 style="margin:0;font-size:18px;display:flex;align-items:center;gap:8px">
+            <svg class="zf-ic i" width="18" height="18" aria-hidden="true"><use href="#i-clock"/></svg><span>Financial Reporting Period &amp; Date Range Filter</span>
+          </h2>
+          <p style="margin:4px 0 0;font-size:12px;color:var(--muted)">Select standard accounting periods or a custom date range to filter your cashflow metrics, ledger, and analytics</p>
+        </div>
+        <button type="button" class="btn sm ghost icon" data-act="close-period-selector" style="font-size:16px;padding:4px 8px">✕</button>
+      </div>
+
+      <div id="periodSelectorBody" style="overflow-y:auto;flex:1;padding-right:4px">
+        <!-- Rendered dynamically by renderPeriodSelectorContent() -->
+      </div>
+
+      <div class="acts" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <button type="button" class="btn sm ghost" data-act="reset-period-filter" style="color:var(--muted);font-weight:600">↺ Reset to All Time</button>
+        <div style="display:flex;gap:10px;align-items:center">
+          <button type="button" class="btn sm" data-act="close-period-selector">Cancel</button>
+          <button type="button" class="btn sm primary" data-act="apply-custom-period" style="font-weight:700">Apply Period Filter</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+
+
+  <dialog id="confirmDlg">
+    <form method="dialog" class="dlg">
+      <h2 id="cfTitle">Are you sure?</h2>
+      <p id="cfMsg"></p>
+      <div class="acts">
+        <button value="cancel" class="btn">Cancel</button>
+        <button value="ok" class="btn primary" id="cfOk">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+
+
+  <dialog id="payDlg">
+    <form method="dialog" class="dlg" id="payForm">
+      <h2 id="payDlgTitle">Record payment</h2>
+      <p id="payDlgSub">Add a partial or full payment, or record a refund.</p>
+      <div class="stack">
+        <div class="g2">
+          <label class="f"><span>Entry type</span><select id="payType"><option value="payment">Payment received</option><option value="refund">Refund issued</option></select></label>
+          <label class="f"><span>Amount</span><input type="number" id="payAmt" min="0.01" step="any" inputmode="decimal" placeholder="0.00"></label>
+        </div>
+        <div class="g2">
+          <label class="f"><span>Date</span><input type="date" id="payDate"></label>
+          <label class="f"><span>Method</span><select id="payMethod"><option value="Bank Transfer">Bank Transfer</option><option value="UPI">UPI</option><option value="Card">Card</option><option value="Cash">Cash</option><option value="Cheque">Cheque</option><option value="Other">Other</option></select></label>
+        </div>
+        <label class="f"><span>Reference / Note (optional)</span><input type="text" id="payNote" dir="auto" placeholder="UTR, transaction ID or note"></label>
+      </div>
+      <div id="payExistingWrap" style="margin-top:14px"></div>
+      <div class="acts">
+        <button type="button" class="btn" data-act="pay-dlg-close">Close</button>
+        <button type="button" class="btn primary" data-act="pay-dlg-save">Save entry</button>
+      </div>
+    </form>
+  </dialog>
+
+
+
+  <dialog id="importDlg">
+    <form method="dialog" class="dlg">
+      <h2>Import backup preview</h2>
+      <p id="importSummaryTxt">Review backup contents before restoring.</p>
+      <div id="importStatsBox" class="card" style="margin-bottom:0;padding:14px;font-size:13px"></div>
+      <div class="acts">
+        <button value="cancel" class="btn">Cancel</button>
+        <button value="merge" class="btn" id="importMergeBtn">Merge with current data</button>
+        <button value="replace" class="btn primary" id="importReplaceBtn">Replace all data</button>
+      </div>
+    </form>
+  </dialog>
+
+
+  <dialog id="aiPromptDlg">
+    <form method="dialog" class="dlg" id="aiPromptForm">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <div style="width:32px;height:32px;border-radius:8px;background:var(--gold);display:flex;align-items:center;justify-content:center;color:#fff">
+          <svg class="zf-ic i" width="18" height="18" aria-hidden="true"><use href="#i-sparkles"/></svg>
+        </div>
+        <div>
+          <h2 style="margin:0;font-size:16px">Generate Invoice with Gemini AI</h2>
+          <span style="font-size:11px;color:var(--muted)">Powered by Google Gemini API</span>
+        </div>
+      </div>
+      <p style="margin:0 0 12px;font-size:13px;color:var(--muted)">Type a quick brief of the invoice you want to create (e.g. <em>"Quarterly retainer $3,500 for Acme Corp for UI/UX Design and Cloud Migration"</em>):</p>
+      <textarea id="aiModalPromptTxt" rows="4" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:inherit;resize:vertical;margin-bottom:14px" placeholder="Enter invoice details..."></textarea>
+      <div class="acts">
+        <button type="button" class="btn ghost" data-act="ai-dlg-close">Cancel</button>
+        <button type="button" class="btn primary" data-act="ai-dlg-submit">
+          <svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-sparkles"/></svg>
+          <span>Generate with AI</span>
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+
+
+  <dialog id="consultantClaimDlg" style="max-width:720px;border-radius:24px;padding:0;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 25px 70px -15px rgba(0,0,0,0.5);background:var(--surface)">
+    <form method="dialog" class="dlg" id="consultantClaimForm" style="padding:28px 24px;max-height:86vh;overflow-y:auto;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line-2);padding-bottom:14px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:44px;height:44px;border-radius:14px;background:rgba(2,132,199,0.12);color:#0284c7;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">🎓</div>
+          <div>
+            <h2 style="font-size:18px;font-weight:800;color:var(--text);margin:0;letter-spacing:-0.02em">Consultant Timesheet &amp; Expense Claim</h2>
+            <p style="font-size:12px;color:var(--muted);margin:3px 0 0">Designed for Educational Consultants, University Management Chiefs &amp; Field Observers</p>
+          </div>
+        </div>
+        <button type="button" class="btn sm" data-act="claim-prefill-jamia" style="background:#0284c7;color:#fff;border:none;font-weight:600;font-size:11px;padding:6px 14px;border-radius:8px;flex-shrink:0;cursor:pointer">Load Jamia Sample</button>
+      </div>
+
+      <!-- Section 1: Institution & Sponsor -->
+      <div style="background:var(--surface-2);padding:14px 16px;border-radius:14px;border:1px solid var(--line-2)">
+        <span style="font-size:11px;font-weight:700;color:#0284c7;text-transform:uppercase;letter-spacing:0.04em;display:block;margin-bottom:8px">1. Organization &amp; Approving Sponsor</span>
+        <div class="g2" style="margin-bottom:8px">
+          <label class="f"><span style="font-size:11px;font-weight:600">University / Organization Name</span><input type="text" id="clmClientName" value="Jamia Haramain Shareefain Arabic English Model University" placeholder="e.g. Jamia Haramain Shareefain" required></label>
+          <label class="f"><span style="font-size:11px;font-weight:600">Sponsor / Managing Head</span><input type="text" id="clmSponsorName" value="Sponsor / CEO &amp; Management Board" placeholder="e.g. Sponsor / CEO"></label>
+        </div>
+        <div class="g3">
+          <label class="f"><span style="font-size:11px;font-weight:600">Consultant Role / Designation</span><input type="text" id="clmConsultantRole" value="Educational Consultant &amp; Management Chief" placeholder="e.g. Educational Consultant"></label>
+          <label class="f"><span style="font-size:11px;font-weight:600">Claim Period / Month</span><input type="text" id="clmPeriod" value="October 2026" placeholder="e.g. October 2026"></label>
+          <label class="f"><span style="font-size:11px;font-weight:600">Currency</span><select id="clmCurrency"><option value="INR" selected>INR (₹)</option><option value="SAR">SAR (ر.س)</option><option value="AED">AED (د.إ)</option><option value="USD">USD ($)</option></select></label>
+        </div>
+      </div>
+
+      <!-- Section 2: Consulting Hours & Shifts -->
+      <div style="background:var(--surface-2);padding:14px 16px;border-radius:14px;border:1px solid var(--line-2)">
+        <span style="font-size:11px;font-weight:700;color:#0284c7;text-transform:uppercase;letter-spacing:0.04em;display:block;margin-bottom:8px">2. Consulting Shifts &amp; Hourly Honorarium (گھنٹے اور دن)</span>
+        <div class="g3" style="margin-bottom:8px">
+          <label class="f"><span style="font-size:11px;font-weight:600">Days Worked (this month)</span><input type="number" id="clmDaysCount" min="1" value="12" placeholder="12"></label>
+          <label class="f"><span style="font-size:11px;font-weight:600">Hours per Day / Shift</span><input type="number" id="clmHoursPerDay" min="1" step="0.5" value="4" placeholder="4"></label>
+          <label class="f"><span style="font-size:11px;font-weight:600">Hourly Rate</span><input type="number" id="clmHourlyRate" min="0" step="any" value="500" placeholder="500"></label>
+        </div>
+        <label class="f"><span style="font-size:11px;font-weight:600">Scope of Observation &amp; Consultation</span><input type="text" id="clmShiftScope" value="Campus visits, administrative invigilation, faculty observation &amp; sponsor strategic meetings"></label>
+        <div style="text-align:right;font-size:12px;color:var(--text);font-weight:700;margin-top:6px">Shift Honorarium Subtotal: <span id="clmShiftSubtotal" style="color:#0284c7">₹24,000.00</span></div>
+      </div>
+
+      <!-- Section 3: Cab / Taxi Travel Conveyance -->
+      <div style="background:var(--surface-2);padding:14px 16px;border-radius:14px;border:1px solid var(--line-2)">
+        <span style="font-size:11px;font-weight:700;color:#0284c7;text-transform:uppercase;letter-spacing:0.04em;display:block;margin-bottom:8px">3. Travel &amp; Cab / Taxi Conveyance (آمد و رفت اور ٹیکسی کرایہ)</span>
+        <div class="g2" style="margin-bottom:8px">
+          <label class="f"><span style="font-size:11px;font-weight:600">Number of Cab Rides (Round Trips)</span><input type="number" id="clmCabTrips" min="0" value="12" placeholder="12"></label>
+          <label class="f"><span style="font-size:11px;font-weight:600">Cab Fare per Round Trip</span><input type="number" id="clmCabFare" min="0" step="any" value="350" placeholder="350"></label>
+        </div>
+        <label class="f"><span style="font-size:11px;font-weight:600">Conveyance Description</span><input type="text" id="clmCabDesc" value="Cab / Taxi conveyance to and from Jamia Haramain Shareefain for consulting shifts"></label>
+        <div style="text-align:right;font-size:12px;color:var(--text);font-weight:700;margin-top:6px">Conveyance Subtotal: <span id="clmCabSubtotal" style="color:#0284c7">₹4,200.00</span></div>
+      </div>
+
+      <!-- Section 4: Out-of-Pocket Jamia Expenses -->
+      <div style="background:var(--surface-2);padding:14px 16px;border-radius:14px;border:1px solid var(--line-2)">
+        <span style="font-size:11px;font-weight:700;color:#0284c7;text-transform:uppercase;letter-spacing:0.04em;display:block;margin-bottom:8px">4. Out-of-Pocket Jamia Purchases &amp; Expenses (جامعہ کے متفرق اخراجات)</span>
+        <div class="g2" style="margin-bottom:8px">
+          <label class="f"><span style="font-size:11px;font-weight:600">Expense 1 Description</span><input type="text" id="clmExpDesc1" value="Examination stationeries, academic printing &amp; student registers"></label>
+          <label class="f"><span style="font-size:11px;font-weight:600">Amount</span><input type="number" id="clmExpAmt1" min="0" step="any" value="2450" placeholder="0.00"></label>
+        </div>
+        <div class="g2">
+          <label class="f"><span style="font-size:11px;font-weight:600">Expense 2 Description (optional)</span><input type="text" id="clmExpDesc2" value="Refreshments &amp; meeting supplies for sponsor &amp; management advisory session"></label>
+          <label class="f"><span style="font-size:11px;font-weight:600">Amount</span><input type="number" id="clmExpAmt2" min="0" step="any" value="1800" placeholder="0.00"></label>
+        </div>
+        <div style="text-align:right;font-size:12px;color:var(--text);font-weight:700;margin-top:6px">Out-of-Pocket Expenses Subtotal: <span id="clmExpSubtotal" style="color:#0284c7">₹4,250.00</span></div>
+      </div>
+
+      <!-- Total Claim Summary Card -->
+      <div style="background:linear-gradient(135deg, rgba(2,132,199,0.12) 0%, rgba(15,23,42,0.05) 100%);border:1px solid rgba(2,132,199,0.3);border-radius:14px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between">
+        <div>
+          <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:#0284c7;letter-spacing:0.04em">Total Monthly Claim</span>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">Consulting Hours + Cab Travel Fares + Jamia Expenses</div>
+        </div>
+        <div style="text-align:right">
+          <span id="clmGrandTotal" style="font-size:24px;font-weight:800;color:var(--text)">₹32,450.00</span>
+        </div>
+      </div>
+
+      <!-- Dialog Actions -->
+      <div class="acts" style="border-top:1px solid var(--line-2);padding-top:14px;margin-top:0">
+        <button type="button" class="btn ghost" data-act="claim-dlg-close">Close</button>
+        <button type="button" class="btn primary" data-act="claim-dlg-generate" style="background:#0284c7!important;color:#fff!important;border:none!important;padding:10px 24px;border-radius:10px;font-weight:700;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(2,132,199,0.3)">
+          <span>Generate Official Claim Document</span>
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+
+  <dialog id="migrationConsentDlg" style="border-radius:20px;padding:0;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 25px 70px -15px rgba(0,0,0,0.5);background:var(--surface);width:min(480px,calc(100vw - 32px))">
+    <div style="padding:24px;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line-2);padding-bottom:14px">
+        <div style="width:40px;height:40px;border-radius:10px;background:rgba(2,132,199,0.1);border:1px solid rgba(2,132,199,0.25);display:flex;align-items:center;justify-content:center;font-size:20px">
+          🔄
+        </div>
+        <div>
+          <h2 style="font-size:16px;font-weight:800;color:var(--text);margin:0">Migrate Local Account</h2>
+          <p style="font-size:12px;color:var(--muted);margin:2px 0 0">Upgrade to verified cloud authentication</p>
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.5">
+        An existing offline account for <strong id="migrationEmailTarget" style="color:var(--text)"></strong> was found on this device. Would you like to migrate this account to secure Supabase authentication?
+      </div>
+      <div style="background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:11.5px;color:var(--muted);line-height:1.4">
+        <strong>Data Safety:</strong> All invoices, clients, payments and business records stay 100% on your device. Your password will be securely migrated to Supabase Auth.
+      </div>
+      <div id="migrationErrorMsg" style="display:none;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:#ef4444;border-radius:8px;padding:10px;font-size:12px;font-weight:600"></div>
+      <div style="display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:6px">
+        <button type="button" class="btn sm ghost" data-act="cancel-migration" style="font-weight:600">Cancel</button>
+        <button type="button" class="btn sm" data-act="guest-from-migration" style="font-weight:600">Continue as Guest</button>
+        <button type="button" class="btn primary sm" id="btnConfirmMigration" data-act="confirm-migration" style="font-weight:700">Migrate Account</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="shortcutsDlg" style="max-width:520px;border-radius:22px;padding:0;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 25px 70px -15px rgba(0,0,0,0.5);background:var(--surface)">
+    <form method="dialog" class="dlg" style="padding:24px;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line-2);padding-bottom:12px">
+        <h2 style="margin:0;font-size:18px;display:flex;align-items:center;gap:8px"><span>⌨️</span> Keyboard Shortcuts</h2>
+        <button type="button" class="btn ghost icon" data-act="shortcuts-dlg-close" aria-label="Close" style="font-size:18px;cursor:pointer">✕</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr auto;gap:12px;font-size:13px;align-items:center">
+        <span style="color:var(--text)">Command Palette</span><kbd style="padding:4px 8px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:6px;font-size:11px;font-weight:600">Ctrl + K / ⌘ K</kbd>
+        <span style="color:var(--text)">Print / Save A4 PDF</span><kbd style="padding:4px 8px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:6px;font-size:11px;font-weight:600">Ctrl + P / ⌘ P</kbd>
+        <span style="color:var(--text)">Create New Invoice</span><kbd style="padding:4px 8px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:6px;font-size:11px;font-weight:600">Alt + N / ⌥ N</kbd>
+        <span style="color:var(--text)">Keyboard Shortcuts</span><kbd style="padding:4px 8px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:6px;font-size:11px;font-weight:600">?</kbd>
+        <span style="color:var(--text)">Close Active Dialog</span><kbd style="padding:4px 8px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:6px;font-size:11px;font-weight:600">Esc</kbd>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line-2);padding-top:14px;margin-top:4px">
+        <span style="font-size:11px;color:var(--muted)">ZestFlow OS Enterprise Edition · Sovereign Keyboard Navigation</span>
+        <button type="button" class="btn primary sm" data-act="shortcuts-dlg-close">Done</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="passwordResetDlg" style="max-width:440px;border-radius:22px;padding:0;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 25px 70px -15px rgba(0,0,0,0.5);background:var(--surface)">
+    <form method="dialog" class="dlg" id="passwordResetForm" style="padding:24px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line-2);padding-bottom:12px">
+        <h2 style="font-size:17px;font-weight:800;color:var(--text);margin:0">Set New Password</h2>
+        <button type="button" class="btn sm ghost" data-act="close-reset-dlg" style="padding:4px 8px;border-radius:8px">✕</button>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin:0">Enter a secure new password for <strong id="resetEmailLabel">your account</strong>.</p>
+      <div id="resetErrorMsg" style="display:none;padding:8px 12px;border-radius:8px;font-size:12px;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3)"></div>
+      <div>
+        <label style="font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px">New Password</label>
+        <input type="password" id="newPassInput" class="auth-input" placeholder="At least 6 characters" style="width:100%;box-sizing:border-box" required>
+      </div>
+      <div>
+        <label style="font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px">Confirm New Password</label>
+        <input type="password" id="confirmPassInput" class="auth-input" placeholder="Repeat new password" style="width:100%;box-sizing:border-box" required>
+      </div>
+      <div class="acts" style="margin-top:10px">
+        <button type="button" class="btn sm ghost" data-act="close-reset-dlg">Cancel</button>
+        <button type="button" class="btn sm primary" data-act="submit-new-password">Update Password</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="cloudSyncMigrationDlg" style="max-width:540px;border-radius:22px;padding:0;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 25px 70px -15px rgba(0,0,0,0.5);background:var(--surface)">
+    <form method="dialog" class="dlg" style="padding:24px;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line-2);padding-bottom:12px">
+        <h2 style="font-size:17px;font-weight:800;color:var(--text);margin:0;display:flex;align-items:center;gap:8px"><span>' + icon('cloud', 16) + '</span> Cloud Workspace Sync Setup</h2>
+        <button type="button" class="btn sm ghost" data-act="close-migration-dlg" style="padding:4px 8px;border-radius:8px">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--text);margin:0;line-height:1.5">
+        You are signed in as <strong id="migrationUserEmail">account</strong>. We found existing invoices on this device. Choose how to synchronize your business workspace:
+      </p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--surface-2);padding:14px;border-radius:12px;border:1px solid var(--line)">
+        <div>
+          <span style="font-size:11px;color:var(--muted);display:block;text-transform:uppercase;font-weight:700">This Device (Local)</span>
+          <strong id="localInvoiceCountLabel" style="font-size:18px;color:var(--text)">0 Invoices</strong>
+        </div>
+        <div>
+          <span style="font-size:11px;color:var(--muted);display:block;text-transform:uppercase;font-weight:700">Account (Cloud)</span>
+          <strong id="cloudInvoiceCountLabel" style="font-size:18px;color:#0284c7">Ready</strong>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+        <button type="button" class="btn primary" data-act="start-cloud-migration" data-mode="upload" style="justify-content:flex-start;text-align:left;padding:12px 16px">
+          <div>
+            <strong style="display:block;font-size:13px">1. Upload Local Invoices to Cloud (Recommended)</strong>
+            <span style="font-size:11px;opacity:0.9">Save all invoices and settings on this device to your cloud account so you can access them anywhere.</span>
+          </div>
+        </button>
+        <button type="button" class="btn" data-act="start-cloud-migration" data-mode="download" style="justify-content:flex-start;text-align:left;padding:12px 16px">
+          <div>
+            <strong style="display:block;font-size:13px">2. Download Cloud Workspace (Replace Local)</strong>
+            <span style="font-size:11px;color:var(--muted)">Download account records from the cloud. A local recovery snapshot will be saved first.</span>
+          </div>
+        </button>
+        <button type="button" class="btn" data-act="start-cloud-migration" data-mode="merge" style="justify-content:flex-start;text-align:left;padding:12px 16px">
+          <div>
+            <strong style="display:block;font-size:13px">3. Safe Two-Way Merge</strong>
+            <span style="font-size:11px;color:var(--muted)">Combine local and cloud invoices safely without losing changes.</span>
+          </div>
+        </button>
+      </div>
+      <div class="acts" style="margin-top:6px;border-top:1px solid var(--line-2);padding-top:12px">
+        <button type="button" class="btn sm ghost" data-act="close-migration-dlg">Stay in Offline-First Mode</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="syncConflictDlg" style="max-width:620px;border-radius:22px;padding:0;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 25px 70px -15px rgba(0,0,0,0.5);background:var(--surface)">
+    <form method="dialog" class="dlg" style="padding:24px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line-2);padding-bottom:12px">
+        <h2 style="font-size:17px;font-weight:800;color:#ef4444;margin:0;display:flex;align-items:center;gap:8px"><span>⚠️</span> Cloud Concurrency Conflict</h2>
+        <button type="button" class="btn sm ghost" data-act="close-conflict-dlg" style="padding:4px 8px;border-radius:8px">✕</button>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin:0">
+        This invoice was modified on another device before your changes could sync. Both versions are preserved. Choose which version to keep:
+      </p>
+      <div id="conflictComparisonContainer" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-height:300px;overflow-y:auto;padding:8px 0"></div>
+      <div class="acts" style="margin-top:10px;border-top:1px solid var(--line-2);padding-top:12px;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn sm ghost" data-act="close-conflict-dlg">Review Later</button>
+        <span style="flex:1"></span>
+        <button type="button" class="btn sm" data-act="resolve-conflict-action" data-choice="keep_server">Keep Cloud Version</button>
+        <button type="button" class="btn sm" data-act="resolve-conflict-action" data-choice="keep_both">Keep Both (Save Copy)</button>
+        <button type="button" class="btn sm primary" data-act="resolve-conflict-action" data-choice="keep_local">Overwrite with Local</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="workspaceSetupDlg" style="max-width:min(880px,calc(100vw - 28px));width:min(880px,calc(100vw - 28px));border-radius:24px;padding:0;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 30px 85px -15px rgba(0,0,0,0.65);background:var(--surface)">
+    <div id="workspaceSetupContent" class="dlg" style="padding:0;display:flex;flex-direction:column;width:100%!important;max-width:100%!important;box-sizing:border-box!important">
+      <!-- Step 1 / Step 2 dynamically rendered -->
+    </div>
+  </dialog>
+
+  <!-- Universal Invoice Design Studio & Template Gallery Modal (Dribbble/Fintech Standard) -->
+  <dialog id="designStudioModal" style="max-width:min(1120px,calc(100vw - 32px));width:min(1120px,calc(100vw - 32px));border-radius:24px;padding:0;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 35px 90px -15px rgba(0,0,0,0.65);background:var(--surface)">
+    <div style="display:flex;flex-direction:column;max-height:calc(100vh - 48px);overflow-y:auto">
+      <!-- Modal Header -->
+      <div style="padding:18px 26px;border-bottom:1px solid var(--line-2);display:flex;align-items:center;justify-content:space-between;background:var(--surface);position:sticky;top:0;z-index:10">
+        <div>
+          <h2 style="font-size:18px;font-weight:800;color:var(--text);margin:0 0 4px;letter-spacing:-0.02em">Invoice Design Studio &amp; Template Gallery</h2>
+          <p style="font-size:12.5px;color:var(--muted);margin:0">Select a curated design archetype and customize typography, accent palette, and official seals in real time</p>
+        </div>
+        <button type="button" class="btn sm ghost icon" data-act="close-studio-modal" aria-label="Close Studio" style="width:34px;height:34px;border-radius:10px;font-size:16px">✕</button>
+      </div>
+
+      <!-- Studio 2-Column Split Workspace -->
+      <div style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,1fr);gap:24px;padding:24px 26px;align-items:start">
+        
+        <!-- Left Pane: Studio Controls & Design Archetypes -->
+        <div style="display:flex;flex-direction:column;gap:20px">
+          
+          <!-- Section 1: Template Archetypes -->
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+              <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--text)">Template Archetypes</span>
+              <span style="font-size:11px;color:var(--muted)">4 Live Layout Engines</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px">
+              <!-- Modern SaaS Card -->
+              <div class="studio-tpl-card active" data-act="studio-select-tpl" data-tpl="modern" id="studioTpl-modern" style="border:2px solid #ff5733;border-radius:14px;padding:12px;background:rgba(255,87,51,0.04);cursor:pointer;position:relative;transition:all 0.18s ease">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                  <span style="font-size:12px;font-weight:700;color:var(--text)">Modern SaaS</span>
+                  <span style="font-size:9.5px;font-weight:700;background:#ff5733;color:#fff;padding:1px 6px;border-radius:6px">Active</span>
+                </div>
+                <svg width="100%" height="48" viewBox="0 0 140 48" fill="none">
+                  <rect width="140" height="48" rx="6" fill="#ffffff" stroke="rgba(15,23,42,0.08)"/>
+                  <rect x="10" y="8" width="35" height="4" rx="2" fill="#ff5733"/>
+                  <rect x="10" y="16" width="90" height="3" rx="1.5" fill="#e2e8f0"/>
+                  <rect x="10" y="23" width="70" height="3" rx="1.5" fill="#e2e8f0"/>
+                  <rect x="10" y="30" width="45" height="3" rx="1.5" fill="#e2e8f0"/>
+                  <rect x="105" y="32" width="25" height="8" rx="2" fill="#ff5733"/>
+                </svg>
+              </div>
+
+              <!-- Minimal Swiss Card -->
+              <div class="studio-tpl-card" data-act="studio-select-tpl" data-tpl="minimal" id="studioTpl-minimal" style="border:1px solid var(--line-2);border-radius:14px;padding:12px;background:var(--surface-2);cursor:pointer;position:relative;transition:all 0.18s ease">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                  <span style="font-size:12px;font-weight:700;color:var(--text)">Minimal Swiss</span>
+                  <span style="font-size:9.5px;color:var(--muted)">Clean Grid</span>
+                </div>
+                <svg width="100%" height="48" viewBox="0 0 140 48" fill="none">
+                  <rect width="140" height="48" rx="6" fill="#ffffff" stroke="rgba(15,23,42,0.08)"/>
+                  <rect x="10" y="8" width="25" height="4" rx="2" fill="#0f172a"/>
+                  <rect x="10" y="18" width="120" height="1" fill="#cbd5e1"/>
+                  <rect x="10" y="24" width="80" height="2" fill="#e2e8f0"/>
+                  <rect x="10" y="30" width="80" height="2" fill="#e2e8f0"/>
+                  <rect x="100" y="36" width="30" height="4" rx="1" fill="#0f172a"/>
+                </svg>
+              </div>
+
+              <!-- Creative Studio Card -->
+              <div class="studio-tpl-card" data-act="studio-select-tpl" data-tpl="creative" id="studioTpl-creative" style="border:1px solid var(--line-2);border-radius:14px;padding:12px;background:var(--surface-2);cursor:pointer;position:relative;transition:all 0.18s ease">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                  <span style="font-size:12px;font-weight:700;color:var(--text)">Creative Studio</span>
+                  <span style="font-size:9.5px;color:var(--muted)">Editorial</span>
+                </div>
+                <svg width="100%" height="48" viewBox="0 0 140 48" fill="none">
+                  <rect width="140" height="48" rx="6" fill="#ffffff" stroke="rgba(15,23,42,0.08)"/>
+                  <rect width="6" height="48" fill="#db2777"/>
+                  <rect x="14" y="8" width="40" height="4" rx="2" fill="#db2777"/>
+                  <rect x="14" y="16" width="100" height="3" fill="#fce7f3"/>
+                  <rect x="14" y="24" width="60" height="2" fill="#e2e8f0"/>
+                  <rect x="95" y="32" width="35" height="8" rx="2" fill="#db2777"/>
+                </svg>
+              </div>
+
+              <!-- Corporate Ledger Card -->
+              <div class="studio-tpl-card" data-act="studio-select-tpl" data-tpl="corporate" id="studioTpl-corporate" style="border:1px solid var(--line-2);border-radius:14px;padding:12px;background:var(--surface-2);cursor:pointer;position:relative;transition:all 0.18s ease">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                  <span style="font-size:12px;font-weight:700;color:var(--text)">Corporate Ledger</span>
+                  <span style="font-size:9.5px;color:var(--muted)">Enterprise</span>
+                </div>
+                <svg width="100%" height="48" viewBox="0 0 140 48" fill="none">
+                  <rect width="140" height="48" rx="6" fill="#ffffff" stroke="rgba(15,23,42,0.08)"/>
+                  <rect width="140" height="12" fill="#0f2e5c"/>
+                  <rect x="10" y="16" width="30" height="3" fill="#94a3b8"/>
+                  <rect x="10" y="24" width="120" height="2" fill="#cbd5e1"/>
+                  <rect x="10" y="30" width="120" height="2" fill="#cbd5e1"/>
+                  <rect x="95" y="36" width="35" height="6" rx="1" fill="#0f2e5c"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2: Brand Accent Palette -->
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+              <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--text)">Brand Accent Palette</span>
+              <span id="studioHexLabel" style="font-size:11px;font-weight:700;color:#ff5733">#FF5733</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <button type="button" class="studio-color-pill" data-act="studio-select-color" data-color="#14171f" style="width:36px;height:36px;border-radius:50%;background:#14171f;border:3px solid transparent;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.15)" title="Obsidian Slate"></button>
+              <button type="button" class="studio-color-pill active" data-act="studio-select-color" data-color="#ff5733" style="width:36px;height:36px;border-radius:50%;background:#ff5733;border:3px solid #fff;outline:2px solid #ff5733;cursor:pointer;box-shadow:0 2px 8px rgba(255,87,51,0.35)" title="Zest Amber"></button>
+              <button type="button" class="studio-color-pill" data-act="studio-select-color" data-color="#0f2e5c" style="width:36px;height:36px;border-radius:50%;background:#0f2e5c;border:3px solid transparent;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.15)" title="Enterprise Navy"></button>
+              <button type="button" class="studio-color-pill" data-act="studio-select-color" data-color="#059669" style="width:36px;height:36px;border-radius:50%;background:#059669;border:3px solid transparent;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.15)" title="Emerald Green"></button>
+              <button type="button" class="studio-color-pill" data-act="studio-select-color" data-color="#4f46e5" style="width:36px;height:36px;border-radius:50%;background:#4f46e5;border:3px solid transparent;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.15)" title="Royal Indigo"></button>
+              <div style="display:flex;align-items:center;gap:6px;margin-left:6px;padding:4px 8px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:10px">
+                <input type="color" id="studioCustomColor" data-act-change="studio-custom-color" value="#ff5733" style="width:24px;height:24px;border:none;border-radius:6px;cursor:pointer;padding:0">
+                <span style="font-size:11px;font-weight:600;color:var(--muted)">Custom</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3: Typography Style -->
+          <div>
+            <div style="margin-bottom:8px">
+              <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--text)">Typography Style</span>
+            </div>
+            <div style="display:flex;gap:8px;background:var(--surface-2);padding:4px;border-radius:12px;border:1px solid var(--line-2)">
+              <button type="button" class="studio-font-pill active" data-act="studio-select-font" data-font="'Inter', sans-serif" style="flex:1;border:none;background:var(--surface);color:var(--text);font-weight:700;font-size:11.5px;padding:8px 12px;border-radius:8px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,0.08)">Modern Inter</button>
+              <button type="button" class="studio-font-pill" data-act="studio-select-font" data-font="'Playfair Display', Georgia, serif" style="flex:1;border:none;background:transparent;color:var(--muted);font-weight:600;font-size:11.5px;padding:8px 12px;border-radius:8px;cursor:pointer">Editorial Serif</button>
+              <button type="button" class="studio-font-pill" data-act="studio-select-font" data-font="'JetBrains Mono', monospace" style="flex:1;border:none;background:transparent;color:var(--muted);font-weight:600;font-size:11.5px;padding:8px 12px;border-radius:8px;cursor:pointer">Tabular Mono</button>
+            </div>
+          </div>
+
+          <!-- Section 4: Security & Watermarks -->
+          <div>
+            <div style="margin-bottom:8px">
+              <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--text)">Security &amp; Verification Stamps</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center">
+              <div>
+                <select id="studioWatermarkSelect" data-act-change="studio-change-watermark" style="width:100%;height:36px;font-size:12px;padding:6px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text)">
+                  <option value="">No Watermark (Standard)</option>
+                  <option value="PAID" selected>PAID Stamp</option>
+                  <option value="DRAFT">DRAFT (Review)</option>
+                  <option value="ORIGINAL">ORIGINAL FOR RECIPIENT</option>
+                  <option value="CONFIDENTIAL">CONFIDENTIAL</option>
+                </select>
+              </div>
+              <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--text);cursor:pointer;background:var(--surface-2);border:1px solid var(--line-2);padding:7px 12px;border-radius:10px">
+                <input type="checkbox" id="studioSealCheck" data-act-change="studio-toggle-seal" checked>
+                <span>Official Digital Seal</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Action Button -->
+          <div style="margin-top:6px">
+            <button type="button" class="btn primary" data-act="studio-create-invoice" style="width:100%;justify-content:center;font-size:14px;font-weight:800;padding:12px 20px;border-radius:12px;background:#ff5733;color:#ffffff;border:none;cursor:pointer;box-shadow:0 4px 18px rgba(255,87,51,0.35);display:flex;align-items:center;gap:8px">
+              🚀 Launch Invoice Editor with This Design →
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Right Pane: Live Interactive A4 Sheet Preview -->
+        <div style="background:var(--surface-2);border:1px solid var(--line-2);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;align-items:center">
+          <div style="width:100%;display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted)">Live Interactive A4 Invoice</span>
+            <span id="studioSheetArchetypeBadge" style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;background:rgba(255,87,51,0.12);color:#ff5733">Modern SaaS</span>
+          </div>
+          
+          <!-- Miniature A4 Frame -->
+          <div id="studioMiniA4Frame" style="width:100%;max-width:380px;background:#ffffff;border-radius:10px;box-shadow:0 18px 45px -10px rgba(0,0,0,0.22);padding:22px;box-sizing:border-box;color:#0f172a;min-height:480px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border:1px solid rgba(15,23,42,0.06);transition:all 0.2s ease">
+            <!-- Dynamically populated by renderStudioLivePreview() -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </dialog>
+
+  <div id="settingsCoachMark" class="settings-coach-mark" style="display:none;position:fixed;top:70px;right:24px;z-index:100000010;max-width:380px;background:#0f172a;color:#f8fafc;padding:16px;border-radius:16px;border:1px solid rgba(255,255,255,0.15);box-shadow:0 12px 36px rgba(0,0,0,0.4);animation:in .2s ease-out">
+    <div style="display:flex;align-items:flex-start;gap:10px">
+      <svg class="zf-ic i" width="22" height="22" aria-hidden="true"><use href="#i-info"/></svg>
+      <div style="flex:1">
+        <div style="font-size:13px;line-height:1.5;font-weight:500;color:#e2e8f0;margin-bottom:12px">
+          You can always complete your Business Profile and switch your Storage Mode (Session, Cloud Database, or Offline Vault) anytime from Settings here.
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;justify-content:flex-end">
+          <button type="button" class="btn sm" data-act="nav" data-page="settings" style="background:rgba(255,255,255,0.15);color:#fff;border:none">Open Settings</button>
+          <button type="button" class="btn sm primary" data-act="dismiss-coach-mark">Got it ✓</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp" hidden>
+  <input type="file" id="upiQrFile" accept="image/png,image/jpeg,image/webp" hidden>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+
