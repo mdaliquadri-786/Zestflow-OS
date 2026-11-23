@@ -285,6 +285,7 @@
             }
           }
           syncServerRbacContext(token);
+          fetchPlatformAccessContext(token);
           applyLayout();
           showBanner();
           if (typeof ui !== 'undefined' && ui && ui.currentPage === 'settings') render();
@@ -384,6 +385,19 @@
     authNetworkOffline = false;
     verifiedAuthUser = null;
     cachedAuthIdentity = null;
+    _platformContext = {
+      isPlatformOwner: false,
+      serverRole: 'org_admin',
+      roleTier: 1,
+      orgId: null,
+      orgName: 'My Workspace',
+      orgStatus: 'active',
+      warningMessage: null,
+      suspendedAt: null
+    };
+    if (typeof enforceOrgStatusLockout === 'function') {
+      enforceOrgStatusLockout(_platformContext);
+    }
     ui.onboardStep = 'auth';
     render();
     if (token) {
@@ -512,6 +526,196 @@
   }
 
   /* ---------- ENTERPRISE RBAC MULTI-TIER HIERARCHY & MULTI-BRANCH ENGINE ---------- */
+  /* In-memory server-authoritative platform control plane context (Sprint 1) */
+  let _platformContext = {
+    isPlatformOwner: false,
+    serverRole: 'staff',
+    roleTier: 3,
+    orgId: null,
+    orgName: 'ZestFlow Enterprise',
+    orgStatus: 'active',
+    warningMessage: null,
+    suspendedAt: null
+  };
+
+  function getPlatformAccessContext() {
+    return Object.assign({}, _platformContext);
+  }
+
+  function enforceOrgStatusLockout(ctx) {
+    if (typeof document === 'undefined') return;
+    ctx = ctx || _platformContext || {};
+    const isOwner = Boolean(ctx.is_platform_owner || ctx.isPlatformOwner);
+    const status = String(ctx.org_status || ctx.orgStatus || 'active').toLowerCase();
+    const msg = ctx.warning_message || ctx.warningMessage || '';
+
+    // If active or user is platform owner, remove warning banner and lockout overlay
+    if (isOwner || status === 'active') {
+      const curBanner = document.getElementById('zfOrgWarningBanner');
+      if (curBanner) curBanner.remove();
+      const curOverlay = document.getElementById('zfOrgSuspendedOverlay');
+      if (curOverlay) curOverlay.remove();
+      const appShell = document.getElementById('app') || document.querySelector('.invo-shell');
+      if (appShell && appShell.style.display === 'none') {
+        appShell.style.display = '';
+      }
+      return;
+    }
+
+    if (status === 'warning') {
+      const curOverlay = document.getElementById('zfOrgSuspendedOverlay');
+      if (curOverlay) curOverlay.remove();
+      const appShell = document.getElementById('app') || document.querySelector('.invo-shell');
+      if (appShell && appShell.style.display === 'none') {
+        appShell.style.display = '';
+      }
+
+      // Render non-blocking amber warning banner #zfOrgWarningBanner
+      let banner = document.getElementById('zfOrgWarningBanner');
+      const bannerText = msg || 'Account status warning. Please review billing or subscription settings.';
+      if (!banner) {
+        banner = document.createElement('div');
+        banner.id = 'zfOrgWarningBanner';
+        banner.innerHTML = '<div style="display:flex;align-items:center;gap:8px">' +
+          '<svg class="zf-ic i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>' +
+          '<span id="zfOrgWarningBannerText"><strong>Notice:</strong> ' + (typeof esc === 'function' ? esc(bannerText) : bannerText) + '</span>' +
+          '</div>' +
+          '<button type="button" class="btn sm icon" onclick="this.parentElement.remove()" aria-label="Dismiss" style="background:transparent;border:none;color:inherit;cursor:pointer;font-size:14px">✕</button>';
+        document.body.prepend(banner);
+      } else {
+        const textEl = document.getElementById('zfOrgWarningBannerText');
+        if (textEl) textEl.innerHTML = '<strong>Notice:</strong> ' + (typeof esc === 'function' ? esc(bannerText) : bannerText);
+        banner.style.display = 'flex';
+      }
+      return;
+    }
+
+    if (status === 'suspended') {
+      const curBanner = document.getElementById('zfOrgWarningBanner');
+      if (curBanner) curBanner.remove();
+
+      // Hide app shell behind lockout overlay
+      const appShell = document.getElementById('app') || document.querySelector('.invo-shell');
+      if (appShell) {
+        appShell.style.display = 'none';
+      }
+
+      // Render full-screen blocking lockout overlay #zfOrgSuspendedOverlay
+      let overlay = document.getElementById('zfOrgSuspendedOverlay');
+      const suspendedDesc = msg || 'Access to this workspace has been suspended by Platform Administration. Please contact support or your platform owner to restore access.';
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'zfOrgSuspendedOverlay';
+        overlay.innerHTML = '<div class="suspended-card">' +
+          '<div class="suspended-icon">' +
+            '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>' +
+          '</div>' +
+          '<div class="suspended-title">Organization Workspace Suspended</div>' +
+          '<div class="suspended-desc">' + (typeof esc === 'function' ? esc(suspendedDesc) : suspendedDesc) + '</div>' +
+          '<button type="button" class="btn primary" data-act="sign-out" style="width:100%;font-weight:700;padding:10px;cursor:pointer">Sign Out</button>' +
+        '</div>';
+        document.body.appendChild(overlay);
+      } else {
+        const descEl = overlay.querySelector('.suspended-desc');
+        if (descEl) descEl.textContent = suspendedDesc;
+        overlay.style.display = 'flex';
+      }
+    }
+  }
+
+  async function fetchPlatformAccessContext(accessToken) {
+    let token = accessToken;
+    if (!token) {
+      const sess = getStoredAuthSession();
+      token = sess && sess.access_token;
+    }
+    if (!token) {
+      _platformContext = {
+        isPlatformOwner: false,
+        serverRole: 'org_admin',
+        roleTier: 1,
+        orgId: null,
+        orgName: (S && S.settings && S.settings.business && S.settings.business.name) || 'My Workspace',
+        orgStatus: 'active',
+        warningMessage: null,
+        suspendedAt: null
+      };
+      enforceOrgStatusLockout(_platformContext);
+      return _platformContext;
+    }
+
+    const conf = (typeof getPersistenceConfig === 'function') ? getPersistenceConfig() : (typeof SUPABASE_CONFIG !== 'undefined' ? SUPABASE_CONFIG : null);
+    if (!conf || !conf.url) return _platformContext;
+
+    try {
+      const fetchFn = (typeof zfFetchWithTimeout === 'function') ? zfFetchWithTimeout : fetch;
+      const res = await fetchFn(`${conf.url}/rest/v1/rpc/platform_get_my_access_context`, {
+        method: 'POST',
+        headers: {
+          'apikey': conf.anonKey || '',
+          'Authorization': 'Bearer ' + token,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({})
+      }, 10000);
+
+      if (res && res.ok) {
+        const data = await res.json();
+        if (data && data.success) {
+          const isOwner = Boolean(data.is_platform_owner);
+          const sRole = String(data.server_role || (isOwner ? 'super_admin' : 'staff'));
+          let tier = 3;
+          if (isOwner || sRole === 'super_admin') {
+            tier = 0;
+          } else if (sRole === 'org_admin' || data.role_tier === 1) {
+            tier = 1;
+          } else if (sRole === 'branch_manager' || data.role_tier === 2) {
+            tier = 2;
+          } else {
+            tier = 3;
+          }
+
+          _platformContext = {
+            isPlatformOwner: isOwner,
+            serverRole: sRole,
+            roleTier: tier,
+            orgId: data.org_id || null,
+            orgName: data.org_name || 'ZestFlow Enterprise',
+            orgStatus: data.org_status || 'active',
+            warningMessage: data.warning_message || null,
+            suspendedAt: data.suspended_at || null,
+            assignedBranchId: data.assigned_branch_id || 'all'
+          };
+
+          if (!S.settings) S.settings = {};
+          if (!S.settings.rbac) S.settings.rbac = {};
+          S.settings.rbac.serverEnforced = true;
+          S.settings.rbac.serverRoleTier = tier;
+          S.settings.rbac.activeTier = tier;
+          S.settings.rbac.isPlatformOwner = isOwner;
+          if (data.assigned_branch_id) {
+            S.settings.rbac.assignedBranchId = data.assigned_branch_id;
+            if (tier === 3) {
+              S.settings.rbac.activeBranchId = data.assigned_branch_id;
+            }
+          }
+          if (data.org_id) S.settings.rbac.orgId = data.org_id;
+          if (data.org_name) S.settings.rbac.orgName = data.org_name;
+
+          enforceOrgStatusLockout(_platformContext);
+          if (typeof render === 'function') render();
+          if (typeof renderRbacMembersList === 'function') renderRbacMembersList();
+          return _platformContext;
+        }
+      }
+    } catch (err) {
+      console.warn('[ZestFlow Control Plane] Unable to reach platform control plane RPC:', err.message);
+    }
+
+    enforceOrgStatusLockout(_platformContext);
+    return _platformContext;
+  }
+
   async function syncServerRbacContext(accessToken) {
     if (!accessToken) return null;
     const conf = (typeof getPersistenceConfig === 'function') ? getPersistenceConfig() : (typeof SUPABASE_CONFIG !== 'undefined' ? SUPABASE_CONFIG : null);
@@ -556,24 +760,34 @@
   }
 
   function getActiveRbacTier() {
+    if (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner) {
+      return 0;
+    }
     if (S && S.settings && S.settings.rbac) {
       if (S.settings.rbac.serverEnforced && S.settings.rbac.serverRoleTier != null) {
-        return Number(S.settings.rbac.serverRoleTier) || 1;
+        const t = Number(S.settings.rbac.serverRoleTier);
+        return t === 0 ? 0 : (t || 1);
       }
-      return Number(S.settings.rbac.activeTier) || 1;
+      if (S.settings.rbac.activeTier != null) {
+        const t = Number(S.settings.rbac.activeTier);
+        return t === 0 ? 0 : (t || 1);
+      }
     }
     return 1;
   }
 
   function getRbacRoleMeta(tier) {
-    const t = tier || getActiveRbacTier();
-    if (t === 3) {
-      return { tier: 3, key: 'branch_manager', label: 'Branch Manager', iconName: 'building', badge: 'Outlet Mode', color: '#10b981', desc: 'Isolated Outlet Invoicing & Collections' };
+    const t = (tier !== undefined && tier !== null) ? Number(tier) : getActiveRbacTier();
+    if (t === 0) {
+      return { tier: 0, key: 'super_admin', label: 'Platform Super-Admin', iconName: 'shield-check', badge: 'Platform Super-Admin', color: '#8b5cf6', desc: 'Tier 0 Platform Control Plane & Global Governance' };
+    }
+    if (t === 1) {
+      return { tier: 1, key: 'org_admin', label: 'Org Admin', iconName: 'shield-check', badge: 'Org Admin', color: '#ff5733', desc: 'Consolidated Overseeing & Full Access' };
     }
     if (t === 2) {
-      return { tier: 2, key: 'cfo_controller', label: 'CFO / Controller', iconName: 'chart', badge: 'CFO Mode', color: '#0284c7', desc: 'Financial Forecasting & Tax Ledgers' };
+      return { tier: 2, key: 'branch_manager', label: 'Branch Manager', iconName: 'chart', badge: 'Branch Manager', color: '#0284c7', desc: 'Financial Forecasting & Branch Ledgers' };
     }
-    return { tier: 1, key: 'super_admin', label: 'Super-Admin (Admin Controls)', iconName: 'shield-check', badge: 'Admin Controls', color: '#ff5733', desc: 'Consolidated Overseeing & Full Access' };
+    return { tier: 3, key: 'staff', label: 'Staff', iconName: 'building', badge: 'Staff', color: '#10b981', desc: 'Outlet Invoicing & Collections' };
   }
 
   function getActiveBranchId() {
@@ -621,6 +835,9 @@
     window.toSqlInvoicePayload = toSqlInvoicePayload;
     window.zfFetchWithTimeout = zfFetchWithTimeout;
     window.syncServerRbacContext = syncServerRbacContext;
+    window.fetchPlatformAccessContext = fetchPlatformAccessContext;
+    window.enforceOrgStatusLockout = enforceOrgStatusLockout;
+    window.getPlatformAccessContext = getPlatformAccessContext;
   }
 
   async function supabaseEmailAuth(email, password, isSignUp) {

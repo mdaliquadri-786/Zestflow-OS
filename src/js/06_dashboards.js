@@ -958,7 +958,7 @@
         '<button type="button" class="cash-mob-icon-btn" data-act="open-cmd-palette" title="Global Command Palette (Ctrl+K)">' +
           '<svg class="zf-ic i" width="17" height="17" aria-hidden="true"><use href="#i-search"/></svg>' +
         '</button>' +
-        '<button type="button" class="btn sm" data-act="open-rbac-dialog" style="font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;background:' + getRbacRoleMeta().color + '18;border:1px solid ' + getRbacRoleMeta().color + '40;color:' + getRbacRoleMeta().color + ';margin-right:4px">' + esc(getRbacRoleMeta().badge) + '</button>' +
+        '<button type="button" class="btn sm" data-act="open-rbac-dialog" style="font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;background:' + getRbacRoleMeta().color + '18;border:1px solid ' + getRbacRoleMeta().color + '40;color:' + getRbacRoleMeta().color + ';margin-right:4px" title="Server-Verified Role: ' + esc(getRbacRoleMeta().label) + '">' + esc(getRbacRoleMeta().label) + '</button>' +
         '<span class="sync-badge-host">' + renderSyncStatusBadge() + '</span>' +
         '<div class="cash-mob-avatar" data-act="nav" data-page="settings" title="' + esc(getAuthBadgeText()) + ' · ' + esc(biz) + '">' + esc(userInit) + '</div>' +
       '</div>' +
@@ -1161,8 +1161,8 @@
               '<span>' + esc(getActiveBranchShortName()) + '</span>' +
               '<span style="font-size:8px;color:var(--muted)">▼</span>' +
             '</button>' +
-            '<button type="button" class="btn sm" data-act="open-rbac-dialog" style="font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:' + getRbacRoleMeta().color + '18;border:1px solid ' + getRbacRoleMeta().color + '40;color:' + getRbacRoleMeta().color + '" title="Enterprise Authority: ' + esc(getRbacRoleMeta().label) + ' (Click to switch)">' +
-              '<span style="display:inline-flex;align-items:center;gap:4px">' + icon(getRbacRoleMeta().iconName) + ' <span>' + esc(getRbacRoleMeta().badge) + '</span></span>' +
+            '<button type="button" class="btn sm" data-act="open-rbac-dialog" style="font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:' + getRbacRoleMeta().color + '18;border:1px solid ' + getRbacRoleMeta().color + '40;color:' + getRbacRoleMeta().color + '" title="Server-Verified Role: ' + esc(getRbacRoleMeta().label) + '">' +
+              '<span style="display:inline-flex;align-items:center;gap:4px">' + icon(getRbacRoleMeta().iconName) + ' <span>' + esc(getRbacRoleMeta().label) + '</span></span>' +
             '</button>' +
             '<button type="button" class="btn sm ghost" data-act="open-product-registry" style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;border:1px solid var(--line-2);color:var(--text);display:inline-flex;align-items:center;gap:4px" title="Products &amp; Services SKU Registry">' +
               '<span style="display:inline-flex;align-items:center;gap:4px"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg> <span>Products</span></span>' +

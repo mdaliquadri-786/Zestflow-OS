@@ -397,14 +397,20 @@
     const listEl = document.getElementById('rbacMembersList');
     const pillEl = document.getElementById('rbacStatusPill');
     const formWrap = document.getElementById('rbacInviteFormWrap');
+    const teamSection = document.getElementById('rbacTeamSection');
     const curTier = typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 1;
     const isServer = Boolean(S && S.settings && S.settings.rbac && S.settings.rbac.serverEnforced);
+
+    // Keep Team & Member Access strictly visible only to org_admin and super_admin (curTier <= 1)
+    if (teamSection) {
+      teamSection.style.display = (curTier <= 1) ? 'block' : 'none';
+    }
 
     if (pillEl) {
       if (isServer) {
         const meta = typeof getRbacRoleMeta === 'function' ? getRbacRoleMeta(curTier) : { label: 'Admin' };
-        pillEl.style.background = '#fee2e2';
-        pillEl.style.color = '#b91c1c';
+        pillEl.style.background = curTier === 0 ? 'rgba(139, 92, 246, 0.15)' : '#fee2e2';
+        pillEl.style.color = curTier === 0 ? '#8b5cf6' : '#b91c1c';
         pillEl.textContent = 'Server-Enforced Tier ' + curTier + ' · ' + meta.label;
       } else {
         pillEl.style.background = 'rgba(2,132,199,0.12)';
@@ -414,7 +420,7 @@
     }
 
     if (formWrap) {
-      if (curTier === 1) {
+      if (curTier <= 1) {
         formWrap.style.opacity = '1';
         formWrap.style.pointerEvents = 'auto';
       } else {
@@ -2022,32 +2028,13 @@
         break;
       }
       case 'set-rbac-tier':{
-        const tier = Number(b.dataset.tier) || 1;
-        S.settings.rbac = S.settings.rbac || {};
-        if (S.settings.rbac.serverEnforced === true && S.settings.rbac.serverRoleTier > 1) {
-          if (tier < S.settings.rbac.serverRoleTier) {
-            toast('Role locked by Organization Super-Admin', 'warn');
-            return;
-          }
-        }
-        S.settings.rbac.activeTier = tier;
-        if (tier === 3) {
-          const assignSel = $('#rbacAssignedBranchSelect');
-          const branchVal = assignSel ? assignSel.value : (S.settings.rbac.assignedBranchId || 'BR-BLR');
-          S.settings.rbac.assignedBranchId = branchVal;
-          S.settings.rbac.activeBranchId = branchVal;
-        }
-        persist();
-        closeDialogSmooth($('#rbacSwitcherDlg'));
-        const meta = getRbacRoleMeta(tier);
-        toast(meta.label + ' activated!', 'ok');
-        render();
+        toast('Role locked by Organization Super-Admin', 'warn');
         break;
       }
       case 'rbac-invite-member':{
         const curTier = typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 1;
-        if (curTier !== 1) {
-          toast('Permission denied: Only Tier 1 Super-Admin can invite team members', 'warn');
+        if (curTier > 1) {
+          toast('Permission denied: Only Org Admin or Super-Admin can invite team members', 'warn');
           break;
         }
         const emailInput = $('#rbacInviteEmail');
@@ -2113,8 +2100,8 @@
       }
       case 'rbac-revoke-member':{
         const curTier = typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 1;
-        if (curTier !== 1) {
-          toast('Permission denied: Only Tier 1 Super-Admin can revoke members', 'warn');
+        if (curTier > 1) {
+          toast('Permission denied: Only Org Admin or Super-Admin can revoke members', 'warn');
           break;
         }
         const email = (b.getAttribute('data-email') || (b.dataset && b.dataset.email) || '').trim().toLowerCase();
@@ -2900,6 +2887,7 @@ Direct Link: https://zestflow.app/pay/${inv.id}`;
         toast('Welcome! Starting ZestFlow OS Step 1, 2 & 3 setup.','info');
         break;
       }
+      case 'sign-out':
       case 'auth-logout':{
         logoutAuth();
         break;

@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-ECXSHO5AYAcgFgn4/xQ0Iv8OqMYWxxmSamAM45HEMJ4=' 'sha256-IMBuzXHL2ulGN0aY1zuHGT9IuJTJUaS0y+YaH+/WZFA=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-Jiq6T/V4Kvni4+Fb1Vp4Nn72rI3fdolbELhSO/yfq5Q=' 'sha256-t7ZzWEM5/1F4EbZO/ao+bDY5AwJ33r83Lk2u+YgWCAo=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -6408,6 +6408,77 @@ dialog.zf-closing::backdrop {
   }
   .pill-nowrap { white-space: nowrap !important; }
 
+  /* Sprint 1: Tier 0 Control Plane & Kill-Switch Banners */
+  #zfOrgWarningBanner {
+    width: 100%;
+    background: #fffbeb;
+    border-bottom: 1px solid #fde68a;
+    color: #b45309;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+    position: sticky;
+    top: 0;
+    box-sizing: border-box;
+  }
+  html[data-theme="dark"] #zfOrgWarningBanner {
+    background: rgba(245, 158, 11, 0.15);
+    border-bottom-color: rgba(245, 158, 11, 0.35);
+    color: #fbbf24;
+  }
+  #zfOrgSuspendedOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: rgba(7, 10, 18, 0.98);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    color: #fff;
+    text-align: center;
+    box-sizing: border-box;
+  }
+  #zfOrgSuspendedOverlay .suspended-card {
+    max-width: 520px;
+    width: 100%;
+    background: #0f172a;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    border-radius: 16px;
+    padding: 32px 28px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  }
+  #zfOrgSuspendedOverlay .suspended-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #zfOrgSuspendedOverlay .suspended-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 10px;
+  }
+  #zfOrgSuspendedOverlay .suspended-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #94a3b8;
+    margin-bottom: 24px;
+  }
+
+
 </style>
   <body>
   <noscript>
@@ -7349,7 +7420,7 @@ dialog.zf-closing::backdrop {
             <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.45">Oversee consolidated cross-branch revenue forecasts, manage MCA audit logs, switch branches dynamically, and configure system security.</p>
           </div>
           <div>
-            <button type="button" class="btn sm primary" data-act="set-rbac-tier" data-tier="1" style="font-weight:700">Switch to Admin Controls</button>
+            <span class="badge" style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--surface-3);color:var(--muted);border:1px solid var(--line-2)">Server-Assigned</span>
           </div>
         </div>
 
@@ -7364,7 +7435,7 @@ dialog.zf-closing::backdrop {
             <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.45">Access executive P&amp;L forecasting, GSTR-1 &amp; MCA tax compliance drawers, payment reconciliation, and DSO velocity analytics.</p>
           </div>
           <div>
-            <button type="button" class="btn sm" data-act="set-rbac-tier" data-tier="2" style="background:#0284c7;color:#fff;border:none;font-weight:700">Switch to CFO</button>
+            <span class="badge" style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--surface-3);color:var(--muted);border:1px solid var(--line-2)">Server-Assigned</span>
           </div>
         </div>
 
@@ -7387,13 +7458,13 @@ dialog.zf-closing::backdrop {
             </div>
           </div>
           <div>
-            <button type="button" class="btn sm" data-act="set-rbac-tier" data-tier="3" style="background:#10b981;color:#fff;border:none;font-weight:700">Switch to Branch Manager</button>
+            <span class="badge" style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--surface-3);color:var(--muted);border:1px solid var(--line-2)">Server-Assigned</span>
           </div>
         </div>
       </div>
 
       <!-- Team & Member Access (Supabase RBAC) -->
-      <div style="border-top:1px solid var(--line-2);padding-top:14px;margin-top:14px">
+      <div id="rbacTeamSection" style="border-top:1px solid var(--line-2);padding-top:14px;margin-top:14px">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
           <div>
             <h3 style="margin:0 0 2px;font-size:15px;display:flex;align-items:center;gap:6px">
@@ -11933,6 +12004,7 @@ dialog.zf-closing::backdrop {
             }
           }
           syncServerRbacContext(token);
+          fetchPlatformAccessContext(token);
           applyLayout();
           showBanner();
           if (typeof ui !== 'undefined' && ui && ui.currentPage === 'settings') render();
@@ -12032,6 +12104,19 @@ dialog.zf-closing::backdrop {
     authNetworkOffline = false;
     verifiedAuthUser = null;
     cachedAuthIdentity = null;
+    _platformContext = {
+      isPlatformOwner: false,
+      serverRole: 'org_admin',
+      roleTier: 1,
+      orgId: null,
+      orgName: 'My Workspace',
+      orgStatus: 'active',
+      warningMessage: null,
+      suspendedAt: null
+    };
+    if (typeof enforceOrgStatusLockout === 'function') {
+      enforceOrgStatusLockout(_platformContext);
+    }
     ui.onboardStep = 'auth';
     render();
     if (token) {
@@ -12160,6 +12245,196 @@ dialog.zf-closing::backdrop {
   }
 
   /* ---------- ENTERPRISE RBAC MULTI-TIER HIERARCHY & MULTI-BRANCH ENGINE ---------- */
+  /* In-memory server-authoritative platform control plane context (Sprint 1) */
+  let _platformContext = {
+    isPlatformOwner: false,
+    serverRole: 'staff',
+    roleTier: 3,
+    orgId: null,
+    orgName: 'ZestFlow Enterprise',
+    orgStatus: 'active',
+    warningMessage: null,
+    suspendedAt: null
+  };
+
+  function getPlatformAccessContext() {
+    return Object.assign({}, _platformContext);
+  }
+
+  function enforceOrgStatusLockout(ctx) {
+    if (typeof document === 'undefined') return;
+    ctx = ctx || _platformContext || {};
+    const isOwner = Boolean(ctx.is_platform_owner || ctx.isPlatformOwner);
+    const status = String(ctx.org_status || ctx.orgStatus || 'active').toLowerCase();
+    const msg = ctx.warning_message || ctx.warningMessage || '';
+
+    // If active or user is platform owner, remove warning banner and lockout overlay
+    if (isOwner || status === 'active') {
+      const curBanner = document.getElementById('zfOrgWarningBanner');
+      if (curBanner) curBanner.remove();
+      const curOverlay = document.getElementById('zfOrgSuspendedOverlay');
+      if (curOverlay) curOverlay.remove();
+      const appShell = document.getElementById('app') || document.querySelector('.invo-shell');
+      if (appShell && appShell.style.display === 'none') {
+        appShell.style.display = '';
+      }
+      return;
+    }
+
+    if (status === 'warning') {
+      const curOverlay = document.getElementById('zfOrgSuspendedOverlay');
+      if (curOverlay) curOverlay.remove();
+      const appShell = document.getElementById('app') || document.querySelector('.invo-shell');
+      if (appShell && appShell.style.display === 'none') {
+        appShell.style.display = '';
+      }
+
+      // Render non-blocking amber warning banner #zfOrgWarningBanner
+      let banner = document.getElementById('zfOrgWarningBanner');
+      const bannerText = msg || 'Account status warning. Please review billing or subscription settings.';
+      if (!banner) {
+        banner = document.createElement('div');
+        banner.id = 'zfOrgWarningBanner';
+        banner.innerHTML = '<div style="display:flex;align-items:center;gap:8px">' +
+          '<svg class="zf-ic i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>' +
+          '<span id="zfOrgWarningBannerText"><strong>Notice:</strong> ' + (typeof esc === 'function' ? esc(bannerText) : bannerText) + '</span>' +
+          '</div>' +
+          '<button type="button" class="btn sm icon" onclick="this.parentElement.remove()" aria-label="Dismiss" style="background:transparent;border:none;color:inherit;cursor:pointer;font-size:14px">✕</button>';
+        document.body.prepend(banner);
+      } else {
+        const textEl = document.getElementById('zfOrgWarningBannerText');
+        if (textEl) textEl.innerHTML = '<strong>Notice:</strong> ' + (typeof esc === 'function' ? esc(bannerText) : bannerText);
+        banner.style.display = 'flex';
+      }
+      return;
+    }
+
+    if (status === 'suspended') {
+      const curBanner = document.getElementById('zfOrgWarningBanner');
+      if (curBanner) curBanner.remove();
+
+      // Hide app shell behind lockout overlay
+      const appShell = document.getElementById('app') || document.querySelector('.invo-shell');
+      if (appShell) {
+        appShell.style.display = 'none';
+      }
+
+      // Render full-screen blocking lockout overlay #zfOrgSuspendedOverlay
+      let overlay = document.getElementById('zfOrgSuspendedOverlay');
+      const suspendedDesc = msg || 'Access to this workspace has been suspended by Platform Administration. Please contact support or your platform owner to restore access.';
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'zfOrgSuspendedOverlay';
+        overlay.innerHTML = '<div class="suspended-card">' +
+          '<div class="suspended-icon">' +
+            '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>' +
+          '</div>' +
+          '<div class="suspended-title">Organization Workspace Suspended</div>' +
+          '<div class="suspended-desc">' + (typeof esc === 'function' ? esc(suspendedDesc) : suspendedDesc) + '</div>' +
+          '<button type="button" class="btn primary" data-act="sign-out" style="width:100%;font-weight:700;padding:10px;cursor:pointer">Sign Out</button>' +
+        '</div>';
+        document.body.appendChild(overlay);
+      } else {
+        const descEl = overlay.querySelector('.suspended-desc');
+        if (descEl) descEl.textContent = suspendedDesc;
+        overlay.style.display = 'flex';
+      }
+    }
+  }
+
+  async function fetchPlatformAccessContext(accessToken) {
+    let token = accessToken;
+    if (!token) {
+      const sess = getStoredAuthSession();
+      token = sess && sess.access_token;
+    }
+    if (!token) {
+      _platformContext = {
+        isPlatformOwner: false,
+        serverRole: 'org_admin',
+        roleTier: 1,
+        orgId: null,
+        orgName: (S && S.settings && S.settings.business && S.settings.business.name) || 'My Workspace',
+        orgStatus: 'active',
+        warningMessage: null,
+        suspendedAt: null
+      };
+      enforceOrgStatusLockout(_platformContext);
+      return _platformContext;
+    }
+
+    const conf = (typeof getPersistenceConfig === 'function') ? getPersistenceConfig() : (typeof SUPABASE_CONFIG !== 'undefined' ? SUPABASE_CONFIG : null);
+    if (!conf || !conf.url) return _platformContext;
+
+    try {
+      const fetchFn = (typeof zfFetchWithTimeout === 'function') ? zfFetchWithTimeout : fetch;
+      const res = await fetchFn(`${conf.url}/rest/v1/rpc/platform_get_my_access_context`, {
+        method: 'POST',
+        headers: {
+          'apikey': conf.anonKey || '',
+          'Authorization': 'Bearer ' + token,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({})
+      }, 10000);
+
+      if (res && res.ok) {
+        const data = await res.json();
+        if (data && data.success) {
+          const isOwner = Boolean(data.is_platform_owner);
+          const sRole = String(data.server_role || (isOwner ? 'super_admin' : 'staff'));
+          let tier = 3;
+          if (isOwner || sRole === 'super_admin') {
+            tier = 0;
+          } else if (sRole === 'org_admin' || data.role_tier === 1) {
+            tier = 1;
+          } else if (sRole === 'branch_manager' || data.role_tier === 2) {
+            tier = 2;
+          } else {
+            tier = 3;
+          }
+
+          _platformContext = {
+            isPlatformOwner: isOwner,
+            serverRole: sRole,
+            roleTier: tier,
+            orgId: data.org_id || null,
+            orgName: data.org_name || 'ZestFlow Enterprise',
+            orgStatus: data.org_status || 'active',
+            warningMessage: data.warning_message || null,
+            suspendedAt: data.suspended_at || null,
+            assignedBranchId: data.assigned_branch_id || 'all'
+          };
+
+          if (!S.settings) S.settings = {};
+          if (!S.settings.rbac) S.settings.rbac = {};
+          S.settings.rbac.serverEnforced = true;
+          S.settings.rbac.serverRoleTier = tier;
+          S.settings.rbac.activeTier = tier;
+          S.settings.rbac.isPlatformOwner = isOwner;
+          if (data.assigned_branch_id) {
+            S.settings.rbac.assignedBranchId = data.assigned_branch_id;
+            if (tier === 3) {
+              S.settings.rbac.activeBranchId = data.assigned_branch_id;
+            }
+          }
+          if (data.org_id) S.settings.rbac.orgId = data.org_id;
+          if (data.org_name) S.settings.rbac.orgName = data.org_name;
+
+          enforceOrgStatusLockout(_platformContext);
+          if (typeof render === 'function') render();
+          if (typeof renderRbacMembersList === 'function') renderRbacMembersList();
+          return _platformContext;
+        }
+      }
+    } catch (err) {
+      console.warn('[ZestFlow Control Plane] Unable to reach platform control plane RPC:', err.message);
+    }
+
+    enforceOrgStatusLockout(_platformContext);
+    return _platformContext;
+  }
+
   async function syncServerRbacContext(accessToken) {
     if (!accessToken) return null;
     const conf = (typeof getPersistenceConfig === 'function') ? getPersistenceConfig() : (typeof SUPABASE_CONFIG !== 'undefined' ? SUPABASE_CONFIG : null);
@@ -12204,24 +12479,34 @@ dialog.zf-closing::backdrop {
   }
 
   function getActiveRbacTier() {
+    if (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner) {
+      return 0;
+    }
     if (S && S.settings && S.settings.rbac) {
       if (S.settings.rbac.serverEnforced && S.settings.rbac.serverRoleTier != null) {
-        return Number(S.settings.rbac.serverRoleTier) || 1;
+        const t = Number(S.settings.rbac.serverRoleTier);
+        return t === 0 ? 0 : (t || 1);
       }
-      return Number(S.settings.rbac.activeTier) || 1;
+      if (S.settings.rbac.activeTier != null) {
+        const t = Number(S.settings.rbac.activeTier);
+        return t === 0 ? 0 : (t || 1);
+      }
     }
     return 1;
   }
 
   function getRbacRoleMeta(tier) {
-    const t = tier || getActiveRbacTier();
-    if (t === 3) {
-      return { tier: 3, key: 'branch_manager', label: 'Branch Manager', iconName: 'building', badge: 'Outlet Mode', color: '#10b981', desc: 'Isolated Outlet Invoicing & Collections' };
+    const t = (tier !== undefined && tier !== null) ? Number(tier) : getActiveRbacTier();
+    if (t === 0) {
+      return { tier: 0, key: 'super_admin', label: 'Platform Super-Admin', iconName: 'shield-check', badge: 'Platform Super-Admin', color: '#8b5cf6', desc: 'Tier 0 Platform Control Plane & Global Governance' };
+    }
+    if (t === 1) {
+      return { tier: 1, key: 'org_admin', label: 'Org Admin', iconName: 'shield-check', badge: 'Org Admin', color: '#ff5733', desc: 'Consolidated Overseeing & Full Access' };
     }
     if (t === 2) {
-      return { tier: 2, key: 'cfo_controller', label: 'CFO / Controller', iconName: 'chart', badge: 'CFO Mode', color: '#0284c7', desc: 'Financial Forecasting & Tax Ledgers' };
+      return { tier: 2, key: 'branch_manager', label: 'Branch Manager', iconName: 'chart', badge: 'Branch Manager', color: '#0284c7', desc: 'Financial Forecasting & Branch Ledgers' };
     }
-    return { tier: 1, key: 'super_admin', label: 'Super-Admin (Admin Controls)', iconName: 'shield-check', badge: 'Admin Controls', color: '#ff5733', desc: 'Consolidated Overseeing & Full Access' };
+    return { tier: 3, key: 'staff', label: 'Staff', iconName: 'building', badge: 'Staff', color: '#10b981', desc: 'Outlet Invoicing & Collections' };
   }
 
   function getActiveBranchId() {
@@ -12269,6 +12554,9 @@ dialog.zf-closing::backdrop {
     window.toSqlInvoicePayload = toSqlInvoicePayload;
     window.zfFetchWithTimeout = zfFetchWithTimeout;
     window.syncServerRbacContext = syncServerRbacContext;
+    window.fetchPlatformAccessContext = fetchPlatformAccessContext;
+    window.enforceOrgStatusLockout = enforceOrgStatusLockout;
+    window.getPlatformAccessContext = getPlatformAccessContext;
   }
 
   async function supabaseEmailAuth(email, password, isSignUp) {
@@ -15843,7 +16131,7 @@ dialog.zf-closing::backdrop {
         '<button type="button" class="cash-mob-icon-btn" data-act="open-cmd-palette" title="Global Command Palette (Ctrl+K)">' +
           '<svg class="zf-ic i" width="17" height="17" aria-hidden="true"><use href="#i-search"/></svg>' +
         '</button>' +
-        '<button type="button" class="btn sm" data-act="open-rbac-dialog" style="font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;background:' + getRbacRoleMeta().color + '18;border:1px solid ' + getRbacRoleMeta().color + '40;color:' + getRbacRoleMeta().color + ';margin-right:4px">' + esc(getRbacRoleMeta().badge) + '</button>' +
+        '<button type="button" class="btn sm" data-act="open-rbac-dialog" style="font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;background:' + getRbacRoleMeta().color + '18;border:1px solid ' + getRbacRoleMeta().color + '40;color:' + getRbacRoleMeta().color + ';margin-right:4px" title="Server-Verified Role: ' + esc(getRbacRoleMeta().label) + '">' + esc(getRbacRoleMeta().label) + '</button>' +
         '<span class="sync-badge-host">' + renderSyncStatusBadge() + '</span>' +
         '<div class="cash-mob-avatar" data-act="nav" data-page="settings" title="' + esc(getAuthBadgeText()) + ' · ' + esc(biz) + '">' + esc(userInit) + '</div>' +
       '</div>' +
@@ -16046,8 +16334,8 @@ dialog.zf-closing::backdrop {
               '<span>' + esc(getActiveBranchShortName()) + '</span>' +
               '<span style="font-size:8px;color:var(--muted)">▼</span>' +
             '</button>' +
-            '<button type="button" class="btn sm" data-act="open-rbac-dialog" style="font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:' + getRbacRoleMeta().color + '18;border:1px solid ' + getRbacRoleMeta().color + '40;color:' + getRbacRoleMeta().color + '" title="Enterprise Authority: ' + esc(getRbacRoleMeta().label) + ' (Click to switch)">' +
-              '<span style="display:inline-flex;align-items:center;gap:4px">' + icon(getRbacRoleMeta().iconName) + ' <span>' + esc(getRbacRoleMeta().badge) + '</span></span>' +
+            '<button type="button" class="btn sm" data-act="open-rbac-dialog" style="font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:' + getRbacRoleMeta().color + '18;border:1px solid ' + getRbacRoleMeta().color + '40;color:' + getRbacRoleMeta().color + '" title="Server-Verified Role: ' + esc(getRbacRoleMeta().label) + '">' +
+              '<span style="display:inline-flex;align-items:center;gap:4px">' + icon(getRbacRoleMeta().iconName) + ' <span>' + esc(getRbacRoleMeta().label) + '</span></span>' +
             '</button>' +
             '<button type="button" class="btn sm ghost" data-act="open-product-registry" style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;border:1px solid var(--line-2);color:var(--text);display:inline-flex;align-items:center;gap:4px" title="Products &amp; Services SKU Registry">' +
               '<span style="display:inline-flex;align-items:center;gap:4px"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg> <span>Products</span></span>' +
@@ -21771,14 +22059,20 @@ dialog.zf-closing::backdrop {
     const listEl = document.getElementById('rbacMembersList');
     const pillEl = document.getElementById('rbacStatusPill');
     const formWrap = document.getElementById('rbacInviteFormWrap');
+    const teamSection = document.getElementById('rbacTeamSection');
     const curTier = typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 1;
     const isServer = Boolean(S && S.settings && S.settings.rbac && S.settings.rbac.serverEnforced);
+
+    // Keep Team & Member Access strictly visible only to org_admin and super_admin (curTier <= 1)
+    if (teamSection) {
+      teamSection.style.display = (curTier <= 1) ? 'block' : 'none';
+    }
 
     if (pillEl) {
       if (isServer) {
         const meta = typeof getRbacRoleMeta === 'function' ? getRbacRoleMeta(curTier) : { label: 'Admin' };
-        pillEl.style.background = '#fee2e2';
-        pillEl.style.color = '#b91c1c';
+        pillEl.style.background = curTier === 0 ? 'rgba(139, 92, 246, 0.15)' : '#fee2e2';
+        pillEl.style.color = curTier === 0 ? '#8b5cf6' : '#b91c1c';
         pillEl.textContent = 'Server-Enforced Tier ' + curTier + ' · ' + meta.label;
       } else {
         pillEl.style.background = 'rgba(2,132,199,0.12)';
@@ -21788,7 +22082,7 @@ dialog.zf-closing::backdrop {
     }
 
     if (formWrap) {
-      if (curTier === 1) {
+      if (curTier <= 1) {
         formWrap.style.opacity = '1';
         formWrap.style.pointerEvents = 'auto';
       } else {
@@ -23396,32 +23690,13 @@ dialog.zf-closing::backdrop {
         break;
       }
       case 'set-rbac-tier':{
-        const tier = Number(b.dataset.tier) || 1;
-        S.settings.rbac = S.settings.rbac || {};
-        if (S.settings.rbac.serverEnforced === true && S.settings.rbac.serverRoleTier > 1) {
-          if (tier < S.settings.rbac.serverRoleTier) {
-            toast('Role locked by Organization Super-Admin', 'warn');
-            return;
-          }
-        }
-        S.settings.rbac.activeTier = tier;
-        if (tier === 3) {
-          const assignSel = $('#rbacAssignedBranchSelect');
-          const branchVal = assignSel ? assignSel.value : (S.settings.rbac.assignedBranchId || 'BR-BLR');
-          S.settings.rbac.assignedBranchId = branchVal;
-          S.settings.rbac.activeBranchId = branchVal;
-        }
-        persist();
-        closeDialogSmooth($('#rbacSwitcherDlg'));
-        const meta = getRbacRoleMeta(tier);
-        toast(meta.label + ' activated!', 'ok');
-        render();
+        toast('Role locked by Organization Super-Admin', 'warn');
         break;
       }
       case 'rbac-invite-member':{
         const curTier = typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 1;
-        if (curTier !== 1) {
-          toast('Permission denied: Only Tier 1 Super-Admin can invite team members', 'warn');
+        if (curTier > 1) {
+          toast('Permission denied: Only Org Admin or Super-Admin can invite team members', 'warn');
           break;
         }
         const emailInput = $('#rbacInviteEmail');
@@ -23487,8 +23762,8 @@ dialog.zf-closing::backdrop {
       }
       case 'rbac-revoke-member':{
         const curTier = typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 1;
-        if (curTier !== 1) {
-          toast('Permission denied: Only Tier 1 Super-Admin can revoke members', 'warn');
+        if (curTier > 1) {
+          toast('Permission denied: Only Org Admin or Super-Admin can revoke members', 'warn');
           break;
         }
         const email = (b.getAttribute('data-email') || (b.dataset && b.dataset.email) || '').trim().toLowerCase();
@@ -24274,6 +24549,7 @@ Direct Link: https://zestflow.app/pay/${inv.id}`;
         toast('Welcome! Starting ZestFlow OS Step 1, 2 & 3 setup.','info');
         break;
       }
+      case 'sign-out':
       case 'auth-logout':{
         logoutAuth();
         break;
