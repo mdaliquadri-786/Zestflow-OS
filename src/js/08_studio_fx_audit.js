@@ -481,3 +481,418 @@
     '</div>';
   }
 
+  /* ---------- SPRINT 2: TIER 0 FOUNDER PLATFORM CONSOLE & TIER 1 TEAM CONSOLE ---------- */
+
+  async function callPlatformRpc(rpcName, payload) {
+    const sess = (typeof getStoredAuthSession === 'function') ? getStoredAuthSession() : null;
+    const token = sess && sess.access_token;
+    const conf = (typeof getPersistenceConfig === 'function') ? getPersistenceConfig() : (typeof SUPABASE_CONFIG !== 'undefined' ? SUPABASE_CONFIG : null);
+    if (!conf || !conf.url) throw new Error('Persistence config not available');
+    const fetchFn = (typeof zfFetchWithTimeout === 'function') ? zfFetchWithTimeout : fetch;
+    const res = await fetchFn(`${conf.url}/rest/v1/rpc/${rpcName}`, {
+      method: 'POST',
+      headers: {
+        'apikey': conf.anonKey || '',
+        'Authorization': 'Bearer ' + (token || ''),
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload || {})
+    }, 12000);
+    if (!res.ok) {
+      let errText = 'RPC ' + rpcName + ' failed (' + res.status + ')';
+      try {
+        const errJson = await res.json();
+        errText = errJson.message || errJson.msg || errJson.details || errText;
+      } catch (e) {}
+      throw new Error(errText);
+    }
+    return await res.json();
+  }
+
+  function platformConsoleHTML() {
+    return '<div class="invo-page-wrap" style="max-width:1200px;margin:0 auto;padding:24px 16px">' +
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;flex-wrap:wrap;gap:16px">' +
+        '<div>' +
+          '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">' +
+            '<span class="badge" style="background:rgba(139,92,246,0.15);color:#8b5cf6;font-weight:800;font-size:11px;padding:3px 10px;border-radius:99px;border:1px solid rgba(139,92,246,0.3)">' +
+              '<svg class="zf-ic i" width="12" height="12"><use href="#i-shield-check"/></svg> Tier 0 Sovereign Control' +
+            '</span>' +
+            '<span style="font-size:12px;color:var(--muted)">Genesis Platform Owner: <strong>superduperadmin.zestflowos@gmail.com</strong></span>' +
+          '</div>' +
+          '<h1 style="font-size:24px;font-weight:800;color:var(--text);margin:0 0 4px;letter-spacing:-0.02em">Platform Control Console</h1>' +
+          '<p style="font-size:13px;color:var(--muted);margin:0">Cross-enterprise governance, instant tenant kill-switch, automated snapshots &amp; multi-tenant directory.</p>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px">' +
+          '<button type="button" class="btn sm" data-act="platform-refresh-directory" style="font-size:12px;display:inline-flex;align-items:center;gap:6px">' +
+            '<svg class="zf-ic i" width="13" height="13"><use href="#i-refresh"/></svg> <span>Refresh Directory</span>' +
+          '</button>' +
+        '</div>' +
+      '</div>' +
+
+      /* KPI Summary Cards */
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:14px;margin-bottom:24px">' +
+        '<div class="invo-card" style="padding:16px;border-radius:12px;background:var(--surface);border:1px solid var(--line-2)">' +
+          '<div style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:6px">Total Organizations</div>' +
+          '<div id="kpiPlatformTotalOrgs" style="font-size:26px;font-weight:800;color:var(--text)">—</div>' +
+          '<div style="font-size:11px;color:var(--muted);margin-top:4px">Provisioned Tenants</div>' +
+        '</div>' +
+        '<div class="invo-card" style="padding:16px;border-radius:12px;background:var(--surface);border:1px solid var(--line-2)">' +
+          '<div style="font-size:11px;color:#10b981;font-weight:700;text-transform:uppercase;margin-bottom:6px">Active Workspaces</div>' +
+          '<div id="kpiPlatformActiveOrgs" style="font-size:26px;font-weight:800;color:#10b981">—</div>' +
+          '<div style="font-size:11px;color:var(--muted);margin-top:4px">Healthy Operating</div>' +
+        '</div>' +
+        '<div class="invo-card" style="padding:16px;border-radius:12px;background:var(--surface);border:1px solid var(--line-2)">' +
+          '<div style="font-size:11px;color:#f59e0b;font-weight:700;text-transform:uppercase;margin-bottom:6px">Warned</div>' +
+          '<div id="kpiPlatformWarnedOrgs" style="font-size:26px;font-weight:800;color:#f59e0b">—</div>' +
+          '<div style="font-size:11px;color:var(--muted);margin-top:4px">Billing / Quota Warning</div>' +
+        '</div>' +
+        '<div class="invo-card" style="padding:16px;border-radius:12px;background:var(--surface);border:1px solid var(--line-2)">' +
+          '<div style="font-size:11px;color:#ef4444;font-weight:700;text-transform:uppercase;margin-bottom:6px">Suspended</div>' +
+          '<div id="kpiPlatformSuspendedOrgs" style="font-size:26px;font-weight:800;color:#ef4444">—</div>' +
+          '<div style="font-size:11px;color:var(--muted);margin-top:4px">Kill-Switch Engaged</div>' +
+        '</div>' +
+        '<div class="invo-card" style="padding:16px;border-radius:12px;background:var(--surface);border:1px solid var(--line-2)">' +
+          '<div style="font-size:11px;color:#0284c7;font-weight:700;text-transform:uppercase;margin-bottom:6px">Total Members</div>' +
+          '<div id="kpiPlatformTotalMembers" style="font-size:26px;font-weight:800;color:#0284c7">—</div>' +
+          '<div style="font-size:11px;color:var(--muted);margin-top:4px">Enterprise Users</div>' +
+        '</div>' +
+      '</div>' +
+
+      /* Create New Organization Form */
+      '<div class="invo-card" style="padding:20px;border-radius:14px;background:var(--surface);border:1px solid var(--line-2);margin-bottom:24px">' +
+        '<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">' +
+          '<svg class="zf-ic i" width="16" height="16" style="color:#8b5cf6"><use href="#i-building"/></svg>' +
+          '<strong style="font-size:14px;color:var(--text)">Provision New Client Organization</strong>' +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:12px;align-items:end">' +
+          '<div>' +
+            '<label style="display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px">Organization Legal Name</label>' +
+            '<input type="text" id="newOrgName" placeholder="e.g. Apex Global Logistics" style="width:100%;height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font-size:13px">' +
+          '</div>' +
+          '<div>' +
+            '<label style="display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px">Client CEO / Admin Email</label>' +
+            '<input type="email" id="newOrgCeoEmail" placeholder="ceo@apexlogistics.com" style="width:100%;height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font-size:13px">' +
+          '</div>' +
+          '<div>' +
+            '<label style="display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px">Subscription Tier</label>' +
+            '<select id="newOrgPlan" style="width:100%;height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font-size:12.5px">' +
+              '<option value="enterprise" selected>Enterprise (Consolidated &amp; Sovereign)</option>' +
+              '<option value="growth">Growth (Multi-Branch)</option>' +
+              '<option value="starter">Starter (Single Outlet)</option>' +
+            '</select>' +
+          '</div>' +
+          '<div>' +
+            '<button type="button" class="btn primary" data-act="platform-create-org" style="height:36px;width:100%;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px">' +
+              '<svg class="zf-ic i" width="14" height="14"><use href="#i-plus"/></svg> <span>+ Provision Organization</span>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      /* Managed Organizations Directory Table */
+      '<div class="invo-card" style="padding:20px;border-radius:14px;background:var(--surface);border:1px solid var(--line-2);margin-bottom:24px">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px">' +
+          '<div>' +
+            '<strong style="font-size:15px;color:var(--text);display:block">Managed Tenant Organizations</strong>' +
+            '<span style="font-size:12px;color:var(--muted)">Authoritative directory from public.organizations</span>' +
+          '</div>' +
+        '</div>' +
+        '<div style="overflow-x:auto" id="platformOrgsTableContainer">' +
+          '<div style="text-align:center;padding:24px;color:var(--muted);font-size:13px">Loading organizations directory...</div>' +
+        '</div>' +
+      '</div>' +
+
+      /* Global Cross-Tenant Audit Ledger */
+      '<div class="invo-card" style="padding:20px;border-radius:14px;background:var(--surface);border:1px solid var(--line-2)">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">' +
+          '<div>' +
+            '<strong style="font-size:15px;color:var(--text);display:block">Global Cross-Tenant Audit Ledger</strong>' +
+            '<span style="font-size:12px;color:var(--muted)">Immutable SHA-512 cryptographic sequence across all workspaces</span>' +
+          '</div>' +
+          '<button type="button" class="btn sm" data-act="nav" data-page="audit-logs" style="font-size:11.5px">View Full Audit Vault →</button>' +
+        '</div>' +
+        '<div style="overflow-x:auto" id="platformAuditContainer">' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  async function initPlatformConsole() {
+    if (typeof document === 'undefined') return;
+
+    let orgs = [];
+    try {
+      orgs = await callPlatformRpc('platform_list_organizations', {});
+      if (!Array.isArray(orgs)) orgs = [];
+    } catch (e) {
+      const bizName = (S && S.settings && S.settings.business && S.settings.business.name) || 'ZestFlow Enterprise';
+      const bizEmail = (S && S.settings && S.settings.business && S.settings.business.email) || 'founder@zestflow.local';
+      orgs = [
+        {
+          id: (S && S.settings && S.settings.rbac && S.settings.rbac.orgId) || '00000000-0000-0000-0000-000000000001',
+          name: bizName,
+          status: 'active',
+          plan_tier: 'enterprise',
+          owner_email: bizEmail,
+          created_at: new Date().toISOString(),
+          last_backup_at: new Date().toISOString(),
+          member_count: (S && S.settings && S.settings.rbac && S.settings.rbac.members ? S.settings.rbac.members.length : 1),
+          branch_count: (S && S.settings && S.settings.branches ? S.settings.branches.length : 3)
+        }
+      ];
+    }
+
+    const totalEl = document.getElementById('kpiPlatformTotalOrgs');
+    const activeEl = document.getElementById('kpiPlatformActiveOrgs');
+    const warnedEl = document.getElementById('kpiPlatformWarnedOrgs');
+    const suspendedEl = document.getElementById('kpiPlatformSuspendedOrgs');
+    const membersEl = document.getElementById('kpiPlatformTotalMembers');
+
+    const total = orgs.length;
+    const active = orgs.filter(o => o.status === 'active').length;
+    const warned = orgs.filter(o => o.status === 'warning').length;
+    const suspended = orgs.filter(o => o.status === 'suspended').length;
+    const totalMem = orgs.reduce((acc, o) => acc + (Number(o.member_count) || 1), 0);
+
+    if (totalEl) totalEl.textContent = String(total);
+    if (activeEl) activeEl.textContent = String(active);
+    if (warnedEl) warnedEl.textContent = String(warned);
+    if (suspendedEl) suspendedEl.textContent = String(suspended);
+    if (membersEl) membersEl.textContent = String(totalMem);
+
+    const tableContainer = document.getElementById('platformOrgsTableContainer');
+    if (tableContainer) {
+      if (!orgs.length) {
+        tableContainer.innerHTML = '<div style="text-align:center;padding:24px;color:var(--muted)">No organizations found. Provision one above.</div>';
+      } else {
+        const statusColors = {
+          active: { bg: 'rgba(16,185,129,0.12)', text: '#10b981', label: 'Active' },
+          warning: { bg: 'rgba(245,158,11,0.15)', text: '#f59e0b', label: 'Warning' },
+          suspended: { bg: 'rgba(239,68,68,0.15)', text: '#ef4444', label: 'Suspended' }
+        };
+        tableContainer.innerHTML = '<table class="inv-table" style="width:100%;font-size:12.5px">' +
+          '<thead>' +
+            '<tr>' +
+              '<th>Organization &amp; Plan</th>' +
+              '<th>Status</th>' +
+              '<th>Owner / CEO</th>' +
+              '<th>Members &amp; Outlets</th>' +
+              '<th>Last Snapshot</th>' +
+              '<th style="text-align:right">Founder Actions</th>' +
+            '</tr>' +
+          '</thead>' +
+          '<tbody>' +
+            orgs.map(o => {
+              const st = statusColors[o.status] || statusColors.active;
+              return '<tr>' +
+                '<td>' +
+                  '<strong style="font-size:13.5px;color:var(--text);display:block">' + esc(o.name) + '</strong>' +
+                  '<span class="badge" style="font-size:10px;padding:1px 6px;background:var(--surface-2);color:var(--muted)">' + esc(o.plan_tier || 'enterprise') + '</span>' +
+                '</td>' +
+                '<td>' +
+                  '<span class="badge" style="background:' + st.bg + ';color:' + st.text + ';font-weight:700;padding:3px 8px;border-radius:99px">' +
+                    '● ' + esc(st.label) +
+                  '</span>' +
+                  (o.warning_message ? ('<div style="font-size:10.5px;color:#f59e0b;margin-top:2px">' + esc(o.warning_message) + '</div>') : '') +
+                '</td>' +
+                '<td>' + esc(o.owner_email || '—') + '</td>' +
+                '<td>' +
+                  '<span>' + esc(o.member_count || 1) + ' members</span> · ' +
+                  '<span style="color:var(--muted)">' + esc(o.branch_count || 1) + ' outlets</span>' +
+                '</td>' +
+                '<td style="font-size:11px;color:var(--muted)">' + (o.last_backup_at ? esc(new Date(o.last_backup_at).toLocaleDateString()) : 'Pending') + '</td>' +
+                '<td style="text-align:right;white-space:nowrap">' +
+                  '<div style="display:inline-flex;gap:4px">' +
+                    '<button type="button" class="btn sm" data-act="platform-warn-org" data-org-id="' + esc(o.id) + '" data-org-name="' + esc(o.name) + '" style="font-size:11px;padding:3px 8px;border-color:#f59e0b;color:#f59e0b">Warn</button>' +
+                    (o.status === 'suspended'
+                      ? '<button type="button" class="btn sm" data-act="platform-reactivate-org" data-org-id="' + esc(o.id) + '" data-org-name="' + esc(o.name) + '" style="font-size:11px;padding:3px 8px;border-color:#10b981;color:#10b981">Reactivate</button>'
+                      : '<button type="button" class="btn sm" data-act="platform-suspend-org" data-org-id="' + esc(o.id) + '" data-org-name="' + esc(o.name) + '" style="font-size:11px;padding:3px 8px;border-color:#ef4444;color:#ef4444">Suspend</button>'
+                    ) +
+                    '<button type="button" class="btn sm" data-act="platform-backup-org" data-org-id="' + esc(o.id) + '" data-org-name="' + esc(o.name) + '" style="font-size:11px;padding:3px 8px" title="Export JSON Snapshot">Backup JSON</button>' +
+                    '<button type="button" class="btn sm" data-act="platform-delete-org" data-org-id="' + esc(o.id) + '" data-org-name="' + esc(o.name) + '" style="font-size:11px;padding:3px 8px;background:rgba(239,68,68,0.1);color:#ef4444;border-color:rgba(239,68,68,0.3)" title="Decommission Tenant">Delete Permanently</button>' +
+                  '</div>' +
+                '</td>' +
+              '</tr>';
+            }).join('') +
+          '</tbody>' +
+        '</table>';
+      }
+    }
+
+    const auditContainer = document.getElementById('platformAuditContainer');
+    if (auditContainer) {
+      const logs = (S.auditLogs || []).slice(-5).reverse();
+      if (!logs.length) {
+        auditContainer.innerHTML = '<div style="color:var(--muted);font-size:12px;padding:12px">No audit entries logged yet.</div>';
+      } else {
+        auditContainer.innerHTML = '<table class="inv-table" style="width:100%;font-size:11.5px">' +
+          '<thead><tr><th>Timestamp</th><th>Actor</th><th>Action</th><th>Target</th><th>Details</th><th>Chain Hash</th></tr></thead>' +
+          '<tbody>' +
+            logs.map(l => '<tr>' +
+              '<td>' + esc(l.timestamp || '') + '</td>' +
+              '<td>' + esc(l.actor || '') + '</td>' +
+              '<td><span class="badge" style="font-size:10px;background:rgba(2,132,199,0.1);color:#0284c7">' + esc(l.action || '') + '</span></td>' +
+              '<td><code>' + esc(l.target || '') + '</code></td>' +
+              '<td>' + esc(l.details || '') + '</td>' +
+              '<td><span style="font-family:monospace;font-size:9.5px;color:#10b981">' + esc((l.entryHash || l.hash || '').slice(0, 16)) + '…</span></td>' +
+            '</tr>').join('') +
+          '</tbody>' +
+        '</table>';
+      }
+    }
+  }
+
+  function teamConsoleHTML() {
+    const orgName = (S && S.settings && S.settings.rbac && S.settings.rbac.orgName) || (S && S.settings && S.settings.business && S.settings.business.name) || 'ZestFlow Enterprise';
+    return '<div class="invo-page-wrap" style="max-width:1100px;margin:0 auto;padding:24px 16px">' +
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;flex-wrap:wrap;gap:16px">' +
+        '<div>' +
+          '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">' +
+            '<span class="badge" style="background:#fee2e2;color:#b91c1c;font-weight:800;font-size:11px;padding:3px 10px;border-radius:99px;border:1px solid rgba(239,68,68,0.3)">' +
+              '<svg class="zf-ic i" width="12" height="12"><use href="#i-shield-check"/></svg> Org Admin Access' +
+            '</span>' +
+            '<span style="font-size:12px;color:var(--muted)">Organization: <strong>' + esc(orgName) + '</strong></span>' +
+          '</div>' +
+          '<h1 style="font-size:24px;font-weight:800;color:var(--text);margin:0 0 4px;letter-spacing:-0.02em">Team &amp; Access Governance</h1>' +
+          '<p style="font-size:13px;color:var(--muted);margin:0">Manage multi-user employee access, regional branch scoping, and staff authority tiers.</p>' +
+        '</div>' +
+      '</div>' +
+
+      /* Active Regional Branches Summary */
+      '<div class="invo-card" style="padding:18px 20px;border-radius:14px;background:var(--surface);border:1px solid var(--line-2);margin-bottom:24px">' +
+        '<div style="font-size:13.5px;font-weight:700;color:var(--text);margin-bottom:12px;display:flex;align-items:center;gap:8px">' +
+          '<svg class="zf-ic i" width="15" height="15" style="color:#0284c7"><use href="#i-building"/></svg>' +
+          '<span>Active Regional Branches &amp; Outlets</span>' +
+        '</div>' +
+        '<div id="teamBranchesList" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:12px">' +
+        '</div>' +
+      '</div>' +
+
+      /* Add Team Member Form */
+      '<div class="invo-card" style="padding:20px;border-radius:14px;background:var(--surface);border:1px solid var(--line-2);margin-bottom:24px">' +
+        '<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">' +
+          '<svg class="zf-ic i" width="16" height="16" style="color:#10b981"><use href="#i-users"/></svg>' +
+          '<strong style="font-size:14px;color:var(--text)">Authorize New Team Member</strong>' +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:12px;align-items:end">' +
+          '<div>' +
+            '<label style="display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px">Employee Email</label>' +
+            '<input type="email" id="teamPageInviteEmail" placeholder="colleague@company.com" style="width:100%;height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font-size:13px">' +
+          '</div>' +
+          '<div>' +
+            '<label style="display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px">Authority Role</label>' +
+            '<select id="teamPageInviteTier" style="width:100%;height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font-size:12.5px">' +
+              '<option value="2">Tier 2 · Branch Manager (Outlet Operations &amp; Forecasts)</option>' +
+              '<option value="3" selected>Tier 3 · Staff (Outlet Invoicing &amp; Collections)</option>' +
+            '</select>' +
+          '</div>' +
+          '<div>' +
+            '<label style="display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px">Assigned Regional Outlet</label>' +
+            '<select id="teamPageInviteBranch" style="width:100%;height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font-size:12.5px">' +
+              '<option value="all">All Outlets (Consolidated Scope)</option>' +
+              '<option value="HO-HYD">HO-HYD · Head Office (Hyderabad)</option>' +
+              '<option value="BR-BLR" selected>BR-BLR · Southern Tech Hub (Bangalore)</option>' +
+              '<option value="BR-DXB">BR-DXB · Cross-Border Hub (Dubai)</option>' +
+            '</select>' +
+          '</div>' +
+          '<div>' +
+            '<button type="button" class="btn primary" data-act="team-page-invite" style="height:36px;width:100%;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px">' +
+              '<svg class="zf-ic i" width="14" height="14"><use href="#i-plus"/></svg> <span>Authorize Member</span>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      /* Active Members Table */
+      '<div class="invo-card" style="padding:20px;border-radius:14px;background:var(--surface);border:1px solid var(--line-2)">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">' +
+          '<div>' +
+            '<strong style="font-size:15px;color:var(--text);display:block">Active Team Members</strong>' +
+            '<span style="font-size:12px;color:var(--muted)">Server-enforced access directory from public.org_members</span>' +
+          '</div>' +
+        '</div>' +
+        '<div style="overflow-x:auto" id="teamPageMembersContainer">' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function initTeamConsole() {
+    if (typeof document === 'undefined') return;
+
+    const branchesContainer = document.getElementById('teamBranchesList');
+    if (branchesContainer) {
+      const branches = (S && S.settings && S.settings.branches && S.settings.branches.length)
+        ? S.settings.branches
+        : [
+            { id: 'HO-HYD', code: 'HO-HYD', name: 'Head Office (Hyderabad)', city: 'Hyderabad', is_active: true },
+            { id: 'BR-BLR', code: 'BR-BLR', name: 'Southern Tech Hub (Bangalore)', city: 'Bangalore', is_active: true },
+            { id: 'BR-DXB', code: 'BR-DXB', name: 'Cross-Border Hub (Dubai)', city: 'Dubai', is_active: true }
+          ];
+
+      branchesContainer.innerHTML = branches.map(b => {
+        return '<div style="background:var(--surface-2);border:1px solid var(--line-2);border-radius:10px;padding:12px">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">' +
+            '<strong style="font-size:13px;color:var(--text)">' + esc(b.code || b.id) + '</strong>' +
+            '<span class="badge" style="background:rgba(16,185,129,0.12);color:#10b981;font-size:10px;padding:1px 6px">Active</span>' +
+          '</div>' +
+          '<div style="font-size:12px;color:var(--text);margin-bottom:2px">' + esc(b.name) + '</div>' +
+          '<div style="font-size:11px;color:var(--muted)">' + esc(b.city || 'Regional Center') + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    const membersContainer = document.getElementById('teamPageMembersContainer');
+    if (membersContainer) {
+      const members = (S && S.settings && S.settings.rbac && Array.isArray(S.settings.rbac.members) && S.settings.rbac.members.length > 0)
+        ? S.settings.rbac.members
+        : [
+            {
+              email: (S && S.settings && S.settings.business && S.settings.business.email) || 'founder@company.com',
+              role_tier: 1,
+              assigned_branch_id: 'all',
+              status: 'active'
+            }
+          ];
+
+      const tierMeta = {
+        0: { label: 'Platform Super-Admin', color: '#8b5cf6', bg: 'rgba(139,92,246,0.15)' },
+        1: { label: 'Org Admin (CEO)', color: '#b91c1c', bg: '#fee2e2' },
+        2: { label: 'Branch Manager', color: '#0284c7', bg: '#e0f2fe' },
+        3: { label: 'Staff Member', color: '#15803d', bg: '#dcfce7' }
+      };
+
+      const myEmail = (S && S.settings && S.settings.business && S.settings.business.email) || 'founder@company.com';
+      membersContainer.innerHTML = '<table class="inv-table" style="width:100%;font-size:12.5px">' +
+        '<thead><tr><th>Employee Email</th><th>Authority Tier</th><th>Assigned Branch</th><th>Status</th><th style="text-align:right">Action</th></tr></thead>' +
+        '<tbody>' +
+          members.map(m => {
+            const t = m.role_tier || 3;
+            const meta = tierMeta[t] || tierMeta[3];
+            const isSelf = (m.email && m.email.toLowerCase() === myEmail.toLowerCase());
+            return '<tr>' +
+              '<td><strong>' + esc(m.email) + '</strong>' + (isSelf ? ' <span style="font-size:10px;color:var(--muted)">(You)</span>' : '') + '</td>' +
+              '<td><span class="badge" style="background:' + meta.bg + ';color:' + meta.color + ';font-size:10.5px;padding:2px 8px;font-weight:700">' + esc(meta.label) + '</span></td>' +
+              '<td><span style="font-family:monospace;font-size:11px">' + esc(m.assigned_branch_id || 'all') + '</span></td>' +
+              '<td><span style="color:' + (m.status === 'active' ? '#10b981' : '#f59e0b') + '">● ' + esc(m.status || 'active') + '</span></td>' +
+              '<td style="text-align:right">' +
+                ((!isSelf && t > 0)
+                  ? '<button type="button" class="btn sm" data-act="rbac-revoke-member" data-email="' + esc(m.email) + '" style="font-size:10.5px;padding:2px 8px;color:#ef4444;border-color:rgba(239,68,68,0.3)">Revoke</button>'
+                  : '<span style="font-size:11px;color:var(--muted)">Protected</span>'
+                ) +
+              '</td>' +
+            '</tr>';
+          }).join('') +
+        '</tbody>' +
+      '</table>';
+    }
+  }
+
+  if (typeof window !== 'undefined') {
+    window.platformConsoleHTML = platformConsoleHTML;
+    window.initPlatformConsole = initPlatformConsole;
+    window.teamConsoleHTML = teamConsoleHTML;
+    window.initTeamConsole = initTeamConsole;
+    window.callPlatformRpc = callPlatformRpc;
+  }
+

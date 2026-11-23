@@ -419,6 +419,66 @@ BEGIN
 END;
 $$;
 
+-- RPC 8: platform_create_organization(p_org_name, p_ceo_email, p_plan_tier)
+-- Tier 0 creation of a new client organization with CEO owner
+CREATE OR REPLACE FUNCTION public.platform_create_organization(
+    p_org_name TEXT,
+    p_ceo_email TEXT,
+    p_plan_tier TEXT DEFAULT 'enterprise'
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, auth, pg_temp
+AS $$
+DECLARE
+    v_caller_email TEXT;
+    v_org_id UUID;
+    v_clean_email TEXT;
+    v_clean_name TEXT;
+    v_branch_id TEXT := 'HO-MAIN';
+BEGIN
+    v_caller_email := lower(trim(coalesce(auth.jwt() ->> 'email', '')));
+    IF NOT EXISTS (
+        SELECT 1 FROM public.platform_owners 
+        WHERE lower(email) = v_caller_email OR user_id = auth.uid()
+    ) THEN
+        RAISE EXCEPTION 'Permission denied: Tier 0 Platform Owner authority required to create organizations';
+    END IF;
+
+    v_clean_name := trim(p_org_name);
+    v_clean_email := lower(trim(p_ceo_email));
+
+    IF v_clean_name = '' THEN
+        RAISE EXCEPTION 'Organization name cannot be empty';
+    END IF;
+    IF v_clean_email = '' OR v_clean_email NOT LIKE '%@%.%' THEN
+        RAISE EXCEPTION 'Invalid CEO email address';
+    END IF;
+
+    -- Create Organization
+    INSERT INTO public.organizations (name, status, plan_tier, owner_email)
+    VALUES (v_clean_name, 'active', coalesce(p_plan_tier, 'enterprise'), v_clean_email)
+    RETURNING id INTO v_org_id;
+
+    -- Create Default Head Office Branch
+    INSERT INTO public.branches (org_id, code, name, city, is_active)
+    VALUES (v_org_id, v_branch_id, 'Head Office', 'Primary HQ', true);
+
+    -- Create Org Admin (CEO) Member
+    INSERT INTO public.org_members (org_id, email, role_tier, assigned_branch_id, status)
+    VALUES (v_org_id, v_clean_email, 1, 'all', 'active');
+
+    RETURN jsonb_build_object(
+        'success', true,
+        'org_id', v_org_id,
+        'org_name', v_clean_name,
+        'ceo_email', v_clean_email,
+        'plan_tier', coalesce(p_plan_tier, 'enterprise')
+    );
+END;
+$$;
+
 -- Grant execution to authenticated users
 GRANT EXECUTE ON FUNCTION public.platform_get_my_access_context() TO authenticated;
 GRANT EXECUTE ON FUNCTION public.platform_set_org_status(UUID, TEXT, TEXT) TO authenticated;
@@ -427,3 +487,4 @@ GRANT EXECUTE ON FUNCTION public.platform_export_org_backup(UUID) TO authenticat
 GRANT EXECUTE ON FUNCTION public.platform_delete_organization(UUID, TEXT) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.platform_set_org_plan(UUID, TEXT) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.platform_list_deletion_backups() TO authenticated;
+GRANT EXECUTE ON FUNCTION public.platform_create_organization(TEXT, TEXT, TEXT) TO authenticated;

@@ -623,6 +623,70 @@
     }
   }
 
+  /* Sprint 2: Role-Adaptive DOM Pruning & Security Scoping Engine */
+  function applyRoleAdaptiveUI() {
+    if (typeof document === 'undefined') return;
+
+    const ctx = ((typeof getPlatformAccessContext === 'function') ? getPlatformAccessContext() : _platformContext) || {};
+    const isOwner = Boolean(ctx.isPlatformOwner || ctx.is_platform_owner);
+    const serverRole = ctx.serverRole || ctx.server_role || (isOwner ? 'super_admin' : 'staff');
+    const tier = isOwner ? 0 : (typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 1);
+    const curPage = (typeof ui !== 'undefined' && ui && ui.currentPage) ? ui.currentPage : '';
+
+    // Route Guard for #/platform-console (Tier 0 Founder only)
+    if (curPage === 'platform-console' && !isOwner) {
+      if (typeof navigate === 'function') navigate('dashboard', { force: true });
+      if (typeof toast === 'function') toast('Access denied: Founder Platform Console requires Tier 0 Platform Owner credentials', 'err');
+      return;
+    }
+
+    // Route Guard for #/team (Tier 0 & Tier 1 only)
+    if (curPage === 'team' && !(isOwner || serverRole === 'org_admin' || tier <= 1)) {
+      if (typeof navigate === 'function') navigate('dashboard', { force: true });
+      if (typeof toast === 'function') toast('Access denied: Team Console requires Organization Admin credentials', 'err');
+      return;
+    }
+
+    // Sidebar: Platform Console navigation item (Tier 0 only)
+    document.querySelectorAll('#nav-platform-console, #cnav-platform-console, [data-page="platform-console"], .nav-platform-console').forEach(el => {
+      if (!isOwner) {
+        el.style.display = 'none';
+      } else {
+        el.style.display = '';
+      }
+    });
+
+    // Sidebar: Team navigation item (Tier 0 & Tier 1 only)
+    const canAccessTeam = isOwner || serverRole === 'org_admin' || tier <= 1;
+    document.querySelectorAll('#nav-team, #cnav-team, [data-page="team"], .nav-team').forEach(el => {
+      if (!canAccessTeam) {
+        el.style.display = 'none';
+      } else {
+        el.style.display = '';
+      }
+    });
+
+    // Tier 3 Staff Pruning: remove/hide all destructive and hazardous actions
+    if (tier === 3) {
+      document.querySelectorAll('[data-act="delete-inv"], [data-act="delete-invoice"], .btn-delete-inv').forEach(el => {
+        el.style.display = 'none';
+      });
+      document.querySelectorAll('[data-act="client-delete"], [data-act="delete-client"]').forEach(el => {
+        el.style.display = 'none';
+      });
+      document.querySelectorAll('#dangerZone, [data-sec="danger"], [data-act="purge-data"], [data-act="reset-all"], [data-act="clear-vault"], [data-act="reset-factory"]').forEach(el => {
+        el.style.display = 'none';
+      });
+    }
+
+    // Tier 2 Branch Manager Pruning: hide Org-Admin-only danger zone and team deletion
+    if (tier === 2) {
+      document.querySelectorAll('#dangerZone, [data-sec="danger"], [data-act="purge-data"]').forEach(el => {
+        el.style.display = 'none';
+      });
+    }
+  }
+
   async function fetchPlatformAccessContext(accessToken) {
     let token = accessToken;
     if (!token) {
@@ -641,6 +705,7 @@
         suspendedAt: null
       };
       enforceOrgStatusLockout(_platformContext);
+      applyRoleAdaptiveUI();
       return _platformContext;
     }
 
@@ -703,6 +768,7 @@
           if (data.org_name) S.settings.rbac.orgName = data.org_name;
 
           enforceOrgStatusLockout(_platformContext);
+          applyRoleAdaptiveUI();
           if (typeof render === 'function') render();
           if (typeof renderRbacMembersList === 'function') renderRbacMembersList();
           return _platformContext;
@@ -713,6 +779,7 @@
     }
 
     enforceOrgStatusLockout(_platformContext);
+    applyRoleAdaptiveUI();
     return _platformContext;
   }
 
@@ -838,6 +905,7 @@
     window.fetchPlatformAccessContext = fetchPlatformAccessContext;
     window.enforceOrgStatusLockout = enforceOrgStatusLockout;
     window.getPlatformAccessContext = getPlatformAccessContext;
+    window.applyRoleAdaptiveUI = applyRoleAdaptiveUI;
   }
 
   async function supabaseEmailAuth(email, password, isSignUp) {

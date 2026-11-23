@@ -1086,7 +1086,7 @@
               <button type="button" data-act="ws-goto-step" data-step="2" style="border:none;background:transparent;color:var(--muted);font-weight:500;font-size:11px;padding:5px 10px;border-radius:7px;cursor:pointer">2. Storage Mode</button>
             </div>
             <button type="button" class="btn sm ghost" data-act="skip-workspace-setup" style="font-size:11.5px;padding:5px 10px;border-radius:8px">Skip</button>
-            <button type="button" class="btn sm ghost" data-act="skip-workspace-setup" style="padding:5px 8px;border-radius:8px;font-size:12px;line-height:1" title="Close">✕</button>
+            <button type="button" class="btn sm ghost" data-act="skip-workspace-setup" style="padding:5px 8px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center" title="Close" aria-label="Close"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
           </div>
         </div>
 
@@ -1242,7 +1242,7 @@
               <button type="button" data-act="ws-goto-step" data-step="2" style="border:none;background:var(--surface);color:var(--text);font-weight:700;font-size:11px;padding:5px 10px;border-radius:7px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.1)">2. Storage Mode</button>
             </div>
             <button type="button" class="btn sm ghost" data-act="skip-workspace-setup" style="font-size:11.5px;padding:5px 10px;border-radius:8px">Skip</button>
-            <button type="button" class="btn sm ghost" data-act="skip-workspace-setup" style="padding:5px 8px;border-radius:8px;font-size:12px;line-height:1" title="Close">✕</button>
+            <button type="button" class="btn sm ghost" data-act="skip-workspace-setup" style="padding:5px 8px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center" title="Close" aria-label="Close"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
           </div>
         </div>
 

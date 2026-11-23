@@ -163,6 +163,12 @@
         <button type="button" class="nav-btn" data-act="nav" data-page="clients" id="nav-clients">
           <svg class="i"><use href="#i-users"/></svg><span>Clients</span><span class="nav-count" id="navCountCli">0</span>
         </button>
+        <button type="button" class="nav-btn nav-team" data-act="nav" data-page="team" id="nav-team" style="display:none">
+          <svg class="i"><use href="#i-users"/></svg><span>Team &amp; Access</span>
+        </button>
+        <button type="button" class="nav-btn nav-platform-console" data-act="nav" data-page="platform-console" id="nav-platform-console" style="display:none">
+          <svg class="i"><use href="#i-shield-check"/></svg><span>Platform Console</span>
+        </button>
         <button type="button" class="nav-btn" data-act="nav" data-page="settings" id="nav-settings">
           <svg class="i"><use href="#i-cog"/></svg><span>Settings</span>
         </button>
@@ -257,7 +263,7 @@
           <h2 id="clientChatDlgName" style="margin:0 0 4px;font-size:18px">Client Interaction Log &amp; Direct Dispatch</h2>
           <div id="clientChatDlgMeta" style="font-size:12.5px;color:var(--muted)">Direct WhatsApp / Email Dispatch &amp; Client Activity Log</div>
         </div>
-        <button type="button" class="btn sm icon" data-act="close-client-chat" aria-label="Close">✕</button>
+        <button type="button" class="btn sm icon" data-act="close-client-chat" aria-label="Close"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
 
       <div class="client-chat-channels" style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
@@ -291,7 +297,7 @@
           </h2>
           <div style="font-size:12.5px;color:var(--muted)">1-3 Tier of administrative authority &amp; multi-branch access control.</div>
         </div>
-        <button type="button" class="btn sm icon" data-act="close-rbac-dialog" aria-label="Close">✕</button>
+        <button type="button" class="btn sm icon" data-act="close-rbac-dialog" aria-label="Close"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
 
       <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:18px">
@@ -419,7 +425,7 @@
           </h2>
           <div style="font-size:12.5px;color:var(--muted)">Select active outlet to oversee individual operations or consolidate enterprise forecasts.</div>
         </div>
-        <button type="button" class="btn sm icon" data-act="close-branch-selector" aria-label="Close">✕</button>
+        <button type="button" class="btn sm icon" data-act="close-branch-selector" aria-label="Close"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
 
       <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
@@ -493,7 +499,7 @@
           </h2>
           <div style="font-size:12.5px;color:var(--muted)">Dynamic Q+1 revenue run-rate, collection velocity, and statutory tax reserves across regional outlets.</div>
         </div>
-        <button type="button" class="btn sm icon" data-act="close-branch-forecast" aria-label="Close">✕</button>
+        <button type="button" class="btn sm icon" data-act="close-branch-forecast" aria-label="Close"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
 
       <!-- Scenario Selector Bar -->
@@ -530,7 +536,7 @@
           </h2>
           <div style="font-size:12.5px;color:var(--muted)">Master catalog of goods &amp; services with HSN/SAC codes, pricing &amp; GST tax rates.</div>
         </div>
-        <button type="button" class="btn sm icon" data-act="close-product-registry" aria-label="Close">✕</button>
+        <button type="button" class="btn sm icon" data-act="close-product-registry" aria-label="Close"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
 
       <!-- Search & Action Bar -->
@@ -602,7 +608,7 @@
           </h2>
           <div style="font-size:12.5px;color:var(--muted)">Test real-time client presentation across WhatsApp Web Enterprise &amp; Branded Corporate Email.</div>
         </div>
-        <button type="button" class="btn sm icon" data-act="close-dispatch-simulator" aria-label="Close">✕</button>
+        <button type="button" class="btn sm icon" data-act="close-dispatch-simulator" aria-label="Close"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
 
       <!-- Channel Switcher & Invoice Selector -->
@@ -663,7 +669,7 @@
           </h2>
           <p style="margin:4px 0 0;font-size:12px;color:var(--muted)">Statutory Indian GST breakdown (B2B vs B2C) &amp; CA-ready audit schedules</p>
         </div>
-        <button type="button" class="btn sm ghost icon" data-act="close-gst-summary" style="font-size:16px;padding:4px 8px">✕</button>
+        <button type="button" class="btn sm ghost icon" data-act="close-gst-summary" aria-label="Close" style="padding:4px 8px;display:inline-flex;align-items:center;justify-content:center"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div id="gstSummaryContent" style="overflow-y:auto;flex:1;padding-right:4px">
         <!-- Rendered dynamically -->
@@ -689,7 +695,7 @@
           </h2>
           <p style="margin:4px 0 0;font-size:12px;color:var(--muted)">Select standard accounting periods or a custom date range to filter your cashflow metrics, ledger, and analytics</p>
         </div>
-        <button type="button" class="btn sm ghost icon" data-act="close-period-selector" style="font-size:16px;padding:4px 8px">✕</button>
+        <button type="button" class="btn sm ghost icon" data-act="close-period-selector" aria-label="Close" style="padding:4px 8px;display:inline-flex;align-items:center;justify-content:center"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
 
       <div id="periodSelectorBody" style="overflow-y:auto;flex:1;padding-right:4px">
@@ -901,7 +907,7 @@
     <form method="dialog" class="dlg" style="padding:24px;display:flex;flex-direction:column;gap:16px">
       <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line-2);padding-bottom:12px">
         <h2 style="margin:0;font-size:18px;display:flex;align-items:center;gap:8px"><span>⌨️</span> Keyboard Shortcuts</h2>
-        <button type="button" class="btn ghost icon" data-act="shortcuts-dlg-close" aria-label="Close" style="font-size:18px;cursor:pointer">✕</button>
+        <button type="button" class="btn ghost icon" data-act="shortcuts-dlg-close" aria-label="Close" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg class="zf-ic i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div style="display:grid;grid-template-columns:1fr auto;gap:12px;font-size:13px;align-items:center">
         <span style="color:var(--text)">Command Palette</span><kbd style="padding:4px 8px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:6px;font-size:11px;font-weight:600">Ctrl + K / ⌘ K</kbd>
@@ -921,7 +927,7 @@
     <form method="dialog" class="dlg" id="passwordResetForm" style="padding:24px;display:flex;flex-direction:column;gap:14px">
       <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line-2);padding-bottom:12px">
         <h2 style="font-size:17px;font-weight:800;color:var(--text);margin:0">Set New Password</h2>
-        <button type="button" class="btn sm ghost" data-act="close-reset-dlg" style="padding:4px 8px;border-radius:8px">✕</button>
+        <button type="button" class="btn sm ghost" data-act="close-reset-dlg" aria-label="Close" style="padding:4px 8px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <p style="font-size:12px;color:var(--muted);margin:0">Enter a secure new password for <strong id="resetEmailLabel">your account</strong>.</p>
       <div id="resetErrorMsg" style="display:none;padding:8px 12px;border-radius:8px;font-size:12px;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3)"></div>
@@ -944,7 +950,7 @@
     <form method="dialog" class="dlg" style="padding:24px;display:flex;flex-direction:column;gap:16px">
       <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line-2);padding-bottom:12px">
         <h2 style="font-size:17px;font-weight:800;color:var(--text);margin:0;display:flex;align-items:center;gap:8px"><span>' + icon('cloud', 16) + '</span> Cloud Workspace Sync Setup</h2>
-        <button type="button" class="btn sm ghost" data-act="close-migration-dlg" style="padding:4px 8px;border-radius:8px">✕</button>
+        <button type="button" class="btn sm ghost" data-act="close-migration-dlg" aria-label="Close" style="padding:4px 8px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <p style="font-size:13px;color:var(--text);margin:0;line-height:1.5">
         You are signed in as <strong id="migrationUserEmail">account</strong>. We found existing invoices on this device. Choose how to synchronize your business workspace:
@@ -989,7 +995,7 @@
     <form method="dialog" class="dlg" style="padding:24px;display:flex;flex-direction:column;gap:14px">
       <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line-2);padding-bottom:12px">
         <h2 style="font-size:17px;font-weight:800;color:#ef4444;margin:0;display:flex;align-items:center;gap:8px"><span>⚠️</span> Cloud Concurrency Conflict</h2>
-        <button type="button" class="btn sm ghost" data-act="close-conflict-dlg" style="padding:4px 8px;border-radius:8px">✕</button>
+        <button type="button" class="btn sm ghost" data-act="close-conflict-dlg" aria-label="Close" style="padding:4px 8px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <p style="font-size:12px;color:var(--muted);margin:0">
         This invoice was modified on another device before your changes could sync. Both versions are preserved. Choose which version to keep:
@@ -1020,7 +1026,7 @@
           <h2 style="font-size:18px;font-weight:800;color:var(--text);margin:0 0 4px;letter-spacing:-0.02em">Invoice Design Studio &amp; Template Gallery</h2>
           <p style="font-size:12.5px;color:var(--muted);margin:0">Select a curated design archetype and customize typography, accent palette, and official seals in real time</p>
         </div>
-        <button type="button" class="btn sm ghost icon" data-act="close-studio-modal" aria-label="Close Studio" style="width:34px;height:34px;border-radius:10px;font-size:16px">✕</button>
+        <button type="button" class="btn sm ghost icon" data-act="close-studio-modal" aria-label="Close Studio" style="width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center"><svg class="zf-ic i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
 
       <!-- Studio 2-Column Split Workspace -->

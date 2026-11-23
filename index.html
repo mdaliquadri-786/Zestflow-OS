@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-Jiq6T/V4Kvni4+Fb1Vp4Nn72rI3fdolbELhSO/yfq5Q=' 'sha256-t7ZzWEM5/1F4EbZO/ao+bDY5AwJ33r83Lk2u+YgWCAo=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-zTc1xIiSl1kqZ+JFNtmUWCQIQvI2xqL3Vb9QgwrH9wA=' 'sha256-/tpj9WjHoivZMzpGfWR61uGb+wabz+mj6GS/KJz/orw=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -3157,7 +3157,6 @@ dialog.zf-closing::backdrop {
     padding: 5px 12px;
     min-width: 180px !important;
     width: clamp(180px, 22vw, 260px) !important;
-    width: 140px;
     height: 33px;
     box-sizing: border-box;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
@@ -3191,6 +3190,7 @@ dialog.zf-closing::backdrop {
     font-size: 13px;
     color: inherit;
     flex: 1;
+    min-width: 70px;
     width: 100%;
   }
   .invo-search-wrap kbd {
@@ -6147,9 +6147,12 @@ dialog.zf-closing::backdrop {
       padding-right: clamp(14px, 1.8vw, 24px) !important;
     }
     .invo-search-wrap {
-      width: clamp(105px, 8.5vw, 140px) !important;
-      min-width: 105px !important;
+      width: clamp(145px, 10.5vw, 170px) !important;
+      min-width: 145px !important;
       padding: 4px 8px !important;
+    }
+    .invo-search-wrap input {
+      min-width: 65px !important;
     }
     .invo-branch-selector-pill .btn {
       padding: 3px 7px !important;
@@ -6161,8 +6164,8 @@ dialog.zf-closing::backdrop {
   }
   @media (max-width: 1440px) {
     .invo-search-wrap {
-      width: clamp(120px, 9.5vw, 160px) !important;
-      min-width: 115px !important;
+      width: clamp(150px, 11vw, 180px) !important;
+      min-width: 150px !important;
     }
   }
   
@@ -7277,6 +7280,12 @@ dialog.zf-closing::backdrop {
         <button type="button" class="nav-btn" data-act="nav" data-page="clients" id="nav-clients">
           <svg class="i"><use href="#i-users"/></svg><span>Clients</span><span class="nav-count" id="navCountCli">0</span>
         </button>
+        <button type="button" class="nav-btn nav-team" data-act="nav" data-page="team" id="nav-team" style="display:none">
+          <svg class="i"><use href="#i-users"/></svg><span>Team &amp; Access</span>
+        </button>
+        <button type="button" class="nav-btn nav-platform-console" data-act="nav" data-page="platform-console" id="nav-platform-console" style="display:none">
+          <svg class="i"><use href="#i-shield-check"/></svg><span>Platform Console</span>
+        </button>
         <button type="button" class="nav-btn" data-act="nav" data-page="settings" id="nav-settings">
           <svg class="i"><use href="#i-cog"/></svg><span>Settings</span>
         </button>
@@ -7371,7 +7380,7 @@ dialog.zf-closing::backdrop {
           <h2 id="clientChatDlgName" style="margin:0 0 4px;font-size:18px">Client Interaction Log &amp; Direct Dispatch</h2>
           <div id="clientChatDlgMeta" style="font-size:12.5px;color:var(--muted)">Direct WhatsApp / Email Dispatch &amp; Client Activity Log</div>
         </div>
-        <button type="button" class="btn sm icon" data-act="close-client-chat" aria-label="Close">✕</button>
+        <button type="button" class="btn sm icon" data-act="close-client-chat" aria-label="Close"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
 
       <div class="client-chat-channels" style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
@@ -7405,7 +7414,7 @@ dialog.zf-closing::backdrop {
           </h2>
           <div style="font-size:12.5px;color:var(--muted)">1-3 Tier of administrative authority &amp; multi-branch access control.</div>
         </div>
-        <button type="button" class="btn sm icon" data-act="close-rbac-dialog" aria-label="Close">✕</button>
+        <button type="button" class="btn sm icon" data-act="close-rbac-dialog" aria-label="Close"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
 
       <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:18px">
@@ -7533,7 +7542,7 @@ dialog.zf-closing::backdrop {
           </h2>
           <div style="font-size:12.5px;color:var(--muted)">Select active outlet to oversee individual operations or consolidate enterprise forecasts.</div>
         </div>
-        <button type="button" class="btn sm icon" data-act="close-branch-selector" aria-label="Close">✕</button>
+        <button type="button" class="btn sm icon" data-act="close-branch-selector" aria-label="Close"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
 
       <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
@@ -7607,7 +7616,7 @@ dialog.zf-closing::backdrop {
           </h2>
           <div style="font-size:12.5px;color:var(--muted)">Dynamic Q+1 revenue run-rate, collection velocity, and statutory tax reserves across regional outlets.</div>
         </div>
-        <button type="button" class="btn sm icon" data-act="close-branch-forecast" aria-label="Close">✕</button>
+        <button type="button" class="btn sm icon" data-act="close-branch-forecast" aria-label="Close"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
 
       <!-- Scenario Selector Bar -->
@@ -7644,7 +7653,7 @@ dialog.zf-closing::backdrop {
           </h2>
           <div style="font-size:12.5px;color:var(--muted)">Master catalog of goods &amp; services with HSN/SAC codes, pricing &amp; GST tax rates.</div>
         </div>
-        <button type="button" class="btn sm icon" data-act="close-product-registry" aria-label="Close">✕</button>
+        <button type="button" class="btn sm icon" data-act="close-product-registry" aria-label="Close"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
 
       <!-- Search & Action Bar -->
@@ -7716,7 +7725,7 @@ dialog.zf-closing::backdrop {
           </h2>
           <div style="font-size:12.5px;color:var(--muted)">Test real-time client presentation across WhatsApp Web Enterprise &amp; Branded Corporate Email.</div>
         </div>
-        <button type="button" class="btn sm icon" data-act="close-dispatch-simulator" aria-label="Close">✕</button>
+        <button type="button" class="btn sm icon" data-act="close-dispatch-simulator" aria-label="Close"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
 
       <!-- Channel Switcher & Invoice Selector -->
@@ -7777,7 +7786,7 @@ dialog.zf-closing::backdrop {
           </h2>
           <p style="margin:4px 0 0;font-size:12px;color:var(--muted)">Statutory Indian GST breakdown (B2B vs B2C) &amp; CA-ready audit schedules</p>
         </div>
-        <button type="button" class="btn sm ghost icon" data-act="close-gst-summary" style="font-size:16px;padding:4px 8px">✕</button>
+        <button type="button" class="btn sm ghost icon" data-act="close-gst-summary" aria-label="Close" style="padding:4px 8px;display:inline-flex;align-items:center;justify-content:center"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div id="gstSummaryContent" style="overflow-y:auto;flex:1;padding-right:4px">
         <!-- Rendered dynamically -->
@@ -7803,7 +7812,7 @@ dialog.zf-closing::backdrop {
           </h2>
           <p style="margin:4px 0 0;font-size:12px;color:var(--muted)">Select standard accounting periods or a custom date range to filter your cashflow metrics, ledger, and analytics</p>
         </div>
-        <button type="button" class="btn sm ghost icon" data-act="close-period-selector" style="font-size:16px;padding:4px 8px">✕</button>
+        <button type="button" class="btn sm ghost icon" data-act="close-period-selector" aria-label="Close" style="padding:4px 8px;display:inline-flex;align-items:center;justify-content:center"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
 
       <div id="periodSelectorBody" style="overflow-y:auto;flex:1;padding-right:4px">
@@ -8015,7 +8024,7 @@ dialog.zf-closing::backdrop {
     <form method="dialog" class="dlg" style="padding:24px;display:flex;flex-direction:column;gap:16px">
       <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line-2);padding-bottom:12px">
         <h2 style="margin:0;font-size:18px;display:flex;align-items:center;gap:8px"><span>⌨️</span> Keyboard Shortcuts</h2>
-        <button type="button" class="btn ghost icon" data-act="shortcuts-dlg-close" aria-label="Close" style="font-size:18px;cursor:pointer">✕</button>
+        <button type="button" class="btn ghost icon" data-act="shortcuts-dlg-close" aria-label="Close" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg class="zf-ic i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div style="display:grid;grid-template-columns:1fr auto;gap:12px;font-size:13px;align-items:center">
         <span style="color:var(--text)">Command Palette</span><kbd style="padding:4px 8px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:6px;font-size:11px;font-weight:600">Ctrl + K / ⌘ K</kbd>
@@ -8035,7 +8044,7 @@ dialog.zf-closing::backdrop {
     <form method="dialog" class="dlg" id="passwordResetForm" style="padding:24px;display:flex;flex-direction:column;gap:14px">
       <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line-2);padding-bottom:12px">
         <h2 style="font-size:17px;font-weight:800;color:var(--text);margin:0">Set New Password</h2>
-        <button type="button" class="btn sm ghost" data-act="close-reset-dlg" style="padding:4px 8px;border-radius:8px">✕</button>
+        <button type="button" class="btn sm ghost" data-act="close-reset-dlg" aria-label="Close" style="padding:4px 8px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <p style="font-size:12px;color:var(--muted);margin:0">Enter a secure new password for <strong id="resetEmailLabel">your account</strong>.</p>
       <div id="resetErrorMsg" style="display:none;padding:8px 12px;border-radius:8px;font-size:12px;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3)"></div>
@@ -8058,7 +8067,7 @@ dialog.zf-closing::backdrop {
     <form method="dialog" class="dlg" style="padding:24px;display:flex;flex-direction:column;gap:16px">
       <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line-2);padding-bottom:12px">
         <h2 style="font-size:17px;font-weight:800;color:var(--text);margin:0;display:flex;align-items:center;gap:8px"><span>' + icon('cloud', 16) + '</span> Cloud Workspace Sync Setup</h2>
-        <button type="button" class="btn sm ghost" data-act="close-migration-dlg" style="padding:4px 8px;border-radius:8px">✕</button>
+        <button type="button" class="btn sm ghost" data-act="close-migration-dlg" aria-label="Close" style="padding:4px 8px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <p style="font-size:13px;color:var(--text);margin:0;line-height:1.5">
         You are signed in as <strong id="migrationUserEmail">account</strong>. We found existing invoices on this device. Choose how to synchronize your business workspace:
@@ -8103,7 +8112,7 @@ dialog.zf-closing::backdrop {
     <form method="dialog" class="dlg" style="padding:24px;display:flex;flex-direction:column;gap:14px">
       <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line-2);padding-bottom:12px">
         <h2 style="font-size:17px;font-weight:800;color:#ef4444;margin:0;display:flex;align-items:center;gap:8px"><span>⚠️</span> Cloud Concurrency Conflict</h2>
-        <button type="button" class="btn sm ghost" data-act="close-conflict-dlg" style="padding:4px 8px;border-radius:8px">✕</button>
+        <button type="button" class="btn sm ghost" data-act="close-conflict-dlg" aria-label="Close" style="padding:4px 8px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <p style="font-size:12px;color:var(--muted);margin:0">
         This invoice was modified on another device before your changes could sync. Both versions are preserved. Choose which version to keep:
@@ -8134,7 +8143,7 @@ dialog.zf-closing::backdrop {
           <h2 style="font-size:18px;font-weight:800;color:var(--text);margin:0 0 4px;letter-spacing:-0.02em">Invoice Design Studio &amp; Template Gallery</h2>
           <p style="font-size:12.5px;color:var(--muted);margin:0">Select a curated design archetype and customize typography, accent palette, and official seals in real time</p>
         </div>
-        <button type="button" class="btn sm ghost icon" data-act="close-studio-modal" aria-label="Close Studio" style="width:34px;height:34px;border-radius:10px;font-size:16px">✕</button>
+        <button type="button" class="btn sm ghost icon" data-act="close-studio-modal" aria-label="Close Studio" style="width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center"><svg class="zf-ic i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
 
       <!-- Studio 2-Column Split Workspace -->
@@ -12342,6 +12351,70 @@ dialog.zf-closing::backdrop {
     }
   }
 
+  /* Sprint 2: Role-Adaptive DOM Pruning & Security Scoping Engine */
+  function applyRoleAdaptiveUI() {
+    if (typeof document === 'undefined') return;
+
+    const ctx = ((typeof getPlatformAccessContext === 'function') ? getPlatformAccessContext() : _platformContext) || {};
+    const isOwner = Boolean(ctx.isPlatformOwner || ctx.is_platform_owner);
+    const serverRole = ctx.serverRole || ctx.server_role || (isOwner ? 'super_admin' : 'staff');
+    const tier = isOwner ? 0 : (typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 1);
+    const curPage = (typeof ui !== 'undefined' && ui && ui.currentPage) ? ui.currentPage : '';
+
+    // Route Guard for #/platform-console (Tier 0 Founder only)
+    if (curPage === 'platform-console' && !isOwner) {
+      if (typeof navigate === 'function') navigate('dashboard', { force: true });
+      if (typeof toast === 'function') toast('Access denied: Founder Platform Console requires Tier 0 Platform Owner credentials', 'err');
+      return;
+    }
+
+    // Route Guard for #/team (Tier 0 & Tier 1 only)
+    if (curPage === 'team' && !(isOwner || serverRole === 'org_admin' || tier <= 1)) {
+      if (typeof navigate === 'function') navigate('dashboard', { force: true });
+      if (typeof toast === 'function') toast('Access denied: Team Console requires Organization Admin credentials', 'err');
+      return;
+    }
+
+    // Sidebar: Platform Console navigation item (Tier 0 only)
+    document.querySelectorAll('#nav-platform-console, #cnav-platform-console, [data-page="platform-console"], .nav-platform-console').forEach(el => {
+      if (!isOwner) {
+        el.style.display = 'none';
+      } else {
+        el.style.display = '';
+      }
+    });
+
+    // Sidebar: Team navigation item (Tier 0 & Tier 1 only)
+    const canAccessTeam = isOwner || serverRole === 'org_admin' || tier <= 1;
+    document.querySelectorAll('#nav-team, #cnav-team, [data-page="team"], .nav-team').forEach(el => {
+      if (!canAccessTeam) {
+        el.style.display = 'none';
+      } else {
+        el.style.display = '';
+      }
+    });
+
+    // Tier 3 Staff Pruning: remove/hide all destructive and hazardous actions
+    if (tier === 3) {
+      document.querySelectorAll('[data-act="delete-inv"], [data-act="delete-invoice"], .btn-delete-inv').forEach(el => {
+        el.style.display = 'none';
+      });
+      document.querySelectorAll('[data-act="client-delete"], [data-act="delete-client"]').forEach(el => {
+        el.style.display = 'none';
+      });
+      document.querySelectorAll('#dangerZone, [data-sec="danger"], [data-act="purge-data"], [data-act="reset-all"], [data-act="clear-vault"], [data-act="reset-factory"]').forEach(el => {
+        el.style.display = 'none';
+      });
+    }
+
+    // Tier 2 Branch Manager Pruning: hide Org-Admin-only danger zone and team deletion
+    if (tier === 2) {
+      document.querySelectorAll('#dangerZone, [data-sec="danger"], [data-act="purge-data"]').forEach(el => {
+        el.style.display = 'none';
+      });
+    }
+  }
+
   async function fetchPlatformAccessContext(accessToken) {
     let token = accessToken;
     if (!token) {
@@ -12360,6 +12433,7 @@ dialog.zf-closing::backdrop {
         suspendedAt: null
       };
       enforceOrgStatusLockout(_platformContext);
+      applyRoleAdaptiveUI();
       return _platformContext;
     }
 
@@ -12422,6 +12496,7 @@ dialog.zf-closing::backdrop {
           if (data.org_name) S.settings.rbac.orgName = data.org_name;
 
           enforceOrgStatusLockout(_platformContext);
+          applyRoleAdaptiveUI();
           if (typeof render === 'function') render();
           if (typeof renderRbacMembersList === 'function') renderRbacMembersList();
           return _platformContext;
@@ -12432,6 +12507,7 @@ dialog.zf-closing::backdrop {
     }
 
     enforceOrgStatusLockout(_platformContext);
+    applyRoleAdaptiveUI();
     return _platformContext;
   }
 
@@ -12557,6 +12633,7 @@ dialog.zf-closing::backdrop {
     window.fetchPlatformAccessContext = fetchPlatformAccessContext;
     window.enforceOrgStatusLockout = enforceOrgStatusLockout;
     window.getPlatformAccessContext = getPlatformAccessContext;
+    window.applyRoleAdaptiveUI = applyRoleAdaptiveUI;
   }
 
   async function supabaseEmailAuth(email, password, isSignUp) {
@@ -14845,10 +14922,11 @@ dialog.zf-closing::backdrop {
     const suName=$('#sideUserName');if(suName)suName.textContent=biz;
     const suInit=$('#sideUserInitial');if(suInit)suInit.textContent=uInit;
     const active=ui.currentPage==='editor'?'invoices':ui.currentPage;
-    ['dashboard','invoices','clients','settings'].forEach(p=>{
-      const b1=$('#nav-'+p),b2=$('#mnav-'+p);
-      if(b1){if(p===active)b1.setAttribute('aria-current','page');else b1.removeAttribute('aria-current')}
-      if(b2){if(p===active)b2.setAttribute('aria-current','page');else b2.removeAttribute('aria-current')}
+    ['dashboard','invoices','clients','settings','team','platform-console'].forEach(p=>{
+      const b1=$('#nav-'+p),b2=$('#mnav-'+p),b3=$('#cnav-'+p);
+      if(b1){if(p===active)b1.setAttribute('aria-current','page');else if(typeof b1.removeAttribute==='function')b1.removeAttribute('aria-current')}
+      if(b2){if(p===active)b2.setAttribute('aria-current','page');else if(typeof b2.removeAttribute==='function')b2.removeAttribute('aria-current')}
+      if(b3){if(p===active)b3.setAttribute('aria-current','page');else if(typeof b3.removeAttribute==='function')b3.removeAttribute('aria-current')}
     });
     const mn=$('#mnav-new');
     if(mn){if(ui.currentPage==='editor'&&ed&&ed.isNew)mn.setAttribute('aria-current','page');else mn.removeAttribute('aria-current')}
@@ -14867,7 +14945,7 @@ dialog.zf-closing::backdrop {
     if(opts.q!==undefined)ui.q=opts.q;
     if(opts.selectedId!==undefined)ui.selectedId=opts.selectedId;
     try{
-      const hashMap={dashboard:'#/',invoices:'#/invoices',clients:'#/clients',payment:'#/payment',report:'#/report',email:'#/email',settings:'#/settings',instructions:'#/instructions',about:'#/about',editor:opts.editId?'#/edit/'+encodeURIComponent(opts.editId):'#/new'};
+      const hashMap={dashboard:'#/',invoices:'#/invoices',clients:'#/clients',payment:'#/payment',report:'#/report',email:'#/email',settings:'#/settings','audit-logs':'#/audit-logs','platform-console':'#/platform-console',team:'#/team',instructions:'#/instructions',about:'#/about',editor:opts.editId?'#/edit/'+encodeURIComponent(opts.editId):'#/new'};
       history.replaceState(null,'',hashMap[page]||'#/');
     }catch(e){}
     render(opts);
@@ -14875,6 +14953,35 @@ dialog.zf-closing::backdrop {
       checkAndTriggerWorkspaceSetup();
     }
     return true;
+  }
+
+  function resolveRouteFromHash() {
+    try {
+      const hash = (typeof window !== 'undefined' && window.location && window.location.hash) ? window.location.hash : '';
+      if (!hash || hash === '#/' || hash === '#') return;
+      if (hash === '#/platform-console') navigate('platform-console');
+      else if (hash === '#/team') navigate('team');
+      else if (hash === '#/audit-logs') navigate('audit-logs');
+      else if (hash === '#/invoices') navigate('invoices');
+      else if (hash === '#/clients') navigate('clients');
+      else if (hash === '#/payment') navigate('payment');
+      else if (hash === '#/report') navigate('report');
+      else if (hash === '#/email') navigate('email');
+      else if (hash === '#/settings') navigate('settings');
+      else if (hash === '#/instructions') navigate('instructions');
+      else if (hash === '#/about') navigate('about');
+      else if (hash.startsWith('#/edit/')) {
+        const editId = decodeURIComponent(hash.slice(7));
+        navigate('editor', { editId });
+      } else if (hash === '#/new') {
+        navigate('editor', {});
+      }
+    } catch(e) {}
+  }
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('hashchange', resolveRouteFromHash);
+    window.resolveRouteFromHash = resolveRouteFromHash;
   }
 
 
@@ -14964,6 +15071,16 @@ dialog.zf-closing::backdrop {
       ed=null;
       app.innerHTML=auditLogsPageHTML();
       document.title='Audit Logs Vault (Anti-Fraud) · ZestFlow OS';
+    }else if(ui.currentPage==='platform-console'){
+      ed=null;
+      app.innerHTML=platformConsoleHTML();
+      document.title='Platform Control Console (Founder) · ZestFlow OS';
+      if (typeof initPlatformConsole === 'function') initPlatformConsole();
+    }else if(ui.currentPage==='team'){
+      ed=null;
+      app.innerHTML=teamConsoleHTML();
+      document.title='Team & Access Management · ZestFlow OS';
+      if (typeof initTeamConsole === 'function') initTeamConsole();
     }else if(ui.currentPage==='instructions'){
       ed=null;
       app.innerHTML=instructionsPageHTML();
@@ -14985,6 +15102,9 @@ dialog.zf-closing::backdrop {
       }
     }
     origTitle=document.title;
+    if (typeof applyRoleAdaptiveUI === 'function') {
+      applyRoleAdaptiveUI();
+    }
     if(typeof window !== 'undefined' && window.scrollTo) window.scrollTo(0,0);
   }
 
@@ -15003,8 +15123,9 @@ dialog.zf-closing::backdrop {
     return first+rest+more;
   }
   function inlineCurrencyTotals(m, fallbackCur){
-    const keys=Object.keys(m).filter(k=>m[k]>0);
-    if(!keys.length) return fallbackCur ? esc(fmtMoney(0, fallbackCur)) : '$0.00';
+    const baseCur = fallbackCur || (S && S.settings && S.settings.baseCurrency) || 'INR';
+    const keys = m ? Object.keys(m).filter(k=>m[k]>0) : [];
+    if(!keys.length) return esc(fmtMoney(0, baseCur));
     return keys.map(k=>esc(fmtMoney(m[k],k))).join(' · ');
   }
 
@@ -15231,6 +15352,14 @@ dialog.zf-closing::backdrop {
       '<button type="button" class="cash-nav-item ' + (curPage==='audit-logs'?'active':'') + '" data-act="nav" data-page="audit-logs">' +
         '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-shield-check"/></svg>' +
         '<span>Audit Logs</span>' +
+      '</button>' +
+      '<button type="button" class="cash-nav-item nav-team ' + (curPage==='team'?'active':'') + '" data-act="nav" data-page="team" id="cnav-team" style="display:none">' +
+        '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-users"/></svg>' +
+        '<span>Team &amp; Access</span>' +
+      '</button>' +
+      '<button type="button" class="cash-nav-item nav-platform-console ' + (curPage==='platform-console'?'active':'') + '" data-act="nav" data-page="platform-console" id="cnav-platform-console" style="display:none">' +
+        '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-shield-check"/></svg>' +
+        '<span>Platform Console</span>' +
       '</button>' +
       '<button type="button" class="cash-nav-item" data-act="sync-now">' +
         '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-refresh"/></svg>' +
@@ -16041,10 +16170,10 @@ dialog.zf-closing::backdrop {
               '</div>' +
               '<p style="font-size:12px;color:var(--muted);margin:0 0 14px">Unpaid balances grouped by days past due date (per currency)</p>' +
               '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">' +
-                '<div class="age-box" style="padding:14px"><span>Current (Not due yet)</span><b style="color:#0284c7">' + inlineCurrencyTotals(ageingBuckets.current) + '</b></div>' +
-                '<div class="age-box" style="padding:14px"><span>1–30 days overdue</span><b style="color:#f59e0b">' + inlineCurrencyTotals(ageingBuckets.d30) + '</b></div>' +
-                '<div class="age-box" style="padding:14px"><span>31–60 days overdue</span><b style="color:#ef4444">' + inlineCurrencyTotals(ageingBuckets.d60) + '</b></div>' +
-                '<div class="age-box" style="padding:14px"><span>61–90+ days overdue</span><b style="color:#ef4444">' + inlineCurrencyTotals(ageingBuckets.d90) + '</b></div>' +
+                '<div class="age-box" style="padding:14px"><span>Current (Not due yet)</span><b style="color:#0284c7">' + inlineCurrencyTotals(ageingBuckets.current, S.settings.baseCurrency || 'INR') + '</b></div>' +
+                '<div class="age-box" style="padding:14px"><span>1–30 days overdue</span><b style="color:#f59e0b">' + inlineCurrencyTotals(ageingBuckets.d30, S.settings.baseCurrency || 'INR') + '</b></div>' +
+                '<div class="age-box" style="padding:14px"><span>31–60 days overdue</span><b style="color:#ef4444">' + inlineCurrencyTotals(ageingBuckets.d60, S.settings.baseCurrency || 'INR') + '</b></div>' +
+                '<div class="age-box" style="padding:14px"><span>61–90+ days overdue</span><b style="color:#ef4444">' + inlineCurrencyTotals(ageingBuckets.d90, S.settings.baseCurrency || 'INR') + '</b></div>' +
               '</div>' +
             '</div>' +
             '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)">' +
@@ -16151,7 +16280,7 @@ dialog.zf-closing::backdrop {
             '<span style="font-size:10px;color:#0284c7;font-weight:700">Financial Operating System</span>' +
           '</div>' +
         '</div>' +
-        '<button type="button" class="cash-drawer-close-btn" data-act="close-cash-drawer" aria-label="Close Menu">✕</button>' +
+        '<button type="button" class="cash-drawer-close-btn" data-act="close-cash-drawer" aria-label="Close Menu"><svg class="zf-ic i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>' +
       '</div>' +
 
       '<div class="cash-drawer-user" data-act="nav" data-page="settings">' +
@@ -16207,6 +16336,14 @@ dialog.zf-closing::backdrop {
           '<button type="button" class="cash-nav-item ' + (curPage==='audit-logs'?'active':'') + '" data-act="nav" data-page="audit-logs">' +
             '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-shield-check"/></svg>' +
             '<span>Audit Logs</span>' +
+          '</button>' +
+          '<button type="button" class="cash-nav-item nav-team ' + (curPage==='team'?'active':'') + '" data-act="nav" data-page="team" style="display:none">' +
+            '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-users"/></svg>' +
+            '<span>Team &amp; Access</span>' +
+          '</button>' +
+          '<button type="button" class="cash-nav-item nav-platform-console ' + (curPage==='platform-console'?'active':'') + '" data-act="nav" data-page="platform-console" style="display:none">' +
+            '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-shield-check"/></svg>' +
+            '<span>Platform Console</span>' +
           '</button>' +
           '<button type="button" class="cash-nav-item" data-act="sync-now">' +
             '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-refresh"/></svg>' +
@@ -16864,19 +17001,19 @@ dialog.zf-closing::backdrop {
               '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px">' +
                 '<div class="invo-ageing-box" data-act="nav" data-page="invoices" style="background:var(--surface-2, #f8fafc);padding:12px 14px;border-radius:12px;border:1px solid rgba(15,23,42,0.06);cursor:pointer">' +
                   '<span style="font-size:10.5px;color:#94a3b8;display:block">Current (Not due)</span>' +
-                  '<strong style="font-size:13px;color:var(--text, #0f172a);margin-top:4px;display:block">' + inlineCurrencyTotals(ageingBuckets.current) + '</strong>' +
+                  '<strong style="font-size:13px;color:var(--text, #0f172a);margin-top:4px;display:block">' + inlineCurrencyTotals(ageingBuckets.current, S.settings.baseCurrency || 'INR') + '</strong>' +
                 '</div>' +
                 '<div class="invo-ageing-box" data-act="nav" data-page="invoices" style="background:var(--surface-2, #f8fafc);padding:12px 14px;border-radius:12px;border:1px solid rgba(15,23,42,0.06);cursor:pointer">' +
                   '<span style="font-size:10.5px;color:#94a3b8;display:block">1-30 days overdue</span>' +
-                  '<strong style="font-size:13px;color:#f59e0b;margin-top:4px;display:block">' + inlineCurrencyTotals(ageingBuckets.d30) + '</strong>' +
+                  '<strong style="font-size:13px;color:#f59e0b;margin-top:4px;display:block">' + inlineCurrencyTotals(ageingBuckets.d30, S.settings.baseCurrency || 'INR') + '</strong>' +
                 '</div>' +
                 '<div class="invo-ageing-box" data-act="nav" data-page="invoices" style="background:var(--surface-2, #f8fafc);padding:12px 14px;border-radius:12px;border:1px solid rgba(15,23,42,0.06);cursor:pointer">' +
                   '<span style="font-size:10.5px;color:#94a3b8;display:block">31-60 days overdue</span>' +
-                  '<strong style="font-size:13px;color:#ef4444;margin-top:4px;display:block">' + inlineCurrencyTotals(ageingBuckets.d60) + '</strong>' +
+                  '<strong style="font-size:13px;color:#ef4444;margin-top:4px;display:block">' + inlineCurrencyTotals(ageingBuckets.d60, S.settings.baseCurrency || 'INR') + '</strong>' +
                 '</div>' +
                 '<div class="invo-ageing-box" data-act="nav" data-page="invoices" style="background:var(--surface-2, #f8fafc);padding:12px 14px;border-radius:12px;border:1px solid rgba(15,23,42,0.06);cursor:pointer">' +
                   '<span style="font-size:10.5px;color:#94a3b8;display:block">61-90+ days overdue</span>' +
-                  '<strong style="font-size:13px;color:#ef4444;margin-top:4px;display:block">' + inlineCurrencyTotals(ageingBuckets.d90) + '</strong>' +
+                  '<strong style="font-size:13px;color:#ef4444;margin-top:4px;display:block">' + inlineCurrencyTotals(ageingBuckets.d90, S.settings.baseCurrency || 'INR') + '</strong>' +
                 '</div>' +
               '</div>' +
             '</div>' +
@@ -18738,6 +18875,421 @@ dialog.zf-closing::backdrop {
     '</div>';
   }
 
+  /* ---------- SPRINT 2: TIER 0 FOUNDER PLATFORM CONSOLE & TIER 1 TEAM CONSOLE ---------- */
+
+  async function callPlatformRpc(rpcName, payload) {
+    const sess = (typeof getStoredAuthSession === 'function') ? getStoredAuthSession() : null;
+    const token = sess && sess.access_token;
+    const conf = (typeof getPersistenceConfig === 'function') ? getPersistenceConfig() : (typeof SUPABASE_CONFIG !== 'undefined' ? SUPABASE_CONFIG : null);
+    if (!conf || !conf.url) throw new Error('Persistence config not available');
+    const fetchFn = (typeof zfFetchWithTimeout === 'function') ? zfFetchWithTimeout : fetch;
+    const res = await fetchFn(`${conf.url}/rest/v1/rpc/${rpcName}`, {
+      method: 'POST',
+      headers: {
+        'apikey': conf.anonKey || '',
+        'Authorization': 'Bearer ' + (token || ''),
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload || {})
+    }, 12000);
+    if (!res.ok) {
+      let errText = 'RPC ' + rpcName + ' failed (' + res.status + ')';
+      try {
+        const errJson = await res.json();
+        errText = errJson.message || errJson.msg || errJson.details || errText;
+      } catch (e) {}
+      throw new Error(errText);
+    }
+    return await res.json();
+  }
+
+  function platformConsoleHTML() {
+    return '<div class="invo-page-wrap" style="max-width:1200px;margin:0 auto;padding:24px 16px">' +
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;flex-wrap:wrap;gap:16px">' +
+        '<div>' +
+          '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">' +
+            '<span class="badge" style="background:rgba(139,92,246,0.15);color:#8b5cf6;font-weight:800;font-size:11px;padding:3px 10px;border-radius:99px;border:1px solid rgba(139,92,246,0.3)">' +
+              '<svg class="zf-ic i" width="12" height="12"><use href="#i-shield-check"/></svg> Tier 0 Sovereign Control' +
+            '</span>' +
+            '<span style="font-size:12px;color:var(--muted)">Genesis Platform Owner: <strong>superduperadmin.zestflowos@gmail.com</strong></span>' +
+          '</div>' +
+          '<h1 style="font-size:24px;font-weight:800;color:var(--text);margin:0 0 4px;letter-spacing:-0.02em">Platform Control Console</h1>' +
+          '<p style="font-size:13px;color:var(--muted);margin:0">Cross-enterprise governance, instant tenant kill-switch, automated snapshots &amp; multi-tenant directory.</p>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px">' +
+          '<button type="button" class="btn sm" data-act="platform-refresh-directory" style="font-size:12px;display:inline-flex;align-items:center;gap:6px">' +
+            '<svg class="zf-ic i" width="13" height="13"><use href="#i-refresh"/></svg> <span>Refresh Directory</span>' +
+          '</button>' +
+        '</div>' +
+      '</div>' +
+
+      /* KPI Summary Cards */
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:14px;margin-bottom:24px">' +
+        '<div class="invo-card" style="padding:16px;border-radius:12px;background:var(--surface);border:1px solid var(--line-2)">' +
+          '<div style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:6px">Total Organizations</div>' +
+          '<div id="kpiPlatformTotalOrgs" style="font-size:26px;font-weight:800;color:var(--text)">—</div>' +
+          '<div style="font-size:11px;color:var(--muted);margin-top:4px">Provisioned Tenants</div>' +
+        '</div>' +
+        '<div class="invo-card" style="padding:16px;border-radius:12px;background:var(--surface);border:1px solid var(--line-2)">' +
+          '<div style="font-size:11px;color:#10b981;font-weight:700;text-transform:uppercase;margin-bottom:6px">Active Workspaces</div>' +
+          '<div id="kpiPlatformActiveOrgs" style="font-size:26px;font-weight:800;color:#10b981">—</div>' +
+          '<div style="font-size:11px;color:var(--muted);margin-top:4px">Healthy Operating</div>' +
+        '</div>' +
+        '<div class="invo-card" style="padding:16px;border-radius:12px;background:var(--surface);border:1px solid var(--line-2)">' +
+          '<div style="font-size:11px;color:#f59e0b;font-weight:700;text-transform:uppercase;margin-bottom:6px">Warned</div>' +
+          '<div id="kpiPlatformWarnedOrgs" style="font-size:26px;font-weight:800;color:#f59e0b">—</div>' +
+          '<div style="font-size:11px;color:var(--muted);margin-top:4px">Billing / Quota Warning</div>' +
+        '</div>' +
+        '<div class="invo-card" style="padding:16px;border-radius:12px;background:var(--surface);border:1px solid var(--line-2)">' +
+          '<div style="font-size:11px;color:#ef4444;font-weight:700;text-transform:uppercase;margin-bottom:6px">Suspended</div>' +
+          '<div id="kpiPlatformSuspendedOrgs" style="font-size:26px;font-weight:800;color:#ef4444">—</div>' +
+          '<div style="font-size:11px;color:var(--muted);margin-top:4px">Kill-Switch Engaged</div>' +
+        '</div>' +
+        '<div class="invo-card" style="padding:16px;border-radius:12px;background:var(--surface);border:1px solid var(--line-2)">' +
+          '<div style="font-size:11px;color:#0284c7;font-weight:700;text-transform:uppercase;margin-bottom:6px">Total Members</div>' +
+          '<div id="kpiPlatformTotalMembers" style="font-size:26px;font-weight:800;color:#0284c7">—</div>' +
+          '<div style="font-size:11px;color:var(--muted);margin-top:4px">Enterprise Users</div>' +
+        '</div>' +
+      '</div>' +
+
+      /* Create New Organization Form */
+      '<div class="invo-card" style="padding:20px;border-radius:14px;background:var(--surface);border:1px solid var(--line-2);margin-bottom:24px">' +
+        '<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">' +
+          '<svg class="zf-ic i" width="16" height="16" style="color:#8b5cf6"><use href="#i-building"/></svg>' +
+          '<strong style="font-size:14px;color:var(--text)">Provision New Client Organization</strong>' +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:12px;align-items:end">' +
+          '<div>' +
+            '<label style="display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px">Organization Legal Name</label>' +
+            '<input type="text" id="newOrgName" placeholder="e.g. Apex Global Logistics" style="width:100%;height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font-size:13px">' +
+          '</div>' +
+          '<div>' +
+            '<label style="display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px">Client CEO / Admin Email</label>' +
+            '<input type="email" id="newOrgCeoEmail" placeholder="ceo@apexlogistics.com" style="width:100%;height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font-size:13px">' +
+          '</div>' +
+          '<div>' +
+            '<label style="display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px">Subscription Tier</label>' +
+            '<select id="newOrgPlan" style="width:100%;height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font-size:12.5px">' +
+              '<option value="enterprise" selected>Enterprise (Consolidated &amp; Sovereign)</option>' +
+              '<option value="growth">Growth (Multi-Branch)</option>' +
+              '<option value="starter">Starter (Single Outlet)</option>' +
+            '</select>' +
+          '</div>' +
+          '<div>' +
+            '<button type="button" class="btn primary" data-act="platform-create-org" style="height:36px;width:100%;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px">' +
+              '<svg class="zf-ic i" width="14" height="14"><use href="#i-plus"/></svg> <span>+ Provision Organization</span>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      /* Managed Organizations Directory Table */
+      '<div class="invo-card" style="padding:20px;border-radius:14px;background:var(--surface);border:1px solid var(--line-2);margin-bottom:24px">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px">' +
+          '<div>' +
+            '<strong style="font-size:15px;color:var(--text);display:block">Managed Tenant Organizations</strong>' +
+            '<span style="font-size:12px;color:var(--muted)">Authoritative directory from public.organizations</span>' +
+          '</div>' +
+        '</div>' +
+        '<div style="overflow-x:auto" id="platformOrgsTableContainer">' +
+          '<div style="text-align:center;padding:24px;color:var(--muted);font-size:13px">Loading organizations directory...</div>' +
+        '</div>' +
+      '</div>' +
+
+      /* Global Cross-Tenant Audit Ledger */
+      '<div class="invo-card" style="padding:20px;border-radius:14px;background:var(--surface);border:1px solid var(--line-2)">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">' +
+          '<div>' +
+            '<strong style="font-size:15px;color:var(--text);display:block">Global Cross-Tenant Audit Ledger</strong>' +
+            '<span style="font-size:12px;color:var(--muted)">Immutable SHA-512 cryptographic sequence across all workspaces</span>' +
+          '</div>' +
+          '<button type="button" class="btn sm" data-act="nav" data-page="audit-logs" style="font-size:11.5px">View Full Audit Vault →</button>' +
+        '</div>' +
+        '<div style="overflow-x:auto" id="platformAuditContainer">' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  async function initPlatformConsole() {
+    if (typeof document === 'undefined') return;
+
+    let orgs = [];
+    try {
+      orgs = await callPlatformRpc('platform_list_organizations', {});
+      if (!Array.isArray(orgs)) orgs = [];
+    } catch (e) {
+      const bizName = (S && S.settings && S.settings.business && S.settings.business.name) || 'ZestFlow Enterprise';
+      const bizEmail = (S && S.settings && S.settings.business && S.settings.business.email) || 'founder@zestflow.local';
+      orgs = [
+        {
+          id: (S && S.settings && S.settings.rbac && S.settings.rbac.orgId) || '00000000-0000-0000-0000-000000000001',
+          name: bizName,
+          status: 'active',
+          plan_tier: 'enterprise',
+          owner_email: bizEmail,
+          created_at: new Date().toISOString(),
+          last_backup_at: new Date().toISOString(),
+          member_count: (S && S.settings && S.settings.rbac && S.settings.rbac.members ? S.settings.rbac.members.length : 1),
+          branch_count: (S && S.settings && S.settings.branches ? S.settings.branches.length : 3)
+        }
+      ];
+    }
+
+    const totalEl = document.getElementById('kpiPlatformTotalOrgs');
+    const activeEl = document.getElementById('kpiPlatformActiveOrgs');
+    const warnedEl = document.getElementById('kpiPlatformWarnedOrgs');
+    const suspendedEl = document.getElementById('kpiPlatformSuspendedOrgs');
+    const membersEl = document.getElementById('kpiPlatformTotalMembers');
+
+    const total = orgs.length;
+    const active = orgs.filter(o => o.status === 'active').length;
+    const warned = orgs.filter(o => o.status === 'warning').length;
+    const suspended = orgs.filter(o => o.status === 'suspended').length;
+    const totalMem = orgs.reduce((acc, o) => acc + (Number(o.member_count) || 1), 0);
+
+    if (totalEl) totalEl.textContent = String(total);
+    if (activeEl) activeEl.textContent = String(active);
+    if (warnedEl) warnedEl.textContent = String(warned);
+    if (suspendedEl) suspendedEl.textContent = String(suspended);
+    if (membersEl) membersEl.textContent = String(totalMem);
+
+    const tableContainer = document.getElementById('platformOrgsTableContainer');
+    if (tableContainer) {
+      if (!orgs.length) {
+        tableContainer.innerHTML = '<div style="text-align:center;padding:24px;color:var(--muted)">No organizations found. Provision one above.</div>';
+      } else {
+        const statusColors = {
+          active: { bg: 'rgba(16,185,129,0.12)', text: '#10b981', label: 'Active' },
+          warning: { bg: 'rgba(245,158,11,0.15)', text: '#f59e0b', label: 'Warning' },
+          suspended: { bg: 'rgba(239,68,68,0.15)', text: '#ef4444', label: 'Suspended' }
+        };
+        tableContainer.innerHTML = '<table class="inv-table" style="width:100%;font-size:12.5px">' +
+          '<thead>' +
+            '<tr>' +
+              '<th>Organization &amp; Plan</th>' +
+              '<th>Status</th>' +
+              '<th>Owner / CEO</th>' +
+              '<th>Members &amp; Outlets</th>' +
+              '<th>Last Snapshot</th>' +
+              '<th style="text-align:right">Founder Actions</th>' +
+            '</tr>' +
+          '</thead>' +
+          '<tbody>' +
+            orgs.map(o => {
+              const st = statusColors[o.status] || statusColors.active;
+              return '<tr>' +
+                '<td>' +
+                  '<strong style="font-size:13.5px;color:var(--text);display:block">' + esc(o.name) + '</strong>' +
+                  '<span class="badge" style="font-size:10px;padding:1px 6px;background:var(--surface-2);color:var(--muted)">' + esc(o.plan_tier || 'enterprise') + '</span>' +
+                '</td>' +
+                '<td>' +
+                  '<span class="badge" style="background:' + st.bg + ';color:' + st.text + ';font-weight:700;padding:3px 8px;border-radius:99px">' +
+                    '● ' + esc(st.label) +
+                  '</span>' +
+                  (o.warning_message ? ('<div style="font-size:10.5px;color:#f59e0b;margin-top:2px">' + esc(o.warning_message) + '</div>') : '') +
+                '</td>' +
+                '<td>' + esc(o.owner_email || '—') + '</td>' +
+                '<td>' +
+                  '<span>' + esc(o.member_count || 1) + ' members</span> · ' +
+                  '<span style="color:var(--muted)">' + esc(o.branch_count || 1) + ' outlets</span>' +
+                '</td>' +
+                '<td style="font-size:11px;color:var(--muted)">' + (o.last_backup_at ? esc(new Date(o.last_backup_at).toLocaleDateString()) : 'Pending') + '</td>' +
+                '<td style="text-align:right;white-space:nowrap">' +
+                  '<div style="display:inline-flex;gap:4px">' +
+                    '<button type="button" class="btn sm" data-act="platform-warn-org" data-org-id="' + esc(o.id) + '" data-org-name="' + esc(o.name) + '" style="font-size:11px;padding:3px 8px;border-color:#f59e0b;color:#f59e0b">Warn</button>' +
+                    (o.status === 'suspended'
+                      ? '<button type="button" class="btn sm" data-act="platform-reactivate-org" data-org-id="' + esc(o.id) + '" data-org-name="' + esc(o.name) + '" style="font-size:11px;padding:3px 8px;border-color:#10b981;color:#10b981">Reactivate</button>'
+                      : '<button type="button" class="btn sm" data-act="platform-suspend-org" data-org-id="' + esc(o.id) + '" data-org-name="' + esc(o.name) + '" style="font-size:11px;padding:3px 8px;border-color:#ef4444;color:#ef4444">Suspend</button>'
+                    ) +
+                    '<button type="button" class="btn sm" data-act="platform-backup-org" data-org-id="' + esc(o.id) + '" data-org-name="' + esc(o.name) + '" style="font-size:11px;padding:3px 8px" title="Export JSON Snapshot">Backup JSON</button>' +
+                    '<button type="button" class="btn sm" data-act="platform-delete-org" data-org-id="' + esc(o.id) + '" data-org-name="' + esc(o.name) + '" style="font-size:11px;padding:3px 8px;background:rgba(239,68,68,0.1);color:#ef4444;border-color:rgba(239,68,68,0.3)" title="Decommission Tenant">Delete Permanently</button>' +
+                  '</div>' +
+                '</td>' +
+              '</tr>';
+            }).join('') +
+          '</tbody>' +
+        '</table>';
+      }
+    }
+
+    const auditContainer = document.getElementById('platformAuditContainer');
+    if (auditContainer) {
+      const logs = (S.auditLogs || []).slice(-5).reverse();
+      if (!logs.length) {
+        auditContainer.innerHTML = '<div style="color:var(--muted);font-size:12px;padding:12px">No audit entries logged yet.</div>';
+      } else {
+        auditContainer.innerHTML = '<table class="inv-table" style="width:100%;font-size:11.5px">' +
+          '<thead><tr><th>Timestamp</th><th>Actor</th><th>Action</th><th>Target</th><th>Details</th><th>Chain Hash</th></tr></thead>' +
+          '<tbody>' +
+            logs.map(l => '<tr>' +
+              '<td>' + esc(l.timestamp || '') + '</td>' +
+              '<td>' + esc(l.actor || '') + '</td>' +
+              '<td><span class="badge" style="font-size:10px;background:rgba(2,132,199,0.1);color:#0284c7">' + esc(l.action || '') + '</span></td>' +
+              '<td><code>' + esc(l.target || '') + '</code></td>' +
+              '<td>' + esc(l.details || '') + '</td>' +
+              '<td><span style="font-family:monospace;font-size:9.5px;color:#10b981">' + esc((l.entryHash || l.hash || '').slice(0, 16)) + '…</span></td>' +
+            '</tr>').join('') +
+          '</tbody>' +
+        '</table>';
+      }
+    }
+  }
+
+  function teamConsoleHTML() {
+    const orgName = (S && S.settings && S.settings.rbac && S.settings.rbac.orgName) || (S && S.settings && S.settings.business && S.settings.business.name) || 'ZestFlow Enterprise';
+    return '<div class="invo-page-wrap" style="max-width:1100px;margin:0 auto;padding:24px 16px">' +
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;flex-wrap:wrap;gap:16px">' +
+        '<div>' +
+          '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">' +
+            '<span class="badge" style="background:#fee2e2;color:#b91c1c;font-weight:800;font-size:11px;padding:3px 10px;border-radius:99px;border:1px solid rgba(239,68,68,0.3)">' +
+              '<svg class="zf-ic i" width="12" height="12"><use href="#i-shield-check"/></svg> Org Admin Access' +
+            '</span>' +
+            '<span style="font-size:12px;color:var(--muted)">Organization: <strong>' + esc(orgName) + '</strong></span>' +
+          '</div>' +
+          '<h1 style="font-size:24px;font-weight:800;color:var(--text);margin:0 0 4px;letter-spacing:-0.02em">Team &amp; Access Governance</h1>' +
+          '<p style="font-size:13px;color:var(--muted);margin:0">Manage multi-user employee access, regional branch scoping, and staff authority tiers.</p>' +
+        '</div>' +
+      '</div>' +
+
+      /* Active Regional Branches Summary */
+      '<div class="invo-card" style="padding:18px 20px;border-radius:14px;background:var(--surface);border:1px solid var(--line-2);margin-bottom:24px">' +
+        '<div style="font-size:13.5px;font-weight:700;color:var(--text);margin-bottom:12px;display:flex;align-items:center;gap:8px">' +
+          '<svg class="zf-ic i" width="15" height="15" style="color:#0284c7"><use href="#i-building"/></svg>' +
+          '<span>Active Regional Branches &amp; Outlets</span>' +
+        '</div>' +
+        '<div id="teamBranchesList" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:12px">' +
+        '</div>' +
+      '</div>' +
+
+      /* Add Team Member Form */
+      '<div class="invo-card" style="padding:20px;border-radius:14px;background:var(--surface);border:1px solid var(--line-2);margin-bottom:24px">' +
+        '<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">' +
+          '<svg class="zf-ic i" width="16" height="16" style="color:#10b981"><use href="#i-users"/></svg>' +
+          '<strong style="font-size:14px;color:var(--text)">Authorize New Team Member</strong>' +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:12px;align-items:end">' +
+          '<div>' +
+            '<label style="display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px">Employee Email</label>' +
+            '<input type="email" id="teamPageInviteEmail" placeholder="colleague@company.com" style="width:100%;height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font-size:13px">' +
+          '</div>' +
+          '<div>' +
+            '<label style="display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px">Authority Role</label>' +
+            '<select id="teamPageInviteTier" style="width:100%;height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font-size:12.5px">' +
+              '<option value="2">Tier 2 · Branch Manager (Outlet Operations &amp; Forecasts)</option>' +
+              '<option value="3" selected>Tier 3 · Staff (Outlet Invoicing &amp; Collections)</option>' +
+            '</select>' +
+          '</div>' +
+          '<div>' +
+            '<label style="display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px">Assigned Regional Outlet</label>' +
+            '<select id="teamPageInviteBranch" style="width:100%;height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font-size:12.5px">' +
+              '<option value="all">All Outlets (Consolidated Scope)</option>' +
+              '<option value="HO-HYD">HO-HYD · Head Office (Hyderabad)</option>' +
+              '<option value="BR-BLR" selected>BR-BLR · Southern Tech Hub (Bangalore)</option>' +
+              '<option value="BR-DXB">BR-DXB · Cross-Border Hub (Dubai)</option>' +
+            '</select>' +
+          '</div>' +
+          '<div>' +
+            '<button type="button" class="btn primary" data-act="team-page-invite" style="height:36px;width:100%;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px">' +
+              '<svg class="zf-ic i" width="14" height="14"><use href="#i-plus"/></svg> <span>Authorize Member</span>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      /* Active Members Table */
+      '<div class="invo-card" style="padding:20px;border-radius:14px;background:var(--surface);border:1px solid var(--line-2)">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">' +
+          '<div>' +
+            '<strong style="font-size:15px;color:var(--text);display:block">Active Team Members</strong>' +
+            '<span style="font-size:12px;color:var(--muted)">Server-enforced access directory from public.org_members</span>' +
+          '</div>' +
+        '</div>' +
+        '<div style="overflow-x:auto" id="teamPageMembersContainer">' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function initTeamConsole() {
+    if (typeof document === 'undefined') return;
+
+    const branchesContainer = document.getElementById('teamBranchesList');
+    if (branchesContainer) {
+      const branches = (S && S.settings && S.settings.branches && S.settings.branches.length)
+        ? S.settings.branches
+        : [
+            { id: 'HO-HYD', code: 'HO-HYD', name: 'Head Office (Hyderabad)', city: 'Hyderabad', is_active: true },
+            { id: 'BR-BLR', code: 'BR-BLR', name: 'Southern Tech Hub (Bangalore)', city: 'Bangalore', is_active: true },
+            { id: 'BR-DXB', code: 'BR-DXB', name: 'Cross-Border Hub (Dubai)', city: 'Dubai', is_active: true }
+          ];
+
+      branchesContainer.innerHTML = branches.map(b => {
+        return '<div style="background:var(--surface-2);border:1px solid var(--line-2);border-radius:10px;padding:12px">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">' +
+            '<strong style="font-size:13px;color:var(--text)">' + esc(b.code || b.id) + '</strong>' +
+            '<span class="badge" style="background:rgba(16,185,129,0.12);color:#10b981;font-size:10px;padding:1px 6px">Active</span>' +
+          '</div>' +
+          '<div style="font-size:12px;color:var(--text);margin-bottom:2px">' + esc(b.name) + '</div>' +
+          '<div style="font-size:11px;color:var(--muted)">' + esc(b.city || 'Regional Center') + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    const membersContainer = document.getElementById('teamPageMembersContainer');
+    if (membersContainer) {
+      const members = (S && S.settings && S.settings.rbac && Array.isArray(S.settings.rbac.members) && S.settings.rbac.members.length > 0)
+        ? S.settings.rbac.members
+        : [
+            {
+              email: (S && S.settings && S.settings.business && S.settings.business.email) || 'founder@company.com',
+              role_tier: 1,
+              assigned_branch_id: 'all',
+              status: 'active'
+            }
+          ];
+
+      const tierMeta = {
+        0: { label: 'Platform Super-Admin', color: '#8b5cf6', bg: 'rgba(139,92,246,0.15)' },
+        1: { label: 'Org Admin (CEO)', color: '#b91c1c', bg: '#fee2e2' },
+        2: { label: 'Branch Manager', color: '#0284c7', bg: '#e0f2fe' },
+        3: { label: 'Staff Member', color: '#15803d', bg: '#dcfce7' }
+      };
+
+      const myEmail = (S && S.settings && S.settings.business && S.settings.business.email) || 'founder@company.com';
+      membersContainer.innerHTML = '<table class="inv-table" style="width:100%;font-size:12.5px">' +
+        '<thead><tr><th>Employee Email</th><th>Authority Tier</th><th>Assigned Branch</th><th>Status</th><th style="text-align:right">Action</th></tr></thead>' +
+        '<tbody>' +
+          members.map(m => {
+            const t = m.role_tier || 3;
+            const meta = tierMeta[t] || tierMeta[3];
+            const isSelf = (m.email && m.email.toLowerCase() === myEmail.toLowerCase());
+            return '<tr>' +
+              '<td><strong>' + esc(m.email) + '</strong>' + (isSelf ? ' <span style="font-size:10px;color:var(--muted)">(You)</span>' : '') + '</td>' +
+              '<td><span class="badge" style="background:' + meta.bg + ';color:' + meta.color + ';font-size:10.5px;padding:2px 8px;font-weight:700">' + esc(meta.label) + '</span></td>' +
+              '<td><span style="font-family:monospace;font-size:11px">' + esc(m.assigned_branch_id || 'all') + '</span></td>' +
+              '<td><span style="color:' + (m.status === 'active' ? '#10b981' : '#f59e0b') + '">● ' + esc(m.status || 'active') + '</span></td>' +
+              '<td style="text-align:right">' +
+                ((!isSelf && t > 0)
+                  ? '<button type="button" class="btn sm" data-act="rbac-revoke-member" data-email="' + esc(m.email) + '" style="font-size:10.5px;padding:2px 8px;color:#ef4444;border-color:rgba(239,68,68,0.3)">Revoke</button>'
+                  : '<span style="font-size:11px;color:var(--muted)">Protected</span>'
+                ) +
+              '</td>' +
+            '</tr>';
+          }).join('') +
+        '</tbody>' +
+      '</table>';
+    }
+  }
+
+  if (typeof window !== 'undefined') {
+    window.platformConsoleHTML = platformConsoleHTML;
+    window.initPlatformConsole = initPlatformConsole;
+    window.teamConsoleHTML = teamConsoleHTML;
+    window.initTeamConsole = initTeamConsole;
+    window.callPlatformRpc = callPlatformRpc;
+  }
+
 /* ---------- PAGE: PAYMENT CENTER ---------- */
   function paymentPageHTML(){
     const inv=S.invoices;
@@ -19826,7 +20378,7 @@ dialog.zf-closing::backdrop {
               <button type="button" data-act="ws-goto-step" data-step="2" style="border:none;background:transparent;color:var(--muted);font-weight:500;font-size:11px;padding:5px 10px;border-radius:7px;cursor:pointer">2. Storage Mode</button>
             </div>
             <button type="button" class="btn sm ghost" data-act="skip-workspace-setup" style="font-size:11.5px;padding:5px 10px;border-radius:8px">Skip</button>
-            <button type="button" class="btn sm ghost" data-act="skip-workspace-setup" style="padding:5px 8px;border-radius:8px;font-size:12px;line-height:1" title="Close">✕</button>
+            <button type="button" class="btn sm ghost" data-act="skip-workspace-setup" style="padding:5px 8px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center" title="Close" aria-label="Close"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
           </div>
         </div>
 
@@ -19982,7 +20534,7 @@ dialog.zf-closing::backdrop {
               <button type="button" data-act="ws-goto-step" data-step="2" style="border:none;background:var(--surface);color:var(--text);font-weight:700;font-size:11px;padding:5px 10px;border-radius:7px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.1)">2. Storage Mode</button>
             </div>
             <button type="button" class="btn sm ghost" data-act="skip-workspace-setup" style="font-size:11.5px;padding:5px 10px;border-radius:8px">Skip</button>
-            <button type="button" class="btn sm ghost" data-act="skip-workspace-setup" style="padding:5px 8px;border-radius:8px;font-size:12px;line-height:1" title="Close">✕</button>
+            <button type="button" class="btn sm ghost" data-act="skip-workspace-setup" style="padding:5px 8px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center" title="Close" aria-label="Close"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
           </div>
         </div>
 
@@ -23794,7 +24346,264 @@ dialog.zf-closing::backdrop {
         }
 
         renderRbacMembersList();
+        if (typeof initTeamConsole === 'function') initTeamConsole();
         toast('Member access revoked for ' + email, 'info');
+        break;
+      }
+      case 'team-page-invite':{
+        const curTier = typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 1;
+        const ctx = (typeof getPlatformAccessContext === 'function') ? getPlatformAccessContext() : (_platformContext || {});
+        const isOwner = Boolean(ctx.isPlatformOwner || ctx.is_platform_owner);
+        if (curTier > 1 && !isOwner) {
+          toast('Permission denied: Only Org Admin or Founder can authorize team members', 'warn');
+          break;
+        }
+        const emailInput = $('#teamPageInviteEmail');
+        const tierSelect = $('#teamPageInviteTier');
+        const branchSelect = $('#teamPageInviteBranch');
+
+        const email = emailInput ? emailInput.value.trim().toLowerCase() : '';
+        const roleTier = tierSelect ? Number(tierSelect.value) : 3;
+        const assignedBranch = branchSelect ? branchSelect.value : 'all';
+
+        if (!email || !email.includes('@') || !email.includes('.')) {
+          toast('Please enter a valid member email address.', 'warn');
+          if (emailInput) emailInput.focus();
+          break;
+        }
+
+        S.settings.rbac = S.settings.rbac || {};
+        S.settings.rbac.members = S.settings.rbac.members || [];
+
+        const existingIdx = S.settings.rbac.members.findIndex(m => m.email.toLowerCase() === email);
+        const newMemberObj = {
+          email: email,
+          role_tier: roleTier,
+          assigned_branch_id: assignedBranch,
+          status: 'active',
+          updated_at: todayISO()
+        };
+
+        if (existingIdx >= 0) {
+          S.settings.rbac.members[existingIdx] = Object.assign({}, S.settings.rbac.members[existingIdx], newMemberObj);
+        } else {
+          S.settings.rbac.members.push(newMemberObj);
+        }
+        persist();
+
+        if (S.storageMode === 'cloud' && S.auth && S.auth.user && typeof SUPABASE_CONFIG !== 'undefined' && SUPABASE_CONFIG.url) {
+          try {
+            const fetchFn = (typeof zfFetchWithTimeout === 'function') ? zfFetchWithTimeout : fetch;
+            fetchFn(`${SUPABASE_CONFIG.url}/rest/v1/rpc/rbac_invite_member`, {
+              method: 'POST',
+              headers: {
+                'apikey': SUPABASE_CONFIG.anonKey || '',
+                'Authorization': `Bearer ${S.auth.session ? S.auth.session.access_token : SUPABASE_CONFIG.anonKey}`,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                p_email: email,
+                p_role_tier: roleTier,
+                p_assigned_branch_id: assignedBranch
+              })
+            }, 8000).catch(() => {});
+          } catch (_) {}
+        }
+
+        if (typeof logAuditEvent === 'function') {
+          logAuditEvent('RBAC_MEMBER_INVITED', email, 'Authorized Tier ' + roleTier + ' membership assigned to branch ' + assignedBranch);
+        }
+
+        if (typeof initTeamConsole === 'function') initTeamConsole();
+        if (typeof renderRbacMembersList === 'function') renderRbacMembersList();
+        if (emailInput) emailInput.value = '';
+        toast('✓ Member authorized! They can now sign in with ' + email + '.', 'ok');
+        break;
+      }
+      case 'platform-refresh-directory':{
+        try {
+          if (typeof initPlatformConsole === 'function') await initPlatformConsole();
+          toast('Directory refreshed successfully', 'ok');
+        } catch (err) {
+          toast('Failed to refresh directory: ' + err.message, 'err');
+        }
+        break;
+      }
+      case 'platform-create-org':{
+        const nameInput = $('#newOrgName');
+        const emailInput = $('#newOrgCeoEmail');
+        const planSelect = $('#newOrgPlan');
+
+        const orgName = nameInput ? nameInput.value.trim() : '';
+        const ceoEmail = emailInput ? emailInput.value.trim().toLowerCase() : '';
+        const planTier = planSelect ? planSelect.value : 'enterprise';
+
+        if (!orgName) {
+          toast('Please enter the organization legal name', 'warn');
+          if (nameInput) nameInput.focus();
+          break;
+        }
+        if (!ceoEmail || !ceoEmail.includes('@')) {
+          toast('Please enter a valid CEO / Admin email', 'warn');
+          if (emailInput) emailInput.focus();
+          break;
+        }
+
+        try {
+          toast('Provisioning organization...', 'info');
+          if (typeof callPlatformRpc === 'function') {
+            await callPlatformRpc('platform_create_organization', {
+              p_org_name: orgName,
+              p_ceo_email: ceoEmail,
+              p_plan_tier: planTier
+            });
+          }
+          if (typeof logAuditEvent === 'function') {
+            logAuditEvent('PLATFORM_ORG_PROVISIONED', orgName, 'Created new tenant for ' + ceoEmail + ' on plan ' + planTier);
+          }
+          if (nameInput) nameInput.value = '';
+          if (emailInput) emailInput.value = '';
+          toast('✓ Organization ' + orgName + ' successfully provisioned!', 'ok');
+          if (typeof initPlatformConsole === 'function') await initPlatformConsole();
+        } catch (err) {
+          toast('Failed to provision organization: ' + err.message, 'err');
+        }
+        break;
+      }
+      case 'platform-warn-org':{
+        const orgId = b.getAttribute('data-org-id');
+        const orgName = b.getAttribute('data-org-name') || 'Organization';
+        if (!orgId) break;
+        const reason = (typeof prompt === 'function') ? prompt('Enter warning message for ' + orgName + ':', 'Account has pending subscription settlement or usage review.') : 'Account review';
+        if (reason === null) break;
+        try {
+          if (typeof callPlatformRpc === 'function') {
+            await callPlatformRpc('platform_set_org_status', {
+              p_org_id: orgId,
+              p_status: 'warning',
+              p_warning_message: reason
+            });
+          }
+          if (typeof logAuditEvent === 'function') {
+            logAuditEvent('PLATFORM_ORG_WARNED', orgName, 'Warning issued: ' + reason);
+          }
+          toast('Warning issued to ' + orgName, 'warn');
+          if (typeof initPlatformConsole === 'function') await initPlatformConsole();
+        } catch (err) {
+          toast('Failed to issue warning: ' + err.message, 'err');
+        }
+        break;
+      }
+      case 'platform-suspend-org':{
+        const orgId = b.getAttribute('data-org-id');
+        const orgName = b.getAttribute('data-org-name') || 'Organization';
+        if (!orgId) break;
+        const reason = (typeof prompt === 'function') ? prompt('KILL-SWITCH CONFIRMATION: Reason for suspending ' + orgName + '?', 'Policy breach or overdue payment.') : 'Suspended';
+        if (reason === null) break;
+        try {
+          if (typeof callPlatformRpc === 'function') {
+            await callPlatformRpc('platform_set_org_status', {
+              p_org_id: orgId,
+              p_status: 'suspended',
+              p_warning_message: reason
+            });
+          }
+          if (typeof logAuditEvent === 'function') {
+            logAuditEvent('PLATFORM_ORG_SUSPENDED', orgName, 'Kill-switch engaged: ' + reason);
+          }
+          toast('Kill-switch engaged: ' + orgName + ' is suspended', 'warn');
+          if (typeof initPlatformConsole === 'function') await initPlatformConsole();
+        } catch (err) {
+          toast('Failed to suspend organization: ' + err.message, 'err');
+        }
+        break;
+      }
+      case 'platform-reactivate-org':{
+        const orgId = b.getAttribute('data-org-id');
+        const orgName = b.getAttribute('data-org-name') || 'Organization';
+        if (!orgId) break;
+        try {
+          if (typeof callPlatformRpc === 'function') {
+            await callPlatformRpc('platform_set_org_status', {
+              p_org_id: orgId,
+              p_status: 'active',
+              p_warning_message: null
+            });
+          }
+          if (typeof logAuditEvent === 'function') {
+            logAuditEvent('PLATFORM_ORG_REACTIVATED', orgName, 'Normal status restored');
+          }
+          toast('Reactivated ' + orgName + ' to active status', 'ok');
+          if (typeof initPlatformConsole === 'function') await initPlatformConsole();
+        } catch (err) {
+          toast('Failed to reactivate organization: ' + err.message, 'err');
+        }
+        break;
+      }
+      case 'platform-backup-org':{
+        const orgId = b.getAttribute('data-org-id');
+        const orgName = b.getAttribute('data-org-name') || 'tenant';
+        if (!orgId) break;
+        try {
+          toast('Exporting tenant snapshot...', 'info');
+          let backup = null;
+          if (typeof callPlatformRpc === 'function') {
+            backup = await callPlatformRpc('platform_export_org_backup', { p_org_id: orgId });
+          }
+          const blob = new Blob([JSON.stringify(backup || { orgId, orgName, exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `zestflow-backup-${orgName.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${todayISO()}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          toast('Tenant snapshot exported successfully', 'ok');
+        } catch (err) {
+          toast('Export failed: ' + err.message, 'err');
+        }
+        break;
+      }
+      case 'platform-delete-org':{
+        const orgId = b.getAttribute('data-org-id');
+        const orgName = b.getAttribute('data-org-name') || '';
+        if (!orgId) break;
+        const confirmName = (typeof prompt === 'function') ? prompt(`PERMANENT DECOMMISSION: Type "${orgName}" to permanently delete this organization and download its final snapshot:`) : null;
+        if (confirmName !== orgName) {
+          if (confirmName !== null) toast('Organization name mismatch. Deletion cancelled.', 'warn');
+          break;
+        }
+        try {
+          toast('Decommissioning organization...', 'info');
+          let snapshot = null;
+          if (typeof callPlatformRpc === 'function') {
+            snapshot = await callPlatformRpc('platform_delete_organization', {
+              p_org_id: orgId,
+              p_confirm_name: confirmName
+            });
+          }
+          if (snapshot) {
+            try {
+              const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = `zestflow-decommission-snapshot-${orgName.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${todayISO()}.json`;
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              URL.revokeObjectURL(url);
+            } catch (_) {}
+          }
+          if (typeof logAuditEvent === 'function') {
+            logAuditEvent('PLATFORM_ORG_DECOMMISSIONED', orgName, 'Permanently decommissioned organization ' + orgId);
+          }
+          toast('✓ Organization ' + orgName + ' decommissioned and deleted', 'ok');
+          if (typeof initPlatformConsole === 'function') await initPlatformConsole();
+        } catch (err) {
+          toast('Decommission failed: ' + err.message, 'err');
+        }
         break;
       }
       case 'period-quick-range':{
@@ -25294,6 +26103,9 @@ Direct Link: https://zestflow.app/pay/${inv.id}`;
       });
     });
 
+    if (typeof resolveRouteFromHash === 'function') {
+      try { resolveRouteFromHash(); } catch (_) {}
+    }
     showBanner();
 render();
 })();

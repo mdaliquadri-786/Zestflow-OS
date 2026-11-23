@@ -59,6 +59,14 @@
         '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-shield-check"/></svg>' +
         '<span>Audit Logs</span>' +
       '</button>' +
+      '<button type="button" class="cash-nav-item nav-team ' + (curPage==='team'?'active':'') + '" data-act="nav" data-page="team" id="cnav-team" style="display:none">' +
+        '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-users"/></svg>' +
+        '<span>Team &amp; Access</span>' +
+      '</button>' +
+      '<button type="button" class="cash-nav-item nav-platform-console ' + (curPage==='platform-console'?'active':'') + '" data-act="nav" data-page="platform-console" id="cnav-platform-console" style="display:none">' +
+        '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-shield-check"/></svg>' +
+        '<span>Platform Console</span>' +
+      '</button>' +
       '<button type="button" class="cash-nav-item" data-act="sync-now">' +
         '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-refresh"/></svg>' +
         '<span>Integrations (Sync)</span>' +
@@ -868,10 +876,10 @@
               '</div>' +
               '<p style="font-size:12px;color:var(--muted);margin:0 0 14px">Unpaid balances grouped by days past due date (per currency)</p>' +
               '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">' +
-                '<div class="age-box" style="padding:14px"><span>Current (Not due yet)</span><b style="color:#0284c7">' + inlineCurrencyTotals(ageingBuckets.current) + '</b></div>' +
-                '<div class="age-box" style="padding:14px"><span>1–30 days overdue</span><b style="color:#f59e0b">' + inlineCurrencyTotals(ageingBuckets.d30) + '</b></div>' +
-                '<div class="age-box" style="padding:14px"><span>31–60 days overdue</span><b style="color:#ef4444">' + inlineCurrencyTotals(ageingBuckets.d60) + '</b></div>' +
-                '<div class="age-box" style="padding:14px"><span>61–90+ days overdue</span><b style="color:#ef4444">' + inlineCurrencyTotals(ageingBuckets.d90) + '</b></div>' +
+                '<div class="age-box" style="padding:14px"><span>Current (Not due yet)</span><b style="color:#0284c7">' + inlineCurrencyTotals(ageingBuckets.current, S.settings.baseCurrency || 'INR') + '</b></div>' +
+                '<div class="age-box" style="padding:14px"><span>1–30 days overdue</span><b style="color:#f59e0b">' + inlineCurrencyTotals(ageingBuckets.d30, S.settings.baseCurrency || 'INR') + '</b></div>' +
+                '<div class="age-box" style="padding:14px"><span>31–60 days overdue</span><b style="color:#ef4444">' + inlineCurrencyTotals(ageingBuckets.d60, S.settings.baseCurrency || 'INR') + '</b></div>' +
+                '<div class="age-box" style="padding:14px"><span>61–90+ days overdue</span><b style="color:#ef4444">' + inlineCurrencyTotals(ageingBuckets.d90, S.settings.baseCurrency || 'INR') + '</b></div>' +
               '</div>' +
             '</div>' +
             '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)">' +
@@ -978,7 +986,7 @@
             '<span style="font-size:10px;color:#0284c7;font-weight:700">Financial Operating System</span>' +
           '</div>' +
         '</div>' +
-        '<button type="button" class="cash-drawer-close-btn" data-act="close-cash-drawer" aria-label="Close Menu">✕</button>' +
+        '<button type="button" class="cash-drawer-close-btn" data-act="close-cash-drawer" aria-label="Close Menu"><svg class="zf-ic i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>' +
       '</div>' +
 
       '<div class="cash-drawer-user" data-act="nav" data-page="settings">' +
@@ -1034,6 +1042,14 @@
           '<button type="button" class="cash-nav-item ' + (curPage==='audit-logs'?'active':'') + '" data-act="nav" data-page="audit-logs">' +
             '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-shield-check"/></svg>' +
             '<span>Audit Logs</span>' +
+          '</button>' +
+          '<button type="button" class="cash-nav-item nav-team ' + (curPage==='team'?'active':'') + '" data-act="nav" data-page="team" style="display:none">' +
+            '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-users"/></svg>' +
+            '<span>Team &amp; Access</span>' +
+          '</button>' +
+          '<button type="button" class="cash-nav-item nav-platform-console ' + (curPage==='platform-console'?'active':'') + '" data-act="nav" data-page="platform-console" style="display:none">' +
+            '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-shield-check"/></svg>' +
+            '<span>Platform Console</span>' +
           '</button>' +
           '<button type="button" class="cash-nav-item" data-act="sync-now">' +
             '<svg class="zf-ic i" width="16" height="16" aria-hidden="true"><use href="#i-refresh"/></svg>' +
@@ -1691,19 +1707,19 @@
               '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px">' +
                 '<div class="invo-ageing-box" data-act="nav" data-page="invoices" style="background:var(--surface-2, #f8fafc);padding:12px 14px;border-radius:12px;border:1px solid rgba(15,23,42,0.06);cursor:pointer">' +
                   '<span style="font-size:10.5px;color:#94a3b8;display:block">Current (Not due)</span>' +
-                  '<strong style="font-size:13px;color:var(--text, #0f172a);margin-top:4px;display:block">' + inlineCurrencyTotals(ageingBuckets.current) + '</strong>' +
+                  '<strong style="font-size:13px;color:var(--text, #0f172a);margin-top:4px;display:block">' + inlineCurrencyTotals(ageingBuckets.current, S.settings.baseCurrency || 'INR') + '</strong>' +
                 '</div>' +
                 '<div class="invo-ageing-box" data-act="nav" data-page="invoices" style="background:var(--surface-2, #f8fafc);padding:12px 14px;border-radius:12px;border:1px solid rgba(15,23,42,0.06);cursor:pointer">' +
                   '<span style="font-size:10.5px;color:#94a3b8;display:block">1-30 days overdue</span>' +
-                  '<strong style="font-size:13px;color:#f59e0b;margin-top:4px;display:block">' + inlineCurrencyTotals(ageingBuckets.d30) + '</strong>' +
+                  '<strong style="font-size:13px;color:#f59e0b;margin-top:4px;display:block">' + inlineCurrencyTotals(ageingBuckets.d30, S.settings.baseCurrency || 'INR') + '</strong>' +
                 '</div>' +
                 '<div class="invo-ageing-box" data-act="nav" data-page="invoices" style="background:var(--surface-2, #f8fafc);padding:12px 14px;border-radius:12px;border:1px solid rgba(15,23,42,0.06);cursor:pointer">' +
                   '<span style="font-size:10.5px;color:#94a3b8;display:block">31-60 days overdue</span>' +
-                  '<strong style="font-size:13px;color:#ef4444;margin-top:4px;display:block">' + inlineCurrencyTotals(ageingBuckets.d60) + '</strong>' +
+                  '<strong style="font-size:13px;color:#ef4444;margin-top:4px;display:block">' + inlineCurrencyTotals(ageingBuckets.d60, S.settings.baseCurrency || 'INR') + '</strong>' +
                 '</div>' +
                 '<div class="invo-ageing-box" data-act="nav" data-page="invoices" style="background:var(--surface-2, #f8fafc);padding:12px 14px;border-radius:12px;border:1px solid rgba(15,23,42,0.06);cursor:pointer">' +
                   '<span style="font-size:10.5px;color:#94a3b8;display:block">61-90+ days overdue</span>' +
-                  '<strong style="font-size:13px;color:#ef4444;margin-top:4px;display:block">' + inlineCurrencyTotals(ageingBuckets.d90) + '</strong>' +
+                  '<strong style="font-size:13px;color:#ef4444;margin-top:4px;display:block">' + inlineCurrencyTotals(ageingBuckets.d90, S.settings.baseCurrency || 'INR') + '</strong>' +
                 '</div>' +
               '</div>' +
             '</div>' +

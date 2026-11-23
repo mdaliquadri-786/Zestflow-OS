@@ -3107,7 +3107,6 @@ dialog.zf-closing::backdrop {
     padding: 5px 12px;
     min-width: 180px !important;
     width: clamp(180px, 22vw, 260px) !important;
-    width: 140px;
     height: 33px;
     box-sizing: border-box;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
@@ -3141,6 +3140,7 @@ dialog.zf-closing::backdrop {
     font-size: 13px;
     color: inherit;
     flex: 1;
+    min-width: 70px;
     width: 100%;
   }
   .invo-search-wrap kbd {

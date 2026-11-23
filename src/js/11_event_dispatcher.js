@@ -2132,7 +2132,264 @@
         }
 
         renderRbacMembersList();
+        if (typeof initTeamConsole === 'function') initTeamConsole();
         toast('Member access revoked for ' + email, 'info');
+        break;
+      }
+      case 'team-page-invite':{
+        const curTier = typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 1;
+        const ctx = (typeof getPlatformAccessContext === 'function') ? getPlatformAccessContext() : (_platformContext || {});
+        const isOwner = Boolean(ctx.isPlatformOwner || ctx.is_platform_owner);
+        if (curTier > 1 && !isOwner) {
+          toast('Permission denied: Only Org Admin or Founder can authorize team members', 'warn');
+          break;
+        }
+        const emailInput = $('#teamPageInviteEmail');
+        const tierSelect = $('#teamPageInviteTier');
+        const branchSelect = $('#teamPageInviteBranch');
+
+        const email = emailInput ? emailInput.value.trim().toLowerCase() : '';
+        const roleTier = tierSelect ? Number(tierSelect.value) : 3;
+        const assignedBranch = branchSelect ? branchSelect.value : 'all';
+
+        if (!email || !email.includes('@') || !email.includes('.')) {
+          toast('Please enter a valid member email address.', 'warn');
+          if (emailInput) emailInput.focus();
+          break;
+        }
+
+        S.settings.rbac = S.settings.rbac || {};
+        S.settings.rbac.members = S.settings.rbac.members || [];
+
+        const existingIdx = S.settings.rbac.members.findIndex(m => m.email.toLowerCase() === email);
+        const newMemberObj = {
+          email: email,
+          role_tier: roleTier,
+          assigned_branch_id: assignedBranch,
+          status: 'active',
+          updated_at: todayISO()
+        };
+
+        if (existingIdx >= 0) {
+          S.settings.rbac.members[existingIdx] = Object.assign({}, S.settings.rbac.members[existingIdx], newMemberObj);
+        } else {
+          S.settings.rbac.members.push(newMemberObj);
+        }
+        persist();
+
+        if (S.storageMode === 'cloud' && S.auth && S.auth.user && typeof SUPABASE_CONFIG !== 'undefined' && SUPABASE_CONFIG.url) {
+          try {
+            const fetchFn = (typeof zfFetchWithTimeout === 'function') ? zfFetchWithTimeout : fetch;
+            fetchFn(`${SUPABASE_CONFIG.url}/rest/v1/rpc/rbac_invite_member`, {
+              method: 'POST',
+              headers: {
+                'apikey': SUPABASE_CONFIG.anonKey || '',
+                'Authorization': `Bearer ${S.auth.session ? S.auth.session.access_token : SUPABASE_CONFIG.anonKey}`,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                p_email: email,
+                p_role_tier: roleTier,
+                p_assigned_branch_id: assignedBranch
+              })
+            }, 8000).catch(() => {});
+          } catch (_) {}
+        }
+
+        if (typeof logAuditEvent === 'function') {
+          logAuditEvent('RBAC_MEMBER_INVITED', email, 'Authorized Tier ' + roleTier + ' membership assigned to branch ' + assignedBranch);
+        }
+
+        if (typeof initTeamConsole === 'function') initTeamConsole();
+        if (typeof renderRbacMembersList === 'function') renderRbacMembersList();
+        if (emailInput) emailInput.value = '';
+        toast('✓ Member authorized! They can now sign in with ' + email + '.', 'ok');
+        break;
+      }
+      case 'platform-refresh-directory':{
+        try {
+          if (typeof initPlatformConsole === 'function') await initPlatformConsole();
+          toast('Directory refreshed successfully', 'ok');
+        } catch (err) {
+          toast('Failed to refresh directory: ' + err.message, 'err');
+        }
+        break;
+      }
+      case 'platform-create-org':{
+        const nameInput = $('#newOrgName');
+        const emailInput = $('#newOrgCeoEmail');
+        const planSelect = $('#newOrgPlan');
+
+        const orgName = nameInput ? nameInput.value.trim() : '';
+        const ceoEmail = emailInput ? emailInput.value.trim().toLowerCase() : '';
+        const planTier = planSelect ? planSelect.value : 'enterprise';
+
+        if (!orgName) {
+          toast('Please enter the organization legal name', 'warn');
+          if (nameInput) nameInput.focus();
+          break;
+        }
+        if (!ceoEmail || !ceoEmail.includes('@')) {
+          toast('Please enter a valid CEO / Admin email', 'warn');
+          if (emailInput) emailInput.focus();
+          break;
+        }
+
+        try {
+          toast('Provisioning organization...', 'info');
+          if (typeof callPlatformRpc === 'function') {
+            await callPlatformRpc('platform_create_organization', {
+              p_org_name: orgName,
+              p_ceo_email: ceoEmail,
+              p_plan_tier: planTier
+            });
+          }
+          if (typeof logAuditEvent === 'function') {
+            logAuditEvent('PLATFORM_ORG_PROVISIONED', orgName, 'Created new tenant for ' + ceoEmail + ' on plan ' + planTier);
+          }
+          if (nameInput) nameInput.value = '';
+          if (emailInput) emailInput.value = '';
+          toast('✓ Organization ' + orgName + ' successfully provisioned!', 'ok');
+          if (typeof initPlatformConsole === 'function') await initPlatformConsole();
+        } catch (err) {
+          toast('Failed to provision organization: ' + err.message, 'err');
+        }
+        break;
+      }
+      case 'platform-warn-org':{
+        const orgId = b.getAttribute('data-org-id');
+        const orgName = b.getAttribute('data-org-name') || 'Organization';
+        if (!orgId) break;
+        const reason = (typeof prompt === 'function') ? prompt('Enter warning message for ' + orgName + ':', 'Account has pending subscription settlement or usage review.') : 'Account review';
+        if (reason === null) break;
+        try {
+          if (typeof callPlatformRpc === 'function') {
+            await callPlatformRpc('platform_set_org_status', {
+              p_org_id: orgId,
+              p_status: 'warning',
+              p_warning_message: reason
+            });
+          }
+          if (typeof logAuditEvent === 'function') {
+            logAuditEvent('PLATFORM_ORG_WARNED', orgName, 'Warning issued: ' + reason);
+          }
+          toast('Warning issued to ' + orgName, 'warn');
+          if (typeof initPlatformConsole === 'function') await initPlatformConsole();
+        } catch (err) {
+          toast('Failed to issue warning: ' + err.message, 'err');
+        }
+        break;
+      }
+      case 'platform-suspend-org':{
+        const orgId = b.getAttribute('data-org-id');
+        const orgName = b.getAttribute('data-org-name') || 'Organization';
+        if (!orgId) break;
+        const reason = (typeof prompt === 'function') ? prompt('KILL-SWITCH CONFIRMATION: Reason for suspending ' + orgName + '?', 'Policy breach or overdue payment.') : 'Suspended';
+        if (reason === null) break;
+        try {
+          if (typeof callPlatformRpc === 'function') {
+            await callPlatformRpc('platform_set_org_status', {
+              p_org_id: orgId,
+              p_status: 'suspended',
+              p_warning_message: reason
+            });
+          }
+          if (typeof logAuditEvent === 'function') {
+            logAuditEvent('PLATFORM_ORG_SUSPENDED', orgName, 'Kill-switch engaged: ' + reason);
+          }
+          toast('Kill-switch engaged: ' + orgName + ' is suspended', 'warn');
+          if (typeof initPlatformConsole === 'function') await initPlatformConsole();
+        } catch (err) {
+          toast('Failed to suspend organization: ' + err.message, 'err');
+        }
+        break;
+      }
+      case 'platform-reactivate-org':{
+        const orgId = b.getAttribute('data-org-id');
+        const orgName = b.getAttribute('data-org-name') || 'Organization';
+        if (!orgId) break;
+        try {
+          if (typeof callPlatformRpc === 'function') {
+            await callPlatformRpc('platform_set_org_status', {
+              p_org_id: orgId,
+              p_status: 'active',
+              p_warning_message: null
+            });
+          }
+          if (typeof logAuditEvent === 'function') {
+            logAuditEvent('PLATFORM_ORG_REACTIVATED', orgName, 'Normal status restored');
+          }
+          toast('Reactivated ' + orgName + ' to active status', 'ok');
+          if (typeof initPlatformConsole === 'function') await initPlatformConsole();
+        } catch (err) {
+          toast('Failed to reactivate organization: ' + err.message, 'err');
+        }
+        break;
+      }
+      case 'platform-backup-org':{
+        const orgId = b.getAttribute('data-org-id');
+        const orgName = b.getAttribute('data-org-name') || 'tenant';
+        if (!orgId) break;
+        try {
+          toast('Exporting tenant snapshot...', 'info');
+          let backup = null;
+          if (typeof callPlatformRpc === 'function') {
+            backup = await callPlatformRpc('platform_export_org_backup', { p_org_id: orgId });
+          }
+          const blob = new Blob([JSON.stringify(backup || { orgId, orgName, exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `zestflow-backup-${orgName.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${todayISO()}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          toast('Tenant snapshot exported successfully', 'ok');
+        } catch (err) {
+          toast('Export failed: ' + err.message, 'err');
+        }
+        break;
+      }
+      case 'platform-delete-org':{
+        const orgId = b.getAttribute('data-org-id');
+        const orgName = b.getAttribute('data-org-name') || '';
+        if (!orgId) break;
+        const confirmName = (typeof prompt === 'function') ? prompt(`PERMANENT DECOMMISSION: Type "${orgName}" to permanently delete this organization and download its final snapshot:`) : null;
+        if (confirmName !== orgName) {
+          if (confirmName !== null) toast('Organization name mismatch. Deletion cancelled.', 'warn');
+          break;
+        }
+        try {
+          toast('Decommissioning organization...', 'info');
+          let snapshot = null;
+          if (typeof callPlatformRpc === 'function') {
+            snapshot = await callPlatformRpc('platform_delete_organization', {
+              p_org_id: orgId,
+              p_confirm_name: confirmName
+            });
+          }
+          if (snapshot) {
+            try {
+              const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = `zestflow-decommission-snapshot-${orgName.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${todayISO()}.json`;
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              URL.revokeObjectURL(url);
+            } catch (_) {}
+          }
+          if (typeof logAuditEvent === 'function') {
+            logAuditEvent('PLATFORM_ORG_DECOMMISSIONED', orgName, 'Permanently decommissioned organization ' + orgId);
+          }
+          toast('✓ Organization ' + orgName + ' decommissioned and deleted', 'ok');
+          if (typeof initPlatformConsole === 'function') await initPlatformConsole();
+        } catch (err) {
+          toast('Decommission failed: ' + err.message, 'err');
+        }
         break;
       }
       case 'period-quick-range':{
@@ -3632,6 +3889,9 @@ Direct Link: https://zestflow.app/pay/${inv.id}`;
       });
     });
 
+    if (typeof resolveRouteFromHash === 'function') {
+      try { resolveRouteFromHash(); } catch (_) {}
+    }
     showBanner();
 render();
 })();

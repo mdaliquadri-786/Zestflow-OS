@@ -235,10 +235,11 @@
     const suName=$('#sideUserName');if(suName)suName.textContent=biz;
     const suInit=$('#sideUserInitial');if(suInit)suInit.textContent=uInit;
     const active=ui.currentPage==='editor'?'invoices':ui.currentPage;
-    ['dashboard','invoices','clients','settings'].forEach(p=>{
-      const b1=$('#nav-'+p),b2=$('#mnav-'+p);
-      if(b1){if(p===active)b1.setAttribute('aria-current','page');else b1.removeAttribute('aria-current')}
-      if(b2){if(p===active)b2.setAttribute('aria-current','page');else b2.removeAttribute('aria-current')}
+    ['dashboard','invoices','clients','settings','team','platform-console'].forEach(p=>{
+      const b1=$('#nav-'+p),b2=$('#mnav-'+p),b3=$('#cnav-'+p);
+      if(b1){if(p===active)b1.setAttribute('aria-current','page');else if(typeof b1.removeAttribute==='function')b1.removeAttribute('aria-current')}
+      if(b2){if(p===active)b2.setAttribute('aria-current','page');else if(typeof b2.removeAttribute==='function')b2.removeAttribute('aria-current')}
+      if(b3){if(p===active)b3.setAttribute('aria-current','page');else if(typeof b3.removeAttribute==='function')b3.removeAttribute('aria-current')}
     });
     const mn=$('#mnav-new');
     if(mn){if(ui.currentPage==='editor'&&ed&&ed.isNew)mn.setAttribute('aria-current','page');else mn.removeAttribute('aria-current')}
@@ -257,7 +258,7 @@
     if(opts.q!==undefined)ui.q=opts.q;
     if(opts.selectedId!==undefined)ui.selectedId=opts.selectedId;
     try{
-      const hashMap={dashboard:'#/',invoices:'#/invoices',clients:'#/clients',payment:'#/payment',report:'#/report',email:'#/email',settings:'#/settings',instructions:'#/instructions',about:'#/about',editor:opts.editId?'#/edit/'+encodeURIComponent(opts.editId):'#/new'};
+      const hashMap={dashboard:'#/',invoices:'#/invoices',clients:'#/clients',payment:'#/payment',report:'#/report',email:'#/email',settings:'#/settings','audit-logs':'#/audit-logs','platform-console':'#/platform-console',team:'#/team',instructions:'#/instructions',about:'#/about',editor:opts.editId?'#/edit/'+encodeURIComponent(opts.editId):'#/new'};
       history.replaceState(null,'',hashMap[page]||'#/');
     }catch(e){}
     render(opts);
@@ -265,6 +266,35 @@
       checkAndTriggerWorkspaceSetup();
     }
     return true;
+  }
+
+  function resolveRouteFromHash() {
+    try {
+      const hash = (typeof window !== 'undefined' && window.location && window.location.hash) ? window.location.hash : '';
+      if (!hash || hash === '#/' || hash === '#') return;
+      if (hash === '#/platform-console') navigate('platform-console');
+      else if (hash === '#/team') navigate('team');
+      else if (hash === '#/audit-logs') navigate('audit-logs');
+      else if (hash === '#/invoices') navigate('invoices');
+      else if (hash === '#/clients') navigate('clients');
+      else if (hash === '#/payment') navigate('payment');
+      else if (hash === '#/report') navigate('report');
+      else if (hash === '#/email') navigate('email');
+      else if (hash === '#/settings') navigate('settings');
+      else if (hash === '#/instructions') navigate('instructions');
+      else if (hash === '#/about') navigate('about');
+      else if (hash.startsWith('#/edit/')) {
+        const editId = decodeURIComponent(hash.slice(7));
+        navigate('editor', { editId });
+      } else if (hash === '#/new') {
+        navigate('editor', {});
+      }
+    } catch(e) {}
+  }
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('hashchange', resolveRouteFromHash);
+    window.resolveRouteFromHash = resolveRouteFromHash;
   }
 
 
@@ -354,6 +384,16 @@
       ed=null;
       app.innerHTML=auditLogsPageHTML();
       document.title='Audit Logs Vault (Anti-Fraud) · ZestFlow OS';
+    }else if(ui.currentPage==='platform-console'){
+      ed=null;
+      app.innerHTML=platformConsoleHTML();
+      document.title='Platform Control Console (Founder) · ZestFlow OS';
+      if (typeof initPlatformConsole === 'function') initPlatformConsole();
+    }else if(ui.currentPage==='team'){
+      ed=null;
+      app.innerHTML=teamConsoleHTML();
+      document.title='Team & Access Management · ZestFlow OS';
+      if (typeof initTeamConsole === 'function') initTeamConsole();
     }else if(ui.currentPage==='instructions'){
       ed=null;
       app.innerHTML=instructionsPageHTML();
@@ -375,6 +415,9 @@
       }
     }
     origTitle=document.title;
+    if (typeof applyRoleAdaptiveUI === 'function') {
+      applyRoleAdaptiveUI();
+    }
     if(typeof window !== 'undefined' && window.scrollTo) window.scrollTo(0,0);
   }
 
@@ -393,8 +436,9 @@
     return first+rest+more;
   }
   function inlineCurrencyTotals(m, fallbackCur){
-    const keys=Object.keys(m).filter(k=>m[k]>0);
-    if(!keys.length) return fallbackCur ? esc(fmtMoney(0, fallbackCur)) : '$0.00';
+    const baseCur = fallbackCur || (S && S.settings && S.settings.baseCurrency) || 'INR';
+    const keys = m ? Object.keys(m).filter(k=>m[k]>0) : [];
+    if(!keys.length) return esc(fmtMoney(0, baseCur));
     return keys.map(k=>esc(fmtMoney(m[k],k))).join(' · ');
   }
 
