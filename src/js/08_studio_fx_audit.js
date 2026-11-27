@@ -431,7 +431,14 @@
       summary = (rawTarget.includes('supabase_jwt') || rawTarget === 'supabase_jwt') ? 'Session token verified via Supabase Auth' : (rawTarget || 'Session verified');
     } else if (ns.includes('theme')) {
       title = 'Theme Switch';
-      summary = rawTarget || 'Workspace theme toggled';
+      const cleanThemeTarget = String(rawTarget || '').toLowerCase();
+      if (cleanThemeTarget.includes('dark')) {
+        summary = 'Switched Theme to Dark';
+      } else if (cleanThemeTarget.includes('light')) {
+        summary = 'Switched Theme to Light';
+      } else {
+        summary = rawTarget || 'Workspace theme toggled';
+      }
     } else if (ns.includes('layout')) {
       title = 'Layout Switched';
       summary = rawTarget || 'Interface layout toggled';
@@ -484,8 +491,14 @@
       const actorEmail = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.userEmail)
         || (typeof verifiedAuthUser !== 'undefined' && verifiedAuthUser && verifiedAuthUser.email)
         || 'offline.guest@local';
+      const actorName = (typeof verifiedAuthUser !== 'undefined' && verifiedAuthUser && (verifiedAuthUser.name || (verifiedAuthUser.user_metadata && verifiedAuthUser.user_metadata.full_name)))
+        || (S && S.settings && S.settings.profile && S.settings.profile.role)
+        || '';
       const isSuperOwner = Boolean(typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner)
-        || (actorEmail && actorEmail.toLowerCase() === 'superduperadmin.zestflowos@gmail.com');
+        || (actorEmail && actorEmail.toLowerCase() === 'superduperadmin.zestflowos@gmail.com')
+        || String(actorName).toLowerCase().includes('super-admin')
+        || String(actorName).toLowerCase().includes('platform owner')
+        || String(actorName).toLowerCase().includes('mohammed ali quadri');
       const tier = isSuperOwner ? 0
         : ((typeof _platformContext !== 'undefined' && _platformContext && typeof _platformContext.roleTier === 'number')
           ? _platformContext.roleTier
@@ -563,9 +576,10 @@
         const _lbl = rawText.length > 0 && rawText.length <= 48 ? rawText : (typeof el.getAttribute === 'function' ? (el.getAttribute('title') || el.getAttribute('aria-label') || '') : '');
         const actionName = actStr.replace(/^data-act=|^act=/, '').replace(/[-_]/g, ' ');
         let narrative = '';
-        if (actStr === 'theme' || actStr === 'theme-toggle' || actStr.includes('theme')) {
-          const curTheme = (typeof document !== 'undefined' && document.documentElement) ? (document.documentElement.getAttribute('data-theme') || 'dark') : 'dark';
-          narrative = 'Switched Theme to ' + (curTheme === 'light' ? 'Dark' : 'Light');
+        const themeAttr = (typeof el.getAttribute === 'function' ? el.getAttribute('data-theme') : null) || (el.dataset ? el.dataset.theme : null);
+        if (actStr === 'theme' || actStr === 'theme-toggle' || actStr.includes('theme') || themeAttr) {
+          const targetTheme = themeAttr || ((typeof document !== 'undefined' && document.documentElement) ? ((document.documentElement.getAttribute('data-theme') || 'dark') === 'light' ? 'dark' : 'light') : 'dark');
+          narrative = targetTheme === 'light' ? 'Switched Theme to Light' : 'Switched Theme to Dark';
         } else if (actStr === 'nav') {
           const pg = (typeof el.getAttribute === 'function' ? el.getAttribute('data-page') : '') || (el.dataset ? el.dataset.page : '') || '';
           narrative = pg ? ('Navigated to ' + pg.charAt(0).toUpperCase() + pg.slice(1)) : (_lbl ? ('Navigated to ' + _lbl) : 'Navigated to Route');
@@ -594,7 +608,16 @@
       const dateStr = String(ts).slice(0, 10);
       const timeStr = String(ts).slice(11, 23);
       const code = Number(m.status_code || (String(l.action || '').toLowerCase().includes('denied') || String(l.action || '').toLowerCase().includes('block') ? 403 : 200));
-      const tier = (typeof m.tier === 'number') ? m.tier : (isOwner ? 0 : (role === 'org_admin' ? 1 : (role === 'branch_manager' ? 2 : 3)));
+      const rawActor = String(l.actor || m.actor || '');
+      const rawActorEmail = String(m.actor_email || l.actorEmail || myEmail || '').toLowerCase();
+      const isSuperAdminActor = isOwner
+        || rawActorEmail === 'superduperadmin.zestflowos@gmail.com'
+        || rawActor.toLowerCase().includes('super-admin')
+        || rawActor.toLowerCase().includes('platform owner')
+        || rawActor.toLowerCase().includes('mohammed ali quadri')
+        || (typeof verifiedAuthUser !== 'undefined' && verifiedAuthUser && verifiedAuthUser.email && verifiedAuthUser.email.toLowerCase() === 'superduperadmin.zestflowos@gmail.com');
+      const tier = isSuperAdminActor ? 0
+        : ((typeof m.tier === 'number') ? m.tier : (role === 'org_admin' ? 1 : (role === 'branch_manager' ? 2 : 3)));
       return {
         id: l.id || ('evt_' + idx),
         ts,
@@ -813,7 +836,7 @@
                     '</td>' +
                     '<td>' +
                       '<div style="font-weight:600;font-size:11.5px">' + esc(e.actor) + '</div>' +
-                      '<span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;color:var(--muted)">Tier ' + e.tier + '</span>' +
+                      '<span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;color:var(--muted)">Tier ' + e.tier + (e.tier === 0 ? ' (Platform Owner)' : e.tier === 1 ? ' (Org Admin)' : e.tier === 2 ? ' (Manager)' : ' (Staff)') + '</span>' +
                     '</td>' +
                     '<td class="zf-siem-summary-cell">' + esc(actObj.summary) + '</td>' +
                   '</tr>';

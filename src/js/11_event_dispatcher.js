@@ -2444,7 +2444,13 @@
         break;
       }
       case 'close-branch-selector':{
-        closeDialogSmooth($('#branchSelectorDlg'));
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+        const dlg = $('#branchSelectorDlg') || (b && b.closest('dialog'));
+        if (dlg) {
+          closeDialogSmooth(dlg);
+          try { if (dlg.open) dlg.close(); } catch (_) {}
+        }
         break;
       }
       case 'set-active-branch':{

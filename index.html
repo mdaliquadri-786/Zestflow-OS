@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-dkSgFDZmcgHb2QuW+tueheof61Lu23KwvBiol4stMwA=' 'sha256-fRnKvycMHTQM0umOrC/CsruaLTprGv6hUOWgb1ciXfs=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-RW1KKu+eGdvNZkboQUoydTo11pB+xFeIgV34h+QnH/k=' 'sha256-HeGycnS5xzg58XxAYlHym+13Zpo3KefHK2b7rAzzE9Y=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -812,6 +812,45 @@
   input::placeholder,textarea::placeholder{color:var(--faint)}
   input[type=checkbox]{width:17px;height:17px;accent-color:var(--gold)}
   input[type=date]{color-scheme:light dark}
+  :root, html[data-theme="dark"] {
+    color-scheme: dark !important;
+  }
+  html[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator,
+  :root:not([data-theme="light"]) input[type="date"]::-webkit-calendar-picker-indicator,
+  .zf-siem-rail input[type="date"]::-webkit-calendar-picker-indicator,
+  .pay-filter-toolbar input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.9) brightness(1.1) !important;
+    opacity: 0.85 !important;
+    cursor: pointer;
+  }
+  html[data-theme="light"] input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: none !important;
+    opacity: 0.65 !important;
+  }
+  /* Payment Filter Toolbar Horizontal Single Row */
+  .pay-filter-toolbar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+  .pay-filter-toolbar select {
+    width: auto !important;
+    min-width: 150px !important;
+    flex: 0 0 auto !important;
+    height: 32px !important;
+    padding-right: 28px !important;
+  }
+  .pay-filter-toolbar input[type="date"] {
+    width: auto !important;
+    flex: 0 0 auto !important;
+    height: 32px !important;
+    padding: 2px 8px !important;
+  }
+  .pay-filter-toolbar .pay-search-box {
+    flex: 1 1 220px !important;
+    min-width: 180px !important;
+  }
   label.f{display:block;min-width:0}
   label.f>span{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:500}
   .chk{display:flex;align-items:center;gap:10px;color:var(--text);cursor:pointer}
@@ -8018,7 +8057,7 @@ dialog.zf-closing::backdrop {
       </div>
 
       <div class="acts" style="border-top:1px solid var(--line-2);padding-top:12px;display:flex;justify-content:flex-end">
-        <button type="button" class="btn" data-act="close-branch-selector">Close</button>
+        <button type="button" id="btnCloseBranchSelector" class="btn" data-act="close-branch-selector">Close</button>
       </div>
     </form>
   </dialog>
@@ -19579,7 +19618,14 @@ dialog.zf-closing::backdrop {
       summary = (rawTarget.includes('supabase_jwt') || rawTarget === 'supabase_jwt') ? 'Session token verified via Supabase Auth' : (rawTarget || 'Session verified');
     } else if (ns.includes('theme')) {
       title = 'Theme Switch';
-      summary = rawTarget || 'Workspace theme toggled';
+      const cleanThemeTarget = String(rawTarget || '').toLowerCase();
+      if (cleanThemeTarget.includes('dark')) {
+        summary = 'Switched Theme to Dark';
+      } else if (cleanThemeTarget.includes('light')) {
+        summary = 'Switched Theme to Light';
+      } else {
+        summary = rawTarget || 'Workspace theme toggled';
+      }
     } else if (ns.includes('layout')) {
       title = 'Layout Switched';
       summary = rawTarget || 'Interface layout toggled';
@@ -19632,8 +19678,14 @@ dialog.zf-closing::backdrop {
       const actorEmail = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.userEmail)
         || (typeof verifiedAuthUser !== 'undefined' && verifiedAuthUser && verifiedAuthUser.email)
         || 'offline.guest@local';
+      const actorName = (typeof verifiedAuthUser !== 'undefined' && verifiedAuthUser && (verifiedAuthUser.name || (verifiedAuthUser.user_metadata && verifiedAuthUser.user_metadata.full_name)))
+        || (S && S.settings && S.settings.profile && S.settings.profile.role)
+        || '';
       const isSuperOwner = Boolean(typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner)
-        || (actorEmail && actorEmail.toLowerCase() === 'superduperadmin.zestflowos@gmail.com');
+        || (actorEmail && actorEmail.toLowerCase() === 'superduperadmin.zestflowos@gmail.com')
+        || String(actorName).toLowerCase().includes('super-admin')
+        || String(actorName).toLowerCase().includes('platform owner')
+        || String(actorName).toLowerCase().includes('mohammed ali quadri');
       const tier = isSuperOwner ? 0
         : ((typeof _platformContext !== 'undefined' && _platformContext && typeof _platformContext.roleTier === 'number')
           ? _platformContext.roleTier
@@ -19711,9 +19763,10 @@ dialog.zf-closing::backdrop {
         const _lbl = rawText.length > 0 && rawText.length <= 48 ? rawText : (typeof el.getAttribute === 'function' ? (el.getAttribute('title') || el.getAttribute('aria-label') || '') : '');
         const actionName = actStr.replace(/^data-act=|^act=/, '').replace(/[-_]/g, ' ');
         let narrative = '';
-        if (actStr === 'theme' || actStr === 'theme-toggle' || actStr.includes('theme')) {
-          const curTheme = (typeof document !== 'undefined' && document.documentElement) ? (document.documentElement.getAttribute('data-theme') || 'dark') : 'dark';
-          narrative = 'Switched Theme to ' + (curTheme === 'light' ? 'Dark' : 'Light');
+        const themeAttr = (typeof el.getAttribute === 'function' ? el.getAttribute('data-theme') : null) || (el.dataset ? el.dataset.theme : null);
+        if (actStr === 'theme' || actStr === 'theme-toggle' || actStr.includes('theme') || themeAttr) {
+          const targetTheme = themeAttr || ((typeof document !== 'undefined' && document.documentElement) ? ((document.documentElement.getAttribute('data-theme') || 'dark') === 'light' ? 'dark' : 'light') : 'dark');
+          narrative = targetTheme === 'light' ? 'Switched Theme to Light' : 'Switched Theme to Dark';
         } else if (actStr === 'nav') {
           const pg = (typeof el.getAttribute === 'function' ? el.getAttribute('data-page') : '') || (el.dataset ? el.dataset.page : '') || '';
           narrative = pg ? ('Navigated to ' + pg.charAt(0).toUpperCase() + pg.slice(1)) : (_lbl ? ('Navigated to ' + _lbl) : 'Navigated to Route');
@@ -19742,7 +19795,16 @@ dialog.zf-closing::backdrop {
       const dateStr = String(ts).slice(0, 10);
       const timeStr = String(ts).slice(11, 23);
       const code = Number(m.status_code || (String(l.action || '').toLowerCase().includes('denied') || String(l.action || '').toLowerCase().includes('block') ? 403 : 200));
-      const tier = (typeof m.tier === 'number') ? m.tier : (isOwner ? 0 : (role === 'org_admin' ? 1 : (role === 'branch_manager' ? 2 : 3)));
+      const rawActor = String(l.actor || m.actor || '');
+      const rawActorEmail = String(m.actor_email || l.actorEmail || myEmail || '').toLowerCase();
+      const isSuperAdminActor = isOwner
+        || rawActorEmail === 'superduperadmin.zestflowos@gmail.com'
+        || rawActor.toLowerCase().includes('super-admin')
+        || rawActor.toLowerCase().includes('platform owner')
+        || rawActor.toLowerCase().includes('mohammed ali quadri')
+        || (typeof verifiedAuthUser !== 'undefined' && verifiedAuthUser && verifiedAuthUser.email && verifiedAuthUser.email.toLowerCase() === 'superduperadmin.zestflowos@gmail.com');
+      const tier = isSuperAdminActor ? 0
+        : ((typeof m.tier === 'number') ? m.tier : (role === 'org_admin' ? 1 : (role === 'branch_manager' ? 2 : 3)));
       return {
         id: l.id || ('evt_' + idx),
         ts,
@@ -19961,7 +20023,7 @@ dialog.zf-closing::backdrop {
                     '</td>' +
                     '<td>' +
                       '<div style="font-weight:600;font-size:11.5px">' + esc(e.actor) + '</div>' +
-                      '<span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;color:var(--muted)">Tier ' + e.tier + '</span>' +
+                      '<span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;color:var(--muted)">Tier ' + e.tier + (e.tier === 0 ? ' (Platform Owner)' : e.tier === 1 ? ' (Org Admin)' : e.tier === 2 ? ' (Manager)' : ' (Staff)') + '</span>' +
                     '</td>' +
                     '<td class="zf-siem-summary-cell">' + esc(actObj.summary) + '</td>' +
                   '</tr>';
@@ -20658,11 +20720,11 @@ dialog.zf-closing::backdrop {
           <span style="font-size:12px;color:var(--muted)">Dynamic search and multi-parameter audit filters</span>
         </div>
         <div class="pay-filter-toolbar" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px;background:var(--surface-2);padding:10px 12px;border-radius:10px;border:1px solid var(--line-2)">
-          <div style="position:relative;flex:1 1 220px;min-width:180px">
+          <div class="pay-search-box" style="position:relative;flex:1 1 220px;min-width:180px">
             <svg class="i" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);width:13px;height:13px;color:var(--muted);pointer-events:none"><use href="#i-search"/></svg>
             <input type="text" id="qPaySearch" placeholder="Search invoice #, client, ref..." value="${esc(ui.payFilterQ||'')}" data-act-input="pay-filter-search" style="height:32px;padding:4px 10px 4px 30px;font-size:12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);width:100%;box-sizing:border-box">
           </div>
-          <select data-act-change="pay-filter-method" style="height:32px;padding:2px 10px;font-size:12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);flex:0 0 auto">
+          <select data-act-change="pay-filter-method" style="height:32px;padding:2px 28px 2px 10px;font-size:12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);width:auto;min-width:150px;flex:0 0 auto">
             <option value="all" ${(!ui.payFilterMethod || ui.payFilterMethod==='all')?'selected':''}>All Methods</option>
             <option value="upi" ${ui.payFilterMethod==='upi'?'selected':''}>UPI</option>
             <option value="bank" ${ui.payFilterMethod==='bank'?'selected':''}>Bank Transfer</option>
@@ -20671,13 +20733,13 @@ dialog.zf-closing::backdrop {
           </select>
           <div style="display:inline-flex;align-items:center;gap:6px;flex:0 0 auto">
             <span style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase">From</span>
-            <input type="date" value="${esc(ui.payDateStart||'')}" data-act-change="pay-date-start" title="Filter From Date" style="height:32px;padding:2px 8px;font-size:11.5px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text)">
+            <input type="date" value="${esc(ui.payDateStart||'')}" data-act-change="pay-date-start" title="Filter From Date" style="height:32px;padding:2px 8px;font-size:11.5px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);width:auto;flex:0 0 auto">
           </div>
           <div style="display:inline-flex;align-items:center;gap:6px;flex:0 0 auto">
             <span style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase">To</span>
-            <input type="date" value="${esc(ui.payDateEnd||'')}" data-act-change="pay-date-end" title="Filter To Date" style="height:32px;padding:2px 8px;font-size:11.5px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text)">
+            <input type="date" value="${esc(ui.payDateEnd||'')}" data-act-change="pay-date-end" title="Filter To Date" style="height:32px;padding:2px 8px;font-size:11.5px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);width:auto;flex:0 0 auto">
           </div>
-          ${(ui.payFilterQ || (ui.payFilterMethod && ui.payFilterMethod!=='all') || ui.payDateStart || ui.payDateEnd) ? `<button type="button" class="btn sm ghost" data-act="pay-filter-clear" style="font-size:11px;padding:2px 10px;height:32px">✕ Reset</button>` : ''}
+          ${(ui.payFilterQ || (ui.payFilterMethod && ui.payFilterMethod!=='all') || ui.payDateStart || ui.payDateEnd) ? `<button type="button" class="btn sm ghost" data-act="pay-filter-clear" style="font-size:11px;padding:2px 10px;height:32px;display:inline-flex;align-items:center;gap:4px">${icon('x', 12)}<span>Reset</span></button>` : ''}
         </div>
         ${(() => {
           let filtered = paymentRecords.slice();
@@ -21492,7 +21554,7 @@ dialog.zf-closing::backdrop {
                 <button class="btn sm" type="button" data-act="sig-edit" style="flex:1">${icon('pen')}<span>Draw</span></button>
                 <input type="file" id="settingsSigFileInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" style="display:none" data-act="upload-digital-signature">
                 <button class="btn sm secondary" type="button" data-act="trigger-settings-sig-upload" style="flex:1">${icon('up')}<span>Upload</span></button>
-                <button class="btn sm ghost" type="button" data-act="sig-clear">✕</button>
+                <button class="btn sm ghost" type="button" data-act="sig-clear" title="Clear Signature" style="display:inline-flex;align-items:center;justify-content:center;padding:0 8px">${icon('trash', 14)}</button>
               </div>
             </div>
           </div>
@@ -21505,7 +21567,7 @@ dialog.zf-closing::backdrop {
               <div style="display:flex;gap:6px;margin-top:6px">
                 <input type="file" id="settingsSealFileInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" style="display:none" data-act="upload-company-seal">
                 <button class="btn sm secondary" type="button" data-act="trigger-seal-upload" style="flex:1">${icon('up')}<span>Upload Seal (.png, .svg)</span></button>
-                ${(S.settings.seal || (S.settings.business && S.settings.business.seal)) ? `<button class="btn sm ghost" type="button" data-act="clear-custom-seal" title="Remove custom seal">✕</button>` : ''}
+                ${(S.settings.seal || (S.settings.business && S.settings.business.seal)) ? `<button class="btn sm ghost" type="button" data-act="clear-custom-seal" title="Remove custom seal" style="display:inline-flex;align-items:center;justify-content:center;padding:0 8px">${icon('trash', 14)}</button>` : ''}
               </div>
             </div>
           </div>
@@ -21792,7 +21854,7 @@ dialog.zf-closing::backdrop {
               </div>
               <div style="display:flex;gap:6px;width:100%">
                 <button type="button" class="btn sm" data-act="ws-upload-logo" style="flex:1;font-size:11px;padding:4px 8px;height:28px">Upload Logo</button>
-                ${b.logo ? `<button type="button" class="btn sm ghost" data-act="ws-clear-logo" style="font-size:11px;padding:4px 6px;height:28px" title="Remove Logo">✕</button>` : ''}
+                ${b.logo ? `<button type="button" class="btn sm ghost" data-act="ws-clear-logo" style="font-size:11px;padding:4px 6px;height:28px;display:inline-flex;align-items:center;justify-content:center" title="Remove Logo">${icon('trash', 13)}</button>` : ''}
               </div>
             </div>
 
@@ -21808,7 +21870,7 @@ dialog.zf-closing::backdrop {
               <div style="display:flex;gap:6px;width:100%">
                 <button type="button" class="btn sm primary" data-act="trigger-signature-upload" style="flex:1;font-size:11px;padding:4px 8px;height:28px">Upload Signature</button>
                 <button type="button" class="btn sm ghost" data-act="ws-draw-sig" style="font-size:11px;padding:4px 8px;height:28px">Draw</button>
-                ${(S.settings.signature || b.signature) ? `<button type="button" class="btn sm ghost" data-act="ws-clear-sig" style="font-size:11px;padding:4px 6px;height:28px" title="Remove Signature">✕</button>` : ''}
+                ${(S.settings.signature || b.signature) ? `<button type="button" class="btn sm ghost" data-act="ws-clear-sig" style="font-size:11px;padding:4px 6px;height:28px;display:inline-flex;align-items:center;justify-content:center" title="Remove Signature">${icon('trash', 13)}</button>` : ''}
               </div>
             </div>
           </div>
@@ -26275,7 +26337,13 @@ dialog.zf-closing::backdrop {
         break;
       }
       case 'close-branch-selector':{
-        closeDialogSmooth($('#branchSelectorDlg'));
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+        const dlg = $('#branchSelectorDlg') || (b && b.closest('dialog'));
+        if (dlg) {
+          closeDialogSmooth(dlg);
+          try { if (dlg.open) dlg.close(); } catch (_) {}
+        }
         break;
       }
       case 'set-active-branch':{

@@ -94,11 +94,11 @@
           <span style="font-size:12px;color:var(--muted)">Dynamic search and multi-parameter audit filters</span>
         </div>
         <div class="pay-filter-toolbar" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px;background:var(--surface-2);padding:10px 12px;border-radius:10px;border:1px solid var(--line-2)">
-          <div style="position:relative;flex:1 1 220px;min-width:180px">
+          <div class="pay-search-box" style="position:relative;flex:1 1 220px;min-width:180px">
             <svg class="i" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);width:13px;height:13px;color:var(--muted);pointer-events:none"><use href="#i-search"/></svg>
             <input type="text" id="qPaySearch" placeholder="Search invoice #, client, ref..." value="${esc(ui.payFilterQ||'')}" data-act-input="pay-filter-search" style="height:32px;padding:4px 10px 4px 30px;font-size:12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);width:100%;box-sizing:border-box">
           </div>
-          <select data-act-change="pay-filter-method" style="height:32px;padding:2px 10px;font-size:12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);flex:0 0 auto">
+          <select data-act-change="pay-filter-method" style="height:32px;padding:2px 28px 2px 10px;font-size:12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);width:auto;min-width:150px;flex:0 0 auto">
             <option value="all" ${(!ui.payFilterMethod || ui.payFilterMethod==='all')?'selected':''}>All Methods</option>
             <option value="upi" ${ui.payFilterMethod==='upi'?'selected':''}>UPI</option>
             <option value="bank" ${ui.payFilterMethod==='bank'?'selected':''}>Bank Transfer</option>
@@ -107,13 +107,13 @@
           </select>
           <div style="display:inline-flex;align-items:center;gap:6px;flex:0 0 auto">
             <span style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase">From</span>
-            <input type="date" value="${esc(ui.payDateStart||'')}" data-act-change="pay-date-start" title="Filter From Date" style="height:32px;padding:2px 8px;font-size:11.5px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text)">
+            <input type="date" value="${esc(ui.payDateStart||'')}" data-act-change="pay-date-start" title="Filter From Date" style="height:32px;padding:2px 8px;font-size:11.5px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);width:auto;flex:0 0 auto">
           </div>
           <div style="display:inline-flex;align-items:center;gap:6px;flex:0 0 auto">
             <span style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase">To</span>
-            <input type="date" value="${esc(ui.payDateEnd||'')}" data-act-change="pay-date-end" title="Filter To Date" style="height:32px;padding:2px 8px;font-size:11.5px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text)">
+            <input type="date" value="${esc(ui.payDateEnd||'')}" data-act-change="pay-date-end" title="Filter To Date" style="height:32px;padding:2px 8px;font-size:11.5px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);width:auto;flex:0 0 auto">
           </div>
-          ${(ui.payFilterQ || (ui.payFilterMethod && ui.payFilterMethod!=='all') || ui.payDateStart || ui.payDateEnd) ? `<button type="button" class="btn sm ghost" data-act="pay-filter-clear" style="font-size:11px;padding:2px 10px;height:32px">✕ Reset</button>` : ''}
+          ${(ui.payFilterQ || (ui.payFilterMethod && ui.payFilterMethod!=='all') || ui.payDateStart || ui.payDateEnd) ? `<button type="button" class="btn sm ghost" data-act="pay-filter-clear" style="font-size:11px;padding:2px 10px;height:32px;display:inline-flex;align-items:center;gap:4px">${icon('x', 12)}<span>Reset</span></button>` : ''}
         </div>
         ${(() => {
           let filtered = paymentRecords.slice();
@@ -928,7 +928,7 @@
                 <button class="btn sm" type="button" data-act="sig-edit" style="flex:1">${icon('pen')}<span>Draw</span></button>
                 <input type="file" id="settingsSigFileInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" style="display:none" data-act="upload-digital-signature">
                 <button class="btn sm secondary" type="button" data-act="trigger-settings-sig-upload" style="flex:1">${icon('up')}<span>Upload</span></button>
-                <button class="btn sm ghost" type="button" data-act="sig-clear">✕</button>
+                <button class="btn sm ghost" type="button" data-act="sig-clear" title="Clear Signature" style="display:inline-flex;align-items:center;justify-content:center;padding:0 8px">${icon('trash', 14)}</button>
               </div>
             </div>
           </div>
@@ -941,7 +941,7 @@
               <div style="display:flex;gap:6px;margin-top:6px">
                 <input type="file" id="settingsSealFileInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" style="display:none" data-act="upload-company-seal">
                 <button class="btn sm secondary" type="button" data-act="trigger-seal-upload" style="flex:1">${icon('up')}<span>Upload Seal (.png, .svg)</span></button>
-                ${(S.settings.seal || (S.settings.business && S.settings.business.seal)) ? `<button class="btn sm ghost" type="button" data-act="clear-custom-seal" title="Remove custom seal">✕</button>` : ''}
+                ${(S.settings.seal || (S.settings.business && S.settings.business.seal)) ? `<button class="btn sm ghost" type="button" data-act="clear-custom-seal" title="Remove custom seal" style="display:inline-flex;align-items:center;justify-content:center;padding:0 8px">${icon('trash', 14)}</button>` : ''}
               </div>
             </div>
           </div>
@@ -1228,7 +1228,7 @@
               </div>
               <div style="display:flex;gap:6px;width:100%">
                 <button type="button" class="btn sm" data-act="ws-upload-logo" style="flex:1;font-size:11px;padding:4px 8px;height:28px">Upload Logo</button>
-                ${b.logo ? `<button type="button" class="btn sm ghost" data-act="ws-clear-logo" style="font-size:11px;padding:4px 6px;height:28px" title="Remove Logo">✕</button>` : ''}
+                ${b.logo ? `<button type="button" class="btn sm ghost" data-act="ws-clear-logo" style="font-size:11px;padding:4px 6px;height:28px;display:inline-flex;align-items:center;justify-content:center" title="Remove Logo">${icon('trash', 13)}</button>` : ''}
               </div>
             </div>
 
@@ -1244,7 +1244,7 @@
               <div style="display:flex;gap:6px;width:100%">
                 <button type="button" class="btn sm primary" data-act="trigger-signature-upload" style="flex:1;font-size:11px;padding:4px 8px;height:28px">Upload Signature</button>
                 <button type="button" class="btn sm ghost" data-act="ws-draw-sig" style="font-size:11px;padding:4px 8px;height:28px">Draw</button>
-                ${(S.settings.signature || b.signature) ? `<button type="button" class="btn sm ghost" data-act="ws-clear-sig" style="font-size:11px;padding:4px 6px;height:28px" title="Remove Signature">✕</button>` : ''}
+                ${(S.settings.signature || b.signature) ? `<button type="button" class="btn sm ghost" data-act="ws-clear-sig" style="font-size:11px;padding:4px 6px;height:28px;display:inline-flex;align-items:center;justify-content:center" title="Remove Signature">${icon('trash', 13)}</button>` : ''}
               </div>
             </div>
           </div>

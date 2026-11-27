@@ -762,6 +762,45 @@
   input::placeholder,textarea::placeholder{color:var(--faint)}
   input[type=checkbox]{width:17px;height:17px;accent-color:var(--gold)}
   input[type=date]{color-scheme:light dark}
+  :root, html[data-theme="dark"] {
+    color-scheme: dark !important;
+  }
+  html[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator,
+  :root:not([data-theme="light"]) input[type="date"]::-webkit-calendar-picker-indicator,
+  .zf-siem-rail input[type="date"]::-webkit-calendar-picker-indicator,
+  .pay-filter-toolbar input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.9) brightness(1.1) !important;
+    opacity: 0.85 !important;
+    cursor: pointer;
+  }
+  html[data-theme="light"] input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: none !important;
+    opacity: 0.65 !important;
+  }
+  /* Payment Filter Toolbar Horizontal Single Row */
+  .pay-filter-toolbar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+  .pay-filter-toolbar select {
+    width: auto !important;
+    min-width: 150px !important;
+    flex: 0 0 auto !important;
+    height: 32px !important;
+    padding-right: 28px !important;
+  }
+  .pay-filter-toolbar input[type="date"] {
+    width: auto !important;
+    flex: 0 0 auto !important;
+    height: 32px !important;
+    padding: 2px 8px !important;
+  }
+  .pay-filter-toolbar .pay-search-box {
+    flex: 1 1 220px !important;
+    min-width: 180px !important;
+  }
   label.f{display:block;min-width:0}
   label.f>span{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:500}
   .chk{display:flex;align-items:center;gap:10px;color:var(--text);cursor:pointer}
