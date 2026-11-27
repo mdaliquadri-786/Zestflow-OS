@@ -89,24 +89,31 @@
       </div>
 
       <section class="card">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px">
-          <div>
-            <h2 style="margin:0">Payment Ledger &amp; Transactions (${paymentRecords.length})</h2>
-            <span style="font-size:12px;color:var(--muted)">Dynamic search and multi-parameter audit filters</span>
+        <div style="margin-bottom:14px">
+          <h2 style="margin:0 0 4px">Payment Ledger &amp; Transactions (${paymentRecords.length})</h2>
+          <span style="font-size:12px;color:var(--muted)">Dynamic search and multi-parameter audit filters</span>
+        </div>
+        <div class="pay-filter-toolbar" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px;background:var(--surface-2);padding:10px 12px;border-radius:10px;border:1px solid var(--line-2)">
+          <div style="position:relative;flex:1 1 220px;min-width:180px">
+            <svg class="i" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);width:13px;height:13px;color:var(--muted);pointer-events:none"><use href="#i-search"/></svg>
+            <input type="text" id="qPaySearch" placeholder="Search invoice #, client, ref..." value="${esc(ui.payFilterQ||'')}" data-act-input="pay-filter-search" style="height:32px;padding:4px 10px 4px 30px;font-size:12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);width:100%;box-sizing:border-box">
           </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <input type="text" id="qPaySearch" placeholder="🔍 Search invoice #, client, ref..." value="${esc(ui.payFilterQ||'')}" data-act-input="pay-filter-search" style="height:32px;padding:4px 10px;font-size:12px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);width:200px">
-            <select data-act-change="pay-filter-method" style="height:32px;padding:2px 8px;font-size:12px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text)">
-              <option value="all" ${(!ui.payFilterMethod || ui.payFilterMethod==='all')?'selected':''}>All Methods</option>
-              <option value="upi" ${ui.payFilterMethod==='upi'?'selected':''}>UPI</option>
-              <option value="bank" ${ui.payFilterMethod==='bank'?'selected':''}>Bank Transfer</option>
-              <option value="card" ${ui.payFilterMethod==='card'?'selected':''}>Card</option>
-              <option value="cash" ${ui.payFilterMethod==='cash'?'selected':''}>Cash</option>
-            </select>
-            <input type="date" value="${esc(ui.payDateStart||'')}" data-act-change="pay-date-start" title="Filter From Date" style="height:32px;padding:2px 6px;font-size:11.5px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text)">
-            <input type="date" value="${esc(ui.payDateEnd||'')}" data-act-change="pay-date-end" title="Filter To Date" style="height:32px;padding:2px 6px;font-size:11.5px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text)">
-            ${(ui.payFilterQ || (ui.payFilterMethod && ui.payFilterMethod!=='all') || ui.payDateStart || ui.payDateEnd) ? `<button type="button" class="btn sm ghost" data-act="pay-filter-clear" style="font-size:11px;padding:2px 8px">✕ Reset</button>` : ''}
+          <select data-act-change="pay-filter-method" style="height:32px;padding:2px 10px;font-size:12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);flex:0 0 auto">
+            <option value="all" ${(!ui.payFilterMethod || ui.payFilterMethod==='all')?'selected':''}>All Methods</option>
+            <option value="upi" ${ui.payFilterMethod==='upi'?'selected':''}>UPI</option>
+            <option value="bank" ${ui.payFilterMethod==='bank'?'selected':''}>Bank Transfer</option>
+            <option value="card" ${ui.payFilterMethod==='card'?'selected':''}>Card</option>
+            <option value="cash" ${ui.payFilterMethod==='cash'?'selected':''}>Cash</option>
+          </select>
+          <div style="display:inline-flex;align-items:center;gap:6px;flex:0 0 auto">
+            <span style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase">From</span>
+            <input type="date" value="${esc(ui.payDateStart||'')}" data-act-change="pay-date-start" title="Filter From Date" style="height:32px;padding:2px 8px;font-size:11.5px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text)">
           </div>
+          <div style="display:inline-flex;align-items:center;gap:6px;flex:0 0 auto">
+            <span style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase">To</span>
+            <input type="date" value="${esc(ui.payDateEnd||'')}" data-act-change="pay-date-end" title="Filter To Date" style="height:32px;padding:2px 8px;font-size:11.5px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text)">
+          </div>
+          ${(ui.payFilterQ || (ui.payFilterMethod && ui.payFilterMethod!=='all') || ui.payDateStart || ui.payDateEnd) ? `<button type="button" class="btn sm ghost" data-act="pay-filter-clear" style="font-size:11px;padding:2px 10px;height:32px">✕ Reset</button>` : ''}
         </div>
         ${(() => {
           let filtered = paymentRecords.slice();
@@ -826,38 +833,53 @@
           </button>
         </div>
         <div style="display:grid;grid-template-columns:1fr;gap:12px">
-          <div class="ws-storage-card" data-act="select-storage-mode" data-mode="session" style="cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid ${(S.storageMode==='session'||(S.settings&&S.settings.storageMode==='session'))?'#0284c7':'var(--line)'};background:${(S.storageMode==='session'||(S.settings&&S.settings.storageMode==='session'))?'rgba(2,132,199,0.04)':'var(--surface-2)'};transition:all .15s ease">
+        ${(() => {
+          const isRealAuth = (typeof authState !== 'undefined' && authState === AUTH_STATES.AUTHENTICATED)
+            || Boolean(typeof verifiedAuthUser !== 'undefined' && verifiedAuthUser && verifiedAuthUser.id && !verifiedAuthUser.is_guest);
+          const curMode = (typeof getActiveStorageMode === 'function') ? getActiveStorageMode(S) : ((S && S.storageMode) || 'cloud');
+          const isSessionActive = curMode === 'session';
+          const isOfflineActive = curMode === 'offline' || (!isRealAuth && curMode !== 'session');
+          const isCloudActive = isRealAuth && (curMode === 'cloud' || !curMode);
+
+          return `
+          <div class="ws-storage-card" data-act="select-storage-mode" data-mode="session" style="cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid ${isSessionActive ? '#0284c7' : 'var(--line)'};background:${isSessionActive ? 'rgba(2,132,199,0.04)' : 'var(--surface-2)'};transition:all .15s ease">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
               <div style="font-weight:700;font-size:13.5px;color:var(--text);display:flex;align-items:center;gap:8px">
                 <span>Temporary Browser Session</span>
-                ${(S.storageMode==='session'||(S.settings&&S.settings.storageMode==='session'))?'<span style="font-size:11px;font-weight:700;color:#0284c7">✓ Active</span>':''}
+                ${isSessionActive ? '<span style="font-size:11px;font-weight:700;color:#0284c7">✓ Active</span>' : ''}
               </div>
               <span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(100,116,139,0.15);color:#64748b">Session Only · Zero Footprint</span>
             </div>
             <p style="font-size:12px;line-height:1.5;color:var(--muted);margin:0">Your invoices, clients, and files stay strictly inside this browser session\'s temporary memory (sessionStorage). Nothing leaves your browser, and all session data is automatically wiped when you log out or close the browser.</p>
           </div>
 
-          <div class="ws-storage-card" data-act="select-storage-mode" data-mode="cloud" style="cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid ${((!S.storageMode||S.storageMode==='cloud')&&(!S.settings||!S.settings.storageMode||S.settings.storageMode==='cloud'))?'#0284c7':'var(--line)'};background:${((!S.storageMode||S.storageMode==='cloud')&&(!S.settings||!S.settings.storageMode||S.settings.storageMode==='cloud'))?'rgba(2,132,199,0.04)':'var(--surface-2)'};transition:all .15s ease">
+          <div class="ws-storage-card" data-act="select-storage-mode" data-mode="cloud" style="cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid ${isCloudActive ? '#10b981' : 'var(--line)'};background:${isCloudActive ? 'rgba(16,185,129,0.04)' : 'var(--surface-2)'};transition:all .15s ease">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
               <div style="font-weight:700;font-size:13.5px;color:var(--text);display:flex;align-items:center;gap:8px">
                 <span>Cloud Database Account Sync</span>
-                ${((!S.storageMode||S.storageMode==='cloud')&&(!S.settings||!S.settings.storageMode||S.settings.storageMode==='cloud'))?'<span style="font-size:11px;font-weight:700;color:#10b981">✓ Active</span>':''}
+                ${isCloudActive ? '<span style="font-size:11px;font-weight:700;color:#10b981">✓ Active</span>' : ''}
               </div>
-              <span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(16,185,129,0.15);color:#10b981">Recommended · Multi-Device SaaS</span>
+              ${isRealAuth
+                ? '<span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(16,185,129,0.15);color:#10b981">Multi-Device Cloud Synced</span>'
+                : '<span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(2,132,199,0.12);color:#0284c7">Sign in to Enable Cloud Sync</span>'}
             </div>
-            <p style="font-size:12px;line-height:1.5;color:var(--muted);margin:0">Your invoices, settings, and business assets are encrypted and synced to your Supabase Cloud account with local IndexedDB caching. Log in from any PC, laptop, or phone anywhere in the world and your workspace will be waiting for you without corruption.</p>
+            <p style="font-size:12px;line-height:1.5;color:var(--muted);margin:0">${isRealAuth
+              ? 'Your invoices, settings, and business assets are encrypted and synced to your Supabase Cloud account with local IndexedDB caching. Log in from any PC, laptop, or phone anywhere in the world and your workspace will be waiting for you without corruption.'
+              : 'Signed in as offline guest. Connect your verified Supabase account to sync invoices, settings, and team access across all your devices in real time.'}</p>
           </div>
 
-          <div class="ws-storage-card" data-act="select-storage-mode" data-mode="offline" style="cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid ${(S.storageMode==='offline'||(S.settings&&S.settings.storageMode==='offline'))?'#0284c7':'var(--line)'};background:${(S.storageMode==='offline'||(S.settings&&S.settings.storageMode==='offline'))?'rgba(2,132,199,0.04)':'var(--surface-2)'};transition:all .15s ease">
+          <div class="ws-storage-card" data-act="select-storage-mode" data-mode="offline" style="cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid ${isOfflineActive ? '#d97706' : 'var(--line)'};background:${isOfflineActive ? 'rgba(245,158,11,0.04)' : 'var(--surface-2)'};transition:all .15s ease">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
               <div style="font-weight:700;font-size:13.5px;color:var(--text);display:flex;align-items:center;gap:8px">
                 <span>Full Offline Device Vault</span>
-                ${(S.storageMode==='offline'||(S.settings&&S.settings.storageMode==='offline'))?'<span style="font-size:11px;font-weight:700;color:#d97706">✓ Active</span>':''}
+                ${isOfflineActive ? '<span style="font-size:11px;font-weight:700;color:#d97706">✓ Active</span>' : ''}
               </div>
               <span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(245,158,11,0.15);color:#d97706">100% Offline · This Device Only</span>
             </div>
             <p style="font-size:12px;line-height:1.5;color:var(--muted);margin:0">Your workspace is stored permanently on this computer\'s local browser vault (localStorage + IndexedDB snapshots) and works 100% offline without internet. Zero data is transmitted to the cloud database.</p>
           </div>
+          `;
+        })()}
         </div>
       </section>
       <section class="card"><h2>Your business</h2><div class="stack">
@@ -905,7 +927,7 @@
               <div style="display:flex;gap:6px;margin-top:6px">
                 <button class="btn sm" type="button" data-act="sig-edit" style="flex:1">${icon('pen')}<span>Draw</span></button>
                 <input type="file" id="settingsSigFileInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" style="display:none" data-act="upload-digital-signature">
-                <button class="btn sm secondary" type="button" data-act="trigger-settings-sig-upload" style="flex:1">📤 Upload</button>
+                <button class="btn sm secondary" type="button" data-act="trigger-settings-sig-upload" style="flex:1">${icon('up')}<span>Upload</span></button>
                 <button class="btn sm ghost" type="button" data-act="sig-clear">✕</button>
               </div>
             </div>
@@ -918,7 +940,7 @@
               </div>
               <div style="display:flex;gap:6px;margin-top:6px">
                 <input type="file" id="settingsSealFileInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" style="display:none" data-act="upload-company-seal">
-                <button class="btn sm secondary" type="button" data-act="trigger-seal-upload" style="flex:1">📤 Upload Seal (.png, .svg)</button>
+                <button class="btn sm secondary" type="button" data-act="trigger-seal-upload" style="flex:1">${icon('up')}<span>Upload Seal (.png, .svg)</span></button>
                 ${(S.settings.seal || (S.settings.business && S.settings.business.seal)) ? `<button class="btn sm ghost" type="button" data-act="clear-custom-seal" title="Remove custom seal">✕</button>` : ''}
               </div>
             </div>

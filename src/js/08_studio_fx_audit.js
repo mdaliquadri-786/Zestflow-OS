@@ -416,7 +416,9 @@
     } else if (ns.includes('route') || ns.includes('nav')) {
       title = 'Page Navigation';
       if (!rawTarget || rawTarget === '#/' || rawTarget === 'nav') summary = 'Navigated to Dashboard';
-      else if (rawTarget.startsWith('Navigated')) summary = rawTarget;
+      else if (rawTarget.startsWith('Navigated to Clicked "')) {
+        summary = 'Navigated to ' + rawTarget.replace('Navigated to Clicked "', '').replace(/"$/, '');
+      } else if (rawTarget.startsWith('Navigated')) summary = rawTarget;
       else summary = 'Navigated to ' + rawTarget;
     } else if (ns.includes('page.reloaded') || ns.includes('reload')) {
       title = 'Page Refreshed';
@@ -479,12 +481,15 @@
   function recordForensicTelemetry(namespace, target, outcomeCode, beforeState, afterState, extraMeta) {
     try {
       const code = outcomeCode || 200;
-      const tier = (typeof _platformContext !== 'undefined' && _platformContext && typeof _platformContext.roleTier === 'number')
-        ? _platformContext.roleTier
-        : (typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 3);
       const actorEmail = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.userEmail)
         || (typeof verifiedAuthUser !== 'undefined' && verifiedAuthUser && verifiedAuthUser.email)
         || 'offline.guest@local';
+      const isSuperOwner = Boolean(typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner)
+        || (actorEmail && actorEmail.toLowerCase() === 'superduperadmin.zestflowos@gmail.com');
+      const tier = isSuperOwner ? 0
+        : ((typeof _platformContext !== 'undefined' && _platformContext && typeof _platformContext.roleTier === 'number')
+          ? _platformContext.roleTier
+          : (typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 3));
       const orgName = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.orgName)
         || (S && S.settings && S.settings.business && S.settings.business.name)
         || 'Workspace';
@@ -557,7 +562,16 @@
         const rawText = String(el.textContent || '').replace(/\s+/g, ' ').trim();
         const _lbl = rawText.length > 0 && rawText.length <= 48 ? rawText : (typeof el.getAttribute === 'function' ? (el.getAttribute('title') || el.getAttribute('aria-label') || '') : '');
         const actionName = actStr.replace(/^data-act=|^act=/, '').replace(/[-_]/g, ' ');
-        const narrative = _lbl ? ('Clicked "' + _lbl + '"') : ('Triggered ' + actionName);
+        let narrative = '';
+        if (actStr === 'theme' || actStr === 'theme-toggle' || actStr.includes('theme')) {
+          const curTheme = (typeof document !== 'undefined' && document.documentElement) ? (document.documentElement.getAttribute('data-theme') || 'dark') : 'dark';
+          narrative = 'Switched Theme to ' + (curTheme === 'light' ? 'Dark' : 'Light');
+        } else if (actStr === 'nav') {
+          const pg = (typeof el.getAttribute === 'function' ? el.getAttribute('data-page') : '') || (el.dataset ? el.dataset.page : '') || '';
+          narrative = pg ? ('Navigated to ' + pg.charAt(0).toUpperCase() + pg.slice(1)) : (_lbl ? ('Navigated to ' + _lbl) : 'Navigated to Route');
+        } else {
+          narrative = _lbl ? ('Clicked "' + _lbl + '"') : ('Triggered ' + actionName);
+        }
         setTimeout(function () { recordForensicTelemetry(ns, narrative, 200, null, { label: _lbl, action: actStr }); }, 0);
       } catch (e) {}
     }, true);
@@ -568,9 +582,10 @@
 
   function getScopedAuditLogs() {
     const raw = (S && Array.isArray(S.auditLogs)) ? S.auditLogs : [];
-    const isOwner = Boolean(typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner);
-    const role = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.serverRole) || 'staff';
     const myEmail = ((typeof _platformContext !== 'undefined' && _platformContext && _platformContext.userEmail) || '').toLowerCase();
+    const isOwner = Boolean(typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner)
+      || (myEmail === 'superduperadmin.zestflowos@gmail.com');
+    const role = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.serverRole) || 'staff';
     const myOrg = ((typeof _platformContext !== 'undefined' && _platformContext && _platformContext.orgName) || '').toLowerCase();
 
     return raw.map((l, idx) => {
@@ -703,7 +718,9 @@
           '<div class="zf-siem-mcell"><span class="zf-siem-mlbl">Active Session</span><span class="zf-siem-mval" style="font-size:13px">' + esc(_zfSessionId) + '</span></div>' +
           '<div class="zf-siem-mcell-action">' +
             '<button type="button" class="btn xs ghost" data-act="siem-toggle-inspector" style="font-size:11px;font-weight:700;display:flex;align-items:center;gap:6px">' +
-              (inspOpen ? 'Hide Inspector ✕' : 'Show Inspector ◫') +
+              (inspOpen
+                ? '<span>Hide Inspector</span><svg class="i" style="width:12px;height:12px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>'
+                : '<span>Show Inspector</span><svg class="i" style="width:12px;height:12px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></svg>') +
             '</button>' +
           '</div>' +
         '</div>' +
@@ -776,11 +793,11 @@
             '<table class="zf-siem-table">' +
               '<thead>' +
                 '<tr>' +
-                  '<th style="width:96px">Timestamp</th>' +
-                  '<th style="width:90px">Status</th>' +
-                  '<th style="min-width:160px">Activity</th>' +
-                  '<th style="width:140px">Actor &amp; Tier</th>' +
-                  '<th style="min-width:240px">Summary / Target</th>' +
+                  '<th style="width:95px">Timestamp</th>' +
+                  '<th style="width:75px">Status</th>' +
+                  '<th style="width:140px">Activity</th>' +
+                  '<th style="width:110px">Actor &amp; Tier</th>' +
+                  '<th>Summary / Target</th>' +
                 '</tr>' +
               '</thead>' +
               '<tbody>' +
@@ -815,7 +832,7 @@
                       '<div style="font-size:13.5px;font-weight:800;color:var(--text)">' + esc(actObj.title) + '</div>' +
                       '<div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;color:var(--muted);margin-top:2px">' + esc(sel.id) + ' · ' + esc(sel.ts) + '</div>' +
                     '</div>' +
-                    '<button type="button" class="zf-siem-close-btn" data-act="siem-toggle-inspector" title="Close Inspector">✕</button>' +
+                    '<button type="button" class="zf-siem-close-btn" data-act="siem-toggle-inspector" title="Close Inspector"><svg class="i" style="width:12px;height:12px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>' +
                   '</div>' +
                   '<div class="zf-siem-ftitle" style="margin-top:12px">Actor &amp; Session Context</div>' +
                   '<div class="zf-siem-kv">' +
@@ -845,7 +862,7 @@
               ) : (
                 '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">' +
                   '<span class="zf-siem-ftitle" style="margin:0">Forensic Inspector</span>' +
-                  '<button type="button" class="zf-siem-close-btn" data-act="siem-toggle-inspector" title="Close Inspector">✕</button>' +
+                  '<button type="button" class="zf-siem-close-btn" data-act="siem-toggle-inspector" title="Close Inspector"><svg class="i" style="width:12px;height:12px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>' +
                 '</div>' +
                 '<div style="color:var(--muted);padding:32px 12px;text-align:center;font-size:12px">Select any telemetry row in the center stream to inspect cryptographic proof, state diff, and technical metadata.</div>'
               )) +
@@ -1287,8 +1304,8 @@
           '<div>' +
             '<label style="display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px">Authority Role</label>' +
             '<select id="teamPageInviteTier" style="width:100%;height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font-size:12.5px">' +
-              '<option value="2">Tier 2 · Branch Manager (Outlet Operations &amp; Forecasts)</option>' +
-              '<option value="3" selected>Tier 3 · Staff (Outlet Invoicing &amp; Collections)</option>' +
+              '<option value="2">Tier 2 · Branch Manager</option>' +
+              '<option value="3" selected>Tier 3 · Staff</option>' +
             '</select>' +
           '</div>' +
           '<div>' +
@@ -1311,7 +1328,7 @@
         '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">' +
           '<div>' +
             '<strong style="font-size:15px;color:var(--text);display:block">Active Team Members</strong>' +
-            '<span style="font-size:12px;color:var(--muted)">Server-enforced access directory from public.org_members</span>' +
+            '<span style="font-size:12px;color:var(--muted)">Role-based access directory</span>' +
           '</div>' +
         '</div>' +
         '<div style="overflow-x:auto" id="teamPageMembersContainer">' +

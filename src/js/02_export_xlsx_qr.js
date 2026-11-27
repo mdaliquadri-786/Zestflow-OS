@@ -813,7 +813,9 @@
 
   /* ---------- toasts & dialogs ---------- */
   function toast(msg,type){
-    const t=document.createElement('div');t.className='toast '+(type||'');t.textContent=msg;$('#toasts').appendChild(t);
+    const t=document.createElement('div');t.className='toast '+(type||'');t.textContent=msg;
+    t.addEventListener('click',()=>t.remove());
+    const host=$('#toasts')||$('#toastHost');if(host)host.appendChild(t);
     setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .25s';setTimeout(()=>t.remove(),260)},3200);
   }
   function ask(title,msg,ok,danger){

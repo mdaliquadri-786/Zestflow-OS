@@ -982,7 +982,7 @@
               <tr style="border-bottom:1px solid var(--line-2)">
                 <td style="padding:12px 14px">
                   <div style="font-weight:800;color:var(--text);display:flex;align-items:center;gap:6px">
-                    <span>🏢</span> <span>${esc(r.branch.code)}</span>
+                    <svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/><path d="M9 9h1"/><path d="M9 13h1"/><path d="M9 17h1"/><path d="M14 9h1"/><path d="M14 13h1"/><path d="M14 17h1"/></svg> <span>${esc(r.branch.code)}</span>
                   </div>
                   <div style="font-size:11px;color:var(--muted)">${esc(r.branch.name)}</div>
                 </td>
@@ -1775,7 +1775,7 @@
         items.map(it =>
           '<button type="button" class="zf-cap-row" data-act="' + it.act + '"' + (it.page ? ' data-page="' + it.page + '"' : '') + '>' +
             '<div><strong style="display:block;font-size:13px;color:var(--text)">' + esc(it.title) + '</strong><span style="font-size:11.5px;color:var(--muted)">' + esc(it.sub) + '</span></div>' +
-            '<span style="font-family:monospace;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;border:1px solid var(--line-2);color:var(--muted)">' + esc(it.tag) + '</span>' +
+            '<span style="font-family:monospace;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;border:1px solid var(--line-2);color:var(--muted);white-space:nowrap;flex-shrink:0;display:inline-block">' + esc(it.tag) + '</span>' +
           '</button>'
         ).join('') +
       '</div>';

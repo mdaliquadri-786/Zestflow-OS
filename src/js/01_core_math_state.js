@@ -52,7 +52,7 @@
   const fmtCache={};
   const CURRENCY_LOCALES = {
     'INR': 'en-IN', 'USD': 'en-US', 'EUR': 'de-DE', 'GBP': 'en-GB',
-    'AED': 'ar-AE', 'SAR': 'ar-SA', 'QAR': 'ar-QA', 'CAD': 'en-CA',
+    'AED': 'en-AE', 'SAR': 'en-SA', 'QAR': 'en-QA', 'CAD': 'en-CA',
     'AUD': 'en-AU', 'SGD': 'en-SG', 'PKR': 'ur-PK', 'BDT': 'bn-BD', 'JPY': 'ja-JP'
   };
   function fmtMoney(minor,cur){
@@ -1557,26 +1557,26 @@
   function renderSyncStatusBadge() {
     const curMode = getActiveStorageMode();
     if (curMode === 'session') {
-      return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(100,116,139,0.12);border:1px solid rgba(100,116,139,0.3);color:#64748b;font-size:11px;font-weight:700;cursor:pointer" data-act="open-workspace-setup" title="Temporary Browser Session (Memory Only)"><span style="font-size:10px">🔒</span> Session Only</span>';
+      return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(100,116,139,0.12);border:1px solid rgba(100,116,139,0.3);color:#64748b;font-size:11px;font-weight:700;cursor:pointer" data-act="open-workspace-setup" title="Temporary Browser Session (Memory Only)"><svg class="i" style="width:11px;height:11px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Session Only</span></span>';
     }
     if (curMode === 'offline') {
-      return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.3);color:#d97706;font-size:11px;font-weight:700;cursor:pointer" data-act="open-workspace-setup" title="Full Offline Device Vault (Local Only)">Offline Vault</span>';
+      return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.3);color:#d97706;font-size:11px;font-weight:700;cursor:pointer" data-act="open-workspace-setup" title="Full Offline Device Vault (Local Only)"><svg class="i" style="width:11px;height:11px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Offline Vault</span></span>';
     }
     if (authState !== AUTH_STATES.AUTHENTICATED) {
-      return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(2,132,199,0.08);border:1px solid rgba(2,132,199,0.2);color:#0284c7;font-size:11px;font-weight:600;cursor:pointer" data-act="open-sync-status" title="Local Storage Mode"><span style="font-size:10px">⚡</span> Local</span>';
+      return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(2,132,199,0.08);border:1px solid rgba(2,132,199,0.2);color:#0284c7;font-size:11px;font-weight:600;cursor:pointer" data-act="open-sync-status" title="Local Storage Mode"><svg class="i" style="width:11px;height:11px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> <span>Offline Local</span></span>';
     }
     if (syncEngine.status === 'conflict') {
       const cCount = (syncEngine.conflicts && syncEngine.conflicts.length) || 1;
-      return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);color:#ef4444;font-size:11px;font-weight:700;cursor:pointer" data-act="open-conflict-dlg" title="' + cCount + ' Unresolved Conflict(s)"><span style="font-size:10px">⚠️</span> Conflict (' + cCount + ')</span>';
+      return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);color:#ef4444;font-size:11px;font-weight:700;cursor:pointer" data-act="open-conflict-dlg" title="' + cCount + ' Unresolved Conflict(s)"><svg class="i" style="width:11px;height:11px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> <span>Conflict (' + cCount + ')</span></span>';
     }
     if (syncEngine.status === 'syncing') {
-      return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(2,132,199,0.1);border:1px solid rgba(2,132,199,0.3);color:#0284c7;font-size:11px;font-weight:600;cursor:pointer" data-act="open-sync-status" title="Syncing with Cloud..."><span style="font-size:10px">◌</span> Syncing...</span>';
+      return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(2,132,199,0.1);border:1px solid rgba(2,132,199,0.3);color:#0284c7;font-size:11px;font-weight:600;cursor:pointer" data-act="open-sync-status" title="Syncing with Cloud..."><span style="font-size:10px">◌</span> <span>Syncing...</span></span>';
     }
     if (syncEngine.status === 'offline') {
       const qCount = (syncEngine.queue && syncEngine.queue.length) || 0;
-      return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);color:#d97706;font-size:11px;font-weight:600;cursor:pointer" data-act="open-sync-status" title="Offline Mode: ' + qCount + ' changes queued"><span style="font-size:10px">⚡</span> Offline' + (qCount ? ' (' + qCount + ')' : '') + '</span>';
+      return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);color:#d97706;font-size:11px;font-weight:600;cursor:pointer" data-act="open-sync-status" title="Offline Mode: ' + qCount + ' changes queued"><svg class="i" style="width:11px;height:11px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> <span>Offline' + (qCount ? ' (' + qCount + ')' : '') + '</span></span>';
     }
-    return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);color:#10b981;font-size:11px;font-weight:600;cursor:pointer" data-act="open-sync-status" title="Multi-device Cloud Synced"><span style="font-size:8px">●</span> Synced</span>';
+    return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);color:#10b981;font-size:11px;font-weight:600;cursor:pointer" data-act="open-sync-status" title="Multi-device Cloud Synced"><span style="font-size:8px">●</span> <span>Synced</span></span>';
   }
 
   function openConflictDialog() {

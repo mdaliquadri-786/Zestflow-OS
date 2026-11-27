@@ -1642,7 +1642,9 @@
               '</div>' +
               '<div class="invo-striped-chart-flex">' +
                 '<div class="invo-striped-y-axis">' +
-                  '<span>' + esc(fmtMoney(maxMonthVal, cur)) + '</span><span>' + esc(fmtMoney(Math.round(maxMonthVal / 2), cur)) + '</span><span>' + esc(fmtMoney(Math.round(maxMonthVal / 4), cur)) + '</span><span>0</span>' +
+                  (maxMonthVal > 0
+                    ? ('<span>' + esc(fmtMoney(maxMonthVal, cur)) + '</span><span>' + esc(fmtMoney(Math.round(maxMonthVal / 2), cur)) + '</span><span>' + esc(fmtMoney(Math.round(maxMonthVal / 4), cur)) + '</span><span>0</span>')
+                    : '<span>&nbsp;</span><span>&nbsp;</span><span>&nbsp;</span><span>0</span>') +
                 '</div>' +
                 '<div class="invo-bars-row" style="flex:1">' +
                   monthBuckets.map(b => {
@@ -1707,8 +1709,8 @@
                 remindersHTML +
               '</div>' +
             '</div>' +
-            '<div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px">' +
-              '<div style="font-size:11px;color:var(--muted);font-weight:600;display:inline-flex;align-items:center;gap:4px;min-width:0;white-space:nowrap">' +
+            '<div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
+              '<div style="font-size:11px;color:var(--muted);font-weight:600;display:inline-flex;align-items:center;gap:4px;min-width:0;flex-wrap:wrap">' +
                 '<svg class="i" style="width:12px;height:12px;flex-shrink:0"><use href="#i-zap"/></svg> <span>Escalation: <b style="color:#10b981">Multi-Channel Active</b></span>' +
               '</div>' +
               '<button type="button" class="btn sm ghost" data-act="nav" data-page="email" style="font-size:11px;padding:3px 10px;border-radius:8px;color:#ff5733;border:1px solid rgba(255,87,51,0.25);white-space:nowrap;flex-shrink:0">Manage Queue →</button>' +
@@ -1791,7 +1793,7 @@
               '</div>' +
 
               /* Category Filter Tabs */
-              '<div class="invo-tpl-categories" style="display:flex;gap:8px;margin:10px 0 14px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:6px 4px;position:relative;z-index:2;scrollbar-width:none;-ms-overflow-style:none">' +
+              '<div class="invo-tpl-categories" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px 0;padding:4px 0;position:relative;z-index:2">' +
                 '<button type="button" class="invo-cat-pill active" data-act="filter-tpl-cat" data-cat="all">All (8 Blueprints)</button>' +
                 '<button type="button" class="invo-cat-pill" data-act="filter-tpl-cat" data-cat="invoices">Invoices</button>' +
                 '<button type="button" class="invo-cat-pill" data-act="filter-tpl-cat" data-cat="commercial">Commercial</button>' +

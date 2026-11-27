@@ -84,11 +84,21 @@
 
   #toasts, #toastHost {
     position: fixed !important;
-    bottom: 56px !important;
+    top: 48px !important;
+    bottom: auto !important;
     right: 20px !important;
     display: grid !important;
     gap: 8px !important;
-    z-index: 10000 !important;
+    z-index: 100005 !important;
+    pointer-events: none !important;
+  }
+  @media (max-width: 640px) {
+    #toasts, #toastHost {
+      top: auto !important;
+      bottom: 72px !important;
+      right: 12px !important;
+      left: 12px !important;
+    }
   }
   #onboardOverlay.hidden,
   #onboardOverlay[style*="display: none"],
@@ -221,6 +231,7 @@
   }
 
   :root{
+    color-scheme: dark;
     --primary: #ff5733;
     --primary-hover: #e04825;
     --bg:#090a0d;
@@ -448,6 +459,8 @@
   .btn.ghost:hover{background:var(--surface-2);color:var(--text)}
   .btn.danger{color:#ff9b8a;border-color:rgba(239,107,83,.28)}
   .btn.danger:hover{background:var(--danger-soft);border-color:rgba(239,107,83,.45)}
+  html[data-theme="light"] .btn.danger{color:#b91c1c !important;border-color:rgba(185,28,28,.35) !important;background:rgba(185,28,28,.06) !important}
+  html[data-theme="light"] .btn.danger:hover{background:rgba(185,28,28,.12) !important;border-color:rgba(185,28,28,.5) !important}
   .btn.sm{height:32px;padding:0 12px;font-size:13px}
   .btn.icon{width:34px;height:34px;padding:0}
 
@@ -1634,8 +1647,8 @@ dialog.zf-closing::backdrop {
   .dlg p{margin:0 0 14px;color:var(--muted)}
   .dlg .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
   #sigCanvas{display:block;width:100%;height:200px;background:#fff;border-radius:10px;touch-action:none;cursor:crosshair}
-  #toasts{position:fixed;bottom:56px !important;right:20px !important;display:grid;gap:8px;z-index:100000005;pointer-events:none}
-  .toast{background:#1e222b;border:1px solid var(--line-2);padding:11px 16px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.55);max-width:360px;animation:in .16s ease-out}
+  #toasts{position:fixed;top:48px !important;bottom:auto !important;right:20px !important;display:grid;gap:8px;z-index:100005 !important;pointer-events:none}
+  .toast{background:#1e222b;border:1px solid var(--line-2);padding:11px 16px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.55);max-width:360px;animation:in .16s ease-out;pointer-events:auto !important;cursor:pointer}
   .toast.err{border-color:rgba(239,107,83,.55)}
   .toast.ok{border-color:rgba(56,199,134,.5)}
   @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -3157,8 +3170,14 @@ dialog.zf-closing::backdrop {
   .invo-search-wrap kbd {
     font-size: 10px;
     font-weight: 700;
+    background: var(--surface-3);
+    color: var(--muted);
+    border: 1px solid var(--line-2);
+  }
+  html[data-theme="light"] .invo-search-wrap kbd {
     background: #f1f5f9;
     color: #64748b;
+    border: 1px solid rgba(15, 23, 42, 0.12);
   }
 
   /* Executive Governance Bar & Zero-Overlap Top-Nav Layout */
@@ -3444,9 +3463,14 @@ dialog.zf-closing::backdrop {
   }
   .zf-siem-table {
     width: 100%;
+    table-layout: fixed;
     border-collapse: separate;
     border-spacing: 0;
     font-size: 11.5px;
+  }
+  .zf-siem-summary-cell {
+    word-break: break-word;
+    overflow-wrap: break-word;
   }
   .zf-siem-table th {
     text-align: left;

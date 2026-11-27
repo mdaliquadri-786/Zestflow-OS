@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-CG55xHXD3AHZU3NaMpKyhh73gylvhyW2sbQaTQjyPvI=' 'sha256-eVTxLGiXVl77rzURgspi7nxMvz0h/Y8kz91V8cuqMhQ=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-dkSgFDZmcgHb2QuW+tueheof61Lu23KwvBiol4stMwA=' 'sha256-fRnKvycMHTQM0umOrC/CsruaLTprGv6hUOWgb1ciXfs=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -134,11 +134,21 @@
 
   #toasts, #toastHost {
     position: fixed !important;
-    bottom: 56px !important;
+    top: 48px !important;
+    bottom: auto !important;
     right: 20px !important;
     display: grid !important;
     gap: 8px !important;
-    z-index: 10000 !important;
+    z-index: 100005 !important;
+    pointer-events: none !important;
+  }
+  @media (max-width: 640px) {
+    #toasts, #toastHost {
+      top: auto !important;
+      bottom: 72px !important;
+      right: 12px !important;
+      left: 12px !important;
+    }
   }
   #onboardOverlay.hidden,
   #onboardOverlay[style*="display: none"],
@@ -271,6 +281,7 @@
   }
 
   :root{
+    color-scheme: dark;
     --primary: #ff5733;
     --primary-hover: #e04825;
     --bg:#090a0d;
@@ -498,6 +509,8 @@
   .btn.ghost:hover{background:var(--surface-2);color:var(--text)}
   .btn.danger{color:#ff9b8a;border-color:rgba(239,107,83,.28)}
   .btn.danger:hover{background:var(--danger-soft);border-color:rgba(239,107,83,.45)}
+  html[data-theme="light"] .btn.danger{color:#b91c1c !important;border-color:rgba(185,28,28,.35) !important;background:rgba(185,28,28,.06) !important}
+  html[data-theme="light"] .btn.danger:hover{background:rgba(185,28,28,.12) !important;border-color:rgba(185,28,28,.5) !important}
   .btn.sm{height:32px;padding:0 12px;font-size:13px}
   .btn.icon{width:34px;height:34px;padding:0}
 
@@ -1684,8 +1697,8 @@ dialog.zf-closing::backdrop {
   .dlg p{margin:0 0 14px;color:var(--muted)}
   .dlg .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
   #sigCanvas{display:block;width:100%;height:200px;background:#fff;border-radius:10px;touch-action:none;cursor:crosshair}
-  #toasts{position:fixed;bottom:56px !important;right:20px !important;display:grid;gap:8px;z-index:100000005;pointer-events:none}
-  .toast{background:#1e222b;border:1px solid var(--line-2);padding:11px 16px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.55);max-width:360px;animation:in .16s ease-out}
+  #toasts{position:fixed;top:48px !important;bottom:auto !important;right:20px !important;display:grid;gap:8px;z-index:100005 !important;pointer-events:none}
+  .toast{background:#1e222b;border:1px solid var(--line-2);padding:11px 16px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.55);max-width:360px;animation:in .16s ease-out;pointer-events:auto !important;cursor:pointer}
   .toast.err{border-color:rgba(239,107,83,.55)}
   .toast.ok{border-color:rgba(56,199,134,.5)}
   @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -3207,8 +3220,14 @@ dialog.zf-closing::backdrop {
   .invo-search-wrap kbd {
     font-size: 10px;
     font-weight: 700;
+    background: var(--surface-3);
+    color: var(--muted);
+    border: 1px solid var(--line-2);
+  }
+  html[data-theme="light"] .invo-search-wrap kbd {
     background: #f1f5f9;
     color: #64748b;
+    border: 1px solid rgba(15, 23, 42, 0.12);
   }
 
   /* Executive Governance Bar & Zero-Overlap Top-Nav Layout */
@@ -3494,9 +3513,14 @@ dialog.zf-closing::backdrop {
   }
   .zf-siem-table {
     width: 100%;
+    table-layout: fixed;
     border-collapse: separate;
     border-spacing: 0;
     font-size: 11.5px;
+  }
+  .zf-siem-summary-cell {
+    word-break: break-word;
+    overflow-wrap: break-word;
   }
   .zf-siem-table th {
     text-align: left;
@@ -7943,7 +7967,7 @@ dialog.zf-closing::backdrop {
         <div style="background:var(--surface-2);border-radius:10px;border:1px solid var(--line-2);padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
           <div>
             <strong style="font-size:13.5px;color:var(--text);display:flex;align-items:center;gap:6px">
-              <span>🌐</span> <span>All Outlets Consolidated Forecast</span>
+              <svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> <span>All Outlets Consolidated Forecast</span>
             </strong>
             <span style="font-size:12px;color:var(--muted)">Aggregated real-time metrics across all domestic and cross-border outlets.</span>
           </div>
@@ -7976,7 +8000,7 @@ dialog.zf-closing::backdrop {
             <strong style="font-size:13.5px;color:var(--text);display:flex;align-items:center;gap:6px">
               <svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-building"/></svg> <span>BR-DXB · Cross-Border Hub (Dubai Internet City)</span>
             </strong>
-            <span style="font-size:12px;color:var(--muted)">Cross-Border GCC · Dubai, UAE · Base: AED (د.إ)</span>
+            <span style="font-size:12px;color:var(--muted)">Cross-Border GCC · Dubai, UAE · Base: AED</span>
           </div>
           <button type="button" class="btn sm" data-act="set-active-branch" data-branch="BR-DXB" style="font-weight:700">Select Dubai</button>
         </div>
@@ -7985,7 +8009,7 @@ dialog.zf-closing::backdrop {
         <div style="background:rgba(2,132,199,0.08);border:1px solid rgba(2,132,199,0.25);border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;margin-top:4px">
           <div>
             <strong style="font-size:13px;color:#0284c7;display:flex;align-items:center;gap:6px">
-              <span>📈</span> <span>Multi-Branch Outlet Forecast Engine</span>
+              <svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> <span>Multi-Branch Outlet Forecast Engine</span>
             </strong>
             <span style="font-size:11.5px;color:var(--muted)">Run-rate projections, collection velocity &amp; statutory tax reserves for HO-HYD, BR-BLR, and BR-DXB.</span>
           </div>
@@ -8771,7 +8795,7 @@ dialog.zf-closing::backdrop {
   const fmtCache={};
   const CURRENCY_LOCALES = {
     'INR': 'en-IN', 'USD': 'en-US', 'EUR': 'de-DE', 'GBP': 'en-GB',
-    'AED': 'ar-AE', 'SAR': 'ar-SA', 'QAR': 'ar-QA', 'CAD': 'en-CA',
+    'AED': 'en-AE', 'SAR': 'en-SA', 'QAR': 'en-QA', 'CAD': 'en-CA',
     'AUD': 'en-AU', 'SGD': 'en-SG', 'PKR': 'ur-PK', 'BDT': 'bn-BD', 'JPY': 'ja-JP'
   };
   function fmtMoney(minor,cur){
@@ -10276,26 +10300,26 @@ dialog.zf-closing::backdrop {
   function renderSyncStatusBadge() {
     const curMode = getActiveStorageMode();
     if (curMode === 'session') {
-      return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(100,116,139,0.12);border:1px solid rgba(100,116,139,0.3);color:#64748b;font-size:11px;font-weight:700;cursor:pointer" data-act="open-workspace-setup" title="Temporary Browser Session (Memory Only)"><span style="font-size:10px">🔒</span> Session Only</span>';
+      return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(100,116,139,0.12);border:1px solid rgba(100,116,139,0.3);color:#64748b;font-size:11px;font-weight:700;cursor:pointer" data-act="open-workspace-setup" title="Temporary Browser Session (Memory Only)"><svg class="i" style="width:11px;height:11px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Session Only</span></span>';
     }
     if (curMode === 'offline') {
-      return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.3);color:#d97706;font-size:11px;font-weight:700;cursor:pointer" data-act="open-workspace-setup" title="Full Offline Device Vault (Local Only)">Offline Vault</span>';
+      return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.3);color:#d97706;font-size:11px;font-weight:700;cursor:pointer" data-act="open-workspace-setup" title="Full Offline Device Vault (Local Only)"><svg class="i" style="width:11px;height:11px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Offline Vault</span></span>';
     }
     if (authState !== AUTH_STATES.AUTHENTICATED) {
-      return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(2,132,199,0.08);border:1px solid rgba(2,132,199,0.2);color:#0284c7;font-size:11px;font-weight:600;cursor:pointer" data-act="open-sync-status" title="Local Storage Mode"><span style="font-size:10px">⚡</span> Local</span>';
+      return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(2,132,199,0.08);border:1px solid rgba(2,132,199,0.2);color:#0284c7;font-size:11px;font-weight:600;cursor:pointer" data-act="open-sync-status" title="Local Storage Mode"><svg class="i" style="width:11px;height:11px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> <span>Offline Local</span></span>';
     }
     if (syncEngine.status === 'conflict') {
       const cCount = (syncEngine.conflicts && syncEngine.conflicts.length) || 1;
-      return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);color:#ef4444;font-size:11px;font-weight:700;cursor:pointer" data-act="open-conflict-dlg" title="' + cCount + ' Unresolved Conflict(s)"><span style="font-size:10px">⚠️</span> Conflict (' + cCount + ')</span>';
+      return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);color:#ef4444;font-size:11px;font-weight:700;cursor:pointer" data-act="open-conflict-dlg" title="' + cCount + ' Unresolved Conflict(s)"><svg class="i" style="width:11px;height:11px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> <span>Conflict (' + cCount + ')</span></span>';
     }
     if (syncEngine.status === 'syncing') {
-      return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(2,132,199,0.1);border:1px solid rgba(2,132,199,0.3);color:#0284c7;font-size:11px;font-weight:600;cursor:pointer" data-act="open-sync-status" title="Syncing with Cloud..."><span style="font-size:10px">◌</span> Syncing...</span>';
+      return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(2,132,199,0.1);border:1px solid rgba(2,132,199,0.3);color:#0284c7;font-size:11px;font-weight:600;cursor:pointer" data-act="open-sync-status" title="Syncing with Cloud..."><span style="font-size:10px">◌</span> <span>Syncing...</span></span>';
     }
     if (syncEngine.status === 'offline') {
       const qCount = (syncEngine.queue && syncEngine.queue.length) || 0;
-      return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);color:#d97706;font-size:11px;font-weight:600;cursor:pointer" data-act="open-sync-status" title="Offline Mode: ' + qCount + ' changes queued"><span style="font-size:10px">⚡</span> Offline' + (qCount ? ' (' + qCount + ')' : '') + '</span>';
+      return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);color:#d97706;font-size:11px;font-weight:600;cursor:pointer" data-act="open-sync-status" title="Offline Mode: ' + qCount + ' changes queued"><svg class="i" style="width:11px;height:11px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> <span>Offline' + (qCount ? ' (' + qCount + ')' : '') + '</span></span>';
     }
-    return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);color:#10b981;font-size:11px;font-weight:600;cursor:pointer" data-act="open-sync-status" title="Multi-device Cloud Synced"><span style="font-size:8px">●</span> Synced</span>';
+    return '<span class="sync-badge" style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);color:#10b981;font-size:11px;font-weight:600;cursor:pointer" data-act="open-sync-status" title="Multi-device Cloud Synced"><span style="font-size:8px">●</span> <span>Synced</span></span>';
   }
 
   function openConflictDialog() {
@@ -11474,7 +11498,9 @@ dialog.zf-closing::backdrop {
 
   /* ---------- toasts & dialogs ---------- */
   function toast(msg,type){
-    const t=document.createElement('div');t.className='toast '+(type||'');t.textContent=msg;$('#toasts').appendChild(t);
+    const t=document.createElement('div');t.className='toast '+(type||'');t.textContent=msg;
+    t.addEventListener('click',()=>t.remove());
+    const host=$('#toasts')||$('#toastHost');if(host)host.appendChild(t);
     setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .25s';setTimeout(()=>t.remove(),260)},3200);
   }
   function ask(title,msg,ok,danger){
@@ -17636,7 +17662,9 @@ dialog.zf-closing::backdrop {
               '</div>' +
               '<div class="invo-striped-chart-flex">' +
                 '<div class="invo-striped-y-axis">' +
-                  '<span>' + esc(fmtMoney(maxMonthVal, cur)) + '</span><span>' + esc(fmtMoney(Math.round(maxMonthVal / 2), cur)) + '</span><span>' + esc(fmtMoney(Math.round(maxMonthVal / 4), cur)) + '</span><span>0</span>' +
+                  (maxMonthVal > 0
+                    ? ('<span>' + esc(fmtMoney(maxMonthVal, cur)) + '</span><span>' + esc(fmtMoney(Math.round(maxMonthVal / 2), cur)) + '</span><span>' + esc(fmtMoney(Math.round(maxMonthVal / 4), cur)) + '</span><span>0</span>')
+                    : '<span>&nbsp;</span><span>&nbsp;</span><span>&nbsp;</span><span>0</span>') +
                 '</div>' +
                 '<div class="invo-bars-row" style="flex:1">' +
                   monthBuckets.map(b => {
@@ -17701,8 +17729,8 @@ dialog.zf-closing::backdrop {
                 remindersHTML +
               '</div>' +
             '</div>' +
-            '<div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px">' +
-              '<div style="font-size:11px;color:var(--muted);font-weight:600;display:inline-flex;align-items:center;gap:4px;min-width:0;white-space:nowrap">' +
+            '<div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
+              '<div style="font-size:11px;color:var(--muted);font-weight:600;display:inline-flex;align-items:center;gap:4px;min-width:0;flex-wrap:wrap">' +
                 '<svg class="i" style="width:12px;height:12px;flex-shrink:0"><use href="#i-zap"/></svg> <span>Escalation: <b style="color:#10b981">Multi-Channel Active</b></span>' +
               '</div>' +
               '<button type="button" class="btn sm ghost" data-act="nav" data-page="email" style="font-size:11px;padding:3px 10px;border-radius:8px;color:#ff5733;border:1px solid rgba(255,87,51,0.25);white-space:nowrap;flex-shrink:0">Manage Queue →</button>' +
@@ -17785,7 +17813,7 @@ dialog.zf-closing::backdrop {
               '</div>' +
 
               /* Category Filter Tabs */
-              '<div class="invo-tpl-categories" style="display:flex;gap:8px;margin:10px 0 14px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:6px 4px;position:relative;z-index:2;scrollbar-width:none;-ms-overflow-style:none">' +
+              '<div class="invo-tpl-categories" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px 0;padding:4px 0;position:relative;z-index:2">' +
                 '<button type="button" class="invo-cat-pill active" data-act="filter-tpl-cat" data-cat="all">All (8 Blueprints)</button>' +
                 '<button type="button" class="invo-cat-pill" data-act="filter-tpl-cat" data-cat="invoices">Invoices</button>' +
                 '<button type="button" class="invo-cat-pill" data-act="filter-tpl-cat" data-cat="commercial">Commercial</button>' +
@@ -19536,7 +19564,9 @@ dialog.zf-closing::backdrop {
     } else if (ns.includes('route') || ns.includes('nav')) {
       title = 'Page Navigation';
       if (!rawTarget || rawTarget === '#/' || rawTarget === 'nav') summary = 'Navigated to Dashboard';
-      else if (rawTarget.startsWith('Navigated')) summary = rawTarget;
+      else if (rawTarget.startsWith('Navigated to Clicked "')) {
+        summary = 'Navigated to ' + rawTarget.replace('Navigated to Clicked "', '').replace(/"$/, '');
+      } else if (rawTarget.startsWith('Navigated')) summary = rawTarget;
       else summary = 'Navigated to ' + rawTarget;
     } else if (ns.includes('page.reloaded') || ns.includes('reload')) {
       title = 'Page Refreshed';
@@ -19599,12 +19629,15 @@ dialog.zf-closing::backdrop {
   function recordForensicTelemetry(namespace, target, outcomeCode, beforeState, afterState, extraMeta) {
     try {
       const code = outcomeCode || 200;
-      const tier = (typeof _platformContext !== 'undefined' && _platformContext && typeof _platformContext.roleTier === 'number')
-        ? _platformContext.roleTier
-        : (typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 3);
       const actorEmail = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.userEmail)
         || (typeof verifiedAuthUser !== 'undefined' && verifiedAuthUser && verifiedAuthUser.email)
         || 'offline.guest@local';
+      const isSuperOwner = Boolean(typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner)
+        || (actorEmail && actorEmail.toLowerCase() === 'superduperadmin.zestflowos@gmail.com');
+      const tier = isSuperOwner ? 0
+        : ((typeof _platformContext !== 'undefined' && _platformContext && typeof _platformContext.roleTier === 'number')
+          ? _platformContext.roleTier
+          : (typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 3));
       const orgName = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.orgName)
         || (S && S.settings && S.settings.business && S.settings.business.name)
         || 'Workspace';
@@ -19677,7 +19710,16 @@ dialog.zf-closing::backdrop {
         const rawText = String(el.textContent || '').replace(/\s+/g, ' ').trim();
         const _lbl = rawText.length > 0 && rawText.length <= 48 ? rawText : (typeof el.getAttribute === 'function' ? (el.getAttribute('title') || el.getAttribute('aria-label') || '') : '');
         const actionName = actStr.replace(/^data-act=|^act=/, '').replace(/[-_]/g, ' ');
-        const narrative = _lbl ? ('Clicked "' + _lbl + '"') : ('Triggered ' + actionName);
+        let narrative = '';
+        if (actStr === 'theme' || actStr === 'theme-toggle' || actStr.includes('theme')) {
+          const curTheme = (typeof document !== 'undefined' && document.documentElement) ? (document.documentElement.getAttribute('data-theme') || 'dark') : 'dark';
+          narrative = 'Switched Theme to ' + (curTheme === 'light' ? 'Dark' : 'Light');
+        } else if (actStr === 'nav') {
+          const pg = (typeof el.getAttribute === 'function' ? el.getAttribute('data-page') : '') || (el.dataset ? el.dataset.page : '') || '';
+          narrative = pg ? ('Navigated to ' + pg.charAt(0).toUpperCase() + pg.slice(1)) : (_lbl ? ('Navigated to ' + _lbl) : 'Navigated to Route');
+        } else {
+          narrative = _lbl ? ('Clicked "' + _lbl + '"') : ('Triggered ' + actionName);
+        }
         setTimeout(function () { recordForensicTelemetry(ns, narrative, 200, null, { label: _lbl, action: actStr }); }, 0);
       } catch (e) {}
     }, true);
@@ -19688,9 +19730,10 @@ dialog.zf-closing::backdrop {
 
   function getScopedAuditLogs() {
     const raw = (S && Array.isArray(S.auditLogs)) ? S.auditLogs : [];
-    const isOwner = Boolean(typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner);
-    const role = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.serverRole) || 'staff';
     const myEmail = ((typeof _platformContext !== 'undefined' && _platformContext && _platformContext.userEmail) || '').toLowerCase();
+    const isOwner = Boolean(typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner)
+      || (myEmail === 'superduperadmin.zestflowos@gmail.com');
+    const role = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.serverRole) || 'staff';
     const myOrg = ((typeof _platformContext !== 'undefined' && _platformContext && _platformContext.orgName) || '').toLowerCase();
 
     return raw.map((l, idx) => {
@@ -19823,7 +19866,9 @@ dialog.zf-closing::backdrop {
           '<div class="zf-siem-mcell"><span class="zf-siem-mlbl">Active Session</span><span class="zf-siem-mval" style="font-size:13px">' + esc(_zfSessionId) + '</span></div>' +
           '<div class="zf-siem-mcell-action">' +
             '<button type="button" class="btn xs ghost" data-act="siem-toggle-inspector" style="font-size:11px;font-weight:700;display:flex;align-items:center;gap:6px">' +
-              (inspOpen ? 'Hide Inspector ✕' : 'Show Inspector ◫') +
+              (inspOpen
+                ? '<span>Hide Inspector</span><svg class="i" style="width:12px;height:12px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>'
+                : '<span>Show Inspector</span><svg class="i" style="width:12px;height:12px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></svg>') +
             '</button>' +
           '</div>' +
         '</div>' +
@@ -19896,11 +19941,11 @@ dialog.zf-closing::backdrop {
             '<table class="zf-siem-table">' +
               '<thead>' +
                 '<tr>' +
-                  '<th style="width:96px">Timestamp</th>' +
-                  '<th style="width:90px">Status</th>' +
-                  '<th style="min-width:160px">Activity</th>' +
-                  '<th style="width:140px">Actor &amp; Tier</th>' +
-                  '<th style="min-width:240px">Summary / Target</th>' +
+                  '<th style="width:95px">Timestamp</th>' +
+                  '<th style="width:75px">Status</th>' +
+                  '<th style="width:140px">Activity</th>' +
+                  '<th style="width:110px">Actor &amp; Tier</th>' +
+                  '<th>Summary / Target</th>' +
                 '</tr>' +
               '</thead>' +
               '<tbody>' +
@@ -19935,7 +19980,7 @@ dialog.zf-closing::backdrop {
                       '<div style="font-size:13.5px;font-weight:800;color:var(--text)">' + esc(actObj.title) + '</div>' +
                       '<div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;color:var(--muted);margin-top:2px">' + esc(sel.id) + ' · ' + esc(sel.ts) + '</div>' +
                     '</div>' +
-                    '<button type="button" class="zf-siem-close-btn" data-act="siem-toggle-inspector" title="Close Inspector">✕</button>' +
+                    '<button type="button" class="zf-siem-close-btn" data-act="siem-toggle-inspector" title="Close Inspector"><svg class="i" style="width:12px;height:12px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>' +
                   '</div>' +
                   '<div class="zf-siem-ftitle" style="margin-top:12px">Actor &amp; Session Context</div>' +
                   '<div class="zf-siem-kv">' +
@@ -19965,7 +20010,7 @@ dialog.zf-closing::backdrop {
               ) : (
                 '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">' +
                   '<span class="zf-siem-ftitle" style="margin:0">Forensic Inspector</span>' +
-                  '<button type="button" class="zf-siem-close-btn" data-act="siem-toggle-inspector" title="Close Inspector">✕</button>' +
+                  '<button type="button" class="zf-siem-close-btn" data-act="siem-toggle-inspector" title="Close Inspector"><svg class="i" style="width:12px;height:12px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>' +
                 '</div>' +
                 '<div style="color:var(--muted);padding:32px 12px;text-align:center;font-size:12px">Select any telemetry row in the center stream to inspect cryptographic proof, state diff, and technical metadata.</div>'
               )) +
@@ -20407,8 +20452,8 @@ dialog.zf-closing::backdrop {
           '<div>' +
             '<label style="display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px">Authority Role</label>' +
             '<select id="teamPageInviteTier" style="width:100%;height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font-size:12.5px">' +
-              '<option value="2">Tier 2 · Branch Manager (Outlet Operations &amp; Forecasts)</option>' +
-              '<option value="3" selected>Tier 3 · Staff (Outlet Invoicing &amp; Collections)</option>' +
+              '<option value="2">Tier 2 · Branch Manager</option>' +
+              '<option value="3" selected>Tier 3 · Staff</option>' +
             '</select>' +
           '</div>' +
           '<div>' +
@@ -20431,7 +20476,7 @@ dialog.zf-closing::backdrop {
         '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">' +
           '<div>' +
             '<strong style="font-size:15px;color:var(--text);display:block">Active Team Members</strong>' +
-            '<span style="font-size:12px;color:var(--muted)">Server-enforced access directory from public.org_members</span>' +
+            '<span style="font-size:12px;color:var(--muted)">Role-based access directory</span>' +
           '</div>' +
         '</div>' +
         '<div style="overflow-x:auto" id="teamPageMembersContainer">' +
@@ -20608,24 +20653,31 @@ dialog.zf-closing::backdrop {
       </div>
 
       <section class="card">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px">
-          <div>
-            <h2 style="margin:0">Payment Ledger &amp; Transactions (${paymentRecords.length})</h2>
-            <span style="font-size:12px;color:var(--muted)">Dynamic search and multi-parameter audit filters</span>
+        <div style="margin-bottom:14px">
+          <h2 style="margin:0 0 4px">Payment Ledger &amp; Transactions (${paymentRecords.length})</h2>
+          <span style="font-size:12px;color:var(--muted)">Dynamic search and multi-parameter audit filters</span>
+        </div>
+        <div class="pay-filter-toolbar" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px;background:var(--surface-2);padding:10px 12px;border-radius:10px;border:1px solid var(--line-2)">
+          <div style="position:relative;flex:1 1 220px;min-width:180px">
+            <svg class="i" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);width:13px;height:13px;color:var(--muted);pointer-events:none"><use href="#i-search"/></svg>
+            <input type="text" id="qPaySearch" placeholder="Search invoice #, client, ref..." value="${esc(ui.payFilterQ||'')}" data-act-input="pay-filter-search" style="height:32px;padding:4px 10px 4px 30px;font-size:12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);width:100%;box-sizing:border-box">
           </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <input type="text" id="qPaySearch" placeholder="🔍 Search invoice #, client, ref..." value="${esc(ui.payFilterQ||'')}" data-act-input="pay-filter-search" style="height:32px;padding:4px 10px;font-size:12px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);width:200px">
-            <select data-act-change="pay-filter-method" style="height:32px;padding:2px 8px;font-size:12px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text)">
-              <option value="all" ${(!ui.payFilterMethod || ui.payFilterMethod==='all')?'selected':''}>All Methods</option>
-              <option value="upi" ${ui.payFilterMethod==='upi'?'selected':''}>UPI</option>
-              <option value="bank" ${ui.payFilterMethod==='bank'?'selected':''}>Bank Transfer</option>
-              <option value="card" ${ui.payFilterMethod==='card'?'selected':''}>Card</option>
-              <option value="cash" ${ui.payFilterMethod==='cash'?'selected':''}>Cash</option>
-            </select>
-            <input type="date" value="${esc(ui.payDateStart||'')}" data-act-change="pay-date-start" title="Filter From Date" style="height:32px;padding:2px 6px;font-size:11.5px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text)">
-            <input type="date" value="${esc(ui.payDateEnd||'')}" data-act-change="pay-date-end" title="Filter To Date" style="height:32px;padding:2px 6px;font-size:11.5px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text)">
-            ${(ui.payFilterQ || (ui.payFilterMethod && ui.payFilterMethod!=='all') || ui.payDateStart || ui.payDateEnd) ? `<button type="button" class="btn sm ghost" data-act="pay-filter-clear" style="font-size:11px;padding:2px 8px">✕ Reset</button>` : ''}
+          <select data-act-change="pay-filter-method" style="height:32px;padding:2px 10px;font-size:12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);flex:0 0 auto">
+            <option value="all" ${(!ui.payFilterMethod || ui.payFilterMethod==='all')?'selected':''}>All Methods</option>
+            <option value="upi" ${ui.payFilterMethod==='upi'?'selected':''}>UPI</option>
+            <option value="bank" ${ui.payFilterMethod==='bank'?'selected':''}>Bank Transfer</option>
+            <option value="card" ${ui.payFilterMethod==='card'?'selected':''}>Card</option>
+            <option value="cash" ${ui.payFilterMethod==='cash'?'selected':''}>Cash</option>
+          </select>
+          <div style="display:inline-flex;align-items:center;gap:6px;flex:0 0 auto">
+            <span style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase">From</span>
+            <input type="date" value="${esc(ui.payDateStart||'')}" data-act-change="pay-date-start" title="Filter From Date" style="height:32px;padding:2px 8px;font-size:11.5px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text)">
           </div>
+          <div style="display:inline-flex;align-items:center;gap:6px;flex:0 0 auto">
+            <span style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase">To</span>
+            <input type="date" value="${esc(ui.payDateEnd||'')}" data-act-change="pay-date-end" title="Filter To Date" style="height:32px;padding:2px 8px;font-size:11.5px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text)">
+          </div>
+          ${(ui.payFilterQ || (ui.payFilterMethod && ui.payFilterMethod!=='all') || ui.payDateStart || ui.payDateEnd) ? `<button type="button" class="btn sm ghost" data-act="pay-filter-clear" style="font-size:11px;padding:2px 10px;height:32px">✕ Reset</button>` : ''}
         </div>
         ${(() => {
           let filtered = paymentRecords.slice();
@@ -21345,38 +21397,53 @@ dialog.zf-closing::backdrop {
           </button>
         </div>
         <div style="display:grid;grid-template-columns:1fr;gap:12px">
-          <div class="ws-storage-card" data-act="select-storage-mode" data-mode="session" style="cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid ${(S.storageMode==='session'||(S.settings&&S.settings.storageMode==='session'))?'#0284c7':'var(--line)'};background:${(S.storageMode==='session'||(S.settings&&S.settings.storageMode==='session'))?'rgba(2,132,199,0.04)':'var(--surface-2)'};transition:all .15s ease">
+        ${(() => {
+          const isRealAuth = (typeof authState !== 'undefined' && authState === AUTH_STATES.AUTHENTICATED)
+            || Boolean(typeof verifiedAuthUser !== 'undefined' && verifiedAuthUser && verifiedAuthUser.id && !verifiedAuthUser.is_guest);
+          const curMode = (typeof getActiveStorageMode === 'function') ? getActiveStorageMode(S) : ((S && S.storageMode) || 'cloud');
+          const isSessionActive = curMode === 'session';
+          const isOfflineActive = curMode === 'offline' || (!isRealAuth && curMode !== 'session');
+          const isCloudActive = isRealAuth && (curMode === 'cloud' || !curMode);
+
+          return `
+          <div class="ws-storage-card" data-act="select-storage-mode" data-mode="session" style="cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid ${isSessionActive ? '#0284c7' : 'var(--line)'};background:${isSessionActive ? 'rgba(2,132,199,0.04)' : 'var(--surface-2)'};transition:all .15s ease">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
               <div style="font-weight:700;font-size:13.5px;color:var(--text);display:flex;align-items:center;gap:8px">
                 <span>Temporary Browser Session</span>
-                ${(S.storageMode==='session'||(S.settings&&S.settings.storageMode==='session'))?'<span style="font-size:11px;font-weight:700;color:#0284c7">✓ Active</span>':''}
+                ${isSessionActive ? '<span style="font-size:11px;font-weight:700;color:#0284c7">✓ Active</span>' : ''}
               </div>
               <span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(100,116,139,0.15);color:#64748b">Session Only · Zero Footprint</span>
             </div>
             <p style="font-size:12px;line-height:1.5;color:var(--muted);margin:0">Your invoices, clients, and files stay strictly inside this browser session\'s temporary memory (sessionStorage). Nothing leaves your browser, and all session data is automatically wiped when you log out or close the browser.</p>
           </div>
 
-          <div class="ws-storage-card" data-act="select-storage-mode" data-mode="cloud" style="cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid ${((!S.storageMode||S.storageMode==='cloud')&&(!S.settings||!S.settings.storageMode||S.settings.storageMode==='cloud'))?'#0284c7':'var(--line)'};background:${((!S.storageMode||S.storageMode==='cloud')&&(!S.settings||!S.settings.storageMode||S.settings.storageMode==='cloud'))?'rgba(2,132,199,0.04)':'var(--surface-2)'};transition:all .15s ease">
+          <div class="ws-storage-card" data-act="select-storage-mode" data-mode="cloud" style="cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid ${isCloudActive ? '#10b981' : 'var(--line)'};background:${isCloudActive ? 'rgba(16,185,129,0.04)' : 'var(--surface-2)'};transition:all .15s ease">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
               <div style="font-weight:700;font-size:13.5px;color:var(--text);display:flex;align-items:center;gap:8px">
                 <span>Cloud Database Account Sync</span>
-                ${((!S.storageMode||S.storageMode==='cloud')&&(!S.settings||!S.settings.storageMode||S.settings.storageMode==='cloud'))?'<span style="font-size:11px;font-weight:700;color:#10b981">✓ Active</span>':''}
+                ${isCloudActive ? '<span style="font-size:11px;font-weight:700;color:#10b981">✓ Active</span>' : ''}
               </div>
-              <span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(16,185,129,0.15);color:#10b981">Recommended · Multi-Device SaaS</span>
+              ${isRealAuth
+                ? '<span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(16,185,129,0.15);color:#10b981">Multi-Device Cloud Synced</span>'
+                : '<span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(2,132,199,0.12);color:#0284c7">Sign in to Enable Cloud Sync</span>'}
             </div>
-            <p style="font-size:12px;line-height:1.5;color:var(--muted);margin:0">Your invoices, settings, and business assets are encrypted and synced to your Supabase Cloud account with local IndexedDB caching. Log in from any PC, laptop, or phone anywhere in the world and your workspace will be waiting for you without corruption.</p>
+            <p style="font-size:12px;line-height:1.5;color:var(--muted);margin:0">${isRealAuth
+              ? 'Your invoices, settings, and business assets are encrypted and synced to your Supabase Cloud account with local IndexedDB caching. Log in from any PC, laptop, or phone anywhere in the world and your workspace will be waiting for you without corruption.'
+              : 'Signed in as offline guest. Connect your verified Supabase account to sync invoices, settings, and team access across all your devices in real time.'}</p>
           </div>
 
-          <div class="ws-storage-card" data-act="select-storage-mode" data-mode="offline" style="cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid ${(S.storageMode==='offline'||(S.settings&&S.settings.storageMode==='offline'))?'#0284c7':'var(--line)'};background:${(S.storageMode==='offline'||(S.settings&&S.settings.storageMode==='offline'))?'rgba(2,132,199,0.04)':'var(--surface-2)'};transition:all .15s ease">
+          <div class="ws-storage-card" data-act="select-storage-mode" data-mode="offline" style="cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid ${isOfflineActive ? '#d97706' : 'var(--line)'};background:${isOfflineActive ? 'rgba(245,158,11,0.04)' : 'var(--surface-2)'};transition:all .15s ease">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
               <div style="font-weight:700;font-size:13.5px;color:var(--text);display:flex;align-items:center;gap:8px">
                 <span>Full Offline Device Vault</span>
-                ${(S.storageMode==='offline'||(S.settings&&S.settings.storageMode==='offline'))?'<span style="font-size:11px;font-weight:700;color:#d97706">✓ Active</span>':''}
+                ${isOfflineActive ? '<span style="font-size:11px;font-weight:700;color:#d97706">✓ Active</span>' : ''}
               </div>
               <span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(245,158,11,0.15);color:#d97706">100% Offline · This Device Only</span>
             </div>
             <p style="font-size:12px;line-height:1.5;color:var(--muted);margin:0">Your workspace is stored permanently on this computer\'s local browser vault (localStorage + IndexedDB snapshots) and works 100% offline without internet. Zero data is transmitted to the cloud database.</p>
           </div>
+          `;
+        })()}
         </div>
       </section>
       <section class="card"><h2>Your business</h2><div class="stack">
@@ -21424,7 +21491,7 @@ dialog.zf-closing::backdrop {
               <div style="display:flex;gap:6px;margin-top:6px">
                 <button class="btn sm" type="button" data-act="sig-edit" style="flex:1">${icon('pen')}<span>Draw</span></button>
                 <input type="file" id="settingsSigFileInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" style="display:none" data-act="upload-digital-signature">
-                <button class="btn sm secondary" type="button" data-act="trigger-settings-sig-upload" style="flex:1">📤 Upload</button>
+                <button class="btn sm secondary" type="button" data-act="trigger-settings-sig-upload" style="flex:1">${icon('up')}<span>Upload</span></button>
                 <button class="btn sm ghost" type="button" data-act="sig-clear">✕</button>
               </div>
             </div>
@@ -21437,7 +21504,7 @@ dialog.zf-closing::backdrop {
               </div>
               <div style="display:flex;gap:6px;margin-top:6px">
                 <input type="file" id="settingsSealFileInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" style="display:none" data-act="upload-company-seal">
-                <button class="btn sm secondary" type="button" data-act="trigger-seal-upload" style="flex:1">📤 Upload Seal (.png, .svg)</button>
+                <button class="btn sm secondary" type="button" data-act="trigger-seal-upload" style="flex:1">${icon('up')}<span>Upload Seal (.png, .svg)</span></button>
                 ${(S.settings.seal || (S.settings.business && S.settings.business.seal)) ? `<button class="btn sm ghost" type="button" data-act="clear-custom-seal" title="Remove custom seal">✕</button>` : ''}
               </div>
             </div>
@@ -22912,7 +22979,7 @@ dialog.zf-closing::backdrop {
               <tr style="border-bottom:1px solid var(--line-2)">
                 <td style="padding:12px 14px">
                   <div style="font-weight:800;color:var(--text);display:flex;align-items:center;gap:6px">
-                    <span>🏢</span> <span>${esc(r.branch.code)}</span>
+                    <svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/><path d="M9 9h1"/><path d="M9 13h1"/><path d="M9 17h1"/><path d="M14 9h1"/><path d="M14 13h1"/><path d="M14 17h1"/></svg> <span>${esc(r.branch.code)}</span>
                   </div>
                   <div style="font-size:11px;color:var(--muted)">${esc(r.branch.name)}</div>
                 </td>
@@ -23705,7 +23772,7 @@ dialog.zf-closing::backdrop {
         items.map(it =>
           '<button type="button" class="zf-cap-row" data-act="' + it.act + '"' + (it.page ? ' data-page="' + it.page + '"' : '') + '>' +
             '<div><strong style="display:block;font-size:13px;color:var(--text)">' + esc(it.title) + '</strong><span style="font-size:11.5px;color:var(--muted)">' + esc(it.sub) + '</span></div>' +
-            '<span style="font-family:monospace;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;border:1px solid var(--line-2);color:var(--muted)">' + esc(it.tag) + '</span>' +
+            '<span style="font-family:monospace;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;border:1px solid var(--line-2);color:var(--muted);white-space:nowrap;flex-shrink:0;display:inline-block">' + esc(it.tag) + '</span>' +
           '</button>'
         ).join('') +
       '</div>';
