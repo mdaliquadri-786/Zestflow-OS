@@ -273,6 +273,7 @@
           // Multi-tenant account isolation: load newly authenticated user's isolated local vault
           if (typeof loadState === 'function') {
             S = loadState(userData.id || userData.email);
+          if (typeof recordForensicTelemetry === 'function') recordForensicTelemetry('auth.session.verified', 'supabase_jwt', 200, null, { email: userData.email || '' });
           }
           if (userData && userData.email && (!S.settings.business || !S.settings.business.email)) {
             if (!S.settings.business) S.settings.business = {};

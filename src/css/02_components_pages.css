@@ -337,7 +337,7 @@
   /* Invowise Bento Grid (3 Columns) */
   .invo-bento-grid {
     display: grid;
-    grid-template-columns: 1.4fr 0.95fr 0.85fr;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.95fr) minmax(0, 0.85fr);
     gap: 22px;
     align-items: stretch;
   }
@@ -345,6 +345,7 @@
     display: flex;
     flex-direction: column;
     gap: 22px;
+    min-width: 0 !important;
   }
   .invo-col-1 > .invo-card:last-child,
   .invo-col-2 > .invo-card:last-child,
@@ -2782,7 +2783,7 @@
   }
   .invo-bento-grid {
     display: grid !important;
-    grid-template-columns: 1.4fr 0.95fr 0.85fr !important;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.95fr) minmax(0, 0.85fr) !important;
     gap: 22px !important;
     align-items: stretch !important;
   }
@@ -2792,6 +2793,7 @@
     gap: 22px !important;
     height: 100% !important;
     justify-content: space-between !important;
+    min-width: 0 !important;
   }
   .invo-col-1 > .bento-tile:last-child,
   .invo-col-2 > .bento-tile:last-child,

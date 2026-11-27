@@ -430,23 +430,25 @@
     }
 
     if (!listEl) return;
+    const isPlatOwner = Boolean(typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner);
+    const activeEmail = ((typeof _platformContext !== 'undefined' && _platformContext && _platformContext.userEmail) || (S && S.settings && S.settings.business && S.settings.business.email) || 'founder@company.com');
     const members = (S && S.settings && S.settings.rbac && Array.isArray(S.settings.rbac.members) && S.settings.rbac.members.length > 0)
       ? S.settings.rbac.members
       : [
           {
-            email: (S && S.settings && S.settings.business && S.settings.business.email) || 'founder@company.com',
-            role_tier: 1,
+            email: activeEmail,
+            role_tier: isPlatOwner ? 0 : 1,
             assigned_branch_id: 'all',
             status: 'active'
           }
         ];
 
-    const tierLabels = { 1: 'Tier 1 · Super-Admin', 2: 'Tier 2 · Finance Manager', 3: 'Tier 3 · Branch Staff' };
-    const tierColors = { 1: '#b91c1c', 2: '#0284c7', 3: '#15803d' };
-    const tierBgs = { 1: '#fee2e2', 2: '#e0f2fe', 3: '#dcfce7' };
+    const tierLabels = { 0: 'Tier 0 · Platform Super-Admin', 1: 'Tier 1 · Org Admin (CEO)', 2: 'Tier 2 · Branch Manager', 3: 'Tier 3 · Branch Staff' };
+    const tierColors = { 0: '#b45309', 1: '#b91c1c', 2: '#0284c7', 3: '#15803d' };
+    const tierBgs = { 0: '#fef3c7', 1: '#fee2e2', 2: '#e0f2fe', 3: '#dcfce7' };
 
     listEl.innerHTML = members.map(m => {
-      const t = m.role_tier || 3;
+      const t = (isPlatOwner && String(m.email || '').toLowerCase() === String(activeEmail).toLowerCase()) ? 0 : (m.role_tier != null ? m.role_tier : 3);
       const isOwner = (m.role_tier === 1 && m.email === ((S && S.settings && S.settings.business && S.settings.business.email) || 'founder@company.com'));
       return '<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line-2);font-size:12px;gap:8px">' +
         '<div style="min-width:0;flex:1">' +
@@ -2614,6 +2616,10 @@ Direct Link: https://zestflow.app/pay/${inv.id}`;
       }
       case 'siem-set-status':{
         if (typeof _siemUiState !== 'undefined') { _siemUiState.status = (actEl && actEl.dataset && actEl.dataset.val) || 'all'; render(); }
+        break;
+      }
+      case 'siem-reset-filters':{
+        if (typeof _siemUiState !== 'undefined') { _siemUiState.cat='all'; _siemUiState.status='all'; _siemUiState.tier='all'; _siemUiState.fromDate=''; _siemUiState.toDate=''; _siemUiState.q=''; render(); }
         break;
       }
       case 'siem-select-evt':{

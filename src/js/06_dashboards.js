@@ -775,7 +775,7 @@
                 '<svg class="zf-ic i" width="18" height="18" aria-hidden="true"><use href="#i-chart"/></svg>' +
                 '<span>Cashflow</span>' +
               '</div>' +
-              '<button type="button" class="cash-more-btn" data-act="nav" data-page="reports" title="View Full Financial Analytics Report">↗</button>' +
+              '<button type="button" class="cash-more-btn" data-act="nav" data-page="report" title="View Full Financial Analytics Report">↗</button>' +
             '</div>' +
             '<div class="cashflow-summary-header">' +
               '<span class="cashflow-big-val">' + esc(displayBal) + '</span>' +

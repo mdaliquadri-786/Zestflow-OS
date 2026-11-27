@@ -293,70 +293,15 @@
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;border-bottom:1px solid var(--line-2);padding-bottom:12px">
         <div>
           <h2 style="margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:8px">
-            <span><svg class="i" style="width:18px;height:18px;vertical-align:middle;margin-right:6px"><use href="#i-shield-check"/></svg></span> <span>Enterprise RBAC Hierarchy &amp; Admin Controls</span>
+            <span><svg class="i" style="width:18px;height:18px;vertical-align:middle;margin-right:6px"><use href="#i-shield-check"/></svg></span> <span>Team &amp; Member Access Governance</span>
           </h2>
-          <div style="font-size:12.5px;color:var(--muted)">1-3 Tier of administrative authority &amp; multi-branch access control.</div>
+          <div style="font-size:12.5px;color:var(--muted)">Server-enforced multi-user access governance &amp; branch scoping.</div>
         </div>
         <button type="button" class="btn sm icon" data-act="close-rbac-dialog" aria-label="Close"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
 
-      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:18px">
-        <!-- Tier 1 Card: Super-Admin (Admin Controls) -->
-        <div style="background:var(--surface-2);border-radius:12px;border:1px solid var(--line-2);padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
-          <div style="flex:1;min-width:240px">
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
-              <span class="badge" style="background:#fee2e2;color:#b91c1c;font-weight:800">Tier 1 · Super-Admin</span>
-              <span style="font-size:11px;font-weight:700;color:#ff5733;display:inline-flex;align-items:center;gap:4px"><svg class="i" style="width:12px;height:12px"><use href="#i-shield-check"/></svg> Super-Admin Controls</span>
-            </div>
-            <strong style="font-size:13.5px;color:var(--text);display:block;margin-bottom:2px">Unrestricted Master Sovereign Control</strong>
-            <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.45">Oversee consolidated cross-branch revenue forecasts, manage MCA audit logs, switch branches dynamically, and configure system security.</p>
-          </div>
-          <div>
-            <span class="badge" style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--surface-3);color:var(--muted);border:1px solid var(--line-2)">Server-Assigned</span>
-          </div>
-        </div>
-
-        <!-- Tier 2 Card: CFO / Controller -->
-        <div style="background:var(--surface-2);border-radius:12px;border:1px solid var(--line-2);padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
-          <div style="flex:1;min-width:240px">
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
-              <span class="badge" style="background:#e0f2fe;color:#0284c7;font-weight:800">Tier 2 · CFO / Controller</span>
-              <span style="font-size:11px;font-weight:700;color:#0284c7">💼 Financial Operations</span>
-            </div>
-            <strong style="font-size:13.5px;color:var(--text);display:block;margin-bottom:2px">Financial Analytics &amp; Statutory Compliance</strong>
-            <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.45">Access executive P&amp;L forecasting, GSTR-1 &amp; MCA tax compliance drawers, payment reconciliation, and DSO velocity analytics.</p>
-          </div>
-          <div>
-            <span class="badge" style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--surface-3);color:var(--muted);border:1px solid var(--line-2)">Server-Assigned</span>
-          </div>
-        </div>
-
-        <!-- Tier 3 Card: Branch Manager (Client Mode) -->
-        <div style="background:var(--surface-2);border-radius:12px;border:1px solid var(--line-2);padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
-          <div style="flex:1;min-width:240px">
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
-              <span class="badge" style="background:#dcfce7;color:#15803d;font-weight:800">Tier 3 · Branch Manager</span>
-              <span style="font-size:11px;font-weight:700;color:#10b981">Isolated Outlet Mode</span>
-            </div>
-            <strong style="font-size:13.5px;color:var(--text);display:block;margin-bottom:2px">Regional Outlet Operations</strong>
-            <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.45">Scoped strictly to designated branch. Issues invoices and records settlements without exposure to cross-outlet executive forecasts.</p>
-            <div style="margin-top:8px;display:flex;align-items:center;gap:8px">
-              <span style="font-size:11.5px;color:var(--muted)">Assigned Outlet:</span>
-              <select id="rbacAssignedBranchSelect" style="height:28px;font-size:11.5px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);color:var(--text)">
-                <option value="HO-HYD">HO-HYD · Head Office (Hyderabad)</option>
-                <option value="BR-BLR" selected>BR-BLR · Southern Tech Hub (Bangalore)</option>
-                <option value="BR-DXB">BR-DXB · Cross-Border Hub (Dubai)</option>
-              </select>
-            </div>
-          </div>
-          <div>
-            <span class="badge" style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--surface-3);color:var(--muted);border:1px solid var(--line-2)">Server-Assigned</span>
-          </div>
-        </div>
-      </div>
-
       <!-- Team & Member Access (Supabase RBAC) -->
-      <div id="rbacTeamSection" style="border-top:1px solid var(--line-2);padding-top:14px;margin-top:14px">
+      <div id="rbacTeamSection" style="padding-top:4px">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
           <div>
             <h3 style="margin:0 0 2px;font-size:15px;display:flex;align-items:center;gap:6px">
@@ -391,9 +336,7 @@
               <label style="font-size:10.5px;color:var(--muted);display:block;margin-bottom:3px">Assigned Branch</label>
               <select id="rbacInviteBranch" style="width:100%;height:30px;font-size:12px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text)">
                 <option value="all">all · Enterprise Consolidated</option>
-                <option value="HO-HYD">HO-HYD · Head Office (Hyderabad)</option>
-                <option value="BR-BLR" selected>BR-BLR · Tech Hub (Bangalore)</option>
-                <option value="BR-DXB">BR-DXB · Cross-Border Hub (Dubai)</option>
+                <option value="HO-MAIN" selected>HO-MAIN · Head Office</option>
               </select>
             </div>
           </div>

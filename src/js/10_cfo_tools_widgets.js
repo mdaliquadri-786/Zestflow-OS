@@ -1720,7 +1720,7 @@
     const on = document.body.classList.toggle('zf-lite-pos');
     try { if (typeof localStorage !== 'undefined') localStorage.setItem('zf_pos_lite_mode', on ? '1' : '0'); } catch (e) {}
     if (typeof recordForensicTelemetry === 'function') {
-      recordForensicTelemetry('ui.pos_mode.toggled', '#invo-pos-lite-toggle', 200, { pos_lite: !on }, { pos_lite: on });
+      recordForensicTelemetry('ui.pos_mode.toggled', (on ? 'Activated POS Zero-Lag Mode' : 'Restored Executive Mode'), 200, { pos_lite: !on }, { pos_lite: on });
     }
     toast(on ? 'POS Zero-Lag Mode ON: 0 blurs, 0 animations (<16ms retail speed).' : 'Executive Luxury Mode restored.', 'ok');
     return on;
@@ -1730,14 +1730,15 @@
     const warnings = [];
     if (!inv) return warnings;
     const c = calc(inv);
-    if ((c.totalMinor || 0) >= 25000000 && !(inv.client && inv.client.taxId)) {
+    const invTot = (c.totalMinor != null ? c.totalMinor : (c.total || 0));
+    if (invTot >= 25000000 && !(inv.client && (inv.client.tax || inv.client.taxId))) {
       warnings.push('B2B invoice exceeds ₹2.5L without Client GSTIN/Tax ID.');
     }
     const dups = (S.invoices || []).filter(other =>
       other.id !== inv.id && other.status !== 'void' &&
       other.client && inv.client && other.client.name &&
       other.client.name.toLowerCase() === inv.client.name.toLowerCase() &&
-      calc(other).totalMinor === c.totalMinor
+      (calc(other).totalMinor != null ? calc(other).totalMinor : (calc(other).total || 0)) === invTot
     );
     if (dups.length) {
       warnings.push('Possible duplicate invoice detected (' + dups[0].number + ') with identical amount for this client.');
@@ -1790,7 +1791,7 @@
     const token = 'zf-ca-48h-' + Math.random().toString(36).slice(2, 10);
     const url = (typeof window !== 'undefined' && window.location ? window.location.origin : 'https://zestflow-seven.vercel.app') + '/#/auditor/' + token;
     if (typeof recordForensicTelemetry === 'function') {
-      recordForensicTelemetry('compliance.ca_pass.issued', 'button[data-act="open-ca-auditor-pass"]', 200, null, { expires_in_hours: 48, scope: 'read_only_gstr1_mca_audit' });
+      recordForensicTelemetry('compliance.ca_pass.issued', 'Generated 48-Hour CA Auditor Pass', 200, null, { expires_in_hours: 48, scope: 'read_only_gstr1_mca_audit' });
     }
     if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).catch(() => {});
@@ -1819,7 +1820,7 @@
     w.document.close();
     w.print();
     if (typeof recordForensicTelemetry === 'function') {
-      recordForensicTelemetry('invoice.pos_thermal.printed', '80mm_receipt_' + inv.number, 200, null, { invoice: inv.number, total: c.totalMinor });
+      recordForensicTelemetry('invoice.pos_thermal.printed', 'Printed 80mm POS Receipt for ' + inv.number, 200, null, { invoice: inv.number, total: c.totalMinor });
     }
   }
 

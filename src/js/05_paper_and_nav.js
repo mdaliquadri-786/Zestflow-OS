@@ -249,6 +249,9 @@
   async function navigate(page,opts){
     if (typeof toggleCashDrawer === 'function') toggleCashDrawer(true);
     opts=opts||{};
+    if (typeof document !== 'undefined' && document.body && !document.querySelector('dialog[open]:not(.zf-closing), .catalog-slide-drawer')) {
+      document.body.classList.remove('zf-no-scroll');
+    }
     if(ed&&ed.dirty&&!opts.force){
       const ok=await ask('Leave without saving?','You have unsaved changes on this invoice.','Leave',true);
       if(!ok)return false;
@@ -340,7 +343,7 @@
       if (typeof requestAnimationFrame !== 'undefined') {
         requestAnimationFrame(() => {
           if (typeof document !== 'undefined' && document.body && document.body.classList) {
-            document.body.classList.remove('zf-booting');
+            if (typeof initAdaptivePerformanceEngine === 'function') initAdaptivePerformanceEngine(); if (typeof initForensicTelemetry === 'function') initForensicTelemetry(); document.body.classList.remove('zf-booting');
           }
         });
       }
@@ -349,7 +352,9 @@
 
     // Fully authenticated and onboarded:
     if (typeof document !== 'undefined' && document.body && document.body.classList) {
-      document.body.classList.remove('onboard-active');
+      document.body.classList.remove('onboard-active', 'zf-booting');
+      if (typeof initAdaptivePerformanceEngine === 'function') initAdaptivePerformanceEngine();
+      if (typeof initForensicTelemetry === 'function') initForensicTelemetry();
     }
     if(onboardRoot){
       onboardRoot.hidden = true;

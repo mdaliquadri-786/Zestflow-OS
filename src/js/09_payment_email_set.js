@@ -885,7 +885,6 @@
           ${b.upiQrImage ? `<button type="button" class="btn sm ghost" data-act="clear-custom-qr">Remove</button>` : ''}
         </div>
         ${sfld('Gemini API Key (for AI Invoice Generator)','business.geminiKey',{type:'password',dir:1,ph:'AIzaSy...'})}
-        ${sfld('Email Webhook URL (optional, for automated email dispatch)','business.emailWebhook',{dir:1,ph:'https://hooks.zapier.com/... or custom API'})}
         <label class="chk"><input type="checkbox" data-s="business.zatcaEnabled"${b.zatcaEnabled?' checked':''}>Enable ZATCA E-Invoicing QR Code (for Saudi Arabia / GCC standard)</label>
 
         <p class="muted" style="margin:0;font-size:13px">Tax rules differ by country. Check what your jurisdiction requires on an invoice before sending.</p>
@@ -961,27 +960,32 @@
         </div>
         ${(S.settings.catalog&&S.settings.catalog.length)?`<ul class="pay-list" style="margin-bottom:12px">${S.settings.catalog.map((c,idx)=>`<li class="pay-item"><span><b>${esc(c.desc)}</b> · Rate: ${esc(c.rate)}${c.hsn?' · HSN: '+esc(c.hsn):''}</span><button type="button" class="btn sm ghost danger" data-act="del-catalog" data-idx="${idx}">Remove</button></li>`).join('')}</ul>`:'<p class="muted" style="font-size:12px;margin:0 0 12px">No catalog items saved yet. Use “Save last item to catalog” in the Invoice Editor.</p>'}
       </section>
-      <section class="card"><h2>Built-in verification &amp; self-test suite</h2>
-        <p class="muted" style="margin:0 0 12px;font-size:13px">Run deterministic in-browser verification checks across the financial engine, GST splits, date validation, numbering, and XSS escaping.</p>
-        <button type="button" class="btn sm" data-act="run-self-test">${icon('check')}<span>Run verification self-test</span></button>
-        <div id="selfTestOut" style="margin-top:10px;font-size:12px"></div>
+      <section class="card">
+        <details>
+          <summary style="cursor:pointer;font-weight:700;font-size:14px;color:var(--text)">Developer Diagnostics &amp; Engine Self-Test</summary>
+          <p class="muted" style="margin:10px 0 12px;font-size:12.5px">Optional in-browser verification checks for GST math, date validation, numbering, and XSS escaping.</p>
+          <button type="button" class="btn sm" data-act="run-self-test">${icon('check')}<span>Run verification self-test</span></button>
+          <div id="selfTestOut" style="margin-top:10px;font-size:12px"></div>
+        </details>
       </section>
       
       <section class="card"><h2>Zero-backend hybrid cloud sync</h2>
-        <p class="muted" style="margin:0 0 12px;font-size:13px">Optional two-way encrypted cloud sync across devices using your own free Supabase, JSONbin, or custom REST endpoint. If disabled, ZestFlow remains 100% offline-first.</p>
-        <div class="stack">
-          <label class="chk"><input type="checkbox" data-s="sync.enabled"${S.settings.sync&&S.settings.sync.enabled?' checked':''}><strong>Enable remote cloud sync</strong></label>
-          <div class="g2">
-            ${sfld('Storage endpoint URL','sync.endpoint',{dir:1,ph:'https://xyz.supabase.co/rest/v1/...'})}
-            ${sfld('Secret API key / Bearer token','sync.apiKey',{dir:1,type:'password',ph:'eyJhbGciOi...'})}
-          </div>
-          <label class="chk"><input type="checkbox" data-s="sync.autoSync"${S.settings.sync&&S.settings.sync.autoSync?' checked':''}>Auto-sync in background on change</label>
-          <div style="display:flex;align-items:center;gap:12px;margin-top:6px">
-            <button type="button" class="btn sm primary" data-act="sync-now">${icon('up')}<span>Sync now</span></button>
-            <span class="muted" style="font-size:12px">${S.settings.sync&&S.settings.sync.lastSync?('Last synced: '+new Date(S.settings.sync.lastSync).toLocaleString()):'Not synced yet'}</span>
-          </div>
+        <p class="muted" style="margin:0 0 12px;font-size:13px">Your invoices, clients, and settings sync automatically with your authenticated ZestFlow Cloud account (zero manual API keys required).</p>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+          <button type="button" class="btn sm primary" data-act="sync-now">${icon('up')}<span>Sync now</span></button>
+          <span class="muted" style="font-size:12px">${S.settings.sync&&S.settings.sync.lastSync?('Last synced: '+new Date(S.settings.sync.lastSync).toLocaleString()):'Ready — auto-syncs when signed in'}</span>
         </div>
-      </section>
+        <details>
+          <summary style="cursor:pointer;font-size:12px;font-weight:600;color:var(--muted)">Advanced: Custom REST Endpoint Override (Optional)</summary>
+          <div class="stack" style="margin-top:10px">
+            <label class="chk"><input type="checkbox" data-s="sync.enabled"${S.settings.sync&&S.settings.sync.enabled?' checked':''}><strong>Enable custom remote sync endpoint</strong></label>
+            <div class="g2">
+              ${sfld('Storage endpoint URL','sync.endpoint',{dir:1,ph:'https://xyz.supabase.co/rest/v1/...'})}
+              ${sfld('Secret API key / Bearer token','sync.apiKey',{dir:1,type:'password',ph:'eyJhbGciOi...'})}
+            </div>
+            <label class="chk"><input type="checkbox" data-s="sync.autoSync"${S.settings.sync&&S.settings.sync.autoSync?' checked':''}>Auto-sync in background on change</label>
+          </div>
+        </details>      </section>
 
       <section class="card"><h2>Data backup, rollback &amp; export</h2>
         <p class="muted" style="margin:0 0 14px">Everything stays in this browser (local storage, not cloud-synced). Before any import or delete, ZestFlow automatically saves a rollback snapshot so you can undo accidental overwrites.</p>

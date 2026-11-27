@@ -1824,6 +1824,7 @@
       schemaVersion:SCHEMA_VERSION,
       storageMode: mode,
       settings: settings,
+      auditLogs: Array.isArray(d.auditLogs) ? d.auditLogs : [],
       invoices:(Array.isArray(d.invoices)?d.invoices:[]).map(normInvoice)
     };
   }

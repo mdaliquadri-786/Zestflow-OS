@@ -328,12 +328,30 @@
     const actor = (S.settings && S.settings.profile && S.settings.profile.role) || 'Super-Admin (Mohammed Ali Quadri)';
     const branch = (S.settings && S.settings.business && S.settings.business.state) ? (S.settings.business.state + ' Branch') : 'HQ - Main Branch';
 
+    let cleanTarget = 'SYSTEM';
+    if (typeof target === 'string') {
+      cleanTarget = target;
+    } else if (target && typeof target === 'object') {
+      cleanTarget = target.name || target.email || target.id || JSON.stringify(target);
+    }
+
+    let cleanDetails = '';
+    if (typeof details === 'string') {
+      cleanDetails = details;
+    } else if (details && typeof details === 'object') {
+      try {
+        cleanDetails = Object.entries(details).map(([k, v]) => k + ': ' + (typeof v === 'object' ? JSON.stringify(v) : v)).join(', ');
+      } catch (_) {
+        cleanDetails = JSON.stringify(details);
+      }
+    }
+
     // Link previous entry for immutable SHA-512 chain
     const prevEntry = S.auditLogs[0];
     const prevHash = (prevEntry && (prevEntry.entryHash || prevEntry.hash)) ? (prevEntry.entryHash || prevEntry.hash) : '0'.repeat(128);
     const newSeq = (prevEntry && prevEntry.seq != null) ? (prevEntry.seq + 1) : (S.auditLogs.length + 1);
 
-    const canonical = ts + '|' + actor + '|' + branch + '|' + action + '|' + (target || 'SYSTEM') + '|' + (details || '') + '|' + prevHash;
+    const canonical = ts + '|' + actor + '|' + branch + '|' + action + '|' + cleanTarget + '|' + cleanDetails + '|' + prevHash;
     const fallbackHash = sha512FastFallback(canonical);
 
     const entry = {
@@ -343,8 +361,8 @@
       actor: actor,
       branch: branch,
       action: action,
-      target: target || 'SYSTEM',
-      details: details || '',
+      target: cleanTarget,
+      details: cleanDetails,
       prevHash: prevHash,
       entryHash: fallbackHash,
       hash: fallbackHash
@@ -363,7 +381,7 @@
     if (typeof persist === 'function') persist();
 
     // Async lock into PostgreSQL audit_logs table on Supabase when cloud-authenticated
-    appendAuditLogToCloud(action, target, details, actor, branch);
+    appendAuditLogToCloud(action, cleanTarget, cleanDetails, actor, branch);
   }
 
 
@@ -420,7 +438,7 @@
         after: afterState || null
       }, extraMeta || {});
       if (typeof logAuditEvent === 'function') {
-        const cleanSummary = (target || namespace) + ' [' + code + ']';
+        const cleanSummary = String(target || namespace);
         logAuditEvent(namespace, cleanSummary, cleanSummary);
         if (S && Array.isArray(S.auditLogs) && S.auditLogs[0]) {
           S.auditLogs[0].meta = detailObj;
@@ -437,37 +455,62 @@
     try {
       const navEntries = (typeof performance !== 'undefined' && performance.getEntriesByType) ? performance.getEntriesByType('navigation') : [];
       const navType = (navEntries && navEntries[0] && navEntries[0].type) || 'navigate';
+      const r = location.hash || '#/';
+      const narrative = navType === 'reload' ? ('Browser page reloaded on ' + r) : ('Application session loaded on ' + r);
       recordForensicTelemetry(
         navType === 'reload' ? 'session.page.reloaded' : 'session.app.loaded',
-        'window.location (' + (location.hash || '#/dashboard') + ')',
+        narrative,
         200,
         { navigation_type: navType },
-        { route: location.hash || '#/dashboard', pos_lite: document.body ? document.body.classList.contains('zf-lite-pos') : false }
+        { route: r, pos_lite: document.body ? document.body.classList.contains('zf-lite-pos') : false }
       );
     } catch (e) {}
 
     // 2. Capture Route Navigation
     window.addEventListener('hashchange', function () {
-      recordForensicTelemetry('ui.route.navigated', 'hashchange -> ' + (location.hash || '#/dashboard'), 200, null, { route: location.hash || '#/dashboard' });
+      const r = location.hash || '#/';
+      recordForensicTelemetry('ui.route.navigated', 'Navigated to ' + r, 200, null, { route: r });
     });
 
     // 3. Capture Every Meaningful UI Button Interaction (throttled/clean, ignores high-frequency typing)
     document.addEventListener('click', function (ev) {
-      const el = ev.target && ev.target.closest ? ev.target.closest('[data-act], [data-page], [data-theme], [data-selectlayout]') : null;
-      if (!el) return;
-      const act = el.getAttribute('data-act') || el.getAttribute('data-page') || el.getAttribute('data-theme') || el.getAttribute('data-selectlayout');
-      if (!act || act.startsWith('siem-')) return;
-      const ns = act.includes('theme') ? 'ui.theme.updated'
-        : (act.includes('layout') ? 'ui.layout.switched'
-        : (act === 'toggle-pos-lite' ? 'ui.pos_mode.toggled'
-        : (act === 'nav' ? 'ui.route.clicked' : 'ui.action.' + act.replace(/[^a-z0-9_-]/gi, '_'))));
-      const _nowT = Date.now();
-      if (window.__zfLastTelTs && (_nowT - window.__zfLastTelTs) < 200) return;
-      window.__zfLastTelTs = _nowT;
-      const _lbl = String(el.textContent || '').trim().slice(0, 48);
-      const _tag = (el.tagName || 'BTN').toLowerCase() + '[data-act="' + act + '"]';
-      setTimeout(function () { recordForensicTelemetry(ns, _tag, 200, null, { label: _lbl }); }, 0);
+      try {
+        const el = ev.target && ev.target.closest ? ev.target.closest('[data-act], [data-page], [data-theme], [data-selectlayout]') : null;
+        if (!el) return;
+        const act = (typeof el.getAttribute === 'function' ? (el.getAttribute('data-act') || el.getAttribute('data-page') || el.getAttribute('data-theme') || el.getAttribute('data-selectlayout')) : null)
+          || (el.dataset ? (el.dataset.act || el.dataset.page || el.dataset.theme || el.dataset.selectlayout) : null);
+        if (!act || String(act).startsWith('siem-')) return;
+        const actStr = String(act);
+        const ns = actStr.includes('theme') ? 'ui.theme.updated'
+          : (actStr.includes('layout') ? 'ui.layout.switched'
+          : (actStr === 'toggle-pos-lite' ? 'ui.pos_mode.toggled'
+          : (actStr === 'nav' ? 'ui.route.clicked' : 'ui.action.' + actStr.replace(/[^a-z0-9_-]/gi, '_'))));
+        const _nowT = Date.now();
+        if (window.__zfLastTelTs && (_nowT - window.__zfLastTelTs) < 200) return;
+        window.__zfLastTelTs = _nowT;
+        const rawText = String(el.textContent || '').replace(/\s+/g, ' ').trim();
+        const _lbl = rawText.length > 0 && rawText.length <= 48 ? rawText : (typeof el.getAttribute === 'function' ? (el.getAttribute('title') || el.getAttribute('aria-label') || '') : '');
+        const actionName = actStr.replace(/^data-act=|^act=/, '').replace(/[-_]/g, ' ');
+        const narrative = _lbl ? ('Clicked "' + _lbl + '"') : ('Triggered ' + actionName);
+        setTimeout(function () { recordForensicTelemetry(ns, narrative, 200, null, { label: _lbl, action: actStr }); }, 0);
+      } catch (e) {}
     }, true);
+
+    // 4. Live SIEM Calendar Date Range & Search Filter Listeners
+    document.addEventListener('change', function (ev) {
+      if (!ev.target) return;
+      if (ev.target.id === 'siemFromDate') { _siemUiState.fromDate = ev.target.value || ''; render(); }
+      else if (ev.target.id === 'siemToDate') { _siemUiState.toDate = ev.target.value || ''; render(); }
+    });
+    document.addEventListener('input', function (ev) {
+      if (ev.target && ev.target.id === 'siemSearchInp') {
+        _siemUiState.q = ev.target.value || '';
+        const pos = ev.target.selectionStart;
+        render();
+        const reInp = document.getElementById('siemSearchInp');
+        if (reInp) { reInp.focus(); if (pos != null) reInp.setSelectionRange(pos, pos); }
+      }
+    });
   }
 
   function getScopedAuditLogs() {
@@ -514,6 +557,13 @@
   }
 
   function renderSiemAuditWorkbenchHTML() {
+    if (typeof initForensicTelemetry === "function") initForensicTelemetry();
+    try {
+      const hasSessionEvt = S && Array.isArray(S.auditLogs) && S.auditLogs.some(x => x && x.meta && x.meta.session_id === _zfSessionId);
+      if (!hasSessionEvt && typeof recordForensicTelemetry === 'function') {
+        recordForensicTelemetry('session.siem.opened', 'nav -> #/audit-logs', 200, null, { route: '#/audit-logs' });
+      }
+    } catch (e) {}
     const all = getScopedAuditLogs();
     const isOwner = Boolean(typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner);
     const role = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.serverRole) || 'staff';
@@ -590,6 +640,7 @@
             '<div>' +
               '<div class="zf-siem-ftitle">Search Telemetry</div>' +
               '<input type="text" id="siemSearchInp" value="' + esc(_siemUiState.q) + '" placeholder="Actor, namespace, target..." data-act-input="siem-search" style="width:100%;height:28px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font-size:11.5px">' +
+              '<button type="button" class="btn sm ghost" data-act="siem-reset-filters" style="width:100%;margin-top:8px;font-size:11px">Reset Filters</button>' +
             '</div>' +
           '</aside>' +
 
@@ -643,7 +694,13 @@
   if (typeof window !== 'undefined') {
     window.initForensicTelemetry = initForensicTelemetry;
     window.recordForensicTelemetry = recordForensicTelemetry;
+    window.getScopedAuditLogs = getScopedAuditLogs;
     window._siemUiState = _siemUiState;
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initForensicTelemetry);
+    } else {
+      initForensicTelemetry();
+    }
   }
 
   function auditLogsPageHTML() {
@@ -1032,7 +1089,7 @@
         '<div>' +
           '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">' +
             '<span class="badge" style="background:#fee2e2;color:#b91c1c;font-weight:800;font-size:11px;padding:3px 10px;border-radius:99px;border:1px solid rgba(239,68,68,0.3)">' +
-              '<svg class="zf-ic i" width="12" height="12"><use href="#i-shield-check"/></svg> Org Admin Access' +
+              '<svg class="zf-ic i" width="12" height="12"><use href="#i-shield-check"/></svg> ' + ((typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner) ? 'Platform Super-Admin' : 'Org Admin Access') +
             '</span>' +
             '<span style="font-size:12px;color:var(--muted)">Organization: <strong>' + esc(orgName) + '</strong></span>' +
           '</div>' +
@@ -1073,9 +1130,7 @@
             '<label style="display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px">Assigned Regional Outlet</label>' +
             '<select id="teamPageInviteBranch" style="width:100%;height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font-size:12.5px">' +
               '<option value="all">All Outlets (Consolidated Scope)</option>' +
-              '<option value="HO-HYD">HO-HYD · Head Office (Hyderabad)</option>' +
-              '<option value="BR-BLR" selected>BR-BLR · Southern Tech Hub (Bangalore)</option>' +
-              '<option value="BR-DXB">BR-DXB · Cross-Border Hub (Dubai)</option>' +
+              ((S && S.settings && S.settings.rbac && Array.isArray(S.settings.rbac.branches) && S.settings.rbac.branches.length) ? S.settings.rbac.branches.map(b => '<option value="' + esc(b.id) + '">' + esc(b.code || b.id) + ' · ' + esc(b.name) + '</option>').join('') : '<option value="HO-MAIN" selected>HO-MAIN · Head Office</option>') +
             '</select>' +
           '</div>' +
           '<div>' +
@@ -1108,9 +1163,7 @@
       const branches = (S && S.settings && S.settings.branches && S.settings.branches.length)
         ? S.settings.branches
         : [
-            { id: 'HO-HYD', code: 'HO-HYD', name: 'Head Office (Hyderabad)', city: 'Hyderabad', is_active: true },
-            { id: 'BR-BLR', code: 'BR-BLR', name: 'Southern Tech Hub (Bangalore)', city: 'Bangalore', is_active: true },
-            { id: 'BR-DXB', code: 'BR-DXB', name: 'Cross-Border Hub (Dubai)', city: 'Dubai', is_active: true }
+            { id: 'HO-MAIN', code: 'HO-MAIN', name: 'Head Office', city: 'Primary HQ', is_active: true }
           ];
 
       branchesContainer.innerHTML = branches.map(b => {
