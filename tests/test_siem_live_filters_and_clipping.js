@@ -9,6 +9,7 @@ const pw = require('playwright-core');
 
 const PORT = 3000;
 const ROOT = path.resolve(__dirname, '..');
+const TARGET_URL = process.env.AUDIT_TARGET_URL || `http://127.0.0.1:${PORT}/#/audit-logs`;
 
 function checkServerReady(port) {
   return new Promise(resolve => {
@@ -19,6 +20,7 @@ function checkServerReady(port) {
 }
 
 async function ensureServerRunning() {
+  if (TARGET_URL.startsWith('https://')) return; // Remote URL, skip local server boot
   if (await checkServerReady(PORT)) return;
   const serverScript = path.join(ROOT, 'server.js');
   require(serverScript);
@@ -32,6 +34,7 @@ async function ensureServerRunning() {
 async function runSiemAudit() {
   console.log('================================================================================');
   console.log('  ⚡ ZESTFLOW OS — SIEM FILTERS, ZERO-CLIPPING & INDUSTRIAL REDESIGN AUDIT');
+  console.log(`  Target: ${TARGET_URL}`);
   console.log('================================================================================\n');
 
   await ensureServerRunning();
@@ -190,8 +193,8 @@ async function runSiemAudit() {
     });
   });
 
-  console.log(`🌐 Navigating to http://127.0.0.1:${PORT}/#/audit-logs...`);
-  await page.goto(`http://127.0.0.1:${PORT}/#/audit-logs`, { waitUntil: 'domcontentloaded' });
+  console.log(`🌐 Navigating to ${TARGET_URL}...`);
+  await page.goto(TARGET_URL, { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(600);
 
   // SECTION 1: FILTER CLICK TESTS
