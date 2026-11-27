@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-hPG9EcI8K3TAOe/tA1UcgFVqQy9NXVv69gi+XCsxMec=' 'sha256-YHFg1rZW7UcBPoEzqBQpv/lIBjNMX3amAABlYVjZC1s=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-CG55xHXD3AHZU3NaMpKyhh73gylvhyW2sbQaTQjyPvI=' 'sha256-eVTxLGiXVl77rzURgspi7nxMvz0h/Y8kz91V8cuqMhQ=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -3384,6 +3384,7 @@ dialog.zf-closing::backdrop {
     flex-direction: column;
     gap: 14px;
     overflow-y: auto;
+    overflow-x: hidden;
   }
   .zf-siem-fgroup {
     display: flex;
@@ -3465,6 +3466,8 @@ dialog.zf-closing::backdrop {
   }
   .zf-siem-input {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     box-sizing: border-box;
     height: 28px;
     padding: 0 8px;
@@ -3473,6 +3476,16 @@ dialog.zf-closing::backdrop {
     background: var(--surface);
     color: var(--text);
     font-size: 11.5px;
+  }
+  .zf-siem-date-range {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .zf-siem-date-range input[type="date"] {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
   }
   .zf-siem-stream {
     min-width: 0;
@@ -19670,30 +19683,7 @@ dialog.zf-closing::backdrop {
     }, true);
 
     // 4. Live SIEM Calendar Date Range & Search Filter Listeners
-    document.addEventListener('change', function (ev) {
-      if (!ev.target) return;
-      if (ev.target.id === 'siemFromDate') {
-        _siemUiState.fromDate = ev.target.value || '';
-        _siemUiState.datePreset = '';
-        if (typeof render === 'function') render();
-      } else if (ev.target.id === 'siemToDate') {
-        _siemUiState.toDate = ev.target.value || '';
-        _siemUiState.datePreset = '';
-        if (typeof render === 'function') render();
-      }
-    });
-    document.addEventListener('input', function (ev) {
-      if (ev.target && ev.target.id === 'siemSearchInp') {
-        _siemUiState.q = ev.target.value || '';
-        const pos = ev.target.selectionStart;
-        if (typeof render === 'function') render();
-        const reInp = document.getElementById('siemSearchInp');
-        if (reInp) {
-          reInp.focus();
-          if (pos != null) reInp.setSelectionRange(pos, pos);
-        }
-      }
-    });
+    // Centralized in 11_event_dispatcher.js to guarantee unified event dispatching and zero duplicate render cycles
   }
 
   function getScopedAuditLogs() {
@@ -19856,9 +19846,15 @@ dialog.zf-closing::backdrop {
                 '<button type="button" class="zf-siem-preset-btn ' + (_siemUiState.datePreset === '7d' ? 'active' : '') + '" data-act="siem-set-date-preset" data-val="7d">7D</button>' +
                 '<button type="button" class="zf-siem-preset-btn ' + (_siemUiState.datePreset === '30d' ? 'active' : '') + '" data-act="siem-set-date-preset" data-val="30d">30D</button>' +
               '</div>' +
-              '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">' +
-                '<input type="date" id="siemFromDate" value="' + esc(_siemUiState.fromDate) + '" title="From Date" class="zf-siem-input" style="font-size:11px">' +
-                '<input type="date" id="siemToDate" value="' + esc(_siemUiState.toDate) + '" title="To Date" class="zf-siem-input" style="font-size:11px">' +
+              '<div class="zf-siem-date-range" style="display:flex;flex-direction:column;gap:6px;margin-top:6px">' +
+                '<div style="display:flex;align-items:center;gap:6px">' +
+                  '<span style="font-size:10px;font-weight:700;color:var(--muted);width:32px;flex-shrink:0;text-transform:uppercase;letter-spacing:0.04em">From</span>' +
+                  '<input type="date" id="siemFromDate" value="' + esc(_siemUiState.fromDate) + '" title="From Date" class="zf-siem-input" style="font-size:11px;flex:1;min-width:0;width:100%;box-sizing:border-box">' +
+                '</div>' +
+                '<div style="display:flex;align-items:center;gap:6px">' +
+                  '<span style="font-size:10px;font-weight:700;color:var(--muted);width:32px;flex-shrink:0;text-transform:uppercase;letter-spacing:0.04em">To</span>' +
+                  '<input type="date" id="siemToDate" value="' + esc(_siemUiState.toDate) + '" title="To Date" class="zf-siem-input" style="font-size:11px;flex:1;min-width:0;width:100%;box-sizing:border-box">' +
+                '</div>' +
               '</div>' +
             '</div>' +
 
@@ -23872,6 +23868,31 @@ dialog.zf-closing::backdrop {
       if (qMain && qMain !== t) qMain.value = t.value;
       return;
     }
+    if (t && (t.id === 'siemFromDate' || t.id === 'siemToDate')) {
+      if (typeof _siemUiState !== 'undefined') {
+        const val = (t.value || '').trim();
+        if (!val || /^\d{4}-\d{2}-\d{2}$/.test(val)) {
+          if (t.id === 'siemFromDate') _siemUiState.fromDate = val;
+          if (t.id === 'siemToDate') _siemUiState.toDate = val;
+          _siemUiState.datePreset = 'custom';
+          if (typeof render === 'function') render();
+        }
+      }
+      return;
+    }
+    if (t && t.id === 'siemSearchInp') {
+      if (typeof _siemUiState !== 'undefined') {
+        _siemUiState.q = t.value || '';
+        const pos = t.selectionStart;
+        if (typeof render === 'function') render();
+        const reInp = document.getElementById('siemSearchInp');
+        if (reInp) {
+          reInp.focus();
+          if (pos != null) reInp.setSelectionRange(pos, pos);
+        }
+      }
+      return;
+    }
     if(t.id==='prodSearchInput'){
       if(typeof renderProductRegistryTable==='function') renderProductRegistryTable(t.value);
       return;
@@ -23995,6 +24016,16 @@ dialog.zf-closing::backdrop {
 
   document.addEventListener('change',e=>{
     const t=e.target;
+    if (t && (t.id === 'siemFromDate' || t.id === 'siemToDate')) {
+      if (typeof _siemUiState !== 'undefined') {
+        const val = (t.value || '').trim();
+        if (t.id === 'siemFromDate') _siemUiState.fromDate = val;
+        if (t.id === 'siemToDate') _siemUiState.toDate = val;
+        _siemUiState.datePreset = 'custom';
+        if (typeof render === 'function') render();
+      }
+      return;
+    }
     if(ed && t.dataset && t.dataset.f === 'status'){
       const v = t.value;
       ed.inv.status = v;

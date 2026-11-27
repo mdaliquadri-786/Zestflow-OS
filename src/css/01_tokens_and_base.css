@@ -3334,6 +3334,7 @@ dialog.zf-closing::backdrop {
     flex-direction: column;
     gap: 14px;
     overflow-y: auto;
+    overflow-x: hidden;
   }
   .zf-siem-fgroup {
     display: flex;
@@ -3415,6 +3416,8 @@ dialog.zf-closing::backdrop {
   }
   .zf-siem-input {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     box-sizing: border-box;
     height: 28px;
     padding: 0 8px;
@@ -3423,6 +3426,16 @@ dialog.zf-closing::backdrop {
     background: var(--surface);
     color: var(--text);
     font-size: 11.5px;
+  }
+  .zf-siem-date-range {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .zf-siem-date-range input[type="date"] {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
   }
   .zf-siem-stream {
     min-width: 0;

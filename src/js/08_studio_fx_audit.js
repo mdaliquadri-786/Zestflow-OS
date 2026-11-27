@@ -563,30 +563,7 @@
     }, true);
 
     // 4. Live SIEM Calendar Date Range & Search Filter Listeners
-    document.addEventListener('change', function (ev) {
-      if (!ev.target) return;
-      if (ev.target.id === 'siemFromDate') {
-        _siemUiState.fromDate = ev.target.value || '';
-        _siemUiState.datePreset = '';
-        if (typeof render === 'function') render();
-      } else if (ev.target.id === 'siemToDate') {
-        _siemUiState.toDate = ev.target.value || '';
-        _siemUiState.datePreset = '';
-        if (typeof render === 'function') render();
-      }
-    });
-    document.addEventListener('input', function (ev) {
-      if (ev.target && ev.target.id === 'siemSearchInp') {
-        _siemUiState.q = ev.target.value || '';
-        const pos = ev.target.selectionStart;
-        if (typeof render === 'function') render();
-        const reInp = document.getElementById('siemSearchInp');
-        if (reInp) {
-          reInp.focus();
-          if (pos != null) reInp.setSelectionRange(pos, pos);
-        }
-      }
-    });
+    // Centralized in 11_event_dispatcher.js to guarantee unified event dispatching and zero duplicate render cycles
   }
 
   function getScopedAuditLogs() {
@@ -749,9 +726,15 @@
                 '<button type="button" class="zf-siem-preset-btn ' + (_siemUiState.datePreset === '7d' ? 'active' : '') + '" data-act="siem-set-date-preset" data-val="7d">7D</button>' +
                 '<button type="button" class="zf-siem-preset-btn ' + (_siemUiState.datePreset === '30d' ? 'active' : '') + '" data-act="siem-set-date-preset" data-val="30d">30D</button>' +
               '</div>' +
-              '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">' +
-                '<input type="date" id="siemFromDate" value="' + esc(_siemUiState.fromDate) + '" title="From Date" class="zf-siem-input" style="font-size:11px">' +
-                '<input type="date" id="siemToDate" value="' + esc(_siemUiState.toDate) + '" title="To Date" class="zf-siem-input" style="font-size:11px">' +
+              '<div class="zf-siem-date-range" style="display:flex;flex-direction:column;gap:6px;margin-top:6px">' +
+                '<div style="display:flex;align-items:center;gap:6px">' +
+                  '<span style="font-size:10px;font-weight:700;color:var(--muted);width:32px;flex-shrink:0;text-transform:uppercase;letter-spacing:0.04em">From</span>' +
+                  '<input type="date" id="siemFromDate" value="' + esc(_siemUiState.fromDate) + '" title="From Date" class="zf-siem-input" style="font-size:11px;flex:1;min-width:0;width:100%;box-sizing:border-box">' +
+                '</div>' +
+                '<div style="display:flex;align-items:center;gap:6px">' +
+                  '<span style="font-size:10px;font-weight:700;color:var(--muted);width:32px;flex-shrink:0;text-transform:uppercase;letter-spacing:0.04em">To</span>' +
+                  '<input type="date" id="siemToDate" value="' + esc(_siemUiState.toDate) + '" title="To Date" class="zf-siem-input" style="font-size:11px;flex:1;min-width:0;width:100%;box-sizing:border-box">' +
+                '</div>' +
               '</div>' +
             '</div>' +
 

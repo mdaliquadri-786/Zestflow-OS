@@ -104,6 +104,31 @@
       if (qMain && qMain !== t) qMain.value = t.value;
       return;
     }
+    if (t && (t.id === 'siemFromDate' || t.id === 'siemToDate')) {
+      if (typeof _siemUiState !== 'undefined') {
+        const val = (t.value || '').trim();
+        if (!val || /^\d{4}-\d{2}-\d{2}$/.test(val)) {
+          if (t.id === 'siemFromDate') _siemUiState.fromDate = val;
+          if (t.id === 'siemToDate') _siemUiState.toDate = val;
+          _siemUiState.datePreset = 'custom';
+          if (typeof render === 'function') render();
+        }
+      }
+      return;
+    }
+    if (t && t.id === 'siemSearchInp') {
+      if (typeof _siemUiState !== 'undefined') {
+        _siemUiState.q = t.value || '';
+        const pos = t.selectionStart;
+        if (typeof render === 'function') render();
+        const reInp = document.getElementById('siemSearchInp');
+        if (reInp) {
+          reInp.focus();
+          if (pos != null) reInp.setSelectionRange(pos, pos);
+        }
+      }
+      return;
+    }
     if(t.id==='prodSearchInput'){
       if(typeof renderProductRegistryTable==='function') renderProductRegistryTable(t.value);
       return;
@@ -227,6 +252,16 @@
 
   document.addEventListener('change',e=>{
     const t=e.target;
+    if (t && (t.id === 'siemFromDate' || t.id === 'siemToDate')) {
+      if (typeof _siemUiState !== 'undefined') {
+        const val = (t.value || '').trim();
+        if (t.id === 'siemFromDate') _siemUiState.fromDate = val;
+        if (t.id === 'siemToDate') _siemUiState.toDate = val;
+        _siemUiState.datePreset = 'custom';
+        if (typeof render === 'function') render();
+      }
+      return;
+    }
     if(ed && t.dataset && t.dataset.f === 'status'){
       const v = t.value;
       ed.inv.status = v;

@@ -269,6 +269,40 @@ async function runSiemAudit() {
     console.log(`  ${pass ? '✅' : '❌'} Date Preset [${t.preset}]: rows=${count}, active=${isActive}`);
   }
 
+  // Test Custom Date Range Inputs (From & To date .fill() & live filtering)
+  console.log('\n  -- Testing Custom Date Range Inputs (#siemFromDate & #siemToDate) --');
+  const nowTs = Date.now();
+  const yestIsoStr = new Date(nowTs - 86400000).toISOString().slice(0, 10);
+  const tenDaysAgoIsoStr = new Date(nowTs - 10 * 86400000).toISOString().slice(0, 10);
+
+  const fromDateInp = page.locator('#siemFromDate');
+  const toDateInp = page.locator('#siemToDate');
+
+  await fromDateInp.fill(yestIsoStr);
+  await page.waitForTimeout(200);
+  const rowsAfterFrom = await getVisibleRowCount();
+  const fromPass = rowsAfterFrom >= 2 && rowsAfterFrom < initialRows;
+  results.filterClicks.push({ name: `From Date Input [${yestIsoStr}]`, pass: fromPass, count: rowsAfterFrom });
+  console.log(`  ${fromPass ? '✅' : '❌'} From Date Filter [${yestIsoStr}]: filtered from ${initialRows} to ${rowsAfterFrom} rows`);
+
+  await toDateInp.fill(yestIsoStr);
+  await page.waitForTimeout(200);
+  const rowsAfterTo = await getVisibleRowCount();
+  const toPass = rowsAfterTo >= 1 && rowsAfterTo <= rowsAfterFrom;
+  results.filterClicks.push({ name: `To Date Input [${yestIsoStr}]`, pass: toPass, count: rowsAfterTo });
+  console.log(`  ${toPass ? '✅' : '❌'} To Date Filter [${yestIsoStr}]: filtered to ${rowsAfterTo} rows`);
+
+  // Verify Reset Filters clears date inputs as well
+  const resetBtnPre = page.locator('[data-act="siem-reset-filters"]');
+  await resetBtnPre.click();
+  await page.waitForTimeout(200);
+  const clearedFrom = await fromDateInp.inputValue();
+  const clearedTo = await toDateInp.inputValue();
+  const rowsAfterDateReset = await getVisibleRowCount();
+  const resetDatesPass = clearedFrom === '' && clearedTo === '' && rowsAfterDateReset === initialRows;
+  results.filterClicks.push({ name: 'Reset Filters Clears Dates & Restores All Rows', pass: resetDatesPass, count: rowsAfterDateReset });
+  console.log(`  ${resetDatesPass ? '✅' : '❌'} Reset Filters Cleared Dates: from="${clearedFrom}", to="${clearedTo}", rows=${rowsAfterDateReset}`);
+
   // Test Search Box
   const searchInput = page.locator('#siemSearchInp');
   await searchInput.fill('thermal');
@@ -307,9 +341,16 @@ async function runSiemAudit() {
         const stream = document.querySelector('.zf-siem-stream');
         const insp = document.querySelector('.zf-siem-insp');
         const table = document.querySelector('.zf-siem-table');
+        const rail = document.querySelector('.zf-siem-rail');
+        const fromInp = document.getElementById('siemFromDate');
+        const toInp = document.getElementById('siemToDate');
+
         const streamBox = stream ? stream.getBoundingClientRect() : null;
         const inspBox = insp ? insp.getBoundingClientRect() : null;
         const tableBox = table ? table.getBoundingClientRect() : null;
+        const railBox = rail ? rail.getBoundingClientRect() : null;
+        const fromBox = fromInp ? fromInp.getBoundingClientRect() : null;
+        const toBox = toInp ? toInp.getBoundingClientRect() : null;
 
         let overlap = false;
         let overlapPixels = 0;
@@ -322,26 +363,48 @@ async function runSiemAudit() {
           }
         }
 
+        // Check if any child in rail overflows the rail boundary
+        let railChildOverflow = 0;
+        let maxChildRight = 0;
+        if (rail && railBox) {
+          const railChildren = Array.from(rail.querySelectorAll('input, button, select, div, span'));
+          for (const el of railChildren) {
+            const b = el.getBoundingClientRect();
+            if (b.width > 0 && b.height > 0) {
+              if (b.right > maxChildRight) maxChildRight = b.right;
+              if (b.right > railBox.right + 1) {
+                railChildOverflow = Math.max(railChildOverflow, b.right - railBox.right);
+              }
+            }
+          }
+        }
+
         const overflow = Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
         return {
           streamWidth: streamBox ? streamBox.width : 0,
           inspWidth: inspBox ? inspBox.width : 0,
+          railRight: railBox ? railBox.right : 0,
+          maxChildRight,
+          railChildOverflow,
+          fromRight: fromBox ? fromBox.right : 0,
+          toRight: toBox ? toBox.right : 0,
           overlap,
           overlapPixels,
           overflow
         };
       });
 
-      const pass = !geom.overlap && geom.overflow === 0;
+      const pass = !geom.overlap && geom.overflow === 0 && geom.railChildOverflow === 0;
       results.clippingChecks.push({
         viewport: vp.name,
         theme,
         pass,
         overlap: geom.overlap,
-        overflow: geom.overflow
+        overflow: geom.overflow,
+        railChildOverflow: geom.railChildOverflow
       });
-      console.log(`  ${pass ? '✅' : '❌'} ${vp.name} (${theme}): overlap=${geom.overlap ? geom.overlapPixels + 'px' : 'NONE'}, pageOverflow=${geom.overflow}px`);
+      console.log(`  ${pass ? '✅' : '❌'} ${vp.name} (${theme}): streamOverlap=${geom.overlap ? geom.overlapPixels + 'px' : 'NONE'}, railChildOverflow=${geom.railChildOverflow}px (railRight=${geom.railRight.toFixed(1)}px, maxChildRight=${geom.maxChildRight.toFixed(1)}px), pageOverflow=${geom.overflow}px`);
     }
   }
 
