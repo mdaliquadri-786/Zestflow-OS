@@ -561,7 +561,7 @@
     try {
       const hasSessionEvt = S && Array.isArray(S.auditLogs) && S.auditLogs.some(x => x && x.meta && x.meta.session_id === _zfSessionId);
       if (!hasSessionEvt && typeof recordForensicTelemetry === 'function') {
-        recordForensicTelemetry('session.siem.opened', 'nav -> #/audit-logs', 200, null, { route: '#/audit-logs' });
+        recordForensicTelemetry('session.siem.opened', 'Navigated to #/audit-logs', 200, null, { route: '#/audit-logs' });
       }
     } catch (e) {}
     const all = getScopedAuditLogs();

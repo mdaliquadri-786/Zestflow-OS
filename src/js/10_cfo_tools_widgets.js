@@ -1720,7 +1720,7 @@
     const on = document.body.classList.toggle('zf-lite-pos');
     try { if (typeof localStorage !== 'undefined') localStorage.setItem('zf_pos_lite_mode', on ? '1' : '0'); } catch (e) {}
     if (typeof recordForensicTelemetry === 'function') {
-      recordForensicTelemetry('ui.pos_mode.toggled', (on ? 'Activated POS Zero-Lag Mode' : 'Restored Executive Mode'), 200, { pos_lite: !on }, { pos_lite: on });
+      recordForensicTelemetry('ui.pos_mode.toggled', (on ? 'Activated POS Zero-Lag Mode' : 'Restored Executive Luxury Mode'), 200, { pos_lite: !on }, { pos_lite: on });
     }
     toast(on ? 'POS Zero-Lag Mode ON: 0 blurs, 0 animations (<16ms retail speed).' : 'Executive Luxury Mode restored.', 'ok');
     return on;

@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-IybKq36MXNMxMgGqqQyveZK0MwTEnqeFDUPVIyZPc4Y=' 'sha256-G5Vimze8ihvVpPQXK8WaK1+Z+sBFRSEo8tO1vO3BSyo=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-woPEf8Mlgt6Fq2lyatw62nYnnKqvYJsLzz9Hpyi/KAE=' 'sha256-NuBPu9R8MVSiwTUpfijG9xC4+/v3XgNVtrFoV/HosD4=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -19538,7 +19538,7 @@ dialog.zf-closing::backdrop {
     try {
       const hasSessionEvt = S && Array.isArray(S.auditLogs) && S.auditLogs.some(x => x && x.meta && x.meta.session_id === _zfSessionId);
       if (!hasSessionEvt && typeof recordForensicTelemetry === 'function') {
-        recordForensicTelemetry('session.siem.opened', 'nav -> #/audit-logs', 200, null, { route: '#/audit-logs' });
+        recordForensicTelemetry('session.siem.opened', 'Navigated to #/audit-logs', 200, null, { route: '#/audit-logs' });
       }
     } catch (e) {}
     const all = getScopedAuditLogs();
@@ -23342,7 +23342,7 @@ dialog.zf-closing::backdrop {
     const on = document.body.classList.toggle('zf-lite-pos');
     try { if (typeof localStorage !== 'undefined') localStorage.setItem('zf_pos_lite_mode', on ? '1' : '0'); } catch (e) {}
     if (typeof recordForensicTelemetry === 'function') {
-      recordForensicTelemetry('ui.pos_mode.toggled', (on ? 'Activated POS Zero-Lag Mode' : 'Restored Executive Mode'), 200, { pos_lite: !on }, { pos_lite: on });
+      recordForensicTelemetry('ui.pos_mode.toggled', (on ? 'Activated POS Zero-Lag Mode' : 'Restored Executive Luxury Mode'), 200, { pos_lite: !on }, { pos_lite: on });
     }
     toast(on ? 'POS Zero-Lag Mode ON: 0 blurs, 0 animations (<16ms retail speed).' : 'Executive Luxury Mode restored.', 'ok');
     return on;
