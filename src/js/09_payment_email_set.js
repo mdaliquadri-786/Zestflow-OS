@@ -264,14 +264,14 @@
     return `<div class="set">
       <div class="page-h">
         <div class="page-h-title">
-          <h1 style="display:flex;align-items:center;gap:10px"><span>📧</span> <span>Email &amp; Automated Reminders</span></h1>
+          <h1 style="display:flex;align-items:center;gap:10px"><span>${icon('mail', 20)}</span> <span>Email &amp; Automated Reminders</span></h1>
           <p>Multi-channel escalation rules, instant WhatsApp dispatch, and verified communication audit ledger.</p>
         </div>
-        <div class="page-h-acts">
-          <button type="button" class="btn" data-act="open-dispatch-simulator" style="background:rgba(37,211,102,0.12);color:#16a34a;border:1px solid rgba(37,211,102,0.3);font-weight:700">📱 <span>Multi-Channel Dispatch</span></button>
-          <button type="button" class="btn" data-act="dispatch-live-email" style="background:linear-gradient(135deg,#ea580c,#f97316);color:#fff;border:none;font-weight:700">🚀 <span>Send Live Email (Resend)</span></button>
-          <button type="button" class="btn" data-act="run-escalation-pipeline" style="background:#0284c7;color:#fff;border:none;font-weight:700"><svg class="i" style="width:13px;height:13px;vertical-align:middle;margin-right:6px"><use href="#i-zap"/></svg> <span>Run Escalation Pipeline</span></button>
-          <button type="button" class="btn primary" data-act="nav-new">${icon('plus')}<span>New invoice</span></button>
+        <div class="page-h-acts" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn" data-act="open-dispatch-simulator" style="height:36px;font-weight:600"><svg class="zf-ic i" width="13" height="13" style="margin-right:4px" aria-hidden="true"><use href="#i-dispatch"/></svg> <span>Multi-Channel Dispatch</span></button>
+          <button type="button" class="btn" data-act="dispatch-live-email" style="height:36px;font-weight:600">${icon('send', 13)} <span>Send Live Email (Resend)</span></button>
+          <button type="button" class="btn" data-act="run-escalation-pipeline" style="height:36px;font-weight:600"><svg class="i" style="width:13px;height:13px;vertical-align:middle;margin-right:6px"><use href="#i-zap"/></svg> <span>Run Escalation Pipeline</span></button>
+          <button type="button" class="btn primary" data-act="nav-new" style="height:36px">${icon('plus', 14)}<span>New invoice</span></button>
         </div>
       </div>
 
@@ -414,8 +414,8 @@
                   <td><b><a href="#/edit/${esc(i.id)}" style="color:var(--text);text-decoration:none">${esc(i.number)}</a></b></td>
                   <td><b>${esc(i.client.name||'—')}</b></td>
                   <td style="font-size:12px;color:var(--muted)">
-                    ${clPhone ? `<div>📞 ${esc(clPhone)}</div>` : ''}
-                    ${clEmail ? `<div>✉️ ${esc(clEmail)}</div>` : (!clPhone ? '—' : '')}
+                    ${clPhone ? `<div style="display:flex;align-items:center;gap:4px">${icon('phone', 11)} <span>${esc(clPhone)}</span></div>` : ''}
+                    ${clEmail ? `<div style="display:flex;align-items:center;gap:4px">${icon('mail', 11)} <span>${esc(clEmail)}</span></div>` : (!clPhone ? '—' : '')}
                   </td>
                   <td>${esc(fmtDate(i.due))}</td>
                   <td><b>${esc(fmtMoney(c.balanceMinor, i.currency))}</b></td>
@@ -426,9 +426,9 @@
                   </td>
                   <td>
                     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-                      <button type="button" class="btn sm" data-act="dispatch-wa" data-id="${esc(i.id)}" style="background:#25d366;color:#fff;border:none;font-weight:700" title="Dispatch reminder to client via WhatsApp">WhatsApp</button>
-                      <button type="button" class="btn sm" data-act="dispatch-mail" data-id="${esc(i.id)}" style="font-weight:600" title="Open mail client with pre-drafted message">✉️ Email</button>
-                      <button type="button" class="btn sm ghost" data-act="open-remind" data-id="${esc(i.id)}" title="Compose custom tone message">Tone</button>
+                      <button type="button" class="btn sm" data-act="dispatch-wa" data-id="${esc(i.id)}" style="height:28px;font-weight:600" title="Dispatch reminder to client via WhatsApp"><svg class="zf-ic i" width="12" height="12" style="margin-right:3px" aria-hidden="true"><use href="#i-chat"/></svg><span>WhatsApp</span></button>
+                      <button type="button" class="btn sm" data-act="dispatch-mail" data-id="${esc(i.id)}" style="height:28px;font-weight:600" title="Open mail client with pre-drafted message">${icon('mail', 12)} <span>Email</span></button>
+                      <button type="button" class="btn sm ghost" data-act="open-remind" data-id="${esc(i.id)}" style="height:28px;font-weight:600" title="Compose custom tone message">Tone</button>
                     </div>
                   </td>
                 </tr>`;
@@ -579,7 +579,7 @@
 
           <div style="border-left:4px solid #ec4899;padding-left:16px">
             <h3 style="font-size:15px;margin:0 0 4px;color:var(--text);display:flex;align-items:center;gap:8px">
-              <span>✉️</span> 5. Email &amp; Reminders
+              <span>${icon('mail', 15)}</span> 5. Email &amp; Reminders
             </h3>
             <p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin:0">
               A built-in automated reminder engine that generates polite, firm, or formal payment collection messages in the exact language of the invoice (English, Arabic, Urdu, Telugu). Dispatches via your default mail client, webhooks, or WhatsApp in 1 click.
@@ -954,7 +954,7 @@
             <strong style="font-size:13px;color:var(--text);display:block">ZestFlow OS Setup Wizard (Steps 1, 2 &amp; 3)</strong>
             <span style="font-size:12px;color:var(--muted)">Re-experience login, interface architecture selection, theme picker &amp; system audit.</span>
           </div>
-          <button type="button" class="btn sm" data-act="reopen-onboarding">🚀 Re-run Full Setup Wizard</button>
+          <button type="button" class="btn sm" data-act="reopen-onboarding" style="font-weight:600">${icon('refresh-cw', 13)} <span>Re-run Full Setup Wizard</span></button>
         </div>
         <div class="stack">
           <div class="g2">

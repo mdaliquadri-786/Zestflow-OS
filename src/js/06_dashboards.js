@@ -2183,17 +2183,17 @@
     }
     return `<div class="page-h">
       <div class="page-h-title"><h1>Invoices &amp; Commercial Documents</h1><p>Manage, inspect, batch print, and track Invoices, Vendor Bills, POs, Quotations, Challans &amp; Receipts.</p></div>
-      <div class="page-h-acts">
-        <button type="button" class="btn sm" data-act="batch-print" style="border:1px solid var(--line);background:var(--surface-2);font-weight:600">🖨️ <span>Batch Print</span></button>
-        <button type="button" class="btn sm" data-act="open-consultant-claim" style="background:rgba(2,132,199,0.1);color:#0284c7;border:1px solid rgba(2,132,199,0.25);font-weight:700">Consultant Claim</button>
-        <button type="button" class="btn sm" data-act="open-gst-summary" style="border:1px solid rgba(16,185,129,0.3);background:rgba(16,185,129,0.1);color:#10b981;font-weight:700"><span>GST &amp; CFO Summary</span></button>
-        <button type="button" class="btn sm" data-act="ai-open-prompt"><svg class="zf-ic i" width="14" height="14" style="margin-right:4px" aria-hidden="true"><use href="#i-sparkles"/></svg><span>AI Generate</span></button>
-        <button type="button" class="btn sm ghost" data-act="export-csv">${icon('down')}<span>Export CSV</span></button>
-        <button type="button" class="btn primary" data-act="nav-new">${icon('plus')}<span>New invoice</span></button>
+      <div class="page-h-acts" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn" data-act="batch-print" style="height:36px;font-weight:600">${icon('print', 13)} <span>Batch Print</span></button>
+        <button type="button" class="btn" data-act="open-consultant-claim" style="height:36px;font-weight:600">${icon('file-text', 13)} <span>Consultant Claim</span></button>
+        <button type="button" class="btn" data-act="open-gst-summary" style="height:36px;font-weight:600">${icon('bar-chart', 13)} <span>GST &amp; CFO Summary</span></button>
+        <button type="button" class="btn" data-act="ai-open-prompt" style="height:36px;font-weight:600"><svg class="zf-ic i" width="13" height="13" style="margin-right:4px" aria-hidden="true"><use href="#i-sparkles"/></svg><span>AI Generate</span></button>
+        <button type="button" class="btn ghost" data-act="export-csv" style="height:36px">${icon('down', 13)}<span>Export CSV</span></button>
+        <button type="button" class="btn primary" data-act="nav-new" style="height:36px">${icon('plus', 14)}<span>New invoice</span></button>
       </div>
     </div>
     ${hasSample?`<div class="note"><span>You are viewing sample invoices.</span><button type="button" class="btn sm" data-act="clear-sample">Remove samples</button></div>`:''}
-    <div class="doc-directory-tabs" style="display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;margin-bottom:12px;border-bottom:1px solid var(--line);scrollbar-width:thin">
+    <div class="doc-directory-tabs" style="display:flex;align-items:center;gap:6px;overflow-x:auto;padding:6px 0 12px;margin-bottom:14px;border-bottom:1px solid var(--line-2);scrollbar-width:thin">
       ${[
         ['all', 'All Documents'],
         ['invoice', 'Invoices'],
@@ -2205,7 +2205,10 @@
         ['debit', 'Debit Notes'],
         ['receipt', 'Receipts'],
         ['statement', 'Statements']
-      ].map(([tKey, tLabel]) => `<button type="button" class="doc-filter-tab ${(!ui.docFilter||ui.docFilter==='all')?(tKey==='all'?'active':'') : (ui.docFilter===tKey?'active':'')}" data-act="filter-doc-type" data-type="${tKey}" style="white-space:nowrap;padding:6px 14px;border-radius:20px;font-size:12.5px;font-weight:600;border:1px solid ${((!ui.docFilter&&tKey==='all')||ui.docFilter===tKey)?'var(--accent)':'var(--line)'};background:${((!ui.docFilter&&tKey==='all')||ui.docFilter===tKey)?'var(--accent)':'var(--surface)'};color:${((!ui.docFilter&&tKey==='all')||ui.docFilter===tKey)?'#fff':'var(--text)'};cursor:pointer;transition:all 0.15s ease">${tLabel}</button>`).join('')}
+      ].map(([tKey, tLabel]) => {
+        const isAct = (!ui.docFilter || ui.docFilter === 'all') ? tKey === 'all' : ui.docFilter === tKey;
+        return `<button type="button" class="doc-filter-tab ${isAct ? 'active' : ''}" data-act="filter-doc-type" data-type="${tKey}">${tLabel}</button>`;
+      }).join('')}
     </div>
     <div class="toolbar">
       <label class="search">

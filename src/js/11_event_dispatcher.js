@@ -212,6 +212,18 @@
           btn.style.color = isAct ? '' : 'var(--sub)';
           btn.style.border = isAct ? '' : '1px solid var(--line)';
         });
+        const moreSel = $('#moreDocTypesSelect');
+        if (moreSel) {
+          if (['invoice','tax','quote','receipt'].includes(v)) {
+            moreSel.value = '';
+            moreSel.style.borderColor = 'var(--line)';
+            moreSel.style.color = 'var(--sub)';
+          } else {
+            moreSel.value = v;
+            moreSel.style.borderColor = 'var(--primary)';
+            moreSel.style.color = 'var(--primary)';
+          }
+        }
       }
       if(path==='recurring.enabled'){
         const rRow=$('#recurringFieldsRow');
@@ -286,6 +298,25 @@
     if(t.closest && t.closest('#workspaceSetupDlg')){ if(typeof updateWsLivePreview==='function') updateWsLivePreview(); }
     if(t.closest('#consultantClaimForm')){ calcClaimLive(); return; }
     if(t.id==='sortSel'){ui.sort=t.value;renderInvoicesSplit();return}
+    if(t.dataset.actChange==='switch-doc-type-select'&&ed){
+      const dt = t.value;
+      if (!dt) return;
+      ed.inv.title = dt;
+      const titleSel = $('[data-f="title"]'); if(titleSel) titleSel.value = dt;
+      ed.dirty = true;
+      updateHead();
+      updatePreview();
+      $$('[data-act="switch-doc-type"]').forEach(btn => {
+        btn.className = 'btn sm';
+        btn.style.background = 'var(--surface-2)';
+        btn.style.color = 'var(--sub)';
+        btn.style.border = '1px solid var(--line)';
+      });
+      t.style.borderColor = 'var(--primary)';
+      t.style.color = 'var(--primary)';
+      toast('Switched to ' + (DOC_TYPES.find(d => d[0] === dt)?.[1] || dt) + '!', 'ok');
+      return;
+    }
     if(t.dataset.actChange==='studio-custom-color'){
       _studioSelectedColor = t.value || '#ff5733';
       const hexLbl = $('#studioHexLabel');
@@ -1567,6 +1598,18 @@
           btn.style.color = isAct ? '' : 'var(--sub)';
           btn.style.border = isAct ? '' : '1px solid var(--line)';
         });
+        const moreSel = $('#moreDocTypesSelect');
+        if (moreSel) {
+          if (['invoice','tax','quote','receipt'].includes(dt)) {
+            moreSel.value = '';
+            moreSel.style.borderColor = 'var(--line)';
+            moreSel.style.color = 'var(--sub)';
+          } else {
+            moreSel.value = dt;
+            moreSel.style.borderColor = 'var(--primary)';
+            moreSel.style.color = 'var(--primary)';
+          }
+        }
         toast('Switched to ' + (DOC_TYPES.find(d => d[0] === dt)?.[1] || dt) + '!', 'ok');
         break;
       }
@@ -2037,7 +2080,7 @@
         const clEmail = b.dataset.email || '';
         activeClientChat = { name: clName, phone: clPhone, email: clEmail };
         $('#clientChatDlgName').textContent = clName + ' — Client Interaction Log & Direct Dispatch';
-        $('#clientChatDlgMeta').textContent = [clPhone ? '📞 ' + clPhone : '', clEmail ? '✉️ ' + clEmail : ''].filter(Boolean).join(' · ') || 'Direct Dispatch & Activity Log';
+        $('#clientChatDlgMeta').textContent = [clPhone ? 'Tel: ' + clPhone : '', clEmail ? 'Email: ' + clEmail : ''].filter(Boolean).join(' · ') || 'Direct Dispatch & Activity Log';
         const waLink = $('#clientChatDlgWa');
         if (waLink) {
           const digits = isValidE164Digits(clPhone);

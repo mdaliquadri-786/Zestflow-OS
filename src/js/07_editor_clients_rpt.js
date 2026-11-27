@@ -38,20 +38,22 @@
           <h1 id="edTitle" style="font-size:22px"></h1>
           <span id="edBadge"></span>
         </div>
-        <div class="page-h-acts">
-          <button class="btn" type="button" data-act="toggle-design-studio" id="btnDesignStudio" style="border-color:rgba(255,87,51,0.3);color:#ff5733;background:rgba(255,87,51,0.06)"><span>Design Studio</span></button>
-          ${(inv.title==='quote'||inv.title==='proforma'||inv.title==='po')?`<button class="btn primary" type="button" data-act="convert-to-inv" data-id="${esc(inv.id)}">🚀 <span>${inv.title==='po'?'Convert to Bill':'Convert to Invoice'}</span></button>`:''}
-          ${(inv.title==='bill')?`<button class="btn sm" type="button" data-act="make-debit-note" data-id="${esc(inv.id)}" style="border-color:var(--line);background:var(--surface-2);font-weight:600">↩️ <span>Debit Note</span></button>`:''}
+        <div class="page-h-acts" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button class="btn" type="button" data-act="toggle-design-studio" id="btnDesignStudio" style="border-color:rgba(255,87,51,0.3);color:#ff5733;background:rgba(255,87,51,0.06);height:36px"><span>Design Studio</span></button>
+          ${(inv.title==='quote'||inv.title==='proforma'||inv.title==='po')?`<button class="btn" type="button" data-act="convert-to-inv" data-id="${esc(inv.id)}" style="height:36px">${icon('refresh-cw', 13)} <span>${inv.title==='po'?'Convert to Bill':'Convert to Invoice'}</span></button>`:''}
+          ${(inv.title==='bill')?`<button class="btn" type="button" data-act="make-debit-note" data-id="${esc(inv.id)}" style="border-color:var(--line);background:var(--surface-2);font-weight:600;height:36px">${icon('corner-up-left', 13)} <span>Debit Note</span></button>`:''}
           ${(inv.title==='invoice'||inv.title==='tax')?`
-            <button class="btn sm" type="button" data-act="make-credit-note" data-id="${esc(inv.id)}" style="border-color:var(--line);background:var(--surface-2);font-weight:600">↩️ <span>Credit Note</span></button>
-            <button class="btn sm" type="button" data-act="make-delivery-challan" data-id="${esc(inv.id)}" style="border-color:var(--line);background:var(--surface-2);font-weight:600">📦 <span>Delivery Challan</span></button>
+            <button class="btn" type="button" data-act="make-credit-note" data-id="${esc(inv.id)}" style="border-color:var(--line);background:var(--surface-2);font-weight:600;height:36px">${icon('corner-up-left', 13)} <span>Credit Note</span></button>
+            <button class="btn" type="button" data-act="make-delivery-challan" data-id="${esc(inv.id)}" style="border-color:var(--line);background:var(--surface-2);font-weight:600;height:36px">${icon('package', 13)} <span>Delivery Challan</span></button>
           `:''}
-          ${(inv.title!=='receipt')?`<button class="btn" type="button" data-act="make-receipt" data-id="${esc(inv.id)}" style="background:rgba(5,150,105,0.1);color:#059669;border:1px solid rgba(5,150,105,0.25);font-weight:600">🧾 <span>Issue Receipt</span></button>`:''}
-          <button class="btn" type="button" data-act="ai-open-prompt"><svg class="zf-ic i" width="14" height="14" style="margin-right:4px" aria-hidden="true"><use href="#i-sparkles"/></svg><span>AI Generate</span></button>
-          <button class="btn sm" type="button" data-act="open-dispatch-simulator" style="border-color:rgba(37,211,102,0.4);color:#16a34a;background:rgba(37,211,102,0.08);font-weight:700"><svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-dispatch"/></svg> <span>Multi-Channel Dispatch</span></button>
-          <button class="btn" type="button" data-act="share-whatsapp"><svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-chat"/></svg> <span>WhatsApp</span></button>
-          <button class="btn" type="button" data-act="print">${icon('print')}<span>Print / Save PDF</span></button>
-          <button class="btn primary" type="button" data-act="save">${icon('check')}<span>Save document</span></button>
+          ${(inv.title!=='receipt')?`<button class="btn" type="button" data-act="make-receipt" data-id="${esc(inv.id)}" style="background:rgba(5,150,105,0.1);color:#059669;border:1px solid rgba(5,150,105,0.25);font-weight:600;height:36px">${icon('file-text', 13)} <span>Issue Receipt</span></button>`:''}
+          <div class="ed-util-toolbar" style="display:inline-flex;align-items:center;gap:4px;background:var(--surface-2);padding:2px 4px;border-radius:8px;border:1px solid var(--line-2);height:36px;box-sizing:border-box">
+            <button class="btn ghost sm" type="button" data-act="ai-open-prompt" style="height:30px;font-weight:600"><svg class="zf-ic i" width="13" height="13" style="margin-right:4px" aria-hidden="true"><use href="#i-sparkles"/></svg><span>AI Generate</span></button>
+            <button class="btn ghost sm" type="button" data-act="open-dispatch-simulator" style="height:30px;font-weight:600"><svg class="zf-ic i" width="13" height="13" style="margin-right:4px" aria-hidden="true"><use href="#i-dispatch"/></svg><span>Dispatch</span></button>
+            <button class="btn ghost sm" type="button" data-act="share-whatsapp" style="height:30px;font-weight:600"><svg class="zf-ic i" width="13" height="13" style="margin-right:4px" aria-hidden="true"><use href="#i-chat"/></svg><span>WhatsApp</span></button>
+          </div>
+          <button class="btn" type="button" data-act="print" style="height:36px">${icon('print', 14)}<span>Export PDF</span></button>
+          <button class="btn primary" type="button" data-act="save" style="height:36px">${icon('check', 14)}<span>Save document</span></button>
         </div>
       </div>
 
@@ -62,18 +64,18 @@
             <h3 style="margin:0;font-size:15px;display:flex;align-items:center;gap:6px"><span>Universal Invoice &amp; Document Design Studio</span></h3>
             <span style="font-size:12px;color:var(--muted)">Customize typography, visual layout, and color accents in real time</span>
           </div>
-          <button type="button" class="btn sm ghost" data-act="toggle-design-studio">✕ Close</button>
+          <button type="button" class="btn sm ghost" data-act="toggle-design-studio">${icon('x', 14)} <span>Close</span></button>
         </div>
 
         <div class="studio-section-title">1. Curated Template Archetypes (7 Market-Leading Designs)</div>
         <div class="tpl-chips-grid">
-          <button type="button" class="tpl-chip ${(inv.template==='modern')?'active':''}" data-act="pick-tpl-archetype" data-tpl="modern">⚡ Modern SaaS</button>
-          <button type="button" class="tpl-chip ${(inv.template==='minimal')?'active':''}" data-act="pick-tpl-archetype" data-tpl="minimal">📐 Minimal Swiss</button>
-          <button type="button" class="tpl-chip ${(inv.template==='corporate')?'active':''}" data-act="pick-tpl-archetype" data-tpl="corporate">🏛️ Corporate Ledger</button>
+          <button type="button" class="tpl-chip ${(inv.template==='modern')?'active':''}" data-act="pick-tpl-archetype" data-tpl="modern">Modern SaaS</button>
+          <button type="button" class="tpl-chip ${(inv.template==='minimal')?'active':''}" data-act="pick-tpl-archetype" data-tpl="minimal">Minimal Swiss</button>
+          <button type="button" class="tpl-chip ${(inv.template==='corporate')?'active':''}" data-act="pick-tpl-archetype" data-tpl="corporate">Corporate Ledger</button>
           <button type="button" class="tpl-chip ${(inv.template==='creative')?'active':''}" data-act="pick-tpl-archetype" data-tpl="creative">Creative Studio</button>
-          <button type="button" class="tpl-chip ${(inv.template==='claim')?'active':''}" data-act="pick-tpl-archetype" data-tpl="claim">💼 Consultant Claim</button>
-          <button type="button" class="tpl-chip ${(inv.template==='compact')?'active':''}" data-act="pick-tpl-archetype" data-tpl="compact">🧾 Compact Retail POS</button>
-          <button type="button" class="tpl-chip ${(!inv.template||inv.template==='classic')?'active':''}" data-act="pick-tpl-archetype" data-tpl="classic">📄 Classic Clean</button>
+          <button type="button" class="tpl-chip ${(inv.template==='claim')?'active':''}" data-act="pick-tpl-archetype" data-tpl="claim">Consultant Claim</button>
+          <button type="button" class="tpl-chip ${(inv.template==='compact')?'active':''}" data-act="pick-tpl-archetype" data-tpl="compact">Compact Retail POS</button>
+          <button type="button" class="tpl-chip ${(!inv.template||inv.template==='classic')?'active':''}" data-act="pick-tpl-archetype" data-tpl="classic">Classic Clean</button>
         </div>
 
         <div class="studio-section-title">2. Brand Accent Color Palette</div>
@@ -119,23 +121,31 @@
               <span>Official Stamp &amp; Seal</span>
             </label>
           </div>
-          <button type="button" class="btn sm" data-act="set-default-design" style="background:var(--surface-1);border:1px solid var(--line)">
-            ★ Save as Default for All New Documents
+          <button type="button" class="btn sm" data-act="set-default-design" style="background:var(--surface-1);border:1px solid var(--line);display:inline-flex;align-items:center;gap:6px">
+            ${icon('star', 12)} <span>Save as Default for All New Documents</span>
           </button>
         </div>
       </div>
 
-      <!-- Fast Document Type Switcher Bar -->
-      <div class="doc-type-switcher-bar" style="margin-bottom:14px;background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:10px;overflow-x:auto;-webkit-overflow-scrolling:touch">
-        <span style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;display:flex;align-items:center;gap:4px">
-          📄 <span>Document:</span>
+      <!-- Fast Document Type Switcher Bar (Clean Segmented Control: Top 4 + More Documents Dropdown) -->
+      <div class="doc-type-switcher-bar" style="margin-bottom:14px;background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:6px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;display:inline-flex;align-items:center;gap:5px">
+          ${icon('file-text', 13)} <span>Document:</span>
         </span>
-        <div style="display:flex;gap:6px;flex-wrap:nowrap">
-          ${DOC_TYPES.map(d => `
-            <button type="button" class="btn sm ${inv.title===d[0]?'primary':''}" data-act="switch-doc-type" data-type="${d[0]}" style="font-size:11.5px;padding:3px 10px;height:28px;border-radius:99px;white-space:nowrap;${inv.title===d[0]?'':'border:1px solid var(--line);background:var(--surface-2);color:var(--sub)'}">
-              ${esc(d[1])}
+        <div class="doc-type-segmented" style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">
+          ${DOC_TYPES.slice(0, 4).map(d => `
+            <button type="button" class="btn sm ${inv.title===d[0]?'primary':''}" data-act="switch-doc-type" data-type="${d[0]}" style="font-size:11.5px;padding:3px 12px;height:28px;border-radius:8px;white-space:nowrap;${inv.title===d[0]?'':'border:1px solid var(--line);background:var(--surface-2);color:var(--sub)'}">
+              ${esc(d[1].split(' / ')[0].split(' (')[0])}
             </button>
           `).join('')}
+          <div style="display:inline-flex;align-items:center;position:relative">
+            <select data-act-change="switch-doc-type-select" id="moreDocTypesSelect" style="font-size:11.5px;height:28px;padding:2px 20px 2px 10px;border-radius:8px;border:1px solid ${DOC_TYPES.slice(4).some(d => d[0] === inv.title) ? 'var(--primary)' : 'var(--line)'};background:${DOC_TYPES.slice(4).some(d => d[0] === inv.title) ? 'var(--surface-1)' : 'var(--surface-2)'};color:${DOC_TYPES.slice(4).some(d => d[0] === inv.title) ? 'var(--primary)' : 'var(--sub)'};cursor:pointer;font-weight:600">
+              <option value="">More Documents ▾</option>
+              ${DOC_TYPES.slice(4).map(d => `
+                <option value="${d[0]}" ${inv.title===d[0]?'selected':''}>${esc(d[1])}</option>
+              `).join('')}
+            </select>
+          </div>
         </div>
       </div>
 
@@ -415,10 +425,14 @@
     if(!groups.length){
       return `<div class="page-h">
         <div class="page-h-title"><h1>Clients</h1><p>Your client directory is built automatically from saved invoices.</p></div>
-        <div class="page-h-acts">
-          <div style="display:inline-flex;align-items:center;gap:6px"><button type="button" class="btn" data-act="export-clients-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg> <span>Export Clients (.XLSX)</span></button><button type="button" class="btn outline" data-act="dl-dataset" data-ds="clients" data-fmt="csv" style="font-weight:700"><svg class="i" aria-hidden="true"><use href="#i-file-spreadsheet"/></svg> <span>CSV</span></button><button type="button" class="btn outline" data-act="dl-dataset" data-ds="clients" data-fmt="xml" style="color:#0284c7;border-color:rgba(2,132,199,0.3);font-weight:700"><svg class="i" aria-hidden="true"><use href="#i-file-code"/></svg> <span>XML</span></button></div>
-          <button type="button" class="btn" data-act="add-client-prompt" style="font-weight:700">${icon('plus')}<span>Add Client</span></button>
-          <button type="button" class="btn primary" data-act="nav-new">${icon('plus')}<span>New invoice</span></button>
+        <div class="page-h-acts" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <div style="display:inline-flex;align-items:center;gap:6px">
+            <button type="button" class="btn" data-act="export-clients-xlsx" style="height:36px;font-weight:600">${icon('file-spreadsheet', 13)} <span>Export Clients (.XLSX)</span></button>
+            <button type="button" class="btn ghost" data-act="dl-dataset" data-ds="clients" data-fmt="csv" style="height:36px;font-weight:600">${icon('down', 13)} <span>CSV</span></button>
+            <button type="button" class="btn ghost" data-act="dl-dataset" data-ds="clients" data-fmt="xml" style="height:36px;font-weight:600">${icon('file-code', 13)} <span>XML</span></button>
+          </div>
+          <button type="button" class="btn" data-act="add-client-prompt" style="height:36px;font-weight:600">${icon('plus', 13)}<span>Add Client</span></button>
+          <button type="button" class="btn primary" data-act="nav-new" style="height:36px">${icon('plus', 14)}<span>New invoice</span></button>
         </div>
       </div>
       <div class="empty">
@@ -432,7 +446,15 @@
     }
     return `<div class="page-h">
       <div class="page-h-title"><h1>Clients</h1><p>${groups.length} client${groups.length===1?'':'s'} across your saved invoices.</p></div>
-      <div class="page-h-acts"><button type="button" class="btn" data-act="add-client-prompt" style="font-weight:700">${icon('plus')}<span>Add Client</span></button><button type="button" class="btn primary" data-act="nav-new">${icon('plus')}<span>New invoice</span></button></div>
+      <div class="page-h-acts" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <div style="display:inline-flex;align-items:center;gap:6px">
+          <button type="button" class="btn" data-act="export-clients-xlsx" style="height:36px;font-weight:600">${icon('file-spreadsheet', 13)} <span>Export Clients (.XLSX)</span></button>
+          <button type="button" class="btn ghost" data-act="dl-dataset" data-ds="clients" data-fmt="csv" style="height:36px;font-weight:600">${icon('down', 13)} <span>CSV</span></button>
+          <button type="button" class="btn ghost" data-act="dl-dataset" data-ds="clients" data-fmt="xml" style="height:36px;font-weight:600">${icon('file-code', 13)} <span>XML</span></button>
+        </div>
+        <button type="button" class="btn" data-act="add-client-prompt" style="height:36px;font-weight:600">${icon('plus', 13)}<span>Add Client</span></button>
+        <button type="button" class="btn primary" data-act="nav-new" style="height:36px">${icon('plus', 14)}<span>New invoice</span></button>
+      </div>
     </div>
     <div class="clients-grid">
       ${groups.map((g,idx)=>`<article class="client-card">
@@ -448,11 +470,11 @@
           <div><span>Total billed</span><b>${inlineCurrencyTotals(g.billed)}</b></div>
           <div><span>Unpaid</span><b style="color:${Object.keys(g.unpaid).length?'var(--gold)':'var(--muted)'}">${inlineCurrencyTotals(g.unpaid)}</b></div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" class="btn sm" data-act="client-filter" data-client="${esc(g.name)}">View invoices</button>
-          <button type="button" class="btn sm" data-act="client-soa" data-idx="${idx}" style="background:rgba(13,148,136,0.1);color:#0d9488;border:1px solid rgba(13,148,136,0.25);font-weight:600"><span>Statement (SOA)</span></button>
-          <button type="button" class="btn sm" data-act="open-client-chat" data-name="${esc(g.name)}" data-phone="${esc(g.phone||'')}" data-email="${esc(g.email||'')}" style="background:#25d366;color:#fff;border:none;font-weight:700"><svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-chat"/></svg> <span>Chat &amp; Notes</span></button>
-          <button type="button" class="btn sm ghost" data-act="client-new-inv" data-idx="${idx}">${icon('plus')}<span>New invoice</span></button>
+        <div class="client-card-acts" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px">
+          <button type="button" class="btn sm" data-act="client-filter" data-client="${esc(g.name)}" style="height:32px;font-weight:600">${icon('file-text', 13)} <span>View invoices</span></button>
+          <button type="button" class="btn sm" data-act="client-soa" data-idx="${idx}" style="height:32px;font-weight:600">${icon('file-spreadsheet', 13)} <span>Statement (SOA)</span></button>
+          <button type="button" class="btn sm" data-act="open-client-chat" data-name="${esc(g.name)}" data-phone="${esc(g.phone||'')}" data-email="${esc(g.email||'')}" style="height:32px;font-weight:600"><svg class="zf-ic i" width="13" height="13" style="margin-right:4px" aria-hidden="true"><use href="#i-chat"/></svg><span>Chat &amp; Notes</span></button>
+          <button type="button" class="btn sm ghost" data-act="client-new-inv" data-idx="${idx}" style="height:32px;font-weight:600">${icon('plus', 13)} <span>New invoice</span></button>
         </div>
       </article>`).join('')}
     </div>`;
@@ -569,14 +591,14 @@
             `).join('')}
           </div>
         </div>
-        <div class="page-h-acts">
-          <button type="button" class="btn" data-act="export-reports-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700"><span>Export P&amp;L (.XLSX)</span></button>
-          <button type="button" class="btn" data-act="export-mca-schedule3-xlsx" style="background:#0f172a;color:#fff;border:none;font-weight:700"><span>MCA Schedule-III (.XLSX)</span></button>
-          <button type="button" class="btn" data-act="open-ca-auditor-pass" style="border:1px solid var(--line-2);background:var(--surface);color:var(--text);font-weight:700"><span>48h CA Auditor Pass</span></button>
-          <button type="button" class="btn" data-act="open-branch-forecast" style="border:1px solid rgba(2,132,199,0.3);background:rgba(2,132,199,0.1);color:#0284c7;font-weight:700">📈 <span>Oversee Outlet Forecast</span></button>
-          <button type="button" class="btn" data-act="export-pnl-csv">${icon('down')}<span>Export CSV</span></button>
-          <button type="button" class="btn" data-act="print-financial-report">🖨️ <span>Print Statutory</span></button>
-          <button type="button" class="btn primary" data-act="nav-new">${icon('plus')}<span>New Invoice</span></button>
+        <div class="page-h-acts" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn" data-act="export-reports-xlsx" style="height:36px;font-weight:600">${icon('file-spreadsheet', 13)} <span>Export P&amp;L (.XLSX)</span></button>
+          <button type="button" class="btn" data-act="export-mca-schedule3-xlsx" style="height:36px;font-weight:600">${icon('file-text', 13)} <span>MCA Schedule-III (.XLSX)</span></button>
+          <button type="button" class="btn" data-act="open-ca-auditor-pass" style="height:36px;font-weight:600">${icon('shield', 13)} <span>48h CA Auditor Pass</span></button>
+          <button type="button" class="btn" data-act="open-branch-forecast" style="height:36px;font-weight:600">${icon('trending-up', 13)} <span>Outlet Forecast</span></button>
+          <button type="button" class="btn ghost" data-act="export-pnl-csv" style="height:36px">${icon('down', 13)}<span>Export CSV</span></button>
+          <button type="button" class="btn" data-act="print-financial-report" style="height:36px;font-weight:600">${icon('print', 13)} <span>Print Statutory</span></button>
+          <button type="button" class="btn primary" data-act="nav-new" style="height:36px">${icon('plus', 14)}<span>New Invoice</span></button>
         </div>
       </div>
 

@@ -1337,12 +1337,12 @@
       '    <span style="color:#6b7280">·</span>\n' +
       '    <span>' + esc(inv.number) + '</span>\n' +
       '    <span class="portal-status ' + es + '">' + esc(es) + '</span>\n' +
-      '    <div class="p-audit-badge" style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:4px;background:#1e293b;border:1px solid #334155;font-family:monospace;font-size:10px;color:#38bdf8"><span>🛡️</span><span>' + computeAuditChecksum(inv) + '</span></div>\n' +
+      '    <div class="p-audit-badge" style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:4px;background:#1e293b;border:1px solid #334155;font-family:monospace;font-size:10px;color:#38bdf8"><span>SHA-256</span><span>' + computeAuditChecksum(inv) + '</span></div>\n' +
       '  </div>\n' +
       '  <div class="portal-acts">\n' +
-      (payLink && es !== 'paid' ? '    <a href="' + esc(payLink) + '" target="_blank" rel="noopener noreferrer" class="pbtn primary" aria-label="Pay Online"><span style="display:none">💳 Pay Online</span>Pay Online</a>\n' : (es !== 'paid' ? '    <span class="pbtn" style="background:#f8fafc;color:#475569;border:1px solid #cbd5e1;cursor:default">🏦 Direct Bank Settlement on File</span>\n' : '')) +
+      (payLink && es !== 'paid' ? '    <a href="' + esc(payLink) + '" target="_blank" rel="noopener noreferrer" class="pbtn primary" aria-label="Pay Online"><span style="display:none">💳 Pay Online</span>Pay Online</a>\n' : (es !== 'paid' ? '    <span class="pbtn" style="background:#f8fafc;color:#475569;border:1px solid #cbd5e1;cursor:default">Direct Bank Settlement on File</span>\n' : '')) +
       (waUrl ? '    <a href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer" class="pbtn" aria-label="WhatsApp"><span style="display:none">💬 WhatsApp</span>WhatsApp</a>\n' : '') +
-      '    <button type="button" onclick="window.print()" class="pbtn">🖨️ Print / Save PDF</button>\n' +
+      '    <button type="button" onclick="window.print()" class="pbtn">Print / Save PDF</button>\n' +
       '  </div>\n' +
       '</div>\n' +
       '<div class="portal-wrap">\n' +

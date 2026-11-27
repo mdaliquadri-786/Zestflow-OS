@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-RW1KKu+eGdvNZkboQUoydTo11pB+xFeIgV34h+QnH/k=' 'sha256-HeGycnS5xzg58XxAYlHym+13Zpo3KefHK2b7rAzzE9Y=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-4WQhieSr1spM9ZDSomnwgBIXGDuxdRahizzrrM/McXo=' 'sha256-JSXHTFXzV7H8vIIPDp+4VvGy+gFH/hME0+UcdHXz55g=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -1502,7 +1502,7 @@
   }
 
   /* Dialogs & Toasts with Smooth Spring Animations */
-  dialog{background:var(--surface);color:var(--text);border:1px solid var(--line-2);border-radius:14px;padding:0;max-width:calc(100vw - 24px);box-sizing:border-box;box-shadow:0 30px 80px rgba(0,0,0,.65);z-index:100000002}
+  dialog{background:var(--surface);color:var(--text);border:1px solid var(--line-2);border-radius:16px!important;padding:0;max-width:calc(100vw - 24px);box-sizing:border-box;box-shadow:0 30px 80px rgba(0,0,0,.65);z-index:100000002}
   dialog .dlg{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
   dialog::backdrop{background:rgba(5,6,8,.7);backdrop-filter:blur(3px)}
 
@@ -7854,7 +7854,7 @@ dialog.zf-closing::backdrop {
         <div style="margin:10px 0;padding:10px 14px;background:var(--surface-2,#f8fafc);border-radius:10px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px">
         <span style="font-size:12px;color:var(--muted)">Or upload official stamp / signature scan:</span>
         <input type="file" id="sigFileInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" style="display:none" data-act="upload-digital-signature">
-        <button type="button" class="btn sm secondary" data-act="trigger-sig-upload">📤 Upload Image (.png, .svg, .jpg)</button>
+        <button type="button" class="btn sm secondary" data-act="trigger-sig-upload"><svg class="i" style="width:13px;height:13px;vertical-align:middle;margin-right:4px"><use href="#i-upload"/></svg> <span>Upload Image (.png, .svg, .jpg)</span></button>
       </div>
       <button type="button" class="btn ghost" id="sigClear" data-act="sig-canvas-clear">Clear</button>
         <span style="flex:1"></span>
@@ -7871,9 +7871,9 @@ dialog.zf-closing::backdrop {
       <h2>Smart Payment Reminder</h2>
       <p id="remindDlgSub">Written in the invoice language with executive tone intelligence.</p>
       <div class="remind-tone-bar" style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap">
-        <button type="button" class="btn sm tone-btn active" data-act="set-remind-tone" data-tone="polite">🕊️ Polite Follow-Up</button>
-        <button type="button" class="btn sm tone-btn" data-act="set-remind-tone" data-tone="firm">⚖️ Firm Due Reminder</button>
-        <button type="button" class="btn sm tone-btn" data-act="set-remind-tone" data-tone="final">🚨 Final Overdue Notice</button>
+        <button type="button" class="btn sm tone-btn active" data-act="set-remind-tone" data-tone="polite">Polite Follow-Up</button>
+        <button type="button" class="btn sm tone-btn" data-act="set-remind-tone" data-tone="firm">Firm Due Reminder</button>
+        <button type="button" class="btn sm tone-btn" data-act="set-remind-tone" data-tone="final">Final Overdue Notice</button>
       </div>
       <textarea id="remindDlgTxt" dir="auto" rows="5" readonly aria-label="Reminder message" style="font-family:inherit;line-height:1.5;resize:vertical"></textarea>
       <div class="acts">
@@ -7897,8 +7897,8 @@ dialog.zf-closing::backdrop {
       </div>
 
       <div class="client-chat-channels" style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
-        <a id="clientChatDlgWa" target="_blank" rel="noopener noreferrer" class="btn sm" style="background:#25d366;color:#fff;border:none;font-weight:700">Open WhatsApp Chat</a>
-        <a id="clientChatDlgMail" class="btn sm" style="border:1px solid var(--line-2);font-weight:600">✉️ Send Direct Email</a>
+        <a id="clientChatDlgWa" target="_blank" rel="noopener noreferrer" class="btn sm" style="font-weight:600"><svg class="zf-ic i" width="13" height="13" style="margin-right:4px" aria-hidden="true"><use href="#i-chat"/></svg> <span>Open WhatsApp Chat</span></a>
+        <a id="clientChatDlgMail" class="btn sm" style="border:1px solid var(--line-2);font-weight:600"><svg class="i" style="width:13px;height:13px;vertical-align:middle;margin-right:4px"><use href="#i-send"/></svg> <span>Send Direct Email</span></a>
         <button type="button" class="btn sm ghost" data-act="copy-client-contact">Copy Contact Info</button>
       </div>
 
@@ -8188,7 +8188,7 @@ dialog.zf-closing::backdrop {
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap">
         <div class="seg" role="group" aria-label="Dispatch Channel" style="display:inline-flex;gap:4px">
           <button type="button" class="btn sm primary" id="simTabWa" data-act="sim-switch-channel" data-ch="wa" style="font-weight:700">WhatsApp Business Preview</button>
-          <button type="button" class="btn sm ghost" id="simTabMail" data-act="sim-switch-channel" data-ch="email" style="font-weight:700">✉️ Branded Corporate Email Preview</button>
+          <button type="button" class="btn sm ghost" id="simTabMail" data-act="sim-switch-channel" data-ch="email" style="font-weight:700">Branded Corporate Email Preview</button>
         </div>
         <div style="display:flex;align-items:center;gap:8px">
           <label style="font-size:12px;font-weight:600;color:var(--muted)">Target Document:</label>
@@ -8250,9 +8250,9 @@ dialog.zf-closing::backdrop {
       <div class="acts" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
         <button type="button" class="btn" data-act="close-gst-summary">Close</button>
         <div style="display:flex;gap:8px;align-items:center">
-          <button type="button" class="btn primary" data-act="export-gstr1-csv">${icon('file-spreadsheet')}<span>Export CSV</span></button>
-          <button type="button" class="btn" data-act="export-gstr1-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg> <span>Export GSTR-1 (.XLSX)</span></button>
-          <button type="button" class="btn outline" data-act="dl-dataset" data-ds="gstr1" data-fmt="xml" style="color:#0284c7;border-color:rgba(2,132,199,0.3);font-weight:700">${icon('file-code')} <span>XML</span></button>
+          <button type="button" class="btn primary" data-act="export-gstr1-csv"><svg class="i" aria-hidden="true"><use href="#i-file-spreadsheet"/></svg> <span>Export CSV</span></button>
+          <button type="button" class="btn" data-act="export-gstr1-xlsx" style="height:36px;font-weight:600"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg> <span>Export GSTR-1 (.XLSX)</span></button>
+          <button type="button" class="btn outline" data-act="dl-dataset" data-ds="gstr1" data-fmt="xml" style="height:36px;font-weight:600"><svg class="i" aria-hidden="true"><use href="#i-file-code"/></svg> <span>XML</span></button>
         </div>
       </div>
     </div>
@@ -8364,11 +8364,11 @@ dialog.zf-closing::backdrop {
 
 
 
-  <dialog id="consultantClaimDlg" style="max-width:720px;border-radius:24px;padding:0;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 25px 70px -15px rgba(0,0,0,0.5);background:var(--surface)">
+  <dialog id="consultantClaimDlg" style="max-width:720px;border-radius:16px;padding:0;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 25px 70px -15px rgba(0,0,0,0.5);background:var(--surface)">
     <form method="dialog" class="dlg" id="consultantClaimForm" style="padding:28px 24px;max-height:86vh;overflow-y:auto;display:flex;flex-direction:column;gap:16px">
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line-2);padding-bottom:14px">
         <div style="display:flex;align-items:center;gap:12px">
-          <div style="width:44px;height:44px;border-radius:14px;background:rgba(2,132,199,0.12);color:#0284c7;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">🎓</div>
+          <div style="width:44px;height:44px;border-radius:12px;background:rgba(2,132,199,0.12);color:#0284c7;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg class="i" width="22" height="22" aria-hidden="true"><use href="#i-file-text"/></svg></div>
           <div>
             <h2 style="font-size:18px;font-weight:800;color:var(--text);margin:0;letter-spacing:-0.02em">Consultant Timesheet &amp; Expense Claim</h2>
             <p style="font-size:12px;color:var(--muted);margin:3px 0 0">Designed for Educational Consultants, University Management Chiefs &amp; Field Observers</p>
@@ -8450,11 +8450,11 @@ dialog.zf-closing::backdrop {
   </dialog>
 
 
-  <dialog id="migrationConsentDlg" style="border-radius:20px;padding:0;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 25px 70px -15px rgba(0,0,0,0.5);background:var(--surface);width:min(480px,calc(100vw - 32px))">
+  <dialog id="migrationConsentDlg" style="border-radius:16px;padding:0;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 25px 70px -15px rgba(0,0,0,0.5);background:var(--surface);width:min(480px,calc(100vw - 32px))">
     <div style="padding:24px;display:flex;flex-direction:column;gap:16px">
       <div style="display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line-2);padding-bottom:14px">
-        <div style="width:40px;height:40px;border-radius:10px;background:rgba(2,132,199,0.1);border:1px solid rgba(2,132,199,0.25);display:flex;align-items:center;justify-content:center;font-size:20px">
-          🔄
+        <div style="width:40px;height:40px;border-radius:10px;background:rgba(2,132,199,0.1);border:1px solid rgba(2,132,199,0.25);display:flex;align-items:center;justify-content:center">
+          <svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-refresh"/></svg>
         </div>
         <div>
           <h2 style="font-size:16px;font-weight:800;color:var(--text);margin:0">Migrate Local Account</h2>
@@ -8476,10 +8476,10 @@ dialog.zf-closing::backdrop {
     </div>
   </dialog>
 
-  <dialog id="shortcutsDlg" style="max-width:520px;border-radius:22px;padding:0;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 25px 70px -15px rgba(0,0,0,0.5);background:var(--surface)">
+  <dialog id="shortcutsDlg" style="max-width:520px;border-radius:16px;padding:0;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 25px 70px -15px rgba(0,0,0,0.5);background:var(--surface)">
     <form method="dialog" class="dlg" style="padding:24px;display:flex;flex-direction:column;gap:16px">
       <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line-2);padding-bottom:12px">
-        <h2 style="margin:0;font-size:18px;display:flex;align-items:center;gap:8px"><span>⌨️</span> Keyboard Shortcuts</h2>
+        <h2 style="margin:0;font-size:18px;display:flex;align-items:center;gap:8px"><svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-command"/></svg> Keyboard Shortcuts</h2>
         <button type="button" class="btn ghost icon" data-act="shortcuts-dlg-close" aria-label="Close" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg class="zf-ic i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div style="display:grid;grid-template-columns:1fr auto;gap:12px;font-size:13px;align-items:center">
@@ -8496,7 +8496,7 @@ dialog.zf-closing::backdrop {
     </form>
   </dialog>
 
-  <dialog id="passwordResetDlg" style="max-width:440px;border-radius:22px;padding:0;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 25px 70px -15px rgba(0,0,0,0.5);background:var(--surface)">
+  <dialog id="passwordResetDlg" style="max-width:440px;border-radius:16px;padding:0;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 25px 70px -15px rgba(0,0,0,0.5);background:var(--surface)">
     <form method="dialog" class="dlg" id="passwordResetForm" style="padding:24px;display:flex;flex-direction:column;gap:14px">
       <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line-2);padding-bottom:12px">
         <h2 style="font-size:17px;font-weight:800;color:var(--text);margin:0">Set New Password</h2>
@@ -8519,10 +8519,10 @@ dialog.zf-closing::backdrop {
     </form>
   </dialog>
 
-  <dialog id="cloudSyncMigrationDlg" style="max-width:540px;border-radius:22px;padding:0;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 25px 70px -15px rgba(0,0,0,0.5);background:var(--surface)">
+  <dialog id="cloudSyncMigrationDlg" style="max-width:540px;border-radius:16px;padding:0;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 25px 70px -15px rgba(0,0,0,0.5);background:var(--surface)">
     <form method="dialog" class="dlg" style="padding:24px;display:flex;flex-direction:column;gap:16px">
       <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line-2);padding-bottom:12px">
-        <h2 style="font-size:17px;font-weight:800;color:var(--text);margin:0;display:flex;align-items:center;gap:8px"><span>' + icon('cloud', 16) + '</span> Cloud Workspace Sync Setup</h2>
+        <h2 style="font-size:17px;font-weight:800;color:var(--text);margin:0;display:flex;align-items:center;gap:8px"><svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-cloud"/></svg> Cloud Workspace Sync Setup</h2>
         <button type="button" class="btn sm ghost" data-act="close-migration-dlg" aria-label="Close" style="padding:4px 8px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <p style="font-size:13px;color:var(--text);margin:0;line-height:1.5">
@@ -8564,10 +8564,10 @@ dialog.zf-closing::backdrop {
     </form>
   </dialog>
 
-  <dialog id="syncConflictDlg" style="max-width:620px;border-radius:22px;padding:0;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 25px 70px -15px rgba(0,0,0,0.5);background:var(--surface)">
+  <dialog id="syncConflictDlg" style="max-width:620px;border-radius:16px;padding:0;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 25px 70px -15px rgba(0,0,0,0.5);background:var(--surface)">
     <form method="dialog" class="dlg" style="padding:24px;display:flex;flex-direction:column;gap:14px">
       <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line-2);padding-bottom:12px">
-        <h2 style="font-size:17px;font-weight:800;color:#ef4444;margin:0;display:flex;align-items:center;gap:8px"><span>⚠️</span> Cloud Concurrency Conflict</h2>
+        <h2 style="font-size:17px;font-weight:800;color:#ef4444;margin:0;display:flex;align-items:center;gap:8px"><svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-alert-circle"/></svg> Cloud Concurrency Conflict</h2>
         <button type="button" class="btn sm ghost" data-act="close-conflict-dlg" aria-label="Close" style="padding:4px 8px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center"><svg class="zf-ic i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <p style="font-size:12px;color:var(--muted);margin:0">
@@ -8584,14 +8584,14 @@ dialog.zf-closing::backdrop {
     </form>
   </dialog>
 
-  <dialog id="workspaceSetupDlg" style="max-width:min(880px,calc(100vw - 28px));width:min(880px,calc(100vw - 28px));border-radius:24px;padding:0;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 30px 85px -15px rgba(0,0,0,0.65);background:var(--surface)">
+  <dialog id="workspaceSetupDlg" style="max-width:min(880px,calc(100vw - 28px));width:min(880px,calc(100vw - 28px));border-radius:16px;padding:0;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 30px 85px -15px rgba(0,0,0,0.65);background:var(--surface)">
     <div id="workspaceSetupContent" class="dlg" style="padding:0;display:flex;flex-direction:column;width:100%!important;max-width:100%!important;box-sizing:border-box!important">
       <!-- Step 1 / Step 2 dynamically rendered -->
     </div>
   </dialog>
 
   <!-- Universal Invoice Design Studio & Template Gallery Modal (Dribbble/Fintech Standard) -->
-  <dialog id="designStudioModal" style="max-width:min(1120px,calc(100vw - 32px));width:min(1120px,calc(100vw - 32px));border-radius:24px;padding:0;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 35px 90px -15px rgba(0,0,0,0.65);background:var(--surface)">
+  <dialog id="designStudioModal" style="max-width:min(1120px,calc(100vw - 32px));width:min(1120px,calc(100vw - 32px));border-radius:16px;padding:0;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 35px 90px -15px rgba(0,0,0,0.65);background:var(--surface)">
     <div style="display:flex;flex-direction:column;max-height:calc(100vh - 48px);overflow-y:auto">
       <!-- Modal Header -->
       <div style="padding:18px 26px;border-bottom:1px solid var(--line-2);display:flex;align-items:center;justify-content:space-between;background:var(--surface);position:sticky;top:0;z-index:10">
@@ -8737,7 +8737,7 @@ dialog.zf-closing::backdrop {
           <!-- Action Button -->
           <div style="margin-top:6px">
             <button type="button" class="btn primary" data-act="studio-create-invoice" style="width:100%;justify-content:center;font-size:14px;font-weight:800;padding:12px 20px;border-radius:12px;background:#ff5733;color:#ffffff;border:none;cursor:pointer;box-shadow:0 4px 18px rgba(255,87,51,0.35);display:flex;align-items:center;gap:8px">
-              🚀 Launch Invoice Editor with This Design →
+              <svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-send"/></svg> <span>Launch Invoice Editor with This Design →</span>
             </button>
           </div>
 
@@ -8769,7 +8769,7 @@ dialog.zf-closing::backdrop {
         </div>
         <div style="display:flex;align-items:center;gap:8px;justify-content:flex-end">
           <button type="button" class="btn sm" data-act="nav" data-page="settings" style="background:rgba(255,255,255,0.15);color:#fff;border:none">Open Settings</button>
-          <button type="button" class="btn sm primary" data-act="dismiss-coach-mark">Got it ✓</button>
+          <button type="button" class="btn sm primary" data-act="dismiss-coach-mark">Got it</button>
         </div>
       </div>
     </div>
@@ -12061,12 +12061,12 @@ dialog.zf-closing::backdrop {
       '    <span style="color:#6b7280">·</span>\n' +
       '    <span>' + esc(inv.number) + '</span>\n' +
       '    <span class="portal-status ' + es + '">' + esc(es) + '</span>\n' +
-      '    <div class="p-audit-badge" style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:4px;background:#1e293b;border:1px solid #334155;font-family:monospace;font-size:10px;color:#38bdf8"><span>🛡️</span><span>' + computeAuditChecksum(inv) + '</span></div>\n' +
+      '    <div class="p-audit-badge" style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:4px;background:#1e293b;border:1px solid #334155;font-family:monospace;font-size:10px;color:#38bdf8"><span>SHA-256</span><span>' + computeAuditChecksum(inv) + '</span></div>\n' +
       '  </div>\n' +
       '  <div class="portal-acts">\n' +
-      (payLink && es !== 'paid' ? '    <a href="' + esc(payLink) + '" target="_blank" rel="noopener noreferrer" class="pbtn primary" aria-label="Pay Online"><span style="display:none">💳 Pay Online</span>Pay Online</a>\n' : (es !== 'paid' ? '    <span class="pbtn" style="background:#f8fafc;color:#475569;border:1px solid #cbd5e1;cursor:default">🏦 Direct Bank Settlement on File</span>\n' : '')) +
+      (payLink && es !== 'paid' ? '    <a href="' + esc(payLink) + '" target="_blank" rel="noopener noreferrer" class="pbtn primary" aria-label="Pay Online"><span style="display:none">💳 Pay Online</span>Pay Online</a>\n' : (es !== 'paid' ? '    <span class="pbtn" style="background:#f8fafc;color:#475569;border:1px solid #cbd5e1;cursor:default">Direct Bank Settlement on File</span>\n' : '')) +
       (waUrl ? '    <a href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer" class="pbtn" aria-label="WhatsApp"><span style="display:none">💬 WhatsApp</span>WhatsApp</a>\n' : '') +
-      '    <button type="button" onclick="window.print()" class="pbtn">🖨️ Print / Save PDF</button>\n' +
+      '    <button type="button" onclick="window.print()" class="pbtn">Print / Save PDF</button>\n' +
       '  </div>\n' +
       '</div>\n' +
       '<div class="portal-wrap">\n' +
@@ -18242,17 +18242,17 @@ dialog.zf-closing::backdrop {
     }
     return `<div class="page-h">
       <div class="page-h-title"><h1>Invoices &amp; Commercial Documents</h1><p>Manage, inspect, batch print, and track Invoices, Vendor Bills, POs, Quotations, Challans &amp; Receipts.</p></div>
-      <div class="page-h-acts">
-        <button type="button" class="btn sm" data-act="batch-print" style="border:1px solid var(--line);background:var(--surface-2);font-weight:600">🖨️ <span>Batch Print</span></button>
-        <button type="button" class="btn sm" data-act="open-consultant-claim" style="background:rgba(2,132,199,0.1);color:#0284c7;border:1px solid rgba(2,132,199,0.25);font-weight:700">Consultant Claim</button>
-        <button type="button" class="btn sm" data-act="open-gst-summary" style="border:1px solid rgba(16,185,129,0.3);background:rgba(16,185,129,0.1);color:#10b981;font-weight:700"><span>GST &amp; CFO Summary</span></button>
-        <button type="button" class="btn sm" data-act="ai-open-prompt"><svg class="zf-ic i" width="14" height="14" style="margin-right:4px" aria-hidden="true"><use href="#i-sparkles"/></svg><span>AI Generate</span></button>
-        <button type="button" class="btn sm ghost" data-act="export-csv">${icon('down')}<span>Export CSV</span></button>
-        <button type="button" class="btn primary" data-act="nav-new">${icon('plus')}<span>New invoice</span></button>
+      <div class="page-h-acts" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn" data-act="batch-print" style="height:36px;font-weight:600">${icon('print', 13)} <span>Batch Print</span></button>
+        <button type="button" class="btn" data-act="open-consultant-claim" style="height:36px;font-weight:600">${icon('file-text', 13)} <span>Consultant Claim</span></button>
+        <button type="button" class="btn" data-act="open-gst-summary" style="height:36px;font-weight:600">${icon('bar-chart', 13)} <span>GST &amp; CFO Summary</span></button>
+        <button type="button" class="btn" data-act="ai-open-prompt" style="height:36px;font-weight:600"><svg class="zf-ic i" width="13" height="13" style="margin-right:4px" aria-hidden="true"><use href="#i-sparkles"/></svg><span>AI Generate</span></button>
+        <button type="button" class="btn ghost" data-act="export-csv" style="height:36px">${icon('down', 13)}<span>Export CSV</span></button>
+        <button type="button" class="btn primary" data-act="nav-new" style="height:36px">${icon('plus', 14)}<span>New invoice</span></button>
       </div>
     </div>
     ${hasSample?`<div class="note"><span>You are viewing sample invoices.</span><button type="button" class="btn sm" data-act="clear-sample">Remove samples</button></div>`:''}
-    <div class="doc-directory-tabs" style="display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;margin-bottom:12px;border-bottom:1px solid var(--line);scrollbar-width:thin">
+    <div class="doc-directory-tabs" style="display:flex;align-items:center;gap:6px;overflow-x:auto;padding:6px 0 12px;margin-bottom:14px;border-bottom:1px solid var(--line-2);scrollbar-width:thin">
       ${[
         ['all', 'All Documents'],
         ['invoice', 'Invoices'],
@@ -18264,7 +18264,10 @@ dialog.zf-closing::backdrop {
         ['debit', 'Debit Notes'],
         ['receipt', 'Receipts'],
         ['statement', 'Statements']
-      ].map(([tKey, tLabel]) => `<button type="button" class="doc-filter-tab ${(!ui.docFilter||ui.docFilter==='all')?(tKey==='all'?'active':'') : (ui.docFilter===tKey?'active':'')}" data-act="filter-doc-type" data-type="${tKey}" style="white-space:nowrap;padding:6px 14px;border-radius:20px;font-size:12.5px;font-weight:600;border:1px solid ${((!ui.docFilter&&tKey==='all')||ui.docFilter===tKey)?'var(--accent)':'var(--line)'};background:${((!ui.docFilter&&tKey==='all')||ui.docFilter===tKey)?'var(--accent)':'var(--surface)'};color:${((!ui.docFilter&&tKey==='all')||ui.docFilter===tKey)?'#fff':'var(--text)'};cursor:pointer;transition:all 0.15s ease">${tLabel}</button>`).join('')}
+      ].map(([tKey, tLabel]) => {
+        const isAct = (!ui.docFilter || ui.docFilter === 'all') ? tKey === 'all' : ui.docFilter === tKey;
+        return `<button type="button" class="doc-filter-tab ${isAct ? 'active' : ''}" data-act="filter-doc-type" data-type="${tKey}">${tLabel}</button>`;
+      }).join('')}
     </div>
     <div class="toolbar">
       <label class="search">
@@ -18449,20 +18452,22 @@ dialog.zf-closing::backdrop {
           <h1 id="edTitle" style="font-size:22px"></h1>
           <span id="edBadge"></span>
         </div>
-        <div class="page-h-acts">
-          <button class="btn" type="button" data-act="toggle-design-studio" id="btnDesignStudio" style="border-color:rgba(255,87,51,0.3);color:#ff5733;background:rgba(255,87,51,0.06)"><span>Design Studio</span></button>
-          ${(inv.title==='quote'||inv.title==='proforma'||inv.title==='po')?`<button class="btn primary" type="button" data-act="convert-to-inv" data-id="${esc(inv.id)}">🚀 <span>${inv.title==='po'?'Convert to Bill':'Convert to Invoice'}</span></button>`:''}
-          ${(inv.title==='bill')?`<button class="btn sm" type="button" data-act="make-debit-note" data-id="${esc(inv.id)}" style="border-color:var(--line);background:var(--surface-2);font-weight:600">↩️ <span>Debit Note</span></button>`:''}
+        <div class="page-h-acts" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button class="btn" type="button" data-act="toggle-design-studio" id="btnDesignStudio" style="border-color:rgba(255,87,51,0.3);color:#ff5733;background:rgba(255,87,51,0.06);height:36px"><span>Design Studio</span></button>
+          ${(inv.title==='quote'||inv.title==='proforma'||inv.title==='po')?`<button class="btn" type="button" data-act="convert-to-inv" data-id="${esc(inv.id)}" style="height:36px">${icon('refresh-cw', 13)} <span>${inv.title==='po'?'Convert to Bill':'Convert to Invoice'}</span></button>`:''}
+          ${(inv.title==='bill')?`<button class="btn" type="button" data-act="make-debit-note" data-id="${esc(inv.id)}" style="border-color:var(--line);background:var(--surface-2);font-weight:600;height:36px">${icon('corner-up-left', 13)} <span>Debit Note</span></button>`:''}
           ${(inv.title==='invoice'||inv.title==='tax')?`
-            <button class="btn sm" type="button" data-act="make-credit-note" data-id="${esc(inv.id)}" style="border-color:var(--line);background:var(--surface-2);font-weight:600">↩️ <span>Credit Note</span></button>
-            <button class="btn sm" type="button" data-act="make-delivery-challan" data-id="${esc(inv.id)}" style="border-color:var(--line);background:var(--surface-2);font-weight:600">📦 <span>Delivery Challan</span></button>
+            <button class="btn" type="button" data-act="make-credit-note" data-id="${esc(inv.id)}" style="border-color:var(--line);background:var(--surface-2);font-weight:600;height:36px">${icon('corner-up-left', 13)} <span>Credit Note</span></button>
+            <button class="btn" type="button" data-act="make-delivery-challan" data-id="${esc(inv.id)}" style="border-color:var(--line);background:var(--surface-2);font-weight:600;height:36px">${icon('package', 13)} <span>Delivery Challan</span></button>
           `:''}
-          ${(inv.title!=='receipt')?`<button class="btn" type="button" data-act="make-receipt" data-id="${esc(inv.id)}" style="background:rgba(5,150,105,0.1);color:#059669;border:1px solid rgba(5,150,105,0.25);font-weight:600">🧾 <span>Issue Receipt</span></button>`:''}
-          <button class="btn" type="button" data-act="ai-open-prompt"><svg class="zf-ic i" width="14" height="14" style="margin-right:4px" aria-hidden="true"><use href="#i-sparkles"/></svg><span>AI Generate</span></button>
-          <button class="btn sm" type="button" data-act="open-dispatch-simulator" style="border-color:rgba(37,211,102,0.4);color:#16a34a;background:rgba(37,211,102,0.08);font-weight:700"><svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-dispatch"/></svg> <span>Multi-Channel Dispatch</span></button>
-          <button class="btn" type="button" data-act="share-whatsapp"><svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-chat"/></svg> <span>WhatsApp</span></button>
-          <button class="btn" type="button" data-act="print">${icon('print')}<span>Print / Save PDF</span></button>
-          <button class="btn primary" type="button" data-act="save">${icon('check')}<span>Save document</span></button>
+          ${(inv.title!=='receipt')?`<button class="btn" type="button" data-act="make-receipt" data-id="${esc(inv.id)}" style="background:rgba(5,150,105,0.1);color:#059669;border:1px solid rgba(5,150,105,0.25);font-weight:600;height:36px">${icon('file-text', 13)} <span>Issue Receipt</span></button>`:''}
+          <div class="ed-util-toolbar" style="display:inline-flex;align-items:center;gap:4px;background:var(--surface-2);padding:2px 4px;border-radius:8px;border:1px solid var(--line-2);height:36px;box-sizing:border-box">
+            <button class="btn ghost sm" type="button" data-act="ai-open-prompt" style="height:30px;font-weight:600"><svg class="zf-ic i" width="13" height="13" style="margin-right:4px" aria-hidden="true"><use href="#i-sparkles"/></svg><span>AI Generate</span></button>
+            <button class="btn ghost sm" type="button" data-act="open-dispatch-simulator" style="height:30px;font-weight:600"><svg class="zf-ic i" width="13" height="13" style="margin-right:4px" aria-hidden="true"><use href="#i-dispatch"/></svg><span>Dispatch</span></button>
+            <button class="btn ghost sm" type="button" data-act="share-whatsapp" style="height:30px;font-weight:600"><svg class="zf-ic i" width="13" height="13" style="margin-right:4px" aria-hidden="true"><use href="#i-chat"/></svg><span>WhatsApp</span></button>
+          </div>
+          <button class="btn" type="button" data-act="print" style="height:36px">${icon('print', 14)}<span>Export PDF</span></button>
+          <button class="btn primary" type="button" data-act="save" style="height:36px">${icon('check', 14)}<span>Save document</span></button>
         </div>
       </div>
 
@@ -18473,18 +18478,18 @@ dialog.zf-closing::backdrop {
             <h3 style="margin:0;font-size:15px;display:flex;align-items:center;gap:6px"><span>Universal Invoice &amp; Document Design Studio</span></h3>
             <span style="font-size:12px;color:var(--muted)">Customize typography, visual layout, and color accents in real time</span>
           </div>
-          <button type="button" class="btn sm ghost" data-act="toggle-design-studio">✕ Close</button>
+          <button type="button" class="btn sm ghost" data-act="toggle-design-studio">${icon('x', 14)} <span>Close</span></button>
         </div>
 
         <div class="studio-section-title">1. Curated Template Archetypes (7 Market-Leading Designs)</div>
         <div class="tpl-chips-grid">
-          <button type="button" class="tpl-chip ${(inv.template==='modern')?'active':''}" data-act="pick-tpl-archetype" data-tpl="modern">⚡ Modern SaaS</button>
-          <button type="button" class="tpl-chip ${(inv.template==='minimal')?'active':''}" data-act="pick-tpl-archetype" data-tpl="minimal">📐 Minimal Swiss</button>
-          <button type="button" class="tpl-chip ${(inv.template==='corporate')?'active':''}" data-act="pick-tpl-archetype" data-tpl="corporate">🏛️ Corporate Ledger</button>
+          <button type="button" class="tpl-chip ${(inv.template==='modern')?'active':''}" data-act="pick-tpl-archetype" data-tpl="modern">Modern SaaS</button>
+          <button type="button" class="tpl-chip ${(inv.template==='minimal')?'active':''}" data-act="pick-tpl-archetype" data-tpl="minimal">Minimal Swiss</button>
+          <button type="button" class="tpl-chip ${(inv.template==='corporate')?'active':''}" data-act="pick-tpl-archetype" data-tpl="corporate">Corporate Ledger</button>
           <button type="button" class="tpl-chip ${(inv.template==='creative')?'active':''}" data-act="pick-tpl-archetype" data-tpl="creative">Creative Studio</button>
-          <button type="button" class="tpl-chip ${(inv.template==='claim')?'active':''}" data-act="pick-tpl-archetype" data-tpl="claim">💼 Consultant Claim</button>
-          <button type="button" class="tpl-chip ${(inv.template==='compact')?'active':''}" data-act="pick-tpl-archetype" data-tpl="compact">🧾 Compact Retail POS</button>
-          <button type="button" class="tpl-chip ${(!inv.template||inv.template==='classic')?'active':''}" data-act="pick-tpl-archetype" data-tpl="classic">📄 Classic Clean</button>
+          <button type="button" class="tpl-chip ${(inv.template==='claim')?'active':''}" data-act="pick-tpl-archetype" data-tpl="claim">Consultant Claim</button>
+          <button type="button" class="tpl-chip ${(inv.template==='compact')?'active':''}" data-act="pick-tpl-archetype" data-tpl="compact">Compact Retail POS</button>
+          <button type="button" class="tpl-chip ${(!inv.template||inv.template==='classic')?'active':''}" data-act="pick-tpl-archetype" data-tpl="classic">Classic Clean</button>
         </div>
 
         <div class="studio-section-title">2. Brand Accent Color Palette</div>
@@ -18530,23 +18535,31 @@ dialog.zf-closing::backdrop {
               <span>Official Stamp &amp; Seal</span>
             </label>
           </div>
-          <button type="button" class="btn sm" data-act="set-default-design" style="background:var(--surface-1);border:1px solid var(--line)">
-            ★ Save as Default for All New Documents
+          <button type="button" class="btn sm" data-act="set-default-design" style="background:var(--surface-1);border:1px solid var(--line);display:inline-flex;align-items:center;gap:6px">
+            ${icon('star', 12)} <span>Save as Default for All New Documents</span>
           </button>
         </div>
       </div>
 
-      <!-- Fast Document Type Switcher Bar -->
-      <div class="doc-type-switcher-bar" style="margin-bottom:14px;background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:10px;overflow-x:auto;-webkit-overflow-scrolling:touch">
-        <span style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;display:flex;align-items:center;gap:4px">
-          📄 <span>Document:</span>
+      <!-- Fast Document Type Switcher Bar (Clean Segmented Control: Top 4 + More Documents Dropdown) -->
+      <div class="doc-type-switcher-bar" style="margin-bottom:14px;background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:6px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;display:inline-flex;align-items:center;gap:5px">
+          ${icon('file-text', 13)} <span>Document:</span>
         </span>
-        <div style="display:flex;gap:6px;flex-wrap:nowrap">
-          ${DOC_TYPES.map(d => `
-            <button type="button" class="btn sm ${inv.title===d[0]?'primary':''}" data-act="switch-doc-type" data-type="${d[0]}" style="font-size:11.5px;padding:3px 10px;height:28px;border-radius:99px;white-space:nowrap;${inv.title===d[0]?'':'border:1px solid var(--line);background:var(--surface-2);color:var(--sub)'}">
-              ${esc(d[1])}
+        <div class="doc-type-segmented" style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">
+          ${DOC_TYPES.slice(0, 4).map(d => `
+            <button type="button" class="btn sm ${inv.title===d[0]?'primary':''}" data-act="switch-doc-type" data-type="${d[0]}" style="font-size:11.5px;padding:3px 12px;height:28px;border-radius:8px;white-space:nowrap;${inv.title===d[0]?'':'border:1px solid var(--line);background:var(--surface-2);color:var(--sub)'}">
+              ${esc(d[1].split(' / ')[0].split(' (')[0])}
             </button>
           `).join('')}
+          <div style="display:inline-flex;align-items:center;position:relative">
+            <select data-act-change="switch-doc-type-select" id="moreDocTypesSelect" style="font-size:11.5px;height:28px;padding:2px 20px 2px 10px;border-radius:8px;border:1px solid ${DOC_TYPES.slice(4).some(d => d[0] === inv.title) ? 'var(--primary)' : 'var(--line)'};background:${DOC_TYPES.slice(4).some(d => d[0] === inv.title) ? 'var(--surface-1)' : 'var(--surface-2)'};color:${DOC_TYPES.slice(4).some(d => d[0] === inv.title) ? 'var(--primary)' : 'var(--sub)'};cursor:pointer;font-weight:600">
+              <option value="">More Documents ▾</option>
+              ${DOC_TYPES.slice(4).map(d => `
+                <option value="${d[0]}" ${inv.title===d[0]?'selected':''}>${esc(d[1])}</option>
+              `).join('')}
+            </select>
+          </div>
         </div>
       </div>
 
@@ -18826,10 +18839,14 @@ dialog.zf-closing::backdrop {
     if(!groups.length){
       return `<div class="page-h">
         <div class="page-h-title"><h1>Clients</h1><p>Your client directory is built automatically from saved invoices.</p></div>
-        <div class="page-h-acts">
-          <div style="display:inline-flex;align-items:center;gap:6px"><button type="button" class="btn" data-act="export-clients-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg> <span>Export Clients (.XLSX)</span></button><button type="button" class="btn outline" data-act="dl-dataset" data-ds="clients" data-fmt="csv" style="font-weight:700"><svg class="i" aria-hidden="true"><use href="#i-file-spreadsheet"/></svg> <span>CSV</span></button><button type="button" class="btn outline" data-act="dl-dataset" data-ds="clients" data-fmt="xml" style="color:#0284c7;border-color:rgba(2,132,199,0.3);font-weight:700"><svg class="i" aria-hidden="true"><use href="#i-file-code"/></svg> <span>XML</span></button></div>
-          <button type="button" class="btn" data-act="add-client-prompt" style="font-weight:700">${icon('plus')}<span>Add Client</span></button>
-          <button type="button" class="btn primary" data-act="nav-new">${icon('plus')}<span>New invoice</span></button>
+        <div class="page-h-acts" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <div style="display:inline-flex;align-items:center;gap:6px">
+            <button type="button" class="btn" data-act="export-clients-xlsx" style="height:36px;font-weight:600">${icon('file-spreadsheet', 13)} <span>Export Clients (.XLSX)</span></button>
+            <button type="button" class="btn ghost" data-act="dl-dataset" data-ds="clients" data-fmt="csv" style="height:36px;font-weight:600">${icon('down', 13)} <span>CSV</span></button>
+            <button type="button" class="btn ghost" data-act="dl-dataset" data-ds="clients" data-fmt="xml" style="height:36px;font-weight:600">${icon('file-code', 13)} <span>XML</span></button>
+          </div>
+          <button type="button" class="btn" data-act="add-client-prompt" style="height:36px;font-weight:600">${icon('plus', 13)}<span>Add Client</span></button>
+          <button type="button" class="btn primary" data-act="nav-new" style="height:36px">${icon('plus', 14)}<span>New invoice</span></button>
         </div>
       </div>
       <div class="empty">
@@ -18843,7 +18860,15 @@ dialog.zf-closing::backdrop {
     }
     return `<div class="page-h">
       <div class="page-h-title"><h1>Clients</h1><p>${groups.length} client${groups.length===1?'':'s'} across your saved invoices.</p></div>
-      <div class="page-h-acts"><button type="button" class="btn" data-act="add-client-prompt" style="font-weight:700">${icon('plus')}<span>Add Client</span></button><button type="button" class="btn primary" data-act="nav-new">${icon('plus')}<span>New invoice</span></button></div>
+      <div class="page-h-acts" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <div style="display:inline-flex;align-items:center;gap:6px">
+          <button type="button" class="btn" data-act="export-clients-xlsx" style="height:36px;font-weight:600">${icon('file-spreadsheet', 13)} <span>Export Clients (.XLSX)</span></button>
+          <button type="button" class="btn ghost" data-act="dl-dataset" data-ds="clients" data-fmt="csv" style="height:36px;font-weight:600">${icon('down', 13)} <span>CSV</span></button>
+          <button type="button" class="btn ghost" data-act="dl-dataset" data-ds="clients" data-fmt="xml" style="height:36px;font-weight:600">${icon('file-code', 13)} <span>XML</span></button>
+        </div>
+        <button type="button" class="btn" data-act="add-client-prompt" style="height:36px;font-weight:600">${icon('plus', 13)}<span>Add Client</span></button>
+        <button type="button" class="btn primary" data-act="nav-new" style="height:36px">${icon('plus', 14)}<span>New invoice</span></button>
+      </div>
     </div>
     <div class="clients-grid">
       ${groups.map((g,idx)=>`<article class="client-card">
@@ -18859,11 +18884,11 @@ dialog.zf-closing::backdrop {
           <div><span>Total billed</span><b>${inlineCurrencyTotals(g.billed)}</b></div>
           <div><span>Unpaid</span><b style="color:${Object.keys(g.unpaid).length?'var(--gold)':'var(--muted)'}">${inlineCurrencyTotals(g.unpaid)}</b></div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" class="btn sm" data-act="client-filter" data-client="${esc(g.name)}">View invoices</button>
-          <button type="button" class="btn sm" data-act="client-soa" data-idx="${idx}" style="background:rgba(13,148,136,0.1);color:#0d9488;border:1px solid rgba(13,148,136,0.25);font-weight:600"><span>Statement (SOA)</span></button>
-          <button type="button" class="btn sm" data-act="open-client-chat" data-name="${esc(g.name)}" data-phone="${esc(g.phone||'')}" data-email="${esc(g.email||'')}" style="background:#25d366;color:#fff;border:none;font-weight:700"><svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-chat"/></svg> <span>Chat &amp; Notes</span></button>
-          <button type="button" class="btn sm ghost" data-act="client-new-inv" data-idx="${idx}">${icon('plus')}<span>New invoice</span></button>
+        <div class="client-card-acts" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px">
+          <button type="button" class="btn sm" data-act="client-filter" data-client="${esc(g.name)}" style="height:32px;font-weight:600">${icon('file-text', 13)} <span>View invoices</span></button>
+          <button type="button" class="btn sm" data-act="client-soa" data-idx="${idx}" style="height:32px;font-weight:600">${icon('file-spreadsheet', 13)} <span>Statement (SOA)</span></button>
+          <button type="button" class="btn sm" data-act="open-client-chat" data-name="${esc(g.name)}" data-phone="${esc(g.phone||'')}" data-email="${esc(g.email||'')}" style="height:32px;font-weight:600"><svg class="zf-ic i" width="13" height="13" style="margin-right:4px" aria-hidden="true"><use href="#i-chat"/></svg><span>Chat &amp; Notes</span></button>
+          <button type="button" class="btn sm ghost" data-act="client-new-inv" data-idx="${idx}" style="height:32px;font-weight:600">${icon('plus', 13)} <span>New invoice</span></button>
         </div>
       </article>`).join('')}
     </div>`;
@@ -18980,14 +19005,14 @@ dialog.zf-closing::backdrop {
             `).join('')}
           </div>
         </div>
-        <div class="page-h-acts">
-          <button type="button" class="btn" data-act="export-reports-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700"><span>Export P&amp;L (.XLSX)</span></button>
-          <button type="button" class="btn" data-act="export-mca-schedule3-xlsx" style="background:#0f172a;color:#fff;border:none;font-weight:700"><span>MCA Schedule-III (.XLSX)</span></button>
-          <button type="button" class="btn" data-act="open-ca-auditor-pass" style="border:1px solid var(--line-2);background:var(--surface);color:var(--text);font-weight:700"><span>48h CA Auditor Pass</span></button>
-          <button type="button" class="btn" data-act="open-branch-forecast" style="border:1px solid rgba(2,132,199,0.3);background:rgba(2,132,199,0.1);color:#0284c7;font-weight:700">📈 <span>Oversee Outlet Forecast</span></button>
-          <button type="button" class="btn" data-act="export-pnl-csv">${icon('down')}<span>Export CSV</span></button>
-          <button type="button" class="btn" data-act="print-financial-report">🖨️ <span>Print Statutory</span></button>
-          <button type="button" class="btn primary" data-act="nav-new">${icon('plus')}<span>New Invoice</span></button>
+        <div class="page-h-acts" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn" data-act="export-reports-xlsx" style="height:36px;font-weight:600">${icon('file-spreadsheet', 13)} <span>Export P&amp;L (.XLSX)</span></button>
+          <button type="button" class="btn" data-act="export-mca-schedule3-xlsx" style="height:36px;font-weight:600">${icon('file-text', 13)} <span>MCA Schedule-III (.XLSX)</span></button>
+          <button type="button" class="btn" data-act="open-ca-auditor-pass" style="height:36px;font-weight:600">${icon('shield', 13)} <span>48h CA Auditor Pass</span></button>
+          <button type="button" class="btn" data-act="open-branch-forecast" style="height:36px;font-weight:600">${icon('trending-up', 13)} <span>Outlet Forecast</span></button>
+          <button type="button" class="btn ghost" data-act="export-pnl-csv" style="height:36px">${icon('down', 13)}<span>Export CSV</span></button>
+          <button type="button" class="btn" data-act="print-financial-report" style="height:36px;font-weight:600">${icon('print', 13)} <span>Print Statutory</span></button>
+          <button type="button" class="btn primary" data-act="nav-new" style="height:36px">${icon('plus', 14)}<span>New Invoice</span></button>
         </div>
       </div>
 
@@ -20890,14 +20915,14 @@ dialog.zf-closing::backdrop {
     return `<div class="set">
       <div class="page-h">
         <div class="page-h-title">
-          <h1 style="display:flex;align-items:center;gap:10px"><span>📧</span> <span>Email &amp; Automated Reminders</span></h1>
+          <h1 style="display:flex;align-items:center;gap:10px"><span>${icon('mail', 20)}</span> <span>Email &amp; Automated Reminders</span></h1>
           <p>Multi-channel escalation rules, instant WhatsApp dispatch, and verified communication audit ledger.</p>
         </div>
-        <div class="page-h-acts">
-          <button type="button" class="btn" data-act="open-dispatch-simulator" style="background:rgba(37,211,102,0.12);color:#16a34a;border:1px solid rgba(37,211,102,0.3);font-weight:700">📱 <span>Multi-Channel Dispatch</span></button>
-          <button type="button" class="btn" data-act="dispatch-live-email" style="background:linear-gradient(135deg,#ea580c,#f97316);color:#fff;border:none;font-weight:700">🚀 <span>Send Live Email (Resend)</span></button>
-          <button type="button" class="btn" data-act="run-escalation-pipeline" style="background:#0284c7;color:#fff;border:none;font-weight:700"><svg class="i" style="width:13px;height:13px;vertical-align:middle;margin-right:6px"><use href="#i-zap"/></svg> <span>Run Escalation Pipeline</span></button>
-          <button type="button" class="btn primary" data-act="nav-new">${icon('plus')}<span>New invoice</span></button>
+        <div class="page-h-acts" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn" data-act="open-dispatch-simulator" style="height:36px;font-weight:600"><svg class="zf-ic i" width="13" height="13" style="margin-right:4px" aria-hidden="true"><use href="#i-dispatch"/></svg> <span>Multi-Channel Dispatch</span></button>
+          <button type="button" class="btn" data-act="dispatch-live-email" style="height:36px;font-weight:600">${icon('send', 13)} <span>Send Live Email (Resend)</span></button>
+          <button type="button" class="btn" data-act="run-escalation-pipeline" style="height:36px;font-weight:600"><svg class="i" style="width:13px;height:13px;vertical-align:middle;margin-right:6px"><use href="#i-zap"/></svg> <span>Run Escalation Pipeline</span></button>
+          <button type="button" class="btn primary" data-act="nav-new" style="height:36px">${icon('plus', 14)}<span>New invoice</span></button>
         </div>
       </div>
 
@@ -21040,8 +21065,8 @@ dialog.zf-closing::backdrop {
                   <td><b><a href="#/edit/${esc(i.id)}" style="color:var(--text);text-decoration:none">${esc(i.number)}</a></b></td>
                   <td><b>${esc(i.client.name||'—')}</b></td>
                   <td style="font-size:12px;color:var(--muted)">
-                    ${clPhone ? `<div>📞 ${esc(clPhone)}</div>` : ''}
-                    ${clEmail ? `<div>✉️ ${esc(clEmail)}</div>` : (!clPhone ? '—' : '')}
+                    ${clPhone ? `<div style="display:flex;align-items:center;gap:4px">${icon('phone', 11)} <span>${esc(clPhone)}</span></div>` : ''}
+                    ${clEmail ? `<div style="display:flex;align-items:center;gap:4px">${icon('mail', 11)} <span>${esc(clEmail)}</span></div>` : (!clPhone ? '—' : '')}
                   </td>
                   <td>${esc(fmtDate(i.due))}</td>
                   <td><b>${esc(fmtMoney(c.balanceMinor, i.currency))}</b></td>
@@ -21052,9 +21077,9 @@ dialog.zf-closing::backdrop {
                   </td>
                   <td>
                     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-                      <button type="button" class="btn sm" data-act="dispatch-wa" data-id="${esc(i.id)}" style="background:#25d366;color:#fff;border:none;font-weight:700" title="Dispatch reminder to client via WhatsApp">WhatsApp</button>
-                      <button type="button" class="btn sm" data-act="dispatch-mail" data-id="${esc(i.id)}" style="font-weight:600" title="Open mail client with pre-drafted message">✉️ Email</button>
-                      <button type="button" class="btn sm ghost" data-act="open-remind" data-id="${esc(i.id)}" title="Compose custom tone message">Tone</button>
+                      <button type="button" class="btn sm" data-act="dispatch-wa" data-id="${esc(i.id)}" style="height:28px;font-weight:600" title="Dispatch reminder to client via WhatsApp"><svg class="zf-ic i" width="12" height="12" style="margin-right:3px" aria-hidden="true"><use href="#i-chat"/></svg><span>WhatsApp</span></button>
+                      <button type="button" class="btn sm" data-act="dispatch-mail" data-id="${esc(i.id)}" style="height:28px;font-weight:600" title="Open mail client with pre-drafted message">${icon('mail', 12)} <span>Email</span></button>
+                      <button type="button" class="btn sm ghost" data-act="open-remind" data-id="${esc(i.id)}" style="height:28px;font-weight:600" title="Compose custom tone message">Tone</button>
                     </div>
                   </td>
                 </tr>`;
@@ -21205,7 +21230,7 @@ dialog.zf-closing::backdrop {
 
           <div style="border-left:4px solid #ec4899;padding-left:16px">
             <h3 style="font-size:15px;margin:0 0 4px;color:var(--text);display:flex;align-items:center;gap:8px">
-              <span>✉️</span> 5. Email &amp; Reminders
+              <span>${icon('mail', 15)}</span> 5. Email &amp; Reminders
             </h3>
             <p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin:0">
               A built-in automated reminder engine that generates polite, firm, or formal payment collection messages in the exact language of the invoice (English, Arabic, Urdu, Telugu). Dispatches via your default mail client, webhooks, or WhatsApp in 1 click.
@@ -21580,7 +21605,7 @@ dialog.zf-closing::backdrop {
             <strong style="font-size:13px;color:var(--text);display:block">ZestFlow OS Setup Wizard (Steps 1, 2 &amp; 3)</strong>
             <span style="font-size:12px;color:var(--muted)">Re-experience login, interface architecture selection, theme picker &amp; system audit.</span>
           </div>
-          <button type="button" class="btn sm" data-act="reopen-onboarding">🚀 Re-run Full Setup Wizard</button>
+          <button type="button" class="btn sm" data-act="reopen-onboarding" style="font-weight:600">${icon('refresh-cw', 13)} <span>Re-run Full Setup Wizard</span></button>
         </div>
         <div class="stack">
           <div class="g2">
@@ -24105,6 +24130,18 @@ dialog.zf-closing::backdrop {
           btn.style.color = isAct ? '' : 'var(--sub)';
           btn.style.border = isAct ? '' : '1px solid var(--line)';
         });
+        const moreSel = $('#moreDocTypesSelect');
+        if (moreSel) {
+          if (['invoice','tax','quote','receipt'].includes(v)) {
+            moreSel.value = '';
+            moreSel.style.borderColor = 'var(--line)';
+            moreSel.style.color = 'var(--sub)';
+          } else {
+            moreSel.value = v;
+            moreSel.style.borderColor = 'var(--primary)';
+            moreSel.style.color = 'var(--primary)';
+          }
+        }
       }
       if(path==='recurring.enabled'){
         const rRow=$('#recurringFieldsRow');
@@ -24179,6 +24216,25 @@ dialog.zf-closing::backdrop {
     if(t.closest && t.closest('#workspaceSetupDlg')){ if(typeof updateWsLivePreview==='function') updateWsLivePreview(); }
     if(t.closest('#consultantClaimForm')){ calcClaimLive(); return; }
     if(t.id==='sortSel'){ui.sort=t.value;renderInvoicesSplit();return}
+    if(t.dataset.actChange==='switch-doc-type-select'&&ed){
+      const dt = t.value;
+      if (!dt) return;
+      ed.inv.title = dt;
+      const titleSel = $('[data-f="title"]'); if(titleSel) titleSel.value = dt;
+      ed.dirty = true;
+      updateHead();
+      updatePreview();
+      $$('[data-act="switch-doc-type"]').forEach(btn => {
+        btn.className = 'btn sm';
+        btn.style.background = 'var(--surface-2)';
+        btn.style.color = 'var(--sub)';
+        btn.style.border = '1px solid var(--line)';
+      });
+      t.style.borderColor = 'var(--primary)';
+      t.style.color = 'var(--primary)';
+      toast('Switched to ' + (DOC_TYPES.find(d => d[0] === dt)?.[1] || dt) + '!', 'ok');
+      return;
+    }
     if(t.dataset.actChange==='studio-custom-color'){
       _studioSelectedColor = t.value || '#ff5733';
       const hexLbl = $('#studioHexLabel');
@@ -25460,6 +25516,18 @@ dialog.zf-closing::backdrop {
           btn.style.color = isAct ? '' : 'var(--sub)';
           btn.style.border = isAct ? '' : '1px solid var(--line)';
         });
+        const moreSel = $('#moreDocTypesSelect');
+        if (moreSel) {
+          if (['invoice','tax','quote','receipt'].includes(dt)) {
+            moreSel.value = '';
+            moreSel.style.borderColor = 'var(--line)';
+            moreSel.style.color = 'var(--sub)';
+          } else {
+            moreSel.value = dt;
+            moreSel.style.borderColor = 'var(--primary)';
+            moreSel.style.color = 'var(--primary)';
+          }
+        }
         toast('Switched to ' + (DOC_TYPES.find(d => d[0] === dt)?.[1] || dt) + '!', 'ok');
         break;
       }
@@ -25930,7 +25998,7 @@ dialog.zf-closing::backdrop {
         const clEmail = b.dataset.email || '';
         activeClientChat = { name: clName, phone: clPhone, email: clEmail };
         $('#clientChatDlgName').textContent = clName + ' — Client Interaction Log & Direct Dispatch';
-        $('#clientChatDlgMeta').textContent = [clPhone ? '📞 ' + clPhone : '', clEmail ? '✉️ ' + clEmail : ''].filter(Boolean).join(' · ') || 'Direct Dispatch & Activity Log';
+        $('#clientChatDlgMeta').textContent = [clPhone ? 'Tel: ' + clPhone : '', clEmail ? 'Email: ' + clEmail : ''].filter(Boolean).join(' · ') || 'Direct Dispatch & Activity Log';
         const waLink = $('#clientChatDlgWa');
         if (waLink) {
           const digits = isValidE164Digits(clPhone);
