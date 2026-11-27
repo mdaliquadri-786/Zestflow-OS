@@ -470,6 +470,7 @@
   document.addEventListener('click',async e=>{
     const b=e.target.closest('[data-act]');
     if(!b)return;
+    const actEl=b;
     const act=b.dataset.act,id=b.dataset.id;
     // debug click act removed
 
@@ -2611,19 +2612,126 @@ Direct Link: https://zestflow.app/pay/${inv.id}`;
         break;
       }
       case 'siem-set-cat':{
-        if (typeof _siemUiState !== 'undefined') { _siemUiState.cat = (actEl && actEl.dataset && actEl.dataset.val) || 'all'; render(); }
+        if (typeof _siemUiState !== 'undefined') {
+          _siemUiState.cat = (b && b.dataset && b.dataset.val) || 'all';
+          render();
+        }
         break;
       }
       case 'siem-set-status':{
-        if (typeof _siemUiState !== 'undefined') { _siemUiState.status = (actEl && actEl.dataset && actEl.dataset.val) || 'all'; render(); }
+        if (typeof _siemUiState !== 'undefined') {
+          _siemUiState.status = (b && b.dataset && b.dataset.val) || 'all';
+          render();
+        }
+        break;
+      }
+      case 'siem-set-tier':{
+        if (typeof _siemUiState !== 'undefined') {
+          _siemUiState.tier = (b && b.dataset && b.dataset.val) || 'all';
+          render();
+        }
+        break;
+      }
+      case 'siem-set-date-preset':{
+        if (typeof _siemUiState !== 'undefined') {
+          const p = (b && b.dataset && b.dataset.val) || 'all';
+          _siemUiState.datePreset = p;
+          const now = new Date();
+          const toStr = now.toISOString().slice(0, 10);
+          if (p === 'today') {
+            _siemUiState.fromDate = toStr;
+            _siemUiState.toDate = toStr;
+          } else if (p === '7d') {
+            const d7 = new Date(now.getTime() - 7 * 86400000);
+            _siemUiState.fromDate = d7.toISOString().slice(0, 10);
+            _siemUiState.toDate = toStr;
+          } else if (p === '30d') {
+            const d30 = new Date(now.getTime() - 30 * 86400000);
+            _siemUiState.fromDate = d30.toISOString().slice(0, 10);
+            _siemUiState.toDate = toStr;
+          } else {
+            _siemUiState.fromDate = '';
+            _siemUiState.toDate = '';
+          }
+          render();
+        }
         break;
       }
       case 'siem-reset-filters':{
-        if (typeof _siemUiState !== 'undefined') { _siemUiState.cat='all'; _siemUiState.status='all'; _siemUiState.tier='all'; _siemUiState.fromDate=''; _siemUiState.toDate=''; _siemUiState.q=''; render(); }
+        if (typeof _siemUiState !== 'undefined') {
+          _siemUiState.cat = 'all';
+          _siemUiState.status = 'all';
+          _siemUiState.tier = 'all';
+          _siemUiState.datePreset = 'all';
+          _siemUiState.fromDate = '';
+          _siemUiState.toDate = '';
+          _siemUiState.q = '';
+          render();
+        }
+        break;
+      }
+      case 'siem-clear-search':{
+        if (typeof _siemUiState !== 'undefined') {
+          _siemUiState.q = '';
+          render();
+        }
         break;
       }
       case 'siem-select-evt':{
-        if (typeof _siemUiState !== 'undefined') { _siemUiState.selectedId = (actEl && actEl.dataset && actEl.dataset.id) || null; render(); }
+        if (typeof _siemUiState !== 'undefined') {
+          _siemUiState.selectedId = (b && b.dataset && b.dataset.id) || null;
+          _siemUiState.inspectorOpen = true;
+          render();
+        }
+        break;
+      }
+      case 'siem-toggle-inspector':{
+        if (typeof _siemUiState !== 'undefined') {
+          _siemUiState.inspectorOpen = !_siemUiState.inspectorOpen;
+          render();
+        }
+        break;
+      }
+      case 'siem-copy-hash':{
+        const h = (b && b.dataset && b.dataset.hash) || '';
+        if (h && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(h).then(() => {
+            toast('SHA-512 Hash copied to clipboard', 'ok');
+          }).catch(() => {
+            toast('Hash copied: ' + h.slice(0, 16) + '...', 'ok');
+          });
+        } else if (h) {
+          toast('Hash: ' + h.slice(0, 16) + '...', 'ok');
+        }
+        break;
+      }
+      case 'siem-export-csv':{
+        const logs = (typeof getScopedAuditLogs === 'function') ? getScopedAuditLogs() : (S.auditLogs || []);
+        const header = ['Timestamp', 'Status_Code', 'Category', 'Activity_Title', 'Summary', 'Actor', 'Email', 'Tier', 'Organization', 'Session_ID', 'SHA512_Hash'];
+        const csvRows = [header.join(',')];
+        logs.forEach(l => {
+          const actObj = (typeof formatAuditActivity === 'function') ? formatAuditActivity(l) : { title: l.ns || l.action, summary: l.target };
+          const row = [
+            `"${String(l.ts || '').replace(/"/g, '""')}"`,
+            String(l.code || 200),
+            `"${String(l.cat || '').replace(/"/g, '""')}"`,
+            `"${String(actObj.title || '').replace(/"/g, '""')}"`,
+            `"${String(actObj.summary || '').replace(/"/g, '""')}"`,
+            `"${String(l.actor || '').replace(/"/g, '""')}"`,
+            `"${String(l.actorEmail || '').replace(/"/g, '""')}"`,
+            String(l.tier != null ? l.tier : ''),
+            `"${String(l.org || '').replace(/"/g, '""')}"`,
+            `"${String(l.sessionId || '').replace(/"/g, '""')}"`,
+            `"${String(l.hash || '').replace(/"/g, '""')}"`
+          ];
+          csvRows.push(row.join(','));
+        });
+        const blob = new Blob([csvRows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'zestflow_siem_audit_' + todayISO() + '.csv';
+        a.click();
+        toast('Exported ' + logs.length + ' forensic audit records (.csv)', 'ok');
         break;
       }
       case 'siem-export-ndjson':{
