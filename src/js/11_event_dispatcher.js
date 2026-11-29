@@ -3885,70 +3885,7 @@ Direct Link: https://zestflow.app/pay/${inv.id}`;
   }
 
   (function initAppleCursor(){
-    if (typeof document === 'undefined') return;
-    if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches) return;
-    const dot = document.getElementById('appleCursorDot');
-    const ring = document.getElementById('appleCursorRing');
-    if (!dot || !ring) return;
-    let mouseX = -100, mouseY = -100, ringX = -100, ringY = -100;
-    let isMouseDown = false;
-    window.addEventListener('mousemove', e => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      dot.style.transform = 'translate(' + mouseX + 'px,' + mouseY + 'px) translate(-50%,-50%)';
-    });
-    window.addEventListener('mousedown', () => { isMouseDown = true; });
-    window.addEventListener('mouseup', () => { isMouseDown = false; });
-    document.addEventListener('mouseleave', () => {
-      dot.style.opacity = '0';
-      ring.style.opacity = '0';
-    });
-    document.addEventListener('mouseenter', () => {
-      dot.style.opacity = '1';
-      ring.style.opacity = '1';
-    });
-    if (typeof window !== 'undefined' && window.matchMedia && (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(pointer: coarse)').matches)) {
-      if (dot) dot.style.display = 'none';
-      if (ring) ring.style.display = 'none';
-      return;
-    }
-    let isCursorRunning = false;
-    function animateRing(){
-      const dx = mouseX - ringX;
-      const dy = mouseY - ringY;
-      ringX += dx * 0.22;
-      ringY += dy * 0.22;
-      const scale = isMouseDown ? ' scale(0.85)' : '';
-      ring.style.transform = 'translate(' + ringX + 'px,' + ringY + 'px) translate(-50%,-50%)' + scale;
-      if (Math.abs(dx) > 0.2 || Math.abs(dy) > 0.2) {
-        if (typeof requestAnimationFrame !== 'undefined') requestAnimationFrame(animateRing);
-      } else {
-        isCursorRunning = false;
-      }
-    }
-    function wakeCursor() {
-      if (!isCursorRunning) {
-        isCursorRunning = true;
-        if (typeof requestAnimationFrame !== 'undefined') requestAnimationFrame(animateRing);
-      }
-    }
-    window.addEventListener('mousemove', () => wakeCursor());
-
-    document.addEventListener('mouseover', e => {
-      const t = e.target;
-      if (!t || !t.closest) return;
-      const isInteractive = t.closest('button, a, input, select, textarea, [data-act], .invo-pill, .invo-metric-card, .invo-sq-btn, .invo-create-btn, .invo-arrow-btn, .invo-status-badge, .invo-bar-track, .invo-bar, .invo-remind-item, .invo-showcase-card, .invo-tpl-item, .invo-ageing-box, .cash-nav-item, .cash-kpi-card, .kpi-card');
-      const isText = t.closest('input[type="text"], input[type="email"], input[type="password"], textarea');
-      if (isText) {
-        document.body.classList.add('cursor-text');
-        document.body.classList.remove('cursor-hover');
-      } else if (isInteractive) {
-        document.body.classList.add('cursor-hover');
-        document.body.classList.remove('cursor-text');
-      } else {
-        document.body.classList.remove('cursor-hover', 'cursor-text');
-      }
-    });
+    // Custom follower circle disabled — native standard browser cursor restored
   })();
 
   if (typeof window !== 'undefined') {

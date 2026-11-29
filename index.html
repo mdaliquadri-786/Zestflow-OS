@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-4WQhieSr1spM9ZDSomnwgBIXGDuxdRahizzrrM/McXo=' 'sha256-JSXHTFXzV7H8vIIPDp+4VvGy+gFH/hME0+UcdHXz55g=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-N3oP7EXWDQBRFlQL1pY8dhtHtYQ+8SkpGrBEicZ2+Hw=' 'sha256-rx8LmZKgN+ubSbHJVGhxojXFESvrwEu14khwQ7TIKyE=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -5492,16 +5492,19 @@ dialog.zf-closing::backdrop {
   }
 
   /* ==========================================================================
-    APPLE MACOS FLUID CURSOR & SMOOTH INTERACTIVE HOVER EFFECTS
+    STANDARD NATIVE BROWSER CURSOR & SMOOTH INTERACTIVE HOVER/CLICK PHYSICS
     ========================================================================== */
-  * {
+  body {
     cursor: default;
   }
-  a, button, input[type="button"], input[type="submit"], [role="button"], [data-act], select, .invo-pill, .invo-metric-card, .invo-sq-btn, .invo-create-btn, .invo-arrow-btn, .invo-status-badge, .invo-tpl-item, .invo-showcase-card, .invo-remind-item, .invo-ageing-box {
+  a, button, input[type="button"], input[type="submit"], [role="button"], [data-act], select, label, .invo-pill, .invo-metric-card, .invo-sq-btn, .invo-create-btn, .invo-arrow-btn, .invo-status-badge, .invo-tpl-item, .invo-showcase-card, .invo-remind-item, .invo-ageing-box, .btn {
     cursor: pointer;
   }
-  input[type="text"], input[type="email"], input[type="password"], input[type="number"], textarea {
+  input, textarea {
     cursor: text;
+  }
+  button:disabled, .btn:disabled, [aria-disabled="true"] {
+    cursor: not-allowed;
   }
 
   ::selection {
@@ -5513,62 +5516,9 @@ dialog.zf-closing::backdrop {
     color: inherit;
   }
 
-  #appleCursorDot {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #ff5733;
-    pointer-events: none;
-    z-index: 999999999;
-    transform: translate(-50%, -50%);
-    transition: transform 0.08s ease-out, opacity 0.2s ease;
-  }
-
+  #appleCursorDot,
   #appleCursorRing {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(255, 87, 51, 0.45);
-    background: rgba(255, 87, 51, 0.04);
-    pointer-events: none;
-    z-index: 999999998;
-    will-change: transform, width, height;
-    transition: width 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-                height 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-                background 0.22s ease,
-                border-color 0.22s ease,
-                opacity 0.2s ease;
-  }
-
-  html[data-theme="dark"] #appleCursorDot {
-    background: #ff7a5c;
-    box-shadow: 0 0 8px rgba(255, 122, 92, 0.8);
-  }
-  html[data-theme="dark"] #appleCursorRing {
-    border-color: rgba(255, 122, 92, 0.5);
-    background: rgba(255, 122, 92, 0.06);
-  }
-
-  body.cursor-hover #appleCursorRing {
-    width: 48px;
-    height: 48px;
-    border-color: #ff5733;
-    background: rgba(255, 87, 51, 0.1);
-    box-shadow: 0 0 20px rgba(255, 87, 51, 0.25);
-  }
-
-  body.cursor-text #appleCursorRing {
-    width: 20px;
-    height: 28px;
-    border-radius: 4px;
-    border-color: #ff5733;
-    background: transparent;
+    display: none !important;
   }
 
   /* Apple Smooth Button & Card Hover Transitions with Spring Physics & Depth Lift */
@@ -7842,8 +7792,6 @@ dialog.zf-closing::backdrop {
   <div id="printRoot" aria-hidden="true"></div>
   <div id="zfOfflineBanner" class="zf-offline-pill" hidden style="display:none !important" role="alert"></div>
   <div id="toasts" role="status" aria-live="polite"></div>
-  <div id="appleCursorDot"></div>
-  <div id="appleCursorRing"></div>
 
   <dialog id="sigDlg">
     <form method="dialog" class="dlg" id="sigForm">
@@ -27803,70 +27751,7 @@ Direct Link: https://zestflow.app/pay/${inv.id}`;
   }
 
   (function initAppleCursor(){
-    if (typeof document === 'undefined') return;
-    if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches) return;
-    const dot = document.getElementById('appleCursorDot');
-    const ring = document.getElementById('appleCursorRing');
-    if (!dot || !ring) return;
-    let mouseX = -100, mouseY = -100, ringX = -100, ringY = -100;
-    let isMouseDown = false;
-    window.addEventListener('mousemove', e => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      dot.style.transform = 'translate(' + mouseX + 'px,' + mouseY + 'px) translate(-50%,-50%)';
-    });
-    window.addEventListener('mousedown', () => { isMouseDown = true; });
-    window.addEventListener('mouseup', () => { isMouseDown = false; });
-    document.addEventListener('mouseleave', () => {
-      dot.style.opacity = '0';
-      ring.style.opacity = '0';
-    });
-    document.addEventListener('mouseenter', () => {
-      dot.style.opacity = '1';
-      ring.style.opacity = '1';
-    });
-    if (typeof window !== 'undefined' && window.matchMedia && (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(pointer: coarse)').matches)) {
-      if (dot) dot.style.display = 'none';
-      if (ring) ring.style.display = 'none';
-      return;
-    }
-    let isCursorRunning = false;
-    function animateRing(){
-      const dx = mouseX - ringX;
-      const dy = mouseY - ringY;
-      ringX += dx * 0.22;
-      ringY += dy * 0.22;
-      const scale = isMouseDown ? ' scale(0.85)' : '';
-      ring.style.transform = 'translate(' + ringX + 'px,' + ringY + 'px) translate(-50%,-50%)' + scale;
-      if (Math.abs(dx) > 0.2 || Math.abs(dy) > 0.2) {
-        if (typeof requestAnimationFrame !== 'undefined') requestAnimationFrame(animateRing);
-      } else {
-        isCursorRunning = false;
-      }
-    }
-    function wakeCursor() {
-      if (!isCursorRunning) {
-        isCursorRunning = true;
-        if (typeof requestAnimationFrame !== 'undefined') requestAnimationFrame(animateRing);
-      }
-    }
-    window.addEventListener('mousemove', () => wakeCursor());
-
-    document.addEventListener('mouseover', e => {
-      const t = e.target;
-      if (!t || !t.closest) return;
-      const isInteractive = t.closest('button, a, input, select, textarea, [data-act], .invo-pill, .invo-metric-card, .invo-sq-btn, .invo-create-btn, .invo-arrow-btn, .invo-status-badge, .invo-bar-track, .invo-bar, .invo-remind-item, .invo-showcase-card, .invo-tpl-item, .invo-ageing-box, .cash-nav-item, .cash-kpi-card, .kpi-card');
-      const isText = t.closest('input[type="text"], input[type="email"], input[type="password"], textarea');
-      if (isText) {
-        document.body.classList.add('cursor-text');
-        document.body.classList.remove('cursor-hover');
-      } else if (isInteractive) {
-        document.body.classList.add('cursor-hover');
-        document.body.classList.remove('cursor-text');
-      } else {
-        document.body.classList.remove('cursor-hover', 'cursor-text');
-      }
-    });
+    // Custom follower circle disabled — native standard browser cursor restored
   })();
 
   if (typeof window !== 'undefined') {

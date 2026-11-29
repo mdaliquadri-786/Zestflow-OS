@@ -1783,16 +1783,19 @@
   }
 
   /* ==========================================================================
-    APPLE MACOS FLUID CURSOR & SMOOTH INTERACTIVE HOVER EFFECTS
+    STANDARD NATIVE BROWSER CURSOR & SMOOTH INTERACTIVE HOVER/CLICK PHYSICS
     ========================================================================== */
-  * {
+  body {
     cursor: default;
   }
-  a, button, input[type="button"], input[type="submit"], [role="button"], [data-act], select, .invo-pill, .invo-metric-card, .invo-sq-btn, .invo-create-btn, .invo-arrow-btn, .invo-status-badge, .invo-tpl-item, .invo-showcase-card, .invo-remind-item, .invo-ageing-box {
+  a, button, input[type="button"], input[type="submit"], [role="button"], [data-act], select, label, .invo-pill, .invo-metric-card, .invo-sq-btn, .invo-create-btn, .invo-arrow-btn, .invo-status-badge, .invo-tpl-item, .invo-showcase-card, .invo-remind-item, .invo-ageing-box, .btn {
     cursor: pointer;
   }
-  input[type="text"], input[type="email"], input[type="password"], input[type="number"], textarea {
+  input, textarea {
     cursor: text;
+  }
+  button:disabled, .btn:disabled, [aria-disabled="true"] {
+    cursor: not-allowed;
   }
 
   ::selection {
@@ -1804,62 +1807,9 @@
     color: inherit;
   }
 
-  #appleCursorDot {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #ff5733;
-    pointer-events: none;
-    z-index: 999999999;
-    transform: translate(-50%, -50%);
-    transition: transform 0.08s ease-out, opacity 0.2s ease;
-  }
-
+  #appleCursorDot,
   #appleCursorRing {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(255, 87, 51, 0.45);
-    background: rgba(255, 87, 51, 0.04);
-    pointer-events: none;
-    z-index: 999999998;
-    will-change: transform, width, height;
-    transition: width 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-                height 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-                background 0.22s ease,
-                border-color 0.22s ease,
-                opacity 0.2s ease;
-  }
-
-  html[data-theme="dark"] #appleCursorDot {
-    background: #ff7a5c;
-    box-shadow: 0 0 8px rgba(255, 122, 92, 0.8);
-  }
-  html[data-theme="dark"] #appleCursorRing {
-    border-color: rgba(255, 122, 92, 0.5);
-    background: rgba(255, 122, 92, 0.06);
-  }
-
-  body.cursor-hover #appleCursorRing {
-    width: 48px;
-    height: 48px;
-    border-color: #ff5733;
-    background: rgba(255, 87, 51, 0.1);
-    box-shadow: 0 0 20px rgba(255, 87, 51, 0.25);
-  }
-
-  body.cursor-text #appleCursorRing {
-    width: 20px;
-    height: 28px;
-    border-radius: 4px;
-    border-color: #ff5733;
-    background: transparent;
+    display: none !important;
   }
 
   /* Apple Smooth Button & Card Hover Transitions with Spring Physics & Depth Lift */
