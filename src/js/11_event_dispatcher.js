@@ -3888,6 +3888,82 @@ Direct Link: https://zestflow.app/pay/${inv.id}`;
     // Custom follower circle disabled — native standard browser cursor restored
   })();
 
+  (function initScrollExperience() {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
+    let isTicking = false;
+
+    function onScrollUpdate() {
+      const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight = (document.documentElement.scrollHeight || 0) - (document.documentElement.clientHeight || 0);
+
+      const progressBar = document.getElementById('zfScrollProgress');
+      const backToTopBtn = document.getElementById('zfBackToTop');
+
+      // Update Hairline Progress Bar
+      if (progressBar) {
+        if (docHeight > 60 && scrollY > 5) {
+          const progress = Math.min(100, Math.max(0, (scrollY / docHeight) * 100));
+          progressBar.style.width = progress.toFixed(1) + '%';
+          progressBar.classList.add('active');
+        } else {
+          progressBar.style.width = '0%';
+          progressBar.classList.remove('active');
+        }
+      }
+
+      // Update Back to Top FAB (appears smoothly when scrolled > 300px)
+      if (backToTopBtn) {
+        if (scrollY > 300) {
+          backToTopBtn.classList.add('visible');
+        } else {
+          backToTopBtn.classList.remove('visible');
+        }
+      }
+
+      // Toggle subtle is-scrolled state on body
+      if (scrollY > 12) {
+        document.body.classList.add('is-scrolled');
+      } else {
+        document.body.classList.remove('is-scrolled');
+      }
+
+      isTicking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!isTicking) {
+        window.requestAnimationFrame(onScrollUpdate);
+        isTicking = true;
+      }
+    }, { passive: true });
+
+    // Handle hash route changes
+    window.addEventListener('hashchange', () => {
+      setTimeout(onScrollUpdate, 120);
+    });
+
+    // Delegate click for scroll-to-top
+    document.addEventListener('click', e => {
+      const btn = e.target && e.target.closest && e.target.closest('[data-act="scroll-to-top"]');
+      if (btn) {
+        e.preventDefault();
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReduced ? 'auto' : 'smooth'
+        });
+      }
+    });
+
+    // Initial trigger
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+      onScrollUpdate();
+    } else {
+      document.addEventListener('DOMContentLoaded', onScrollUpdate);
+    }
+  })();
+
   if (typeof window !== 'undefined') {
     window.addEventListener('online', () => {
       if (typeof syncEngine !== 'undefined' && syncEngine.token) {

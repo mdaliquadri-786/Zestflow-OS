@@ -1812,6 +1812,100 @@
     display: none !important;
   }
 
+  /* ==========================================================================
+     EXECUTIVE ZERO-DIZZINESS SCROLL EXPERIENCE & MOTION ARCHITECTURE
+     ========================================================================== */
+  #zfScrollProgress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2.5px;
+    width: 0%;
+    background: linear-gradient(90deg, #ff5733, #ff7a5c);
+    z-index: 99999999;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease, width 0.08s ease-out;
+    box-shadow: 0 0 8px rgba(255, 87, 51, 0.45);
+  }
+  #zfScrollProgress.active {
+    opacity: 1;
+  }
+  html[data-theme="dark"] #zfScrollProgress {
+    background: linear-gradient(90deg, #ff7a5c, #ff9f87);
+    box-shadow: 0 0 10px rgba(255, 122, 92, 0.6);
+  }
+
+  #zfBackToTop {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--surface, #ffffff);
+    border: 1px solid var(--line, #e2e8f0);
+    color: var(--text, #0f172a);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px) scale(0.92);
+    transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0.28s,
+                background 0.2s ease,
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+    box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.08);
+  }
+  #zfBackToTop.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+  #zfBackToTop:hover {
+    transform: translateY(-2px) scale(1.05) !important;
+    border-color: rgba(255, 87, 51, 0.5) !important;
+    color: #ff5733 !important;
+    box-shadow: 0 8px 20px -3px rgba(255, 87, 51, 0.25) !important;
+  }
+  #zfBackToTop:active {
+    transform: translateY(1px) scale(0.96) !important;
+  }
+  html[data-theme="dark"] #zfBackToTop {
+    background: #151922;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #e2e8f0;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  }
+  html[data-theme="dark"] #zfBackToTop:hover {
+    border-color: rgba(255, 122, 92, 0.6) !important;
+    color: #ff7a5c !important;
+    box-shadow: 0 8px 20px -3px rgba(255, 122, 92, 0.35) !important;
+  }
+
+  /* Contain Overscroll to eliminate bouncy disorientation / dizziness */
+  .invo-table-wrap,
+  .zf-siem-table-wrap,
+  .invo-pill-menu,
+  .invo-card {
+    overscroll-behavior: contain;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #zfScrollProgress,
+    #zfBackToTop {
+      transition: none !important;
+    }
+    html {
+      scroll-behavior: auto !important;
+    }
+  }
+
   /* Apple Smooth Button & Card Hover Transitions with Spring Physics & Depth Lift */
   button, .btn, .invo-metric-card, .invo-sq-btn, .invo-create-btn, .cash-kpi-card, .cash-nav-item, .kpi-card {
     transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),

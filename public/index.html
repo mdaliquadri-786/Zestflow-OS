@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-N3oP7EXWDQBRFlQL1pY8dhtHtYQ+8SkpGrBEicZ2+Hw=' 'sha256-rx8LmZKgN+ubSbHJVGhxojXFESvrwEu14khwQ7TIKyE=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-zq9KFEgSpURsPjgwVMuH6v7C9L6OybYfiulEne+Q/iM=' 'sha256-aF6eCNCDMMxU/4+ZSVw1uQuCokk3Kf2HqduFZRo2M0I=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -5521,6 +5521,100 @@ dialog.zf-closing::backdrop {
     display: none !important;
   }
 
+  /* ==========================================================================
+     EXECUTIVE ZERO-DIZZINESS SCROLL EXPERIENCE & MOTION ARCHITECTURE
+     ========================================================================== */
+  #zfScrollProgress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2.5px;
+    width: 0%;
+    background: linear-gradient(90deg, #ff5733, #ff7a5c);
+    z-index: 99999999;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease, width 0.08s ease-out;
+    box-shadow: 0 0 8px rgba(255, 87, 51, 0.45);
+  }
+  #zfScrollProgress.active {
+    opacity: 1;
+  }
+  html[data-theme="dark"] #zfScrollProgress {
+    background: linear-gradient(90deg, #ff7a5c, #ff9f87);
+    box-shadow: 0 0 10px rgba(255, 122, 92, 0.6);
+  }
+
+  #zfBackToTop {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--surface, #ffffff);
+    border: 1px solid var(--line, #e2e8f0);
+    color: var(--text, #0f172a);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px) scale(0.92);
+    transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0.28s,
+                background 0.2s ease,
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+    box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.08);
+  }
+  #zfBackToTop.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+  #zfBackToTop:hover {
+    transform: translateY(-2px) scale(1.05) !important;
+    border-color: rgba(255, 87, 51, 0.5) !important;
+    color: #ff5733 !important;
+    box-shadow: 0 8px 20px -3px rgba(255, 87, 51, 0.25) !important;
+  }
+  #zfBackToTop:active {
+    transform: translateY(1px) scale(0.96) !important;
+  }
+  html[data-theme="dark"] #zfBackToTop {
+    background: #151922;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #e2e8f0;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  }
+  html[data-theme="dark"] #zfBackToTop:hover {
+    border-color: rgba(255, 122, 92, 0.6) !important;
+    color: #ff7a5c !important;
+    box-shadow: 0 8px 20px -3px rgba(255, 122, 92, 0.35) !important;
+  }
+
+  /* Contain Overscroll to eliminate bouncy disorientation / dizziness */
+  .invo-table-wrap,
+  .zf-siem-table-wrap,
+  .invo-pill-menu,
+  .invo-card {
+    overscroll-behavior: contain;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #zfScrollProgress,
+    #zfBackToTop {
+      transition: none !important;
+    }
+    html {
+      scroll-behavior: auto !important;
+    }
+  }
+
   /* Apple Smooth Button & Card Hover Transitions with Spring Physics & Depth Lift */
   button, .btn, .invo-metric-card, .invo-sq-btn, .invo-create-btn, .cash-kpi-card, .cash-nav-item, .kpi-card {
     transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
@@ -7792,6 +7886,12 @@ dialog.zf-closing::backdrop {
   <div id="printRoot" aria-hidden="true"></div>
   <div id="zfOfflineBanner" class="zf-offline-pill" hidden style="display:none !important" role="alert"></div>
   <div id="toasts" role="status" aria-live="polite"></div>
+  <div id="zfScrollProgress" class="zf-scroll-progress" aria-hidden="true"></div>
+  <button id="zfBackToTop" class="zf-back-to-top" aria-label="Scroll back to top" data-act="scroll-to-top" title="Back to top">
+    <svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m18 15-6-6-6 6"/>
+    </svg>
+  </button>
 
   <dialog id="sigDlg">
     <form method="dialog" class="dlg" id="sigForm">
@@ -27752,6 +27852,82 @@ Direct Link: https://zestflow.app/pay/${inv.id}`;
 
   (function initAppleCursor(){
     // Custom follower circle disabled — native standard browser cursor restored
+  })();
+
+  (function initScrollExperience() {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
+    let isTicking = false;
+
+    function onScrollUpdate() {
+      const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight = (document.documentElement.scrollHeight || 0) - (document.documentElement.clientHeight || 0);
+
+      const progressBar = document.getElementById('zfScrollProgress');
+      const backToTopBtn = document.getElementById('zfBackToTop');
+
+      // Update Hairline Progress Bar
+      if (progressBar) {
+        if (docHeight > 60 && scrollY > 5) {
+          const progress = Math.min(100, Math.max(0, (scrollY / docHeight) * 100));
+          progressBar.style.width = progress.toFixed(1) + '%';
+          progressBar.classList.add('active');
+        } else {
+          progressBar.style.width = '0%';
+          progressBar.classList.remove('active');
+        }
+      }
+
+      // Update Back to Top FAB (appears smoothly when scrolled > 300px)
+      if (backToTopBtn) {
+        if (scrollY > 300) {
+          backToTopBtn.classList.add('visible');
+        } else {
+          backToTopBtn.classList.remove('visible');
+        }
+      }
+
+      // Toggle subtle is-scrolled state on body
+      if (scrollY > 12) {
+        document.body.classList.add('is-scrolled');
+      } else {
+        document.body.classList.remove('is-scrolled');
+      }
+
+      isTicking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!isTicking) {
+        window.requestAnimationFrame(onScrollUpdate);
+        isTicking = true;
+      }
+    }, { passive: true });
+
+    // Handle hash route changes
+    window.addEventListener('hashchange', () => {
+      setTimeout(onScrollUpdate, 120);
+    });
+
+    // Delegate click for scroll-to-top
+    document.addEventListener('click', e => {
+      const btn = e.target && e.target.closest && e.target.closest('[data-act="scroll-to-top"]');
+      if (btn) {
+        e.preventDefault();
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReduced ? 'auto' : 'smooth'
+        });
+      }
+    });
+
+    // Initial trigger
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+      onScrollUpdate();
+    } else {
+      document.addEventListener('DOMContentLoaded', onScrollUpdate);
+    }
   })();
 
   if (typeof window !== 'undefined') {

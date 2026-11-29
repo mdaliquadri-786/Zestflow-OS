@@ -1,5 +1,5 @@
 // ZestFlow OS — Progressive Web App Service Worker
-const CACHE_NAME = 'zestflow-os-v1795959041935';
+const CACHE_NAME = 'zestflow-os-v1795960232324';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
