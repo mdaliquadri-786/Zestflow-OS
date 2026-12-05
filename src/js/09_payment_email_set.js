@@ -98,7 +98,7 @@
             <svg class="i" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);width:13px;height:13px;color:var(--muted);pointer-events:none"><use href="#i-search"/></svg>
             <input type="text" id="qPaySearch" placeholder="Search invoice #, client, ref..." value="${esc(ui.payFilterQ||'')}" data-act-input="pay-filter-search" style="height:32px;padding:4px 10px 4px 30px;font-size:12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);width:100%;box-sizing:border-box">
           </div>
-          <select data-act-change="pay-filter-method" style="height:32px;padding:2px 28px 2px 10px;font-size:12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);width:auto;min-width:150px;flex:0 0 auto">
+          <select data-act-change="pay-filter-method" style="height:32px;padding:2px 10px;font-size:12px;border-radius:8px;border:1px solid var(--line);background-color:var(--surface);color:var(--text);width:auto;min-width:150px;flex:0 0 auto">
             <option value="all" ${(!ui.payFilterMethod || ui.payFilterMethod==='all')?'selected':''}>All Methods</option>
             <option value="upi" ${ui.payFilterMethod==='upi'?'selected':''}>UPI</option>
             <option value="bank" ${ui.payFilterMethod==='bank'?'selected':''}>Bank Transfer</option>
@@ -107,11 +107,11 @@
           </select>
           <div style="display:inline-flex;align-items:center;gap:6px;flex:0 0 auto">
             <span style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase">From</span>
-            <input type="date" value="${esc(ui.payDateStart||'')}" data-act-change="pay-date-start" title="Filter From Date" style="height:32px;padding:2px 8px;font-size:11.5px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);width:auto;flex:0 0 auto">
+            <input type="date" value="${esc(ui.payDateStart||'')}" data-act-change="pay-date-start" title="Filter From Date" style="height:32px;padding:2px 28px 2px 8px;font-size:11.5px;border-radius:8px;border:1px solid var(--line);background-color:var(--surface);color:var(--text);width:auto;flex:0 0 auto">
           </div>
           <div style="display:inline-flex;align-items:center;gap:6px;flex:0 0 auto">
             <span style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase">To</span>
-            <input type="date" value="${esc(ui.payDateEnd||'')}" data-act-change="pay-date-end" title="Filter To Date" style="height:32px;padding:2px 8px;font-size:11.5px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);width:auto;flex:0 0 auto">
+            <input type="date" value="${esc(ui.payDateEnd||'')}" data-act-change="pay-date-end" title="Filter To Date" style="height:32px;padding:2px 28px 2px 8px;font-size:11.5px;border-radius:8px;border:1px solid var(--line);background-color:var(--surface);color:var(--text);width:auto;flex:0 0 auto">
           </div>
           ${(ui.payFilterQ || (ui.payFilterMethod && ui.payFilterMethod!=='all') || ui.payDateStart || ui.payDateEnd) ? `<button type="button" class="btn sm ghost" data-act="pay-filter-clear" style="font-size:11px;padding:2px 10px;height:32px;display:inline-flex;align-items:center;gap:4px">${icon('x', 12)}<span>Reset</span></button>` : ''}
         </div>
@@ -502,7 +502,7 @@
     return `<div class="instructions-page" style="max-width:100%;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:24px">
       <div class="page-h">
         <div class="page-h-title">
-          <h1 style="display:flex;align-items:center;gap:10px"><span>📘</span> ZestFlow OS — User Guide &amp; Master Operating Manual</h1>
+          <h1 style="display:flex;align-items:center;gap:10px">${icon('book', 20)}<span>ZestFlow OS — User Guide &amp; Master Operating Manual</span></h1>
           <p>Everything you need to know to create invoices, reconcile cashflow, track clients, and receive payments easily — zero technical skills required!</p>
         </div>
         <div class="page-h-acts">
@@ -514,7 +514,7 @@
       <!-- Quick Start in 3 Easy Steps -->
       <section class="card" style="background:linear-gradient(135deg,rgba(2,132,199,0.06),rgba(245,158,11,0.04));border-color:rgba(2,132,199,0.2)">
         <h2 style="display:flex;align-items:center;gap:8px;font-size:17px;color:var(--text);margin-top:0">
-          <span>⚡</span> Quick Start: How to Create Your First Client Invoice in 60 Seconds
+          ${icon('zap', 17)}<span>Quick Start: How to Create Your First Client Invoice in 60 Seconds</span>
         </h2>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px">
           <div style="background:var(--surface-2);padding:18px;border-radius:12px;border:1px solid var(--line-2)">
@@ -537,8 +537,8 @@
 
       <!-- Detailed Breakdown of Every Page & Tab -->
       <section class="card">
-        <h2 style="font-size:17px;color:var(--text);margin-top:0;border-bottom:1px solid var(--line);padding-bottom:12px">
-          🧭 Complete Tour: What Every Page &amp; Tab Contains
+        <h2 style="font-size:17px;color:var(--text);margin-top:0;border-bottom:1px solid var(--line);padding-bottom:12px;display:flex;align-items:center;gap:8px">
+          ${icon('globe', 17)}<span>Complete Tour: What Every Page &amp; Tab Contains</span>
         </h2>
         <div style="display:flex;flex-direction:column;gap:18px;margin-top:16px">
           <div style="border-left:4px solid #f59e0b;padding-left:16px">
@@ -552,7 +552,7 @@
 
           <div style="border-left:4px solid #0284c7;padding-left:16px">
             <h3 style="font-size:15px;margin:0 0 4px;color:var(--text);display:flex;align-items:center;gap:8px">
-              <span>🧾</span> 2. Invoices / Split-View
+              ${icon('doc', 14)}<span>2. Invoices / Split-View</span>
             </h3>
             <p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin:0">
               A master ledger list of every invoice you've ever created. Allows filtering by status (All, Sent, Due, Paid, Overdue, Void), instant search by client name or invoice number, and opening the Inspector pane to view local audit activity logs, duplicate invoices, or record partial payments.
@@ -570,7 +570,7 @@
 
           <div style="border-left:4px solid #8b5cf6;padding-left:16px">
             <h3 style="font-size:15px;margin:0 0 4px;color:var(--text);display:flex;align-items:center;gap:8px">
-              <span>👥</span> 4. Clients Directory
+              ${icon('users', 14)}<span>4. Clients Directory</span>
             </h3>
             <p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin:0">
               Zero manual setup required! As soon as you type a client on any invoice, ZestFlow OS automatically aggregates their total lifetime billing, outstanding unpaid balances, address, and contact details into a clean customer profile.
@@ -588,7 +588,7 @@
 
           <div style="border-left:4px solid #64748b;padding-left:16px">
             <h3 style="font-size:15px;margin:0 0 4px;color:var(--text);display:flex;align-items:center;gap:8px">
-              <span>' + icon('cog', 14) + '</span> 6. Settings &amp; Reports
+              <span>${icon('cog', 14)}</span> 6. Settings &amp; Reports
             </h3>
             <p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin:0">
               Customize your business identity: company name, address, tax IDs (GSTIN, TRN, VAT), digital signature pad, brand logo, preferred currency, UPI ID (for Indian QR payments), ZATCA E-Invoice toggle (Saudi Arabia QR), theme customization (Dark Obsidian vs Daylight), and custom A4 paper accent color.
@@ -604,19 +604,19 @@
         </h2>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px;margin-top:16px">
           <div style="background:var(--surface-2);padding:16px;border-radius:12px;border:1px solid var(--line-2)">
-            <strong style="color:#0284c7;font-size:13.5px;display:block;margin-bottom:6px">❓ Where is my invoice data stored?</strong>
+            <strong style="color:#0284c7;font-size:13.5px;display:flex;align-items:center;gap:6px;margin-bottom:6px">${icon('help-circle', 15)}<span>Where is my invoice data stored?</span></strong>
             <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.5">100% inside your browser's private offline vault (localStorage &amp; IndexedDB). No third-party server ever reads your client lists, prices, or bank account numbers. It even works completely offline without internet!</p>
           </div>
           <div style="background:var(--surface-2);padding:16px;border-radius:12px;border:1px solid var(--line-2)">
-            <strong style="color:#10b981;font-size:13.5px;display:block;margin-bottom:6px">❓ How does India GST split work?</strong>
+            <strong style="color:#10b981;font-size:13.5px;display:flex;align-items:center;gap:6px;margin-bottom:6px">${icon('help-circle', 15)}<span>How does India GST split work?</span></strong>
             <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.5">Set Tax Regime to "GST (India)" in Settings. When your business state matches your client's place of supply (e.g. Telangana to Telangana), ZestFlow splits tax 50/50 into CGST + SGST. For inter-state clients (e.g. Telangana to Maharashtra), it allocates 100% to IGST automatically.</p>
           </div>
           <div style="background:var(--surface-2);padding:16px;border-radius:12px;border:1px solid var(--line-2)">
-            <strong style="color:#f59e0b;font-size:13.5px;display:block;margin-bottom:6px">❓ What are UPI &amp; ZATCA QR codes?</strong>
+            <strong style="color:#f59e0b;font-size:13.5px;display:flex;align-items:center;gap:6px;margin-bottom:6px">${icon('help-circle', 15)}<span>What are UPI &amp; ZATCA QR codes?</span></strong>
             <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.5">For India (INR), adding your UPI ID generates a dynamic vector QR code that customers scan with GPay/PhonePe to pay the exact outstanding amount. For Saudi Arabia / KSA, ZestFlow produces standard TLV Base64 QR codes compliant with official ZATCA e-invoicing laws.</p>
           </div>
           <div style="background:var(--surface-2);padding:16px;border-radius:12px;border:1px solid var(--line-2)">
-            <strong style="color:#8b5cf6;font-size:13.5px;display:block;margin-bottom:6px">❓ Can I switch between Invowise &amp; CashFund?</strong>
+            <strong style="color:#8b5cf6;font-size:13.5px;display:flex;align-items:center;gap:6px;margin-bottom:6px">${icon('help-circle', 15)}<span>Can I switch between Invowise &amp; CashFund?</span></strong>
             <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.5">Yes! Open <strong>Settings</strong>, locate "Interface Architecture", and toggle between <strong>Invowise</strong> (Warm Amber &amp; Bento Matrix) and <strong>CashFund</strong> (Fintech Navy &amp; Flowing Wave Chart) anytime. Your data stays completely intact.</p>
           </div>
         </div>
@@ -628,7 +628,7 @@
     return `<div class="about-page" style="max-width:100%;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:24px">
       <div class="page-h">
         <div class="page-h-title">
-          <h1 style="display:flex;align-items:center;gap:10px"><span>💎</span> About ZestFlow OS &amp; The Developer</h1>
+          <h1 style="display:flex;align-items:center;gap:10px">${icon('sparkles', 20)}<span>About ZestFlow OS &amp; The Developer</span></h1>
           <p>The story, design philosophy, competitive advantages, and the visionary engineer behind the next-generation global invoicing operating system.</p>
         </div>
         <div class="page-h-acts">
@@ -653,17 +653,17 @@
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:10px">
           <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:4px 12px;border-radius:99px;font-size:11.5px;font-weight:600">100% Offline Vault Privacy</span>
-          <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:4px 12px;border-radius:99px;font-size:11.5px;font-weight:600">⚡ 100/100 Torture Benchmark Passed</span>
-          <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:4px 12px;border-radius:99px;font-size:11.5px;font-weight:600">🌍 4 Native Global Languages + RTL</span>
-          <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:4px 12px;border-radius:99px;font-size:11.5px;font-weight:600">🇮🇳 GST Place of Supply Matrix</span>
-          <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:4px 12px;border-radius:99px;font-size:11.5px;font-weight:600">🇸🇦 ZATCA E-Invoice Compliant</span>
+          <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:4px 12px;border-radius:99px;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px">${icon('zap', 12)}<span>100/100 Torture Benchmark Passed</span></span>
+          <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:4px 12px;border-radius:99px;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px">${icon('globe', 12)}<span>4 Native Global Languages + RTL</span></span>
+          <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:4px 12px;border-radius:99px;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px">${icon('shield-check', 12)}<span>GST Place of Supply Matrix</span></span>
+          <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:4px 12px;border-radius:99px;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px">${icon('qr-code', 12)}<span>ZATCA E-Invoice Compliant</span></span>
         </div>
       </section>
 
       <!-- Competitive Matrix Table: Why ZestFlow Tops Global Competitors -->
       <section class="card">
-        <h2 style="font-size:17px;color:var(--text);margin-top:0;border-bottom:1px solid var(--line);padding-bottom:12px">
-          🏆 Global Comparison: Why ZestFlow OS Tops Legacy SaaS Leaders
+        <h2 style="font-size:17px;color:var(--text);margin-top:0;border-bottom:1px solid var(--line);padding-bottom:12px;display:flex;align-items:center;gap:8px">
+          ${icon('sparkles', 17)}<span>Global Comparison: Why ZestFlow OS Tops Legacy SaaS Leaders</span>
         </h2>
         <div style="overflow-x:auto;margin-top:14px">
           <table class="invo-tbl" style="width:100%;font-size:12.5px;border-collapse:collapse">
@@ -747,15 +747,15 @@
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:20px;border-top:1px solid var(--line-2);padding-top:20px">
           <div style="background:var(--surface-2);padding:14px;border-radius:10px;border:1px solid var(--line)">
-            <strong style="color:var(--text);font-size:13px;display:block;margin-bottom:4px">🎯 Relentless Perfectionism</strong>
+            <strong style="color:var(--text);font-size:13px;display:flex;align-items:center;gap:6px;margin-bottom:4px">${icon('shield-check', 14)}<span>Relentless Perfectionism</span></strong>
             <span style="font-size:12px;color:var(--muted);line-height:1.5;display:block">Zero tolerance for UI glitches, clipped dialogs, or math rounding errors. Every single pixel and edge case is surgically audited.</span>
           </div>
           <div style="background:var(--surface-2);padding:14px;border-radius:10px;border:1px solid var(--line)">
-            <strong style="color:var(--text);font-size:13px;display:block;margin-bottom:4px">🧠 Deep Systemic Vision</strong>
+            <strong style="color:var(--text);font-size:13px;display:flex;align-items:center;gap:6px;margin-bottom:4px">${icon('sparkles', 14)}<span>Deep Systemic Vision</span></strong>
             <span style="font-size:12px;color:var(--muted);line-height:1.5;display:block">Mastery in turning high-level product goals into enterprise-grade software architectures backed by automated benchmarks.</span>
           </div>
           <div style="background:var(--surface-2);padding:14px;border-radius:10px;border:1px solid var(--line)">
-            <strong style="color:var(--text);font-size:13px;display:block;margin-bottom:4px">🌍 Cultural &amp; Linguistic Empathy</strong>
+            <strong style="color:var(--text);font-size:13px;display:flex;align-items:center;gap:6px;margin-bottom:4px">${icon('globe', 14)}<span>Cultural &amp; Linguistic Empathy</span></strong>
             <span style="font-size:12px;color:var(--muted);line-height:1.5;display:block">Pioneered native Arabic, Urdu Nastaliq, and Telugu typography alongside English, bringing true global financial inclusion.</span>
           </div>
         </div>
@@ -763,7 +763,7 @@
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)">
           <span style="font-size:12px;color:var(--muted)">Executive &amp; Technical Inquiries:</span>
           <div style="display:flex;gap:10px">
-            <a href="mailto:support@zestflow.com" class="btn sm" style="text-decoration:none">✉️ support@zestflow.com</a>
+            <a href="mailto:support@zestflow.com" class="btn sm" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px">${icon('mail', 13)}<span>support@zestflow.com</span></a>
             <a href="mailto:enterprise@zestflow.com" class="btn sm primary" style="text-decoration:none">Enterprise Inquiries</a>
           </div>
         </div>
@@ -895,11 +895,11 @@
         <div class="g2">${sfld('Your state / province (for GST)','business.state',{dir:1,ph:'Telangana'})}${ssel('Default tax regime','business.taxRegime',[['simple','Standard (Single tax)'],['gst_in','India GST (CGST/SGST/IGST)']])}</div>
         
         <div class="g2">${sfld('UPI ID (for instant QR payment)','business.upiId',{dir:1,ph:'merchant@upi or name@okhdfcbank'})}${sfld('Online payment link','business.paymentLink',{dir:1,ph:'https://rzp.io/l/... or stripe.com/...'})}</div>
-        <div style="display:flex;align-items:center;gap:12px;margin:4px 0;padding:10px 14px;background:var(--surface-2);border-radius:10px;border:1px solid var(--line-2)">
+        <div style="display:flex;align-items:center;gap:12px;margin:4px 0;padding:10px 14px;background:var(--surface-2);border-radius:10px;border:1px solid var(--line-2);flex-wrap:wrap">
           <div style="width:44px;height:44px;background:#ffffff;border-radius:8px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0">
-            ${b.upiQrImage ? `<img src="${esc(b.upiQrImage)}" style="width:100%;height:100%;object-fit:contain">` : `<span style="font-size:20px">📱</span>`}
+            ${b.upiQrImage ? `<img src="${esc(b.upiQrImage)}" style="width:100%;height:100%;object-fit:contain">` : `<span style="color:#0f172a;display:inline-flex;align-items:center;justify-content:center">${icon('qr-code', 20)}</span>`}
           </div>
-          <div style="flex:1">
+          <div style="flex:1;min-width:160px">
             <div style="font-size:12px;font-weight:700;color:var(--text)">UPI QR Settlement Engine</div>
             <div style="font-size:11px;color:var(--muted)">Auto-generates dynamic vector QR for exact bill amount or use your branded GPay card</div>
           </div>
@@ -919,7 +919,7 @@
         <label class="f"><span>Default notes or terms</span><textarea data-s="defaults.notes" dir="auto" rows="2" placeholder="Thank you for your business.">${esc(S.settings.defaults.notes)}</textarea></label>
       </div></section>
       <section class="card"><h2>Signature</h2>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="set-sig-grid">
           <div>
             <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--text)">1. Authorised Signature</div>
             <div class="sigbox" style="flex-direction:column;align-items:stretch">
@@ -1176,7 +1176,7 @@
         <!-- Top Studio Header Bar -->
         <div style="padding:16px 24px;border-bottom:1px solid var(--line-2);display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface)">
           <div style="display:flex;align-items:center;gap:12px;min-width:0">
-            <div style="width:38px;height:38px;border-radius:10px;background:rgba(2,132,199,0.12);color:#0284c7;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0">🏢</div>
+            <div style="width:38px;height:38px;border-radius:10px;background:rgba(2,132,199,0.12);color:#0284c7;display:flex;align-items:center;justify-content:center;flex-shrink:0">${icon('building', 19)}</div>
             <div style="min-width:0">
               <h2 style="font-size:16px;font-weight:700;color:var(--text);margin:0 0 2px;letter-spacing:-0.02em">Workspace Identity &amp; Tax Studio</h2>
               <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Set up your official branding, tax identity, and payment details so every invoice is client-ready from day one.</p>
@@ -1285,13 +1285,13 @@
             <div style="display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px">
               <label style="display:flex;flex-direction:column;gap:4px">
                 <span style="font-size:11px;font-weight:700;letter-spacing:0.03em;color:var(--muted);text-transform:uppercase">Default Currency</span>
-                <select id="wsCurrency" style="height:36px;font-size:13px;border-radius:10px;padding:6px 10px;background:var(--surface-2);border:1px solid var(--line-2);color:var(--text);box-sizing:border-box;width:100%">
+                <select id="wsCurrency" style="height:36px;font-size:13px;border-radius:10px;padding:6px 10px;background-color:var(--surface-2);border:1px solid var(--line-2);color:var(--text);box-sizing:border-box;width:100%">
                   ${['INR','USD','EUR','GBP','SAR','AED','SGD','CAD','AUD'].map(c => `<option value="${c}"${(d.currency||'INR')===c?' selected':''}>${c}</option>`).join('')}
                 </select>
               </label>
               <label style="display:flex;flex-direction:column;gap:4px">
                 <span style="font-size:11px;font-weight:700;letter-spacing:0.03em;color:var(--muted);text-transform:uppercase">Tax Regime</span>
-                <select id="wsTaxRegime" style="height:36px;font-size:13px;border-radius:10px;padding:6px 10px;background:var(--surface-2);border:1px solid var(--line-2);color:var(--text);box-sizing:border-box;width:100%">
+                <select id="wsTaxRegime" style="height:36px;font-size:13px;border-radius:10px;padding:6px 10px;background-color:var(--surface-2);border:1px solid var(--line-2);color:var(--text);box-sizing:border-box;width:100%">
                   <option value="gst_in"${b.taxRegime==='gst_in'?' selected':''}>India GST (CGST/SGST/IGST)</option>
                   <option value="simple"${b.taxRegime==='simple'?' selected':''}>Simple Tax / VAT</option>
                 </select>
@@ -1332,7 +1332,7 @@
         <!-- Top Studio Header Bar -->
         <div style="padding:16px 24px;border-bottom:1px solid var(--line-2);display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface)">
           <div style="display:flex;align-items:center;gap:12px;min-width:0">
-            <div style="width:38px;height:38px;border-radius:10px;background:rgba(2,132,199,0.12);color:#0284c7;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0">☁️</div>
+            <div style="width:38px;height:38px;border-radius:10px;background:rgba(2,132,199,0.12);color:#0284c7;display:flex;align-items:center;justify-content:center;flex-shrink:0">${icon('cloud', 19)}</div>
             <div style="min-width:0">
               <h2 style="font-size:16px;font-weight:700;color:var(--text);margin:0 0 2px;letter-spacing:-0.02em">Workspace Storage Architecture</h2>
               <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Select how and where your invoices, financial records, and business assets should be kept.</p>
@@ -1355,7 +1355,7 @@
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
               <div style="font-weight:700;font-size:13.5px;color:var(--text);display:flex;align-items:center;gap:10px">
                 <input type="radio" name="ws_opt_mode" value="session" ${curMode==='session'?'checked':''} style="accent-color:#0284c7;width:15px;height:15px">
-                <span style="font-size:16px">⚡</span>
+                ${icon('zap', 16)}
                 <span>Option 1: Temporary Browser Session</span>
               </div>
               <span style="font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(100,116,139,0.15);color:#64748b;letter-spacing:0.02em">RAM + SessionStorage · Ephemeral</span>

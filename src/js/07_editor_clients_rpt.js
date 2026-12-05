@@ -272,10 +272,10 @@
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
                 <h2 style="margin:0;font-size:14px;color:var(--text);display:flex;align-items:center;gap:6px">
-                  <span>🕒</span><span>Audit Trail &amp; Activity Log</span>
+                  ${icon('clock', 15)}<span>Audit Trail &amp; Activity Log</span>
                 </h2>
                 <div class="zf-audit-badge" title="Deterministic Cryptographic Integrity Checksum" style="display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:6px;background:var(--surface-3);border:1px solid var(--line-2);font-family:monospace;font-size:11px;color:var(--primary,#0284c7);font-weight:700">
-                  <span>🛡️</span><span>${computeAuditChecksum(inv)}</span>
+                  ${icon('shield', 12)}<span>${computeAuditChecksum(inv)}</span>
                 </div>
               </div>
               <span style="font-size:11px;font-weight:700;color:var(--muted)">${(inv.history||[]).length} statutory events</span>
@@ -293,7 +293,7 @@
         </div>
         <aside class="pv-wrap" id="paperHost"><div class="pv-bar"><span>Live A4 preview</span><span>Ctrl+S to save</span></div><div class="paper-frame" id="previewHost"><div id="paperWrap"></div></div></aside>
       </div>
-      <button class="btn primary mobile-preview-fab" data-act="toggle-mobile-preview" type="button">👁️ A4 Preview</button>`;
+      <button class="btn primary mobile-preview-fab" data-act="toggle-mobile-preview" type="button" style="display:inline-flex;align-items:center;gap:6px">${icon('eye', 15)}<span>A4 Preview</span></button>`;
   }
 
   function afterEditor(){
@@ -652,7 +652,7 @@
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
               <div>
-                <h2 style="margin:0;font-size:15px;color:var(--text)">🏛️ GST &amp; Regulatory Tax Schedule</h2>
+                <h2 style="margin:0;font-size:15px;color:var(--text);display:flex;align-items:center;gap:7px">${icon('building')}<span>GST &amp; Regulatory Tax Schedule</span></h2>
                 <span style="font-size:11.5px;color:var(--muted)">Place of supply splits: Intra-State (CGST+SGST) vs Inter-State (IGST)</span>
               </div>
               <span style="font-size:11px;font-weight:700;background:rgba(2,132,199,0.1);color:#0284c7;padding:3px 8px;border-radius:6px">${esc(b.taxId ? 'GSTIN: ' + b.taxId : 'GSTIN: Not configured')}</span>
@@ -695,7 +695,7 @@
               </div>
             ` : `
               <div style="min-height:175px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px;background:var(--surface-2);border:1px dashed var(--line-2);border-radius:12px;box-sizing:border-box">
-                <div style="font-size:26px;margin-bottom:8px">🏛️</div>
+                <div style="margin-bottom:8px;color:var(--muted);display:flex;align-items:center;justify-content:center">${icon('building', 26)}</div>
                 <div style="font-weight:700;font-size:13.5px;color:var(--text);margin-bottom:4px">Automated Place-of-Supply Engine Ready</div>
                 <div style="font-size:11.5px;color:var(--muted);max-width:390px;line-height:1.45;margin-bottom:14px">
                   Taxable commercial invoices with GST will automatically decompose into Intra-State CGST (9%) + SGST (9%) or Inter-State IGST (18%) in this regulatory schedule.
@@ -712,7 +712,7 @@
         <section class="card" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;height:100%">
           <div>
             <div style="margin-bottom:14px">
-              <h2 style="margin:0;font-size:15px;color:var(--text)">⏳ Receivables Ageing Schedule</h2>
+              <h2 style="margin:0;font-size:15px;color:var(--text);display:flex;align-items:center;gap:7px">${icon('clock', 16)}<span>Receivables Ageing Schedule</span></h2>
               <span style="font-size:11.5px;color:var(--muted)">Unpaid balances categorized by days past invoice due date</span>
             </div>
 
@@ -747,7 +747,7 @@
       <section class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
           <div>
-            <h2 style="margin:0;font-size:15px;color:var(--text)">👥 Top Client Revenue &amp; Collection Reliability</h2>
+            <h2 style="margin:0;font-size:15px;color:var(--text);display:flex;align-items:center;gap:7px">${icon('users', 16)}<span>Top Client Revenue &amp; Collection Reliability</span></h2>
             <span style="font-size:11.5px;color:var(--muted)">Consolidated billing performance and accounts standing per institutional client</span>
           </div>
           <button type="button" class="btn sm ghost" data-act="nav" data-page="clients">Manage All Clients ↗</button>

@@ -53,7 +53,7 @@
       // Modern SaaS default
       headerHTML = '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">' +
         '<div style="display:flex;align-items:center;gap:8px">' +
-          '<div style="width:28px;height:28px;border-radius:6px;background:' + accent + ';color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800">⚡</div>' +
+          '<div style="width:28px;height:28px;border-radius:6px;background:' + accent + ';color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800">' + icon('zap', 14) + '</div>' +
           '<div><div style="font-size:13px;font-weight:800;color:#0f172a">' + esc(b.name || 'ZestFlow OS') + '</div><div style="font-size:9px;color:#64748b">Billed to: Acme Corp</div></div>' +
         '</div>' +
         '<div style="text-align:right"><div style="font-size:11px;font-weight:800;color:' + accent + '">INVOICE 0042</div><div style="font-size:9px;color:#94a3b8">Due: Net 15</div></div>' +
@@ -429,16 +429,19 @@
     } else if (ns.includes('auth.session') || ns.includes('session.verified') || ns.includes('jwt')) {
       title = 'Account Sign-In';
       summary = (rawTarget.includes('supabase_jwt') || rawTarget === 'supabase_jwt') ? 'Session token verified via Supabase Auth' : (rawTarget || 'Session verified');
-    } else if (ns.includes('theme')) {
+    } else if (ns === 'ui.action.dark' || ns === 'ui.action.light' || ns.includes('theme')) {
       title = 'Theme Switch';
-      const cleanThemeTarget = String(rawTarget || '').toLowerCase();
-      if (cleanThemeTarget.includes('dark')) {
+      const cleanThemeTarget = String(rawTarget || '').trim().toLowerCase();
+      if (ns === 'ui.action.dark' || cleanThemeTarget === 'dark' || cleanThemeTarget === 'triggered dark' || cleanThemeTarget.includes('dark')) {
         summary = 'Switched Theme to Dark';
-      } else if (cleanThemeTarget.includes('light')) {
+      } else if (ns === 'ui.action.light' || cleanThemeTarget === 'light' || cleanThemeTarget === 'triggered light' || cleanThemeTarget.includes('light')) {
         summary = 'Switched Theme to Light';
       } else {
         summary = rawTarget || 'Workspace theme toggled';
       }
+    } else if (ns.includes('search-cash') || ns.includes('search_cash') || ns.includes('search.focused')) {
+      title = 'Workspace Search';
+      summary = 'Focused Global Search Bar';
     } else if (ns.includes('layout')) {
       title = 'Layout Switched';
       summary = rawTarget || 'Interface layout toggled';
@@ -470,6 +473,17 @@
     }
 
     if (summary === 'supabase_jwt') summary = 'Session token verified via Supabase Auth';
+    const lowerSummary = String(summary || '').trim().toLowerCase();
+    if (lowerSummary === 'dark' || lowerSummary === 'triggered dark') {
+      title = 'Theme Switch';
+      summary = 'Switched Theme to Dark';
+    } else if (lowerSummary === 'light' || lowerSummary === 'triggered light') {
+      title = 'Theme Switch';
+      summary = 'Switched Theme to Light';
+    } else if (lowerSummary === 'search cash' || lowerSummary === 'triggered search cash') {
+      title = 'Workspace Search';
+      summary = 'Focused Global Search Bar';
+    }
     summary = summary.replace(/#invo-pos-lite-toggle/g, 'POS Zero-Lag Mode');
     summary = summary.replace(/(?:btn|button|div|input)\[data-act=([^\]]+)\]/g, '$1');
 
@@ -485,20 +499,91 @@
     return 'finance';
   }
 
+  function resolveIsSuperAdminActor(actorEmail, actorName) {
+    try {
+      if (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner) {
+        return true;
+      }
+      const candidates = [];
+      if (actorEmail) candidates.push(String(actorEmail));
+      if (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.userEmail) {
+        candidates.push(String(_platformContext.userEmail));
+      }
+      if (typeof verifiedAuthUser !== 'undefined' && verifiedAuthUser && verifiedAuthUser.email) {
+        candidates.push(String(verifiedAuthUser.email));
+      }
+      if (typeof localStorage !== 'undefined') {
+        try {
+          const rawUser = localStorage.getItem('zf_auth_user');
+          if (rawUser) {
+            const parsedUser = JSON.parse(rawUser);
+            if (parsedUser && parsedUser.email) candidates.push(String(parsedUser.email));
+            if (!actorName && parsedUser && (parsedUser.name || (parsedUser.user_metadata && parsedUser.user_metadata.full_name))) {
+              actorName = parsedUser.name || parsedUser.user_metadata.full_name;
+            }
+          }
+        } catch (_) {}
+        try {
+          const rawSess = localStorage.getItem('zf_auth_session');
+          if (rawSess) {
+            const parsedSess = JSON.parse(rawSess);
+            const sessEmail = (parsedSess && parsedSess.user && parsedSess.user.email) || (parsedSess && parsedSess.email);
+            if (sessEmail) candidates.push(String(sessEmail));
+          }
+        } catch (_) {}
+      }
+      for (let i = 0; i < candidates.length; i++) {
+        if (candidates[i].trim().toLowerCase() === 'superduperadmin.zestflowos@gmail.com') {
+          return true;
+        }
+      }
+      const nameLower = String(actorName || '').toLowerCase();
+      if (
+        nameLower.includes('super-admin') ||
+        nameLower.includes('platform owner') ||
+        nameLower.includes('mohammed ali quadri')
+      ) {
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
   function recordForensicTelemetry(namespace, target, outcomeCode, beforeState, afterState, extraMeta) {
     try {
       const code = outcomeCode || 200;
+      let storedEmail = '';
+      let storedName = '';
+      if (typeof localStorage !== 'undefined') {
+        try {
+          const rawUser = localStorage.getItem('zf_auth_user');
+          if (rawUser) {
+            const parsedUser = JSON.parse(rawUser);
+            if (parsedUser && parsedUser.email) storedEmail = parsedUser.email;
+            if (parsedUser && (parsedUser.name || (parsedUser.user_metadata && parsedUser.user_metadata.full_name))) {
+              storedName = parsedUser.name || parsedUser.user_metadata.full_name;
+            }
+          }
+        } catch (_) {}
+        if (!storedEmail) {
+          try {
+            const rawSess = localStorage.getItem('zf_auth_session');
+            if (rawSess) {
+              const parsedSess = JSON.parse(rawSess);
+              storedEmail = (parsedSess && parsedSess.user && parsedSess.user.email) || (parsedSess && parsedSess.email) || '';
+            }
+          } catch (_) {}
+        }
+      }
       const actorEmail = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.userEmail)
         || (typeof verifiedAuthUser !== 'undefined' && verifiedAuthUser && verifiedAuthUser.email)
+        || storedEmail
         || 'offline.guest@local';
       const actorName = (typeof verifiedAuthUser !== 'undefined' && verifiedAuthUser && (verifiedAuthUser.name || (verifiedAuthUser.user_metadata && verifiedAuthUser.user_metadata.full_name)))
+        || storedName
         || (S && S.settings && S.settings.profile && S.settings.profile.role)
         || '';
-      const isSuperOwner = Boolean(typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner)
-        || (actorEmail && actorEmail.toLowerCase() === 'superduperadmin.zestflowos@gmail.com')
-        || String(actorName).toLowerCase().includes('super-admin')
-        || String(actorName).toLowerCase().includes('platform owner')
-        || String(actorName).toLowerCase().includes('mohammed ali quadri');
+      const isSuperOwner = resolveIsSuperAdminActor(actorEmail, actorName);
       const tier = isSuperOwner ? 0
         : ((typeof _platformContext !== 'undefined' && _platformContext && typeof _platformContext.roleTier === 'number')
           ? _platformContext.roleTier
@@ -565,10 +650,14 @@
           || (el.dataset ? (el.dataset.act || el.dataset.page || el.dataset.theme || el.dataset.selectlayout) : null);
         if (!act || String(act).startsWith('siem-')) return;
         const actStr = String(act);
-        const ns = actStr.includes('theme') ? 'ui.theme.updated'
+        const themeAttr = (typeof el.getAttribute === 'function' ? el.getAttribute('data-theme') : null) || (el.dataset ? el.dataset.theme : null);
+        const isThemeEvt = actStr === 'theme' || actStr === 'theme-toggle' || actStr.includes('theme') || Boolean(themeAttr);
+        const isSearchEvt = actStr === 'search-cash' || actStr.includes('search');
+        const ns = isThemeEvt ? 'ui.theme.updated'
+          : (isSearchEvt ? 'ui.search.focused'
           : (actStr.includes('layout') ? 'ui.layout.switched'
           : (actStr === 'toggle-pos-lite' ? 'ui.pos_mode.toggled'
-          : (actStr === 'nav' ? 'ui.route.clicked' : 'ui.action.' + actStr.replace(/[^a-z0-9_-]/gi, '_'))));
+          : (actStr === 'nav' ? 'ui.route.clicked' : 'ui.action.' + actStr.replace(/[^a-z0-9_-]/gi, '_')))));
         const _nowT = Date.now();
         if (window.__zfLastTelTs && (_nowT - window.__zfLastTelTs) < 200) return;
         window.__zfLastTelTs = _nowT;
@@ -576,10 +665,11 @@
         const _lbl = rawText.length > 0 && rawText.length <= 48 ? rawText : (typeof el.getAttribute === 'function' ? (el.getAttribute('title') || el.getAttribute('aria-label') || '') : '');
         const actionName = actStr.replace(/^data-act=|^act=/, '').replace(/[-_]/g, ' ');
         let narrative = '';
-        const themeAttr = (typeof el.getAttribute === 'function' ? el.getAttribute('data-theme') : null) || (el.dataset ? el.dataset.theme : null);
-        if (actStr === 'theme' || actStr === 'theme-toggle' || actStr.includes('theme') || themeAttr) {
+        if (isThemeEvt) {
           const targetTheme = themeAttr || ((typeof document !== 'undefined' && document.documentElement) ? ((document.documentElement.getAttribute('data-theme') || 'dark') === 'light' ? 'dark' : 'light') : 'dark');
           narrative = targetTheme === 'light' ? 'Switched Theme to Light' : 'Switched Theme to Dark';
+        } else if (isSearchEvt) {
+          narrative = 'Focused Global Search Bar';
         } else if (actStr === 'nav') {
           const pg = (typeof el.getAttribute === 'function' ? el.getAttribute('data-page') : '') || (el.dataset ? el.dataset.page : '') || '';
           narrative = pg ? ('Navigated to ' + pg.charAt(0).toUpperCase() + pg.slice(1)) : (_lbl ? ('Navigated to ' + _lbl) : 'Navigated to Route');
@@ -596,9 +686,10 @@
 
   function getScopedAuditLogs() {
     const raw = (S && Array.isArray(S.auditLogs)) ? S.auditLogs : [];
-    const myEmail = ((typeof _platformContext !== 'undefined' && _platformContext && _platformContext.userEmail) || '').toLowerCase();
-    const isOwner = Boolean(typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner)
-      || (myEmail === 'superduperadmin.zestflowos@gmail.com');
+    const myEmail = ((typeof _platformContext !== 'undefined' && _platformContext && _platformContext.userEmail)
+      || (typeof verifiedAuthUser !== 'undefined' && verifiedAuthUser && verifiedAuthUser.email)
+      || '').toLowerCase();
+    const isOwner = resolveIsSuperAdminActor(myEmail);
     const role = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.serverRole) || 'staff';
     const myOrg = ((typeof _platformContext !== 'undefined' && _platformContext && _platformContext.orgName) || '').toLowerCase();
 
@@ -610,12 +701,7 @@
       const code = Number(m.status_code || (String(l.action || '').toLowerCase().includes('denied') || String(l.action || '').toLowerCase().includes('block') ? 403 : 200));
       const rawActor = String(l.actor || m.actor || '');
       const rawActorEmail = String(m.actor_email || l.actorEmail || myEmail || '').toLowerCase();
-      const isSuperAdminActor = isOwner
-        || rawActorEmail === 'superduperadmin.zestflowos@gmail.com'
-        || rawActor.toLowerCase().includes('super-admin')
-        || rawActor.toLowerCase().includes('platform owner')
-        || rawActor.toLowerCase().includes('mohammed ali quadri')
-        || (typeof verifiedAuthUser !== 'undefined' && verifiedAuthUser && verifiedAuthUser.email && verifiedAuthUser.email.toLowerCase() === 'superduperadmin.zestflowos@gmail.com');
+      const isSuperAdminActor = isOwner || resolveIsSuperAdminActor(rawActorEmail, rawActor);
       const tier = isSuperAdminActor ? 0
         : ((typeof m.tier === 'number') ? m.tier : (role === 'org_admin' ? 1 : (role === 'branch_manager' ? 2 : 3)));
       return {
@@ -656,7 +742,7 @@
       }
     } catch (e) {}
     const all = getScopedAuditLogs();
-    const isOwner = Boolean(typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner);
+    const isOwner = resolveIsSuperAdminActor();
     const role = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.serverRole) || 'staff';
     const scopeLabel = isOwner
       ? 'Tier 0 Global Scope (All Organizations)'
@@ -754,7 +840,7 @@
               '<div class="zf-siem-ftitle">Search Telemetry</div>' +
               '<div style="position:relative">' +
                 '<input type="text" id="siemSearchInp" value="' + esc(_siemUiState.q) + '" placeholder="Actor, title, target, hash..." data-act-input="siem-search" class="zf-siem-input" style="padding-right:24px">' +
-                (_siemUiState.q ? '<button type="button" data-act="siem-clear-search" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;font-size:12px;padding:0">✕</button>' : '') +
+                (_siemUiState.q ? '<button type="button" data-act="siem-clear-search" aria-label="Clear search" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center">' + icon('x', 12) + '</button>' : '') +
               '</div>' +
             '</div>' +
 
@@ -959,7 +1045,7 @@
             '<span>Verify SHA-512 Chain</span>' +
           '</button>' +
           '<button type="button" class="btn sm" data-act="audit-export-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700;border-radius:8px;padding:6px 14px">Export .XLSX</button>' +
-          '<button type="button" class="btn sm" data-act="audit-export-csv" style="border:1px solid var(--line);background:var(--surface);font-weight:600;border-radius:8px;padding:6px 14px">📄 Export CSV</button>' +
+          '<button type="button" class="btn sm" data-act="audit-export-csv" style="border:1px solid var(--line);background:var(--surface);font-weight:600;border-radius:8px;padding:6px 14px;display:inline-flex;align-items:center;gap:6px">' + icon('file-spreadsheet', 13) + '<span>Export CSV</span></button>' +
         '</div>' +
       '</div>' +
 

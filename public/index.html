@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-zq9KFEgSpURsPjgwVMuH6v7C9L6OybYfiulEne+Q/iM=' 'sha256-aF6eCNCDMMxU/4+ZSVw1uQuCokk3Kf2HqduFZRo2M0I=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-aPtrdaIPeafIoMq+86HawWPIW458gpk1P1sf5zEwtFU=' 'sha256-dN0cBmNz1m6rgbcWaGq4jq7E8OpHXVk4xNfamnWDB5w=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -800,32 +800,54 @@
   }
   textarea{height:auto;min-height:80px;padding:10px 12px;resize:vertical;line-height:1.5}
   select{
-    appearance:none;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239ca3b4' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat:no-repeat;
-    background-position:right 12px center;
-    padding-right:32px;
+    appearance:auto;
+    padding-right:12px;
   }
   input:hover,select:hover,textarea:hover{border-color:var(--line-3)}
   input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
   input[aria-invalid="true"]{border-color:var(--danger)}
   input::placeholder,textarea::placeholder{color:var(--faint)}
   input[type=checkbox]{width:17px;height:17px;accent-color:var(--gold)}
-  input[type=date]{color-scheme:light dark}
-  :root, html[data-theme="dark"] {
+  html[data-theme="dark"] {
     color-scheme: dark !important;
   }
-  html[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator,
-  :root:not([data-theme="light"]) input[type="date"]::-webkit-calendar-picker-indicator,
-  .zf-siem-rail input[type="date"]::-webkit-calendar-picker-indicator,
-  .pay-filter-toolbar input[type="date"]::-webkit-calendar-picker-indicator {
-    filter: invert(0.9) brightness(1.1) !important;
-    opacity: 0.85 !important;
-    cursor: pointer;
+  html[data-theme="light"] {
+    color-scheme: light !important;
   }
-  html[data-theme="light"] input[type="date"]::-webkit-calendar-picker-indicator {
-    filter: none !important;
-    opacity: 0.65 !important;
+  html[data-theme="dark"] input[type="date"],
+  html[data-theme="dark"] input[type="month"],
+  html[data-theme="dark"] input[type="time"],
+  :root:not([data-theme="light"]) input[type="date"],
+  :root:not([data-theme="light"]) input[type="month"],
+  :root:not([data-theme="light"]) input[type="time"] {
+    color-scheme: dark !important;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2214%22%20height%3D%2214%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e2e8f0%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cline%20x1%3D%2216%22%20y1%3D%222%22%20x2%3D%2216%22%20y2%3D%226%22%2F%3E%3Cline%20x1%3D%228%22%20y1%3D%222%22%20x2%3D%228%22%20y2%3D%226%22%2F%3E%3Cline%20x1%3D%223%22%20y1%3D%2210%22%20x2%3D%2221%22%20y2%3D%2210%22%2F%3E%3C%2Fsvg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 8px center !important;
+    background-size: 14px 14px !important;
+    padding-right: 28px !important;
+  }
+  html[data-theme="light"] input[type="date"],
+  html[data-theme="light"] input[type="month"],
+  html[data-theme="light"] input[type="time"] {
+    color-scheme: light !important;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2214%22%20height%3D%2214%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23475569%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cline%20x1%3D%2216%22%20y1%3D%222%22%20x2%3D%2216%22%20y2%3D%226%22%2F%3E%3Cline%20x1%3D%228%22%20y1%3D%222%22%20x2%3D%228%22%20y2%3D%226%22%2F%3E%3Cline%20x1%3D%223%22%20y1%3D%2210%22%20x2%3D%2221%22%20y2%3D%2210%22%2F%3E%3C%2Fsvg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 8px center !important;
+    background-size: 14px 14px !important;
+    padding-right: 28px !important;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="month"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    opacity: 0 !important;
+    position: relative;
+    right: -4px;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
   }
   /* Payment Filter Toolbar Horizontal Single Row */
   .pay-filter-toolbar {
@@ -833,19 +855,28 @@
     flex-wrap: wrap !important;
     align-items: center !important;
     gap: 10px !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .pay-filter-toolbar > * {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
   }
   .pay-filter-toolbar select {
     width: auto !important;
     min-width: 150px !important;
     flex: 0 0 auto !important;
     height: 32px !important;
-    padding-right: 28px !important;
+    padding-right: 10px !important;
   }
   .pay-filter-toolbar input[type="date"] {
     width: auto !important;
+    min-width: 136px !important;
     flex: 0 0 auto !important;
     height: 32px !important;
-    padding: 2px 8px !important;
+    padding: 2px 28px 2px 8px !important;
   }
   .pay-filter-toolbar .pay-search-box {
     flex: 1 1 220px !important;
@@ -2117,6 +2148,21 @@ dialog.zf-closing::backdrop {
     .it{grid-template-columns:1fr 1fr;grid-template-areas:"d d" "h h" "q r" "a x"}
     .it .it-d{grid-area:d}.it .it-hsn{grid-area:h}.it .it-q{grid-area:q}.it .it-r{grid-area:r}.it .amt{grid-area:a;justify-content:flex-start}.it .it-x{grid-area:x;justify-self:end}
     .it-h{display:none}
+    .pay-filter-toolbar .pay-search-box {
+      flex: 1 1 100% !important;
+      min-width: 0 !important;
+      width: 100% !important;
+    }
+    .pay-filter-toolbar select,
+    .pay-filter-toolbar > div {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+    .pay-filter-toolbar input[type="date"] {
+      max-width: 100% !important;
+      min-width: 0 !important;
+    }
   }
 
   /* Print: Only the A4 Invoice Paper */
@@ -3543,6 +3589,7 @@ dialog.zf-closing::backdrop {
     min-width: 0;
     max-width: 100%;
     width: 100%;
+    padding-right: 26px !important;
     box-sizing: border-box;
   }
   .zf-siem-stream {
@@ -4079,6 +4126,9 @@ dialog.zf-closing::backdrop {
   @media (max-width: 768px) {
     .invo-bento-grid { grid-template-columns: 1fr !important; }
     .invo-col-1 { grid-column: span 1 !important; }
+    .invo-card-h { flex-wrap: wrap; gap: 8px; }
+    .zf-export-pill-group { flex-wrap: wrap; }
+    .set-sig-grid { grid-template-columns: 1fr; }
     body.layout-invowise .shell { padding: 12px 14px calc(108px + env(safe-area-inset-bottom, 16px)) 14px !important; }
     .invo-hero-row { flex-direction: column !important; align-items: stretch !important; gap: 14px !important; }
     .invo-greeting { font-size: 22px !important; }
@@ -6649,6 +6699,9 @@ dialog.zf-closing::backdrop {
     color: #0284c7 !important;
   }
   @media (max-width: 900px) {
+    .invo-bento-grid {
+      grid-template-columns: 1fr !important;
+    }
     .bento-dynamic-grid {
       grid-template-columns: 1fr !important;
     }
@@ -7036,6 +7089,31 @@ dialog.zf-closing::backdrop {
     line-height: 1.6;
     color: #94a3b8;
     margin-bottom: 24px;
+  }
+
+  /* Settings Signature 2-Column Responsive Grid & Mobile Card Hardening */
+  .set-sig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 768px) {
+    .set-sig-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 600px) {
+    .set > .card {
+      padding: 16px;
+    }
+    .set > .card .stack,
+    .set > .card input,
+    .set > .card select,
+    .set > .card textarea {
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
   }
 
 
@@ -7668,6 +7746,21 @@ dialog.zf-closing::backdrop {
     <symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>
     </symbol>
+    <symbol id="i-alert-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>
+    </symbol>
+    <symbol id="i-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>
+    </symbol>
+    <symbol id="i-corner-up-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+    </symbol>
   </defs>
 </svg>
 
@@ -7853,7 +7946,7 @@ dialog.zf-closing::backdrop {
           <div id="sideUserInitial" style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg, #0284c7 0%, #0369a1 100%);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0">U</div>
           <div style="display:flex;flex-direction:column;min-width:0;line-height:1.2">
             <strong id="sideUserName" style="font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Workspace User</strong>
-            <span style="font-size:10px;color:var(--muted)">Account Settings ⌄</span>
+            <span style="font-size:10px;color:var(--muted);display:inline-flex;align-items:center;gap:3px"><span>Account Settings</span><svg class="zf-ic i" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
           </div>
         </div>
         <div class="side-card" id="sideSyncCard">
@@ -8324,7 +8417,7 @@ dialog.zf-closing::backdrop {
       </div>
 
       <div class="acts" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-        <button type="button" class="btn sm ghost" data-act="reset-period-filter" style="color:var(--muted);font-weight:600">↺ Reset to All Time</button>
+        <button type="button" class="btn sm ghost" data-act="reset-period-filter" style="color:var(--muted);font-weight:600;display:inline-flex;align-items:center;gap:6px"><svg class="zf-ic i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>Reset to All Time</span></button>
         <div style="display:flex;gap:10px;align-items:center">
           <button type="button" class="btn sm" data-act="close-period-selector">Cancel</button>
           <button type="button" class="btn sm primary" data-act="apply-custom-period" style="font-weight:700">Apply Period Filter</button>
@@ -11503,7 +11596,7 @@ dialog.zf-closing::backdrop {
     if(recoveryPending){
       parts.push('<div class="banner recovery-banner" style="background:#dc2626!important;color:#fff!important;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-radius:12px;margin-bottom:16px;box-shadow:0 4px 14px rgba(220,38,38,0.3)">' +
         '<div style="display:flex;align-items:center;gap:10px">' +
-          '<span style="font-size:20px">⚠️</span>' +
+          '<span style="display:inline-flex;align-items:center;flex-shrink:0">' + icon('alert', 18) + '</span>' +
           '<div>' +
             '<strong style="display:block;font-size:14px">Corrupted Storage Detected &mdash; Saving Locked</strong>' +
             '<span style="font-size:12px;opacity:0.95">Your existing database in browser storage was corrupted. Automatic saves are blocked to prevent overwriting your raw data. Download your raw data or restore from snapshot/backup to resume.</span>' +
@@ -11557,7 +11650,7 @@ dialog.zf-closing::backdrop {
     if(multiTabConflict){
       parts.push('<div class="banner conflict-banner" style="background:#b45309!important;color:#fff!important;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-radius:12px;margin-bottom:16px;box-shadow:0 4px 14px rgba(180,83,9,0.3);flex-wrap:wrap">' +
         '<div style="display:flex;align-items:center;gap:10px">' +
-          '<span style="font-size:20px">⚠️</span>' +
+          '<span style="display:inline-flex;align-items:center;flex-shrink:0">' + icon('alert', 18) + '</span>' +
           '<div>' +
             '<strong style="display:block;font-size:14px">Multi-Tab Conflict Detected &mdash; Saving Locked</strong>' +
             '<span style="font-size:12px;opacity:0.95">Invoices were updated in another browser tab. Saving is locked to prevent silent overwrites. Choose an action below:</span>' +
@@ -12793,7 +12886,7 @@ dialog.zf-closing::backdrop {
     if (authState === AUTH_STATES.GUEST) {
       return 'Offline Guest (Local Storage)';
     }
-    return '✕ Unauthenticated';
+    return 'Unauthenticated';
   }
 
   function getAuthProviderName() {
@@ -12846,7 +12939,7 @@ dialog.zf-closing::backdrop {
     if (authState === AUTH_STATES.GUEST) {
       return '<span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:rgba(2,132,199,0.12);border:1px solid rgba(2,132,199,0.3);color:#0284c7;font-size:11px;font-weight:700">Offline Guest</span>';
     }
-    return '<span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:rgba(148,163,184,0.12);border:1px solid rgba(148,163,184,0.3);color:#94a3b8;font-size:11px;font-weight:700">✕ Unauthenticated</span>';
+    return '<span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:rgba(148,163,184,0.12);border:1px solid rgba(148,163,184,0.3);color:#94a3b8;font-size:11px;font-weight:700">' + icon('x', 11) + ' <span>Unauthenticated</span></span>';
   }
 
   function getActiveUserDisplayName() {
@@ -12948,7 +13041,7 @@ dialog.zf-closing::backdrop {
           '<svg class="zf-ic i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>' +
           '<span id="zfOrgWarningBannerText"><strong>Notice:</strong> ' + (typeof esc === 'function' ? esc(bannerText) : bannerText) + '</span>' +
           '</div>' +
-          '<button type="button" class="btn sm icon" onclick="this.parentElement.remove()" aria-label="Dismiss" style="background:transparent;border:none;color:inherit;cursor:pointer;font-size:14px">✕</button>';
+          '<button type="button" class="btn sm icon" data-act="dismiss-banner" aria-label="Dismiss" style="background:transparent;border:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center">' + icon('x', 13) + '</button>';
         document.body.prepend(banner);
       } else {
         const textEl = document.getElementById('zfOrgWarningBannerText');
@@ -16235,7 +16328,7 @@ dialog.zf-closing::backdrop {
       return '<div class="invo-card widget-tile-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:18px">' +
         '<div class="invo-card-h" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">' +
           '<div style="display:flex;align-items:center;gap:8px">' +
-            '<span style="font-size:18px">👥</span>' +
+            '<span style="display:inline-flex;align-items:center;color:var(--primary,#ff5733)">' + icon('users', 17) + '</span>' +
             '<h3 style="margin:0;font-size:15px;font-weight:800;color:var(--text)">Client Directory</h3>' +
           '</div>' +
           '<button type="button" class="invo-arrow-btn" data-act="nav" data-page="clients" title="Open Clients Directory">↗</button>' +
@@ -16263,7 +16356,7 @@ dialog.zf-closing::backdrop {
       return '<div class="invo-card widget-tile-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:18px">' +
         '<div class="invo-card-h" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">' +
           '<div style="display:flex;align-items:center;gap:8px">' +
-            '<span style="font-size:18px">🏛️</span>' +
+            '<span style="display:inline-flex;align-items:center;color:#0284c7">' + icon('building', 17) + '</span>' +
             '<h3 style="margin:0;font-size:15px;font-weight:800;color:var(--text)">GSTR-1 &amp; CFO Tax Gauge</h3>' +
           '</div>' +
           '<button type="button" class="invo-arrow-btn" data-act="open-gst-summary" title="Open GSTR-1 Tax Drawer">↗</button>' +
@@ -16294,13 +16387,13 @@ dialog.zf-closing::backdrop {
       return '<div class="invo-card widget-tile-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:18px">' +
         '<div class="invo-card-h" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">' +
           '<div style="display:flex;align-items:center;gap:8px">' +
-            '<span style="font-size:18px">💸</span>' +
+            '<span style="display:inline-flex;align-items:center;color:#059669">' + icon('wallet', 17) + '</span>' +
             '<h3 style="margin:0;font-size:15px;font-weight:800;color:var(--text)">Payment &amp; UPI QR Dock</h3>' +
           '</div>' +
           '<button type="button" class="invo-arrow-btn" data-act="nav" data-page="payment" title="Open Payment Ledger">↗</button>' +
         '</div>' +
         '<div style="display:flex;align-items:center;gap:12px;background:var(--surface-2);padding:12px;border-radius:12px;border:1px solid rgba(15,23,42,0.06);margin:6px 0 12px">' +
-          '<div style="width:44px;height:44px;background:var(--surface);border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 2px 6px rgba(0,0,0,0.06)">📱</div>' +
+          '<div style="width:44px;height:44px;background:var(--surface);border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--text);box-shadow:0 2px 6px rgba(0,0,0,0.06)">' + icon('qr-code', 22) + '</div>' +
           '<div style="flex:1;min-width:0">' +
             '<span style="font-size:10.5px;color:var(--muted);display:block">Today Collections</span>' +
             '<strong style="font-size:15px;color:#059669;display:block">' + esc(fmtMoney(paidTotal, cur)) + '</strong>' +
@@ -16320,7 +16413,7 @@ dialog.zf-closing::backdrop {
       return '<div class="invo-card widget-tile-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:18px">' +
         '<div class="invo-card-h" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">' +
           '<div style="display:flex;align-items:center;gap:8px">' +
-            '<span style="font-size:18px">📈</span>' +
+            '<span style="display:inline-flex;align-items:center;color:#0284c7">' + icon('trending-up', 17) + '</span>' +
             '<h3 style="margin:0;font-size:15px;font-weight:800;color:var(--text)">CFO Treasury &amp; DSO</h3>' +
           '</div>' +
           '<button type="button" class="invo-arrow-btn" data-act="nav" data-page="report" title="Open Financial Reports">↗</button>' +
@@ -16355,10 +16448,10 @@ dialog.zf-closing::backdrop {
           '<span style="font-size:11px;color:var(--muted)">1-click commercial dispatch</span>' +
         '</div>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-          '<button type="button" class="btn sm" data-act="add-template" data-tpl="compact" data-title="challan" style="background:rgba(8,145,178,0.08);color:#0891b2;border:1px solid rgba(8,145,178,0.25);border-radius:8px;font-size:11.5px;font-weight:700;padding:6px 14px;cursor:pointer">🚚 Delivery Challan</button>' +
-          '<button type="button" class="btn sm" data-act="add-template" data-tpl="minimal" data-title="credit" style="background:rgba(239,68,68,0.08);color:#ef4444;border:1px solid rgba(239,68,68,0.25);border-radius:8px;font-size:11.5px;font-weight:700;padding:6px 14px;cursor:pointer">📄 Credit Note</button>' +
-          '<button type="button" class="btn sm" data-act="add-template" data-tpl="minimal" data-title="po" style="background:rgba(79,70,229,0.08);color:#4f46e5;border:1px solid rgba(79,70,229,0.25);border-radius:8px;font-size:11.5px;font-weight:700;padding:6px 14px;cursor:pointer">📦 Purchase Order</button>' +
-          '<button type="button" class="btn sm" data-act="add-template" data-tpl="corporate" data-title="tax" style="background:rgba(15,46,92,0.08);color:#0f2e5c;border:1px solid rgba(15,46,92,0.25);border-radius:8px;font-size:11.5px;font-weight:700;padding:6px 14px;cursor:pointer">🏛️ Corporate Tax Invoice</button>' +
+          '<button type="button" class="btn sm" data-act="add-template" data-tpl="compact" data-title="challan" style="background:rgba(8,145,178,0.08);color:#0891b2;border:1px solid rgba(8,145,178,0.25);border-radius:8px;font-size:11.5px;font-weight:700;padding:6px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px">' + icon('package', 13) + ' <span>Delivery Challan</span></button>' +
+          '<button type="button" class="btn sm" data-act="add-template" data-tpl="minimal" data-title="credit" style="background:rgba(239,68,68,0.08);color:#ef4444;border:1px solid rgba(239,68,68,0.25);border-radius:8px;font-size:11.5px;font-weight:700;padding:6px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px">' + icon('file-text', 13) + ' <span>Credit Note</span></button>' +
+          '<button type="button" class="btn sm" data-act="add-template" data-tpl="minimal" data-title="po" style="background:rgba(79,70,229,0.08);color:#4f46e5;border:1px solid rgba(79,70,229,0.25);border-radius:8px;font-size:11.5px;font-weight:700;padding:6px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px">' + icon('box', 13) + ' <span>Purchase Order</span></button>' +
+          '<button type="button" class="btn sm" data-act="add-template" data-tpl="corporate" data-title="tax" style="background:rgba(15,46,92,0.08);color:#0f2e5c;border:1px solid rgba(15,46,92,0.25);border-radius:8px;font-size:11.5px;font-weight:700;padding:6px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px">' + icon('building', 13) + ' <span>Corporate Tax Invoice</span></button>' +
           '<button type="button" class="btn sm" data-act="open-consultant-claim" style="background:rgba(234,88,12,0.08);color:#ea580c;border:1px solid rgba(234,88,12,0.25);border-radius:8px;font-size:11.5px;font-weight:700;padding:6px 14px;cursor:pointer">Consultant Claim</button>' +
         '</div>' +
       '</div>';
@@ -16477,10 +16570,10 @@ dialog.zf-closing::backdrop {
       'invo-generator': 'AI Prompt Generator Studio',
       'invo-templates': 'Curated Templates Showcase',
       'invo-invoices': 'Recent Invoices Directory Table',
-      'widget-clients': '👥 Client Directory Glance',
-      'widget-gstr1': '🏛️ GSTR-1 & CFO Tax Gauge',
-      'widget-payment': '💸 Payment & UPI QR Dock',
-      'widget-cfo': '📈 CFO Treasury Health & DSO',
+      'widget-clients': 'Client Directory Glance',
+      'widget-gstr1': 'GSTR-1 & CFO Tax Gauge',
+      'widget-payment': 'Payment & UPI QR Dock',
+      'widget-cfo': 'CFO Treasury Health & DSO',
       'widget-toolbelt': 'Quick-Action Toolbelt'
     };
     const title = tileTitles[tileId] || 'Widget Tile';
@@ -16516,7 +16609,7 @@ dialog.zf-closing::backdrop {
             '<button type="button" class="tile-h-btn ' + (currentHeight === 'tall' ? 'active' : '') + '" data-act="tile-set-height" data-tile-id="' + esc(tileId) + '" data-height="tall">L</button>' +
           '</div>' +
           (isRemovable ? (
-            '<button type="button" class="tile-del-btn" data-act="tile-remove" data-tile-id="' + esc(tileId) + '" title="Remove tile from active dashboard">✕</button>'
+            '<button type="button" class="tile-del-btn" data-act="tile-remove" data-tile-id="' + esc(tileId) + '" aria-label="Remove tile" title="Remove tile from active dashboard">' + icon('x', 12) + '</button>'
           ) : '') +
         '</div>' +
       '</div>';
@@ -16601,7 +16694,7 @@ dialog.zf-closing::backdrop {
               '<p style="margin:2px 0 0;font-size:11.5px;color:var(--muted)">Add live status bars &amp; deep shortcuts from other pages to your homepage</p>' +
             '</div>' +
           '</div>' +
-          '<button type="button" class="btn sm ghost" data-act="close-widget-catalog" style="font-size:18px;padding:4px 10px;line-height:1;border-radius:8px;cursor:pointer">✕</button>' +
+          '<button type="button" class="btn sm ghost" data-act="close-widget-catalog" aria-label="Close widget catalog" style="padding:6px;line-height:1;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center">' + icon('x', 16) + '</button>' +
         '</div>' +
         '<div class="catalog-cards-list" style="padding:16px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;flex:1">' +
           catalogItems.map(item => {
@@ -16676,7 +16769,7 @@ dialog.zf-closing::backdrop {
         '<button type="button" class="btn sm" data-act="dash-bulk-paid" style="background:#10b981;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer">✓ Mark Paid</button>' +
         '<button type="button" class="btn sm" data-act="dash-bulk-export" style="background:#3b82f6;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer">Export CSV</button>' +
         '<button type="button" class="btn sm" data-act="dash-bulk-del" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer">Delete</button>' +
-        '<button type="button" data-act="dash-bulk-clear" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:14px;padding:4px" title="Clear selection">✕</button>' +
+        '<button type="button" data-act="dash-bulk-clear" aria-label="Clear selection" style="background:none;border:none;color:#94a3b8;cursor:pointer;padding:4px;display:inline-flex;align-items:center;justify-content:center" title="Clear selection">' + icon('x', 14) + '</button>' +
       '</div>';
     }
 
@@ -16761,7 +16854,7 @@ dialog.zf-closing::backdrop {
 
     function renderCashCategories() {
       if (itemKeys.length) {
-        const icons = ['💻', '🎨', '🚀', '📊', '🔧'];
+        const icons = [icon('code', 15), icon('sparkles', 15), icon('zap', 15), icon('chart', 15), icon('sliders', 15)];
         return itemKeys.slice(0, 5).map((k, idx) => {
           return '<div class="cash-cat-item" data-act="nav" data-page="invoices">' +
             '<div class="cash-cat-left">' +
@@ -16776,7 +16869,7 @@ dialog.zf-closing::backdrop {
         }).join('');
       }
       return '<div style="padding:28px 16px;text-align:center;color:var(--muted);background:var(--surface-2);border-radius:12px;border:1px dashed var(--line-2)">' +
-        '<div style="font-size:22px;margin-bottom:6px">📦</div>' +
+        '<div style="margin-bottom:6px;display:flex;justify-content:center;color:var(--muted)">' + icon('package', 22) + '</div>' +
         '<strong style="font-size:13px;color:var(--text);display:block">No Item Allocations Recorded</strong>' +
         '<span style="font-size:11.5px;color:var(--muted)">Line item breakdowns from client invoices will appear here automatically.</span>' +
       '</div>';
@@ -17615,7 +17708,7 @@ dialog.zf-closing::backdrop {
               '“' + esc(reminderText(i, 'polite').slice(0, 95)) + '…”' +
             '</div>' +
             '<div class="invo-remind-foot">' +
-              '<span style="color:#ef4444;font-weight:700">🕒 ' + days + ' days overdue (' + esc(fmtMoney(calc(i).balanceMinor, i.currency)) + ')</span>' +
+              '<span style="color:#ef4444;font-weight:700;display:inline-flex;align-items:center;gap:5px">' + icon('clock', 13) + ' <span>' + days + ' days overdue (' + esc(fmtMoney(calc(i).balanceMinor, i.currency)) + ')</span></span>' +
               '<button type="button" class="invo-link-btn" data-act="open-remind" data-id="' + esc(i.id) + '">See Detail</button>' +
             '</div>' +
           '</div>';
@@ -17664,7 +17757,7 @@ dialog.zf-closing::backdrop {
         return '<tr>' +
           '<td colspan="7" style="text-align:center;padding:48px 20px">' +
             '<div style="display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">' +
-              '<div style="width:44px;height:44px;border-radius:14px;background:rgba(255,87,51,0.08);color:#ff5733;display:flex;align-items:center;justify-content:center;font-size:22px">📄</div>' +
+              '<div style="width:44px;height:44px;border-radius:14px;background:rgba(255,87,51,0.08);color:#ff5733;display:flex;align-items:center;justify-content:center">' + icon('file-text', 20) + '</div>' +
               '<strong style="font-size:14px;color:var(--text, #0f172a);font-weight:800">No Invoices in Directory</strong>' +
               '<span style="font-size:12px;color:var(--muted, #64748b);max-width:320px;line-height:1.4">Select any curated template on the right or click below to issue your first commercial document.</span>' +
               '<button type="button" class="btn sm primary" data-act="nav-new" style="margin-top:6px;border-radius:99px;padding:6px 16px;font-size:12px;font-weight:700">+ Create First Invoice</button>' +
@@ -17694,7 +17787,7 @@ dialog.zf-closing::backdrop {
           '<td><span class="invo-status-badge ' + badgeCls + '" data-act="dash-cycle-status" data-id="' + esc(i.id) + '" role="button" tabindex="0" aria-label="Status: ' + badgeLbl + '. Click to cycle status" title="Click to cycle status (Draft → Sent → Paid)" style="cursor:pointer">' + badgeLbl + '</span></td>' +
           '<td style="text-align:right;white-space:nowrap">' +
             '<button type="button" class="invo-action-btn" data-act="open-remind" data-id="' + esc(i.id) + '" title="Remind / WhatsApp"><svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-chat"/></svg></button>' +
-            '<button type="button" class="invo-action-btn" data-act="edit-inv" data-id="' + esc(i.id) + '" title="Edit">✏️</button>' +
+            '<button type="button" class="invo-action-btn" data-act="edit-inv" data-id="' + esc(i.id) + '" title="Edit">' + icon('pen', 14) + '</button>' +
             '<button type="button" class="invo-action-btn" data-act="del" data-id="' + esc(i.id) + '" title="Delete"><svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-trash"/></svg></button>' +
           '</td>' +
         '</tr>';
@@ -17711,7 +17804,7 @@ dialog.zf-closing::backdrop {
         '<button type="button" class="btn sm" data-act="dash-bulk-paid" style="background:#10b981;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer">✓ Mark Paid</button>' +
         '<button type="button" class="btn sm" data-act="dash-bulk-export" style="background:#3b82f6;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer">Export CSV</button>' +
         '<button type="button" class="btn sm" data-act="dash-bulk-del" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer">Delete</button>' +
-        '<button type="button" data-act="dash-bulk-clear" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:14px;padding:4px" title="Clear selection">✕</button>' +
+        '<button type="button" data-act="dash-bulk-clear" aria-label="Clear selection" style="background:none;border:none;color:#94a3b8;cursor:pointer;padding:4px;display:inline-flex;align-items:center;justify-content:center" title="Clear selection">' + icon('x', 14) + '</button>' +
       '</div>';
     }
 
@@ -18208,7 +18301,7 @@ dialog.zf-closing::backdrop {
             '<span id="activeDatePeriodLabel">' + esc(isPeriodFiltered ? ui.periodFilter.label : dateRangeStr) + '</span>' +
             '<span style="font-size:10px;opacity:0.7">▾</span>' +
           '</button>' +
-          (isPeriodFiltered ? '<button type="button" class="invo-clear-filter-pill" data-act="reset-period-filter" title="Reset to All Time" style="background:rgba(255,87,51,0.1);color:#ff5733;border:1px solid rgba(255,87,51,0.3);padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px">✕ Clear</button>' : '') +
+          (isPeriodFiltered ? '<button type="button" class="invo-clear-filter-pill" data-act="reset-period-filter" title="Reset to All Time" style="background:rgba(255,87,51,0.1);color:#ff5733;border:1px solid rgba(255,87,51,0.3);padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px">' + icon('x', 11) + ' <span>Clear</span></button>' : '') +
         '</div>' +
         '<div class="invo-toolbar-acts" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
           '<div class="invo-avatar-stack">' + avatarStackHTML + '</div>' +
@@ -18253,7 +18346,7 @@ dialog.zf-closing::backdrop {
       '</div>' +
       ((cols.fullWidth && cols.fullWidth.length) || ui.isCustomizingDashboard ? (
         '<div class="invo-bento-full bento-column-dropzone ' + (ui.isCustomizingDashboard ? 'is-customizing' : '') + '" data-col="fullWidth" style="margin-top:22px;display:flex;flex-direction:column;gap:22px;' + (ui.isCustomizingDashboard && (!cols.fullWidth || !cols.fullWidth.length) ? 'min-height:80px;border:2px dashed rgba(255,87,51,0.3);border-radius:18px;display:flex;align-items:center;justify-content:center;background:rgba(255,87,51,0.02);' : '') + '">' +
-          (cols.fullWidth && cols.fullWidth.length ? cols.fullWidth.map(renderTileItem).join('') : (ui.isCustomizingDashboard ? '<span style="font-size:12px;font-weight:700;color:var(--muted)">⬇️ Drop full-width widgets or 12-span tables here</span>' : '')) +
+          (cols.fullWidth && cols.fullWidth.length ? cols.fullWidth.map(renderTileItem).join('') : (ui.isCustomizingDashboard ? '<span style="font-size:12px;font-weight:700;color:var(--muted);display:inline-flex;align-items:center;gap:6px">' + icon('down', 13) + ' <span>Drop full-width widgets or 12-span tables here</span></span>' : '')) +
         '</div>'
       ) : '') +
       (bulkBarHTML || '') +
@@ -18427,17 +18520,17 @@ dialog.zf-closing::backdrop {
       <button type="button" class="btn sm danger" data-act="del" data-id="${esc(inv.id)}">${icon('trash')}<span>Delete</span></button>
     </div>
     <div class="insp-acts">
-      ${(inv.title==='quote'||inv.title==='proforma'||inv.title==='po')?`<button type="button" class="btn sm primary" data-act="convert-to-inv" data-id="${esc(inv.id)}">🚀 ${inv.title==='po'?'Convert to Bill':'Convert to Invoice'}</button>`:''}
-      ${inv.title==='bill'?`<button type="button" class="btn sm" data-act="make-debit-note" data-id="${esc(inv.id)}">↩️ Debit Note</button>`:''}
+      ${(inv.title==='quote'||inv.title==='proforma'||inv.title==='po')?`<button type="button" class="btn sm primary" data-act="convert-to-inv" data-id="${esc(inv.id)}">${icon('zap', 13)}<span>${inv.title==='po'?'Convert to Bill':'Convert to Invoice'}</span></button>`:''}
+      ${inv.title==='bill'?`<button type="button" class="btn sm" data-act="make-debit-note" data-id="${esc(inv.id)}">${icon('arrow-left', 13)}<span>Debit Note</span></button>`:''}
       ${inv.title==='invoice'||inv.title==='tax'?`
-        <button type="button" class="btn sm" data-act="make-credit-note" data-id="${esc(inv.id)}">↩️ Credit Note</button>
-        <button type="button" class="btn sm" data-act="make-delivery-challan" data-id="${esc(inv.id)}">📦 Delivery Challan</button>
+        <button type="button" class="btn sm" data-act="make-credit-note" data-id="${esc(inv.id)}">${icon('arrow-left', 13)}<span>Credit Note</span></button>
+        <button type="button" class="btn sm" data-act="make-delivery-challan" data-id="${esc(inv.id)}">${icon('package', 13)}<span>Delivery Challan</span></button>
       `:''}
-      ${(es==='paid'&&inv.title!=='receipt')?`<button type="button" class="btn sm" data-act="make-receipt" data-id="${esc(inv.id)}" style="background:rgba(5,150,105,0.1);color:#059669;border:1px solid rgba(5,150,105,0.25)">🧾 Official Receipt</button>`:''}
+      ${(es==='paid'&&inv.title!=='receipt')?`<button type="button" class="btn sm" data-act="make-receipt" data-id="${esc(inv.id)}" style="background:rgba(5,150,105,0.1);color:#059669;border:1px solid rgba(5,150,105,0.25)">${icon('doc', 13)}<span>Official Receipt</span></button>`:''}
     </div>
     <div class="a4-interactive-hint" style="margin-bottom:12px;background:rgba(255,87,51,0.08);border:1px dashed rgba(255,87,51,0.35);border-radius:10px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px">
       <span style="display:flex;align-items:center;gap:6px;color:var(--text)">
-        <span style="font-size:15px">✏️</span>
+        <span style="display:inline-flex;align-items:center;color:#ff5733">${icon('pen', 14)}</span>
         <span><b>Interactive Live Canvas:</b> Click on any text, client name, item, rate or note directly on the invoice below to edit instantly.</span>
       </span>
       <span style="font-size:11px;font-weight:700;color:#ff5733;background:rgba(255,87,51,0.12);padding:2px 8px;border-radius:99px;white-space:nowrap">WYSIWYG Active</span>
@@ -18734,10 +18827,10 @@ dialog.zf-closing::backdrop {
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
                 <h2 style="margin:0;font-size:14px;color:var(--text);display:flex;align-items:center;gap:6px">
-                  <span>🕒</span><span>Audit Trail &amp; Activity Log</span>
+                  ${icon('clock', 15)}<span>Audit Trail &amp; Activity Log</span>
                 </h2>
                 <div class="zf-audit-badge" title="Deterministic Cryptographic Integrity Checksum" style="display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:6px;background:var(--surface-3);border:1px solid var(--line-2);font-family:monospace;font-size:11px;color:var(--primary,#0284c7);font-weight:700">
-                  <span>🛡️</span><span>${computeAuditChecksum(inv)}</span>
+                  ${icon('shield', 12)}<span>${computeAuditChecksum(inv)}</span>
                 </div>
               </div>
               <span style="font-size:11px;font-weight:700;color:var(--muted)">${(inv.history||[]).length} statutory events</span>
@@ -18755,7 +18848,7 @@ dialog.zf-closing::backdrop {
         </div>
         <aside class="pv-wrap" id="paperHost"><div class="pv-bar"><span>Live A4 preview</span><span>Ctrl+S to save</span></div><div class="paper-frame" id="previewHost"><div id="paperWrap"></div></div></aside>
       </div>
-      <button class="btn primary mobile-preview-fab" data-act="toggle-mobile-preview" type="button">👁️ A4 Preview</button>`;
+      <button class="btn primary mobile-preview-fab" data-act="toggle-mobile-preview" type="button" style="display:inline-flex;align-items:center;gap:6px">${icon('eye', 15)}<span>A4 Preview</span></button>`;
   }
 
   function afterEditor(){
@@ -19114,7 +19207,7 @@ dialog.zf-closing::backdrop {
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
               <div>
-                <h2 style="margin:0;font-size:15px;color:var(--text)">🏛️ GST &amp; Regulatory Tax Schedule</h2>
+                <h2 style="margin:0;font-size:15px;color:var(--text);display:flex;align-items:center;gap:7px">${icon('building')}<span>GST &amp; Regulatory Tax Schedule</span></h2>
                 <span style="font-size:11.5px;color:var(--muted)">Place of supply splits: Intra-State (CGST+SGST) vs Inter-State (IGST)</span>
               </div>
               <span style="font-size:11px;font-weight:700;background:rgba(2,132,199,0.1);color:#0284c7;padding:3px 8px;border-radius:6px">${esc(b.taxId ? 'GSTIN: ' + b.taxId : 'GSTIN: Not configured')}</span>
@@ -19157,7 +19250,7 @@ dialog.zf-closing::backdrop {
               </div>
             ` : `
               <div style="min-height:175px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px;background:var(--surface-2);border:1px dashed var(--line-2);border-radius:12px;box-sizing:border-box">
-                <div style="font-size:26px;margin-bottom:8px">🏛️</div>
+                <div style="margin-bottom:8px;color:var(--muted);display:flex;align-items:center;justify-content:center">${icon('building', 26)}</div>
                 <div style="font-weight:700;font-size:13.5px;color:var(--text);margin-bottom:4px">Automated Place-of-Supply Engine Ready</div>
                 <div style="font-size:11.5px;color:var(--muted);max-width:390px;line-height:1.45;margin-bottom:14px">
                   Taxable commercial invoices with GST will automatically decompose into Intra-State CGST (9%) + SGST (9%) or Inter-State IGST (18%) in this regulatory schedule.
@@ -19174,7 +19267,7 @@ dialog.zf-closing::backdrop {
         <section class="card" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;height:100%">
           <div>
             <div style="margin-bottom:14px">
-              <h2 style="margin:0;font-size:15px;color:var(--text)">⏳ Receivables Ageing Schedule</h2>
+              <h2 style="margin:0;font-size:15px;color:var(--text);display:flex;align-items:center;gap:7px">${icon('clock', 16)}<span>Receivables Ageing Schedule</span></h2>
               <span style="font-size:11.5px;color:var(--muted)">Unpaid balances categorized by days past invoice due date</span>
             </div>
 
@@ -19209,7 +19302,7 @@ dialog.zf-closing::backdrop {
       <section class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
           <div>
-            <h2 style="margin:0;font-size:15px;color:var(--text)">👥 Top Client Revenue &amp; Collection Reliability</h2>
+            <h2 style="margin:0;font-size:15px;color:var(--text);display:flex;align-items:center;gap:7px">${icon('users', 16)}<span>Top Client Revenue &amp; Collection Reliability</span></h2>
             <span style="font-size:11.5px;color:var(--muted)">Consolidated billing performance and accounts standing per institutional client</span>
           </div>
           <button type="button" class="btn sm ghost" data-act="nav" data-page="clients">Manage All Clients ↗</button>
@@ -19313,7 +19406,7 @@ dialog.zf-closing::backdrop {
       // Modern SaaS default
       headerHTML = '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">' +
         '<div style="display:flex;align-items:center;gap:8px">' +
-          '<div style="width:28px;height:28px;border-radius:6px;background:' + accent + ';color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800">⚡</div>' +
+          '<div style="width:28px;height:28px;border-radius:6px;background:' + accent + ';color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800">' + icon('zap', 14) + '</div>' +
           '<div><div style="font-size:13px;font-weight:800;color:#0f172a">' + esc(b.name || 'ZestFlow OS') + '</div><div style="font-size:9px;color:#64748b">Billed to: Acme Corp</div></div>' +
         '</div>' +
         '<div style="text-align:right"><div style="font-size:11px;font-weight:800;color:' + accent + '">INVOICE 0042</div><div style="font-size:9px;color:#94a3b8">Due: Net 15</div></div>' +
@@ -19689,16 +19782,19 @@ dialog.zf-closing::backdrop {
     } else if (ns.includes('auth.session') || ns.includes('session.verified') || ns.includes('jwt')) {
       title = 'Account Sign-In';
       summary = (rawTarget.includes('supabase_jwt') || rawTarget === 'supabase_jwt') ? 'Session token verified via Supabase Auth' : (rawTarget || 'Session verified');
-    } else if (ns.includes('theme')) {
+    } else if (ns === 'ui.action.dark' || ns === 'ui.action.light' || ns.includes('theme')) {
       title = 'Theme Switch';
-      const cleanThemeTarget = String(rawTarget || '').toLowerCase();
-      if (cleanThemeTarget.includes('dark')) {
+      const cleanThemeTarget = String(rawTarget || '').trim().toLowerCase();
+      if (ns === 'ui.action.dark' || cleanThemeTarget === 'dark' || cleanThemeTarget === 'triggered dark' || cleanThemeTarget.includes('dark')) {
         summary = 'Switched Theme to Dark';
-      } else if (cleanThemeTarget.includes('light')) {
+      } else if (ns === 'ui.action.light' || cleanThemeTarget === 'light' || cleanThemeTarget === 'triggered light' || cleanThemeTarget.includes('light')) {
         summary = 'Switched Theme to Light';
       } else {
         summary = rawTarget || 'Workspace theme toggled';
       }
+    } else if (ns.includes('search-cash') || ns.includes('search_cash') || ns.includes('search.focused')) {
+      title = 'Workspace Search';
+      summary = 'Focused Global Search Bar';
     } else if (ns.includes('layout')) {
       title = 'Layout Switched';
       summary = rawTarget || 'Interface layout toggled';
@@ -19730,6 +19826,17 @@ dialog.zf-closing::backdrop {
     }
 
     if (summary === 'supabase_jwt') summary = 'Session token verified via Supabase Auth';
+    const lowerSummary = String(summary || '').trim().toLowerCase();
+    if (lowerSummary === 'dark' || lowerSummary === 'triggered dark') {
+      title = 'Theme Switch';
+      summary = 'Switched Theme to Dark';
+    } else if (lowerSummary === 'light' || lowerSummary === 'triggered light') {
+      title = 'Theme Switch';
+      summary = 'Switched Theme to Light';
+    } else if (lowerSummary === 'search cash' || lowerSummary === 'triggered search cash') {
+      title = 'Workspace Search';
+      summary = 'Focused Global Search Bar';
+    }
     summary = summary.replace(/#invo-pos-lite-toggle/g, 'POS Zero-Lag Mode');
     summary = summary.replace(/(?:btn|button|div|input)\[data-act=([^\]]+)\]/g, '$1');
 
@@ -19745,20 +19852,91 @@ dialog.zf-closing::backdrop {
     return 'finance';
   }
 
+  function resolveIsSuperAdminActor(actorEmail, actorName) {
+    try {
+      if (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner) {
+        return true;
+      }
+      const candidates = [];
+      if (actorEmail) candidates.push(String(actorEmail));
+      if (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.userEmail) {
+        candidates.push(String(_platformContext.userEmail));
+      }
+      if (typeof verifiedAuthUser !== 'undefined' && verifiedAuthUser && verifiedAuthUser.email) {
+        candidates.push(String(verifiedAuthUser.email));
+      }
+      if (typeof localStorage !== 'undefined') {
+        try {
+          const rawUser = localStorage.getItem('zf_auth_user');
+          if (rawUser) {
+            const parsedUser = JSON.parse(rawUser);
+            if (parsedUser && parsedUser.email) candidates.push(String(parsedUser.email));
+            if (!actorName && parsedUser && (parsedUser.name || (parsedUser.user_metadata && parsedUser.user_metadata.full_name))) {
+              actorName = parsedUser.name || parsedUser.user_metadata.full_name;
+            }
+          }
+        } catch (_) {}
+        try {
+          const rawSess = localStorage.getItem('zf_auth_session');
+          if (rawSess) {
+            const parsedSess = JSON.parse(rawSess);
+            const sessEmail = (parsedSess && parsedSess.user && parsedSess.user.email) || (parsedSess && parsedSess.email);
+            if (sessEmail) candidates.push(String(sessEmail));
+          }
+        } catch (_) {}
+      }
+      for (let i = 0; i < candidates.length; i++) {
+        if (candidates[i].trim().toLowerCase() === 'superduperadmin.zestflowos@gmail.com') {
+          return true;
+        }
+      }
+      const nameLower = String(actorName || '').toLowerCase();
+      if (
+        nameLower.includes('super-admin') ||
+        nameLower.includes('platform owner') ||
+        nameLower.includes('mohammed ali quadri')
+      ) {
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
   function recordForensicTelemetry(namespace, target, outcomeCode, beforeState, afterState, extraMeta) {
     try {
       const code = outcomeCode || 200;
+      let storedEmail = '';
+      let storedName = '';
+      if (typeof localStorage !== 'undefined') {
+        try {
+          const rawUser = localStorage.getItem('zf_auth_user');
+          if (rawUser) {
+            const parsedUser = JSON.parse(rawUser);
+            if (parsedUser && parsedUser.email) storedEmail = parsedUser.email;
+            if (parsedUser && (parsedUser.name || (parsedUser.user_metadata && parsedUser.user_metadata.full_name))) {
+              storedName = parsedUser.name || parsedUser.user_metadata.full_name;
+            }
+          }
+        } catch (_) {}
+        if (!storedEmail) {
+          try {
+            const rawSess = localStorage.getItem('zf_auth_session');
+            if (rawSess) {
+              const parsedSess = JSON.parse(rawSess);
+              storedEmail = (parsedSess && parsedSess.user && parsedSess.user.email) || (parsedSess && parsedSess.email) || '';
+            }
+          } catch (_) {}
+        }
+      }
       const actorEmail = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.userEmail)
         || (typeof verifiedAuthUser !== 'undefined' && verifiedAuthUser && verifiedAuthUser.email)
+        || storedEmail
         || 'offline.guest@local';
       const actorName = (typeof verifiedAuthUser !== 'undefined' && verifiedAuthUser && (verifiedAuthUser.name || (verifiedAuthUser.user_metadata && verifiedAuthUser.user_metadata.full_name)))
+        || storedName
         || (S && S.settings && S.settings.profile && S.settings.profile.role)
         || '';
-      const isSuperOwner = Boolean(typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner)
-        || (actorEmail && actorEmail.toLowerCase() === 'superduperadmin.zestflowos@gmail.com')
-        || String(actorName).toLowerCase().includes('super-admin')
-        || String(actorName).toLowerCase().includes('platform owner')
-        || String(actorName).toLowerCase().includes('mohammed ali quadri');
+      const isSuperOwner = resolveIsSuperAdminActor(actorEmail, actorName);
       const tier = isSuperOwner ? 0
         : ((typeof _platformContext !== 'undefined' && _platformContext && typeof _platformContext.roleTier === 'number')
           ? _platformContext.roleTier
@@ -19825,10 +20003,14 @@ dialog.zf-closing::backdrop {
           || (el.dataset ? (el.dataset.act || el.dataset.page || el.dataset.theme || el.dataset.selectlayout) : null);
         if (!act || String(act).startsWith('siem-')) return;
         const actStr = String(act);
-        const ns = actStr.includes('theme') ? 'ui.theme.updated'
+        const themeAttr = (typeof el.getAttribute === 'function' ? el.getAttribute('data-theme') : null) || (el.dataset ? el.dataset.theme : null);
+        const isThemeEvt = actStr === 'theme' || actStr === 'theme-toggle' || actStr.includes('theme') || Boolean(themeAttr);
+        const isSearchEvt = actStr === 'search-cash' || actStr.includes('search');
+        const ns = isThemeEvt ? 'ui.theme.updated'
+          : (isSearchEvt ? 'ui.search.focused'
           : (actStr.includes('layout') ? 'ui.layout.switched'
           : (actStr === 'toggle-pos-lite' ? 'ui.pos_mode.toggled'
-          : (actStr === 'nav' ? 'ui.route.clicked' : 'ui.action.' + actStr.replace(/[^a-z0-9_-]/gi, '_'))));
+          : (actStr === 'nav' ? 'ui.route.clicked' : 'ui.action.' + actStr.replace(/[^a-z0-9_-]/gi, '_')))));
         const _nowT = Date.now();
         if (window.__zfLastTelTs && (_nowT - window.__zfLastTelTs) < 200) return;
         window.__zfLastTelTs = _nowT;
@@ -19836,10 +20018,11 @@ dialog.zf-closing::backdrop {
         const _lbl = rawText.length > 0 && rawText.length <= 48 ? rawText : (typeof el.getAttribute === 'function' ? (el.getAttribute('title') || el.getAttribute('aria-label') || '') : '');
         const actionName = actStr.replace(/^data-act=|^act=/, '').replace(/[-_]/g, ' ');
         let narrative = '';
-        const themeAttr = (typeof el.getAttribute === 'function' ? el.getAttribute('data-theme') : null) || (el.dataset ? el.dataset.theme : null);
-        if (actStr === 'theme' || actStr === 'theme-toggle' || actStr.includes('theme') || themeAttr) {
+        if (isThemeEvt) {
           const targetTheme = themeAttr || ((typeof document !== 'undefined' && document.documentElement) ? ((document.documentElement.getAttribute('data-theme') || 'dark') === 'light' ? 'dark' : 'light') : 'dark');
           narrative = targetTheme === 'light' ? 'Switched Theme to Light' : 'Switched Theme to Dark';
+        } else if (isSearchEvt) {
+          narrative = 'Focused Global Search Bar';
         } else if (actStr === 'nav') {
           const pg = (typeof el.getAttribute === 'function' ? el.getAttribute('data-page') : '') || (el.dataset ? el.dataset.page : '') || '';
           narrative = pg ? ('Navigated to ' + pg.charAt(0).toUpperCase() + pg.slice(1)) : (_lbl ? ('Navigated to ' + _lbl) : 'Navigated to Route');
@@ -19856,9 +20039,10 @@ dialog.zf-closing::backdrop {
 
   function getScopedAuditLogs() {
     const raw = (S && Array.isArray(S.auditLogs)) ? S.auditLogs : [];
-    const myEmail = ((typeof _platformContext !== 'undefined' && _platformContext && _platformContext.userEmail) || '').toLowerCase();
-    const isOwner = Boolean(typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner)
-      || (myEmail === 'superduperadmin.zestflowos@gmail.com');
+    const myEmail = ((typeof _platformContext !== 'undefined' && _platformContext && _platformContext.userEmail)
+      || (typeof verifiedAuthUser !== 'undefined' && verifiedAuthUser && verifiedAuthUser.email)
+      || '').toLowerCase();
+    const isOwner = resolveIsSuperAdminActor(myEmail);
     const role = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.serverRole) || 'staff';
     const myOrg = ((typeof _platformContext !== 'undefined' && _platformContext && _platformContext.orgName) || '').toLowerCase();
 
@@ -19870,12 +20054,7 @@ dialog.zf-closing::backdrop {
       const code = Number(m.status_code || (String(l.action || '').toLowerCase().includes('denied') || String(l.action || '').toLowerCase().includes('block') ? 403 : 200));
       const rawActor = String(l.actor || m.actor || '');
       const rawActorEmail = String(m.actor_email || l.actorEmail || myEmail || '').toLowerCase();
-      const isSuperAdminActor = isOwner
-        || rawActorEmail === 'superduperadmin.zestflowos@gmail.com'
-        || rawActor.toLowerCase().includes('super-admin')
-        || rawActor.toLowerCase().includes('platform owner')
-        || rawActor.toLowerCase().includes('mohammed ali quadri')
-        || (typeof verifiedAuthUser !== 'undefined' && verifiedAuthUser && verifiedAuthUser.email && verifiedAuthUser.email.toLowerCase() === 'superduperadmin.zestflowos@gmail.com');
+      const isSuperAdminActor = isOwner || resolveIsSuperAdminActor(rawActorEmail, rawActor);
       const tier = isSuperAdminActor ? 0
         : ((typeof m.tier === 'number') ? m.tier : (role === 'org_admin' ? 1 : (role === 'branch_manager' ? 2 : 3)));
       return {
@@ -19916,7 +20095,7 @@ dialog.zf-closing::backdrop {
       }
     } catch (e) {}
     const all = getScopedAuditLogs();
-    const isOwner = Boolean(typeof _platformContext !== 'undefined' && _platformContext && _platformContext.isPlatformOwner);
+    const isOwner = resolveIsSuperAdminActor();
     const role = (typeof _platformContext !== 'undefined' && _platformContext && _platformContext.serverRole) || 'staff';
     const scopeLabel = isOwner
       ? 'Tier 0 Global Scope (All Organizations)'
@@ -20014,7 +20193,7 @@ dialog.zf-closing::backdrop {
               '<div class="zf-siem-ftitle">Search Telemetry</div>' +
               '<div style="position:relative">' +
                 '<input type="text" id="siemSearchInp" value="' + esc(_siemUiState.q) + '" placeholder="Actor, title, target, hash..." data-act-input="siem-search" class="zf-siem-input" style="padding-right:24px">' +
-                (_siemUiState.q ? '<button type="button" data-act="siem-clear-search" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;font-size:12px;padding:0">✕</button>' : '') +
+                (_siemUiState.q ? '<button type="button" data-act="siem-clear-search" aria-label="Clear search" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center">' + icon('x', 12) + '</button>' : '') +
               '</div>' +
             '</div>' +
 
@@ -20219,7 +20398,7 @@ dialog.zf-closing::backdrop {
             '<span>Verify SHA-512 Chain</span>' +
           '</button>' +
           '<button type="button" class="btn sm" data-act="audit-export-xlsx" style="background:#10b981;color:#fff;border:none;font-weight:700;border-radius:8px;padding:6px 14px">Export .XLSX</button>' +
-          '<button type="button" class="btn sm" data-act="audit-export-csv" style="border:1px solid var(--line);background:var(--surface);font-weight:600;border-radius:8px;padding:6px 14px">📄 Export CSV</button>' +
+          '<button type="button" class="btn sm" data-act="audit-export-csv" style="border:1px solid var(--line);background:var(--surface);font-weight:600;border-radius:8px;padding:6px 14px;display:inline-flex;align-items:center;gap:6px">' + icon('file-spreadsheet', 13) + '<span>Export CSV</span></button>' +
         '</div>' +
       '</div>' +
 
@@ -20797,7 +20976,7 @@ dialog.zf-closing::backdrop {
             <svg class="i" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);width:13px;height:13px;color:var(--muted);pointer-events:none"><use href="#i-search"/></svg>
             <input type="text" id="qPaySearch" placeholder="Search invoice #, client, ref..." value="${esc(ui.payFilterQ||'')}" data-act-input="pay-filter-search" style="height:32px;padding:4px 10px 4px 30px;font-size:12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);width:100%;box-sizing:border-box">
           </div>
-          <select data-act-change="pay-filter-method" style="height:32px;padding:2px 28px 2px 10px;font-size:12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);width:auto;min-width:150px;flex:0 0 auto">
+          <select data-act-change="pay-filter-method" style="height:32px;padding:2px 10px;font-size:12px;border-radius:8px;border:1px solid var(--line);background-color:var(--surface);color:var(--text);width:auto;min-width:150px;flex:0 0 auto">
             <option value="all" ${(!ui.payFilterMethod || ui.payFilterMethod==='all')?'selected':''}>All Methods</option>
             <option value="upi" ${ui.payFilterMethod==='upi'?'selected':''}>UPI</option>
             <option value="bank" ${ui.payFilterMethod==='bank'?'selected':''}>Bank Transfer</option>
@@ -20806,11 +20985,11 @@ dialog.zf-closing::backdrop {
           </select>
           <div style="display:inline-flex;align-items:center;gap:6px;flex:0 0 auto">
             <span style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase">From</span>
-            <input type="date" value="${esc(ui.payDateStart||'')}" data-act-change="pay-date-start" title="Filter From Date" style="height:32px;padding:2px 8px;font-size:11.5px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);width:auto;flex:0 0 auto">
+            <input type="date" value="${esc(ui.payDateStart||'')}" data-act-change="pay-date-start" title="Filter From Date" style="height:32px;padding:2px 28px 2px 8px;font-size:11.5px;border-radius:8px;border:1px solid var(--line);background-color:var(--surface);color:var(--text);width:auto;flex:0 0 auto">
           </div>
           <div style="display:inline-flex;align-items:center;gap:6px;flex:0 0 auto">
             <span style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase">To</span>
-            <input type="date" value="${esc(ui.payDateEnd||'')}" data-act-change="pay-date-end" title="Filter To Date" style="height:32px;padding:2px 8px;font-size:11.5px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);width:auto;flex:0 0 auto">
+            <input type="date" value="${esc(ui.payDateEnd||'')}" data-act-change="pay-date-end" title="Filter To Date" style="height:32px;padding:2px 28px 2px 8px;font-size:11.5px;border-radius:8px;border:1px solid var(--line);background-color:var(--surface);color:var(--text);width:auto;flex:0 0 auto">
           </div>
           ${(ui.payFilterQ || (ui.payFilterMethod && ui.payFilterMethod!=='all') || ui.payDateStart || ui.payDateEnd) ? `<button type="button" class="btn sm ghost" data-act="pay-filter-clear" style="font-size:11px;padding:2px 10px;height:32px;display:inline-flex;align-items:center;gap:4px">${icon('x', 12)}<span>Reset</span></button>` : ''}
         </div>
@@ -21201,7 +21380,7 @@ dialog.zf-closing::backdrop {
     return `<div class="instructions-page" style="max-width:100%;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:24px">
       <div class="page-h">
         <div class="page-h-title">
-          <h1 style="display:flex;align-items:center;gap:10px"><span>📘</span> ZestFlow OS — User Guide &amp; Master Operating Manual</h1>
+          <h1 style="display:flex;align-items:center;gap:10px">${icon('book', 20)}<span>ZestFlow OS — User Guide &amp; Master Operating Manual</span></h1>
           <p>Everything you need to know to create invoices, reconcile cashflow, track clients, and receive payments easily — zero technical skills required!</p>
         </div>
         <div class="page-h-acts">
@@ -21213,7 +21392,7 @@ dialog.zf-closing::backdrop {
       <!-- Quick Start in 3 Easy Steps -->
       <section class="card" style="background:linear-gradient(135deg,rgba(2,132,199,0.06),rgba(245,158,11,0.04));border-color:rgba(2,132,199,0.2)">
         <h2 style="display:flex;align-items:center;gap:8px;font-size:17px;color:var(--text);margin-top:0">
-          <span>⚡</span> Quick Start: How to Create Your First Client Invoice in 60 Seconds
+          ${icon('zap', 17)}<span>Quick Start: How to Create Your First Client Invoice in 60 Seconds</span>
         </h2>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px">
           <div style="background:var(--surface-2);padding:18px;border-radius:12px;border:1px solid var(--line-2)">
@@ -21236,8 +21415,8 @@ dialog.zf-closing::backdrop {
 
       <!-- Detailed Breakdown of Every Page & Tab -->
       <section class="card">
-        <h2 style="font-size:17px;color:var(--text);margin-top:0;border-bottom:1px solid var(--line);padding-bottom:12px">
-          🧭 Complete Tour: What Every Page &amp; Tab Contains
+        <h2 style="font-size:17px;color:var(--text);margin-top:0;border-bottom:1px solid var(--line);padding-bottom:12px;display:flex;align-items:center;gap:8px">
+          ${icon('globe', 17)}<span>Complete Tour: What Every Page &amp; Tab Contains</span>
         </h2>
         <div style="display:flex;flex-direction:column;gap:18px;margin-top:16px">
           <div style="border-left:4px solid #f59e0b;padding-left:16px">
@@ -21251,7 +21430,7 @@ dialog.zf-closing::backdrop {
 
           <div style="border-left:4px solid #0284c7;padding-left:16px">
             <h3 style="font-size:15px;margin:0 0 4px;color:var(--text);display:flex;align-items:center;gap:8px">
-              <span>🧾</span> 2. Invoices / Split-View
+              ${icon('doc', 14)}<span>2. Invoices / Split-View</span>
             </h3>
             <p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin:0">
               A master ledger list of every invoice you've ever created. Allows filtering by status (All, Sent, Due, Paid, Overdue, Void), instant search by client name or invoice number, and opening the Inspector pane to view local audit activity logs, duplicate invoices, or record partial payments.
@@ -21269,7 +21448,7 @@ dialog.zf-closing::backdrop {
 
           <div style="border-left:4px solid #8b5cf6;padding-left:16px">
             <h3 style="font-size:15px;margin:0 0 4px;color:var(--text);display:flex;align-items:center;gap:8px">
-              <span>👥</span> 4. Clients Directory
+              ${icon('users', 14)}<span>4. Clients Directory</span>
             </h3>
             <p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin:0">
               Zero manual setup required! As soon as you type a client on any invoice, ZestFlow OS automatically aggregates their total lifetime billing, outstanding unpaid balances, address, and contact details into a clean customer profile.
@@ -21287,7 +21466,7 @@ dialog.zf-closing::backdrop {
 
           <div style="border-left:4px solid #64748b;padding-left:16px">
             <h3 style="font-size:15px;margin:0 0 4px;color:var(--text);display:flex;align-items:center;gap:8px">
-              <span>' + icon('cog', 14) + '</span> 6. Settings &amp; Reports
+              <span>${icon('cog', 14)}</span> 6. Settings &amp; Reports
             </h3>
             <p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin:0">
               Customize your business identity: company name, address, tax IDs (GSTIN, TRN, VAT), digital signature pad, brand logo, preferred currency, UPI ID (for Indian QR payments), ZATCA E-Invoice toggle (Saudi Arabia QR), theme customization (Dark Obsidian vs Daylight), and custom A4 paper accent color.
@@ -21303,19 +21482,19 @@ dialog.zf-closing::backdrop {
         </h2>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px;margin-top:16px">
           <div style="background:var(--surface-2);padding:16px;border-radius:12px;border:1px solid var(--line-2)">
-            <strong style="color:#0284c7;font-size:13.5px;display:block;margin-bottom:6px">❓ Where is my invoice data stored?</strong>
+            <strong style="color:#0284c7;font-size:13.5px;display:flex;align-items:center;gap:6px;margin-bottom:6px">${icon('help-circle', 15)}<span>Where is my invoice data stored?</span></strong>
             <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.5">100% inside your browser's private offline vault (localStorage &amp; IndexedDB). No third-party server ever reads your client lists, prices, or bank account numbers. It even works completely offline without internet!</p>
           </div>
           <div style="background:var(--surface-2);padding:16px;border-radius:12px;border:1px solid var(--line-2)">
-            <strong style="color:#10b981;font-size:13.5px;display:block;margin-bottom:6px">❓ How does India GST split work?</strong>
+            <strong style="color:#10b981;font-size:13.5px;display:flex;align-items:center;gap:6px;margin-bottom:6px">${icon('help-circle', 15)}<span>How does India GST split work?</span></strong>
             <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.5">Set Tax Regime to "GST (India)" in Settings. When your business state matches your client's place of supply (e.g. Telangana to Telangana), ZestFlow splits tax 50/50 into CGST + SGST. For inter-state clients (e.g. Telangana to Maharashtra), it allocates 100% to IGST automatically.</p>
           </div>
           <div style="background:var(--surface-2);padding:16px;border-radius:12px;border:1px solid var(--line-2)">
-            <strong style="color:#f59e0b;font-size:13.5px;display:block;margin-bottom:6px">❓ What are UPI &amp; ZATCA QR codes?</strong>
+            <strong style="color:#f59e0b;font-size:13.5px;display:flex;align-items:center;gap:6px;margin-bottom:6px">${icon('help-circle', 15)}<span>What are UPI &amp; ZATCA QR codes?</span></strong>
             <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.5">For India (INR), adding your UPI ID generates a dynamic vector QR code that customers scan with GPay/PhonePe to pay the exact outstanding amount. For Saudi Arabia / KSA, ZestFlow produces standard TLV Base64 QR codes compliant with official ZATCA e-invoicing laws.</p>
           </div>
           <div style="background:var(--surface-2);padding:16px;border-radius:12px;border:1px solid var(--line-2)">
-            <strong style="color:#8b5cf6;font-size:13.5px;display:block;margin-bottom:6px">❓ Can I switch between Invowise &amp; CashFund?</strong>
+            <strong style="color:#8b5cf6;font-size:13.5px;display:flex;align-items:center;gap:6px;margin-bottom:6px">${icon('help-circle', 15)}<span>Can I switch between Invowise &amp; CashFund?</span></strong>
             <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.5">Yes! Open <strong>Settings</strong>, locate "Interface Architecture", and toggle between <strong>Invowise</strong> (Warm Amber &amp; Bento Matrix) and <strong>CashFund</strong> (Fintech Navy &amp; Flowing Wave Chart) anytime. Your data stays completely intact.</p>
           </div>
         </div>
@@ -21327,7 +21506,7 @@ dialog.zf-closing::backdrop {
     return `<div class="about-page" style="max-width:100%;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:24px">
       <div class="page-h">
         <div class="page-h-title">
-          <h1 style="display:flex;align-items:center;gap:10px"><span>💎</span> About ZestFlow OS &amp; The Developer</h1>
+          <h1 style="display:flex;align-items:center;gap:10px">${icon('sparkles', 20)}<span>About ZestFlow OS &amp; The Developer</span></h1>
           <p>The story, design philosophy, competitive advantages, and the visionary engineer behind the next-generation global invoicing operating system.</p>
         </div>
         <div class="page-h-acts">
@@ -21352,17 +21531,17 @@ dialog.zf-closing::backdrop {
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:10px">
           <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:4px 12px;border-radius:99px;font-size:11.5px;font-weight:600">100% Offline Vault Privacy</span>
-          <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:4px 12px;border-radius:99px;font-size:11.5px;font-weight:600">⚡ 100/100 Torture Benchmark Passed</span>
-          <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:4px 12px;border-radius:99px;font-size:11.5px;font-weight:600">🌍 4 Native Global Languages + RTL</span>
-          <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:4px 12px;border-radius:99px;font-size:11.5px;font-weight:600">🇮🇳 GST Place of Supply Matrix</span>
-          <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:4px 12px;border-radius:99px;font-size:11.5px;font-weight:600">🇸🇦 ZATCA E-Invoice Compliant</span>
+          <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:4px 12px;border-radius:99px;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px">${icon('zap', 12)}<span>100/100 Torture Benchmark Passed</span></span>
+          <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:4px 12px;border-radius:99px;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px">${icon('globe', 12)}<span>4 Native Global Languages + RTL</span></span>
+          <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:4px 12px;border-radius:99px;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px">${icon('shield-check', 12)}<span>GST Place of Supply Matrix</span></span>
+          <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:4px 12px;border-radius:99px;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px">${icon('qr-code', 12)}<span>ZATCA E-Invoice Compliant</span></span>
         </div>
       </section>
 
       <!-- Competitive Matrix Table: Why ZestFlow Tops Global Competitors -->
       <section class="card">
-        <h2 style="font-size:17px;color:var(--text);margin-top:0;border-bottom:1px solid var(--line);padding-bottom:12px">
-          🏆 Global Comparison: Why ZestFlow OS Tops Legacy SaaS Leaders
+        <h2 style="font-size:17px;color:var(--text);margin-top:0;border-bottom:1px solid var(--line);padding-bottom:12px;display:flex;align-items:center;gap:8px">
+          ${icon('sparkles', 17)}<span>Global Comparison: Why ZestFlow OS Tops Legacy SaaS Leaders</span>
         </h2>
         <div style="overflow-x:auto;margin-top:14px">
           <table class="invo-tbl" style="width:100%;font-size:12.5px;border-collapse:collapse">
@@ -21446,15 +21625,15 @@ dialog.zf-closing::backdrop {
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:20px;border-top:1px solid var(--line-2);padding-top:20px">
           <div style="background:var(--surface-2);padding:14px;border-radius:10px;border:1px solid var(--line)">
-            <strong style="color:var(--text);font-size:13px;display:block;margin-bottom:4px">🎯 Relentless Perfectionism</strong>
+            <strong style="color:var(--text);font-size:13px;display:flex;align-items:center;gap:6px;margin-bottom:4px">${icon('shield-check', 14)}<span>Relentless Perfectionism</span></strong>
             <span style="font-size:12px;color:var(--muted);line-height:1.5;display:block">Zero tolerance for UI glitches, clipped dialogs, or math rounding errors. Every single pixel and edge case is surgically audited.</span>
           </div>
           <div style="background:var(--surface-2);padding:14px;border-radius:10px;border:1px solid var(--line)">
-            <strong style="color:var(--text);font-size:13px;display:block;margin-bottom:4px">🧠 Deep Systemic Vision</strong>
+            <strong style="color:var(--text);font-size:13px;display:flex;align-items:center;gap:6px;margin-bottom:4px">${icon('sparkles', 14)}<span>Deep Systemic Vision</span></strong>
             <span style="font-size:12px;color:var(--muted);line-height:1.5;display:block">Mastery in turning high-level product goals into enterprise-grade software architectures backed by automated benchmarks.</span>
           </div>
           <div style="background:var(--surface-2);padding:14px;border-radius:10px;border:1px solid var(--line)">
-            <strong style="color:var(--text);font-size:13px;display:block;margin-bottom:4px">🌍 Cultural &amp; Linguistic Empathy</strong>
+            <strong style="color:var(--text);font-size:13px;display:flex;align-items:center;gap:6px;margin-bottom:4px">${icon('globe', 14)}<span>Cultural &amp; Linguistic Empathy</span></strong>
             <span style="font-size:12px;color:var(--muted);line-height:1.5;display:block">Pioneered native Arabic, Urdu Nastaliq, and Telugu typography alongside English, bringing true global financial inclusion.</span>
           </div>
         </div>
@@ -21462,7 +21641,7 @@ dialog.zf-closing::backdrop {
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)">
           <span style="font-size:12px;color:var(--muted)">Executive &amp; Technical Inquiries:</span>
           <div style="display:flex;gap:10px">
-            <a href="mailto:support@zestflow.com" class="btn sm" style="text-decoration:none">✉️ support@zestflow.com</a>
+            <a href="mailto:support@zestflow.com" class="btn sm" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px">${icon('mail', 13)}<span>support@zestflow.com</span></a>
             <a href="mailto:enterprise@zestflow.com" class="btn sm primary" style="text-decoration:none">Enterprise Inquiries</a>
           </div>
         </div>
@@ -21594,11 +21773,11 @@ dialog.zf-closing::backdrop {
         <div class="g2">${sfld('Your state / province (for GST)','business.state',{dir:1,ph:'Telangana'})}${ssel('Default tax regime','business.taxRegime',[['simple','Standard (Single tax)'],['gst_in','India GST (CGST/SGST/IGST)']])}</div>
         
         <div class="g2">${sfld('UPI ID (for instant QR payment)','business.upiId',{dir:1,ph:'merchant@upi or name@okhdfcbank'})}${sfld('Online payment link','business.paymentLink',{dir:1,ph:'https://rzp.io/l/... or stripe.com/...'})}</div>
-        <div style="display:flex;align-items:center;gap:12px;margin:4px 0;padding:10px 14px;background:var(--surface-2);border-radius:10px;border:1px solid var(--line-2)">
+        <div style="display:flex;align-items:center;gap:12px;margin:4px 0;padding:10px 14px;background:var(--surface-2);border-radius:10px;border:1px solid var(--line-2);flex-wrap:wrap">
           <div style="width:44px;height:44px;background:#ffffff;border-radius:8px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0">
-            ${b.upiQrImage ? `<img src="${esc(b.upiQrImage)}" style="width:100%;height:100%;object-fit:contain">` : `<span style="font-size:20px">📱</span>`}
+            ${b.upiQrImage ? `<img src="${esc(b.upiQrImage)}" style="width:100%;height:100%;object-fit:contain">` : `<span style="color:#0f172a;display:inline-flex;align-items:center;justify-content:center">${icon('qr-code', 20)}</span>`}
           </div>
-          <div style="flex:1">
+          <div style="flex:1;min-width:160px">
             <div style="font-size:12px;font-weight:700;color:var(--text)">UPI QR Settlement Engine</div>
             <div style="font-size:11px;color:var(--muted)">Auto-generates dynamic vector QR for exact bill amount or use your branded GPay card</div>
           </div>
@@ -21618,7 +21797,7 @@ dialog.zf-closing::backdrop {
         <label class="f"><span>Default notes or terms</span><textarea data-s="defaults.notes" dir="auto" rows="2" placeholder="Thank you for your business.">${esc(S.settings.defaults.notes)}</textarea></label>
       </div></section>
       <section class="card"><h2>Signature</h2>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="set-sig-grid">
           <div>
             <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--text)">1. Authorised Signature</div>
             <div class="sigbox" style="flex-direction:column;align-items:stretch">
@@ -21875,7 +22054,7 @@ dialog.zf-closing::backdrop {
         <!-- Top Studio Header Bar -->
         <div style="padding:16px 24px;border-bottom:1px solid var(--line-2);display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface)">
           <div style="display:flex;align-items:center;gap:12px;min-width:0">
-            <div style="width:38px;height:38px;border-radius:10px;background:rgba(2,132,199,0.12);color:#0284c7;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0">🏢</div>
+            <div style="width:38px;height:38px;border-radius:10px;background:rgba(2,132,199,0.12);color:#0284c7;display:flex;align-items:center;justify-content:center;flex-shrink:0">${icon('building', 19)}</div>
             <div style="min-width:0">
               <h2 style="font-size:16px;font-weight:700;color:var(--text);margin:0 0 2px;letter-spacing:-0.02em">Workspace Identity &amp; Tax Studio</h2>
               <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Set up your official branding, tax identity, and payment details so every invoice is client-ready from day one.</p>
@@ -21984,13 +22163,13 @@ dialog.zf-closing::backdrop {
             <div style="display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px">
               <label style="display:flex;flex-direction:column;gap:4px">
                 <span style="font-size:11px;font-weight:700;letter-spacing:0.03em;color:var(--muted);text-transform:uppercase">Default Currency</span>
-                <select id="wsCurrency" style="height:36px;font-size:13px;border-radius:10px;padding:6px 10px;background:var(--surface-2);border:1px solid var(--line-2);color:var(--text);box-sizing:border-box;width:100%">
+                <select id="wsCurrency" style="height:36px;font-size:13px;border-radius:10px;padding:6px 10px;background-color:var(--surface-2);border:1px solid var(--line-2);color:var(--text);box-sizing:border-box;width:100%">
                   ${['INR','USD','EUR','GBP','SAR','AED','SGD','CAD','AUD'].map(c => `<option value="${c}"${(d.currency||'INR')===c?' selected':''}>${c}</option>`).join('')}
                 </select>
               </label>
               <label style="display:flex;flex-direction:column;gap:4px">
                 <span style="font-size:11px;font-weight:700;letter-spacing:0.03em;color:var(--muted);text-transform:uppercase">Tax Regime</span>
-                <select id="wsTaxRegime" style="height:36px;font-size:13px;border-radius:10px;padding:6px 10px;background:var(--surface-2);border:1px solid var(--line-2);color:var(--text);box-sizing:border-box;width:100%">
+                <select id="wsTaxRegime" style="height:36px;font-size:13px;border-radius:10px;padding:6px 10px;background-color:var(--surface-2);border:1px solid var(--line-2);color:var(--text);box-sizing:border-box;width:100%">
                   <option value="gst_in"${b.taxRegime==='gst_in'?' selected':''}>India GST (CGST/SGST/IGST)</option>
                   <option value="simple"${b.taxRegime==='simple'?' selected':''}>Simple Tax / VAT</option>
                 </select>
@@ -22031,7 +22210,7 @@ dialog.zf-closing::backdrop {
         <!-- Top Studio Header Bar -->
         <div style="padding:16px 24px;border-bottom:1px solid var(--line-2);display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface)">
           <div style="display:flex;align-items:center;gap:12px;min-width:0">
-            <div style="width:38px;height:38px;border-radius:10px;background:rgba(2,132,199,0.12);color:#0284c7;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0">☁️</div>
+            <div style="width:38px;height:38px;border-radius:10px;background:rgba(2,132,199,0.12);color:#0284c7;display:flex;align-items:center;justify-content:center;flex-shrink:0">${icon('cloud', 19)}</div>
             <div style="min-width:0">
               <h2 style="font-size:16px;font-weight:700;color:var(--text);margin:0 0 2px;letter-spacing:-0.02em">Workspace Storage Architecture</h2>
               <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Select how and where your invoices, financial records, and business assets should be kept.</p>
@@ -22054,7 +22233,7 @@ dialog.zf-closing::backdrop {
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
               <div style="font-weight:700;font-size:13.5px;color:var(--text);display:flex;align-items:center;gap:10px">
                 <input type="radio" name="ws_opt_mode" value="session" ${curMode==='session'?'checked':''} style="accent-color:#0284c7;width:15px;height:15px">
-                <span style="font-size:16px">⚡</span>
+                ${icon('zap', 16)}
                 <span>Option 1: Temporary Browser Session</span>
               </div>
               <span style="font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(100,116,139,0.15);color:#64748b;letter-spacing:0.02em">RAM + SessionStorage · Ephemeral</span>
@@ -23247,7 +23426,7 @@ dialog.zf-closing::backdrop {
 
       if (actionsHost) {
         actionsHost.innerHTML = `
-          <button type="button" class="btn sm" data-act="sim-open-wa" style="background:#25d366;color:#fff;border:none;font-weight:700">🚀 Open in WhatsApp Web</button>
+          <button type="button" class="btn sm" data-act="sim-open-wa" style="background:#25d366;color:#fff;border:none;font-weight:700;display:inline-flex;align-items:center;gap:6px">${icon('send', 13)}<span>Open in WhatsApp Web</span></button>
           <button type="button" class="btn sm" data-act="sim-copy-text" style="font-weight:600">Copy Clean Text</button>
         `;
       }
@@ -23297,7 +23476,7 @@ dialog.zf-closing::backdrop {
 
       if (actionsHost) {
         actionsHost.innerHTML = `
-          <button type="button" class="btn sm" data-act="sim-open-mail" style="background:#0284c7;color:#fff;border:none;font-weight:700">✉️ Open in Email Client</button>
+          <button type="button" class="btn sm" data-act="sim-open-mail" style="background:#0284c7;color:#fff;border:none;font-weight:700;display:inline-flex;align-items:center;gap:6px">${icon('mail', 13)}<span>Open in Email Client</span></button>
           <button type="button" class="btn sm" data-act="sim-copy-text" style="font-weight:600">Copy Email Message</button>
         `;
       }
@@ -23488,7 +23667,7 @@ dialog.zf-closing::backdrop {
       html += `
         <div class="cmd-palette-item ${isActive ? 'active' : ''}" data-cmd-idx="${idx}" data-act="select-cmd-item" role="option" aria-selected="${isActive}">
           <div style="display:flex;align-items:center;gap:10px">
-            <span class="cmd-palette-icon">⚡</span>
+            <span class="cmd-palette-icon">${icon('zap', 15)}</span>
             <span class="cmd-palette-title">${esc(item.title)}</span>
           </div>
           <kbd class="cmd-kbd-sm">↵</kbd>
@@ -24077,7 +24256,7 @@ dialog.zf-closing::backdrop {
           if (t.id === 'siemFromDate') _siemUiState.fromDate = val;
           if (t.id === 'siemToDate') _siemUiState.toDate = val;
           _siemUiState.datePreset = 'custom';
-          if (typeof render === 'function') render();
+          setTimeout(function () { if (typeof render === 'function') render(); }, 0);
         }
       }
       return;
@@ -24236,7 +24415,7 @@ dialog.zf-closing::backdrop {
         if (t.id === 'siemFromDate') _siemUiState.fromDate = val;
         if (t.id === 'siemToDate') _siemUiState.toDate = val;
         _siemUiState.datePreset = 'custom';
-        if (typeof render === 'function') render();
+        setTimeout(function () { if (typeof render === 'function') render(); }, 0);
       }
       return;
     }
@@ -24373,7 +24552,7 @@ dialog.zf-closing::backdrop {
     }
     if(t.dataset.actChange==='pay-date-start'){
       ui.payDateStart = t.value;
-      render();
+      setTimeout(function () { if (typeof render === 'function') render(); }, 0);
     }
     if(t.dataset.actChange==='period-custom-range'){
       const s = $('#periodCustomStart') ? $('#periodCustomStart').value : '';
@@ -24383,7 +24562,7 @@ dialog.zf-closing::backdrop {
     }
     if(t.dataset.actChange==='pay-date-end'){
       ui.payDateEnd = t.value;
-      render();
+      setTimeout(function () { if (typeof render === 'function') render(); }, 0);
     }
     if(t.dataset.actChange==='terms'&&ed&&t.value!==''){
       if (ed.inv.status === 'sent' || (typeof effStatus === 'function' && effStatus(ed.inv) === 'paid') || ed.inv.status === 'paid') {
@@ -24892,7 +25071,7 @@ dialog.zf-closing::backdrop {
           if (verified) {
             ui._auditVerifyResultHTML = '<div style="margin:16px 0;padding:14px 18px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.35);border-radius:10px;display:flex;align-items:center;justify-content:space-between;color:#10b981">' +
               '<div style="display:flex;align-items:center;gap:12px">' +
-                '<span style="font-size:20px">🛡️</span>' +
+                '<span style="display:inline-flex;align-items:center;flex-shrink:0">' + icon('shield-check', 18) + '</span>' +
                 '<div>' +
                   '<strong style="font-size:14px;color:#10b981">Chain Verified (' + entryCount + ' entries · 0 Tampering)</strong>' +
                   '<div style="font-size:11.5px;color:var(--text);opacity:0.85;margin-top:2px">Cryptographic SHA-512 block linkage intact. 100% compliance with MCA &amp; GST statutory anti-tamper standards.</div>' +
@@ -24904,7 +25083,7 @@ dialog.zf-closing::backdrop {
           } else {
             ui._auditVerifyResultHTML = '<div style="margin:16px 0;padding:14px 18px;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.4);border-radius:10px;display:flex;align-items:center;justify-content:space-between;color:#ef4444">' +
               '<div style="display:flex;align-items:center;gap:12px">' +
-                '<span style="font-size:20px">⚠️</span>' +
+                '<span style="display:inline-flex;align-items:center;flex-shrink:0">' + icon('alert', 18) + '</span>' +
                 '<div>' +
                   '<strong style="font-size:14px;color:#ef4444">Chain Verification Warning: Inconsistency Detected (Seq #' + (brokenSeq || '?') + ')</strong>' +
                   '<div style="font-size:11.5px;color:var(--text);opacity:0.85;margin-top:2px">Cryptographic digest mismatch detected in hash sequence. Export logs immediately for audit reconciliation.</div>' +
@@ -26458,7 +26637,10 @@ dialog.zf-closing::backdrop {
         const dlg = $('#branchSelectorDlg') || (b && b.closest('dialog'));
         if (dlg) {
           closeDialogSmooth(dlg);
-          try { if (dlg.open) dlg.close(); } catch (_) {}
+          try {
+            if (dlg.open) dlg.close();
+            else if (typeof dlg.removeAttribute === 'function') dlg.removeAttribute('open');
+          } catch (_) {}
         }
         break;
       }
@@ -27723,6 +27905,10 @@ Direct Link: https://zestflow.app/pay/${inv.id}`;
       case 'shortcuts-dlg-close':{
         const dlg=$('#shortcutsDlg');
         if(dlg)closeDialogSmooth(dlg);
+        break;
+      }
+      case 'dismiss-banner':{
+        if (b && b.parentElement) b.parentElement.remove();
         break;
       }
       case 'dismiss-guide-banner':{

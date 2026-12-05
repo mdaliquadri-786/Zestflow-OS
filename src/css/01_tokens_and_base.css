@@ -750,32 +750,54 @@
   }
   textarea{height:auto;min-height:80px;padding:10px 12px;resize:vertical;line-height:1.5}
   select{
-    appearance:none;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239ca3b4' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat:no-repeat;
-    background-position:right 12px center;
-    padding-right:32px;
+    appearance:auto;
+    padding-right:12px;
   }
   input:hover,select:hover,textarea:hover{border-color:var(--line-3)}
   input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
   input[aria-invalid="true"]{border-color:var(--danger)}
   input::placeholder,textarea::placeholder{color:var(--faint)}
   input[type=checkbox]{width:17px;height:17px;accent-color:var(--gold)}
-  input[type=date]{color-scheme:light dark}
-  :root, html[data-theme="dark"] {
+  html[data-theme="dark"] {
     color-scheme: dark !important;
   }
-  html[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator,
-  :root:not([data-theme="light"]) input[type="date"]::-webkit-calendar-picker-indicator,
-  .zf-siem-rail input[type="date"]::-webkit-calendar-picker-indicator,
-  .pay-filter-toolbar input[type="date"]::-webkit-calendar-picker-indicator {
-    filter: invert(0.9) brightness(1.1) !important;
-    opacity: 0.85 !important;
-    cursor: pointer;
+  html[data-theme="light"] {
+    color-scheme: light !important;
   }
-  html[data-theme="light"] input[type="date"]::-webkit-calendar-picker-indicator {
-    filter: none !important;
-    opacity: 0.65 !important;
+  html[data-theme="dark"] input[type="date"],
+  html[data-theme="dark"] input[type="month"],
+  html[data-theme="dark"] input[type="time"],
+  :root:not([data-theme="light"]) input[type="date"],
+  :root:not([data-theme="light"]) input[type="month"],
+  :root:not([data-theme="light"]) input[type="time"] {
+    color-scheme: dark !important;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2214%22%20height%3D%2214%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e2e8f0%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cline%20x1%3D%2216%22%20y1%3D%222%22%20x2%3D%2216%22%20y2%3D%226%22%2F%3E%3Cline%20x1%3D%228%22%20y1%3D%222%22%20x2%3D%228%22%20y2%3D%226%22%2F%3E%3Cline%20x1%3D%223%22%20y1%3D%2210%22%20x2%3D%2221%22%20y2%3D%2210%22%2F%3E%3C%2Fsvg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 8px center !important;
+    background-size: 14px 14px !important;
+    padding-right: 28px !important;
+  }
+  html[data-theme="light"] input[type="date"],
+  html[data-theme="light"] input[type="month"],
+  html[data-theme="light"] input[type="time"] {
+    color-scheme: light !important;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2214%22%20height%3D%2214%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23475569%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cline%20x1%3D%2216%22%20y1%3D%222%22%20x2%3D%2216%22%20y2%3D%226%22%2F%3E%3Cline%20x1%3D%228%22%20y1%3D%222%22%20x2%3D%228%22%20y2%3D%226%22%2F%3E%3Cline%20x1%3D%223%22%20y1%3D%2210%22%20x2%3D%2221%22%20y2%3D%2210%22%2F%3E%3C%2Fsvg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 8px center !important;
+    background-size: 14px 14px !important;
+    padding-right: 28px !important;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="month"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    opacity: 0 !important;
+    position: relative;
+    right: -4px;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
   }
   /* Payment Filter Toolbar Horizontal Single Row */
   .pay-filter-toolbar {
@@ -783,19 +805,28 @@
     flex-wrap: wrap !important;
     align-items: center !important;
     gap: 10px !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .pay-filter-toolbar > * {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
   }
   .pay-filter-toolbar select {
     width: auto !important;
     min-width: 150px !important;
     flex: 0 0 auto !important;
     height: 32px !important;
-    padding-right: 28px !important;
+    padding-right: 10px !important;
   }
   .pay-filter-toolbar input[type="date"] {
     width: auto !important;
+    min-width: 136px !important;
     flex: 0 0 auto !important;
     height: 32px !important;
-    padding: 2px 8px !important;
+    padding: 2px 28px 2px 8px !important;
   }
   .pay-filter-toolbar .pay-search-box {
     flex: 1 1 220px !important;
@@ -2067,6 +2098,21 @@ dialog.zf-closing::backdrop {
     .it{grid-template-columns:1fr 1fr;grid-template-areas:"d d" "h h" "q r" "a x"}
     .it .it-d{grid-area:d}.it .it-hsn{grid-area:h}.it .it-q{grid-area:q}.it .it-r{grid-area:r}.it .amt{grid-area:a;justify-content:flex-start}.it .it-x{grid-area:x;justify-self:end}
     .it-h{display:none}
+    .pay-filter-toolbar .pay-search-box {
+      flex: 1 1 100% !important;
+      min-width: 0 !important;
+      width: 100% !important;
+    }
+    .pay-filter-toolbar select,
+    .pay-filter-toolbar > div {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+    .pay-filter-toolbar input[type="date"] {
+      max-width: 100% !important;
+      min-width: 0 !important;
+    }
   }
 
   /* Print: Only the A4 Invoice Paper */
@@ -3493,6 +3539,7 @@ dialog.zf-closing::backdrop {
     min-width: 0;
     max-width: 100%;
     width: 100%;
+    padding-right: 26px !important;
     box-sizing: border-box;
   }
   .zf-siem-stream {

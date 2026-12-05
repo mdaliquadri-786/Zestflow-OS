@@ -111,7 +111,7 @@
           if (t.id === 'siemFromDate') _siemUiState.fromDate = val;
           if (t.id === 'siemToDate') _siemUiState.toDate = val;
           _siemUiState.datePreset = 'custom';
-          if (typeof render === 'function') render();
+          setTimeout(function () { if (typeof render === 'function') render(); }, 0);
         }
       }
       return;
@@ -270,7 +270,7 @@
         if (t.id === 'siemFromDate') _siemUiState.fromDate = val;
         if (t.id === 'siemToDate') _siemUiState.toDate = val;
         _siemUiState.datePreset = 'custom';
-        if (typeof render === 'function') render();
+        setTimeout(function () { if (typeof render === 'function') render(); }, 0);
       }
       return;
     }
@@ -407,7 +407,7 @@
     }
     if(t.dataset.actChange==='pay-date-start'){
       ui.payDateStart = t.value;
-      render();
+      setTimeout(function () { if (typeof render === 'function') render(); }, 0);
     }
     if(t.dataset.actChange==='period-custom-range'){
       const s = $('#periodCustomStart') ? $('#periodCustomStart').value : '';
@@ -417,7 +417,7 @@
     }
     if(t.dataset.actChange==='pay-date-end'){
       ui.payDateEnd = t.value;
-      render();
+      setTimeout(function () { if (typeof render === 'function') render(); }, 0);
     }
     if(t.dataset.actChange==='terms'&&ed&&t.value!==''){
       if (ed.inv.status === 'sent' || (typeof effStatus === 'function' && effStatus(ed.inv) === 'paid') || ed.inv.status === 'paid') {
@@ -926,7 +926,7 @@
           if (verified) {
             ui._auditVerifyResultHTML = '<div style="margin:16px 0;padding:14px 18px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.35);border-radius:10px;display:flex;align-items:center;justify-content:space-between;color:#10b981">' +
               '<div style="display:flex;align-items:center;gap:12px">' +
-                '<span style="font-size:20px">🛡️</span>' +
+                '<span style="display:inline-flex;align-items:center;flex-shrink:0">' + icon('shield-check', 18) + '</span>' +
                 '<div>' +
                   '<strong style="font-size:14px;color:#10b981">Chain Verified (' + entryCount + ' entries · 0 Tampering)</strong>' +
                   '<div style="font-size:11.5px;color:var(--text);opacity:0.85;margin-top:2px">Cryptographic SHA-512 block linkage intact. 100% compliance with MCA &amp; GST statutory anti-tamper standards.</div>' +
@@ -938,7 +938,7 @@
           } else {
             ui._auditVerifyResultHTML = '<div style="margin:16px 0;padding:14px 18px;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.4);border-radius:10px;display:flex;align-items:center;justify-content:space-between;color:#ef4444">' +
               '<div style="display:flex;align-items:center;gap:12px">' +
-                '<span style="font-size:20px">⚠️</span>' +
+                '<span style="display:inline-flex;align-items:center;flex-shrink:0">' + icon('alert', 18) + '</span>' +
                 '<div>' +
                   '<strong style="font-size:14px;color:#ef4444">Chain Verification Warning: Inconsistency Detected (Seq #' + (brokenSeq || '?') + ')</strong>' +
                   '<div style="font-size:11.5px;color:var(--text);opacity:0.85;margin-top:2px">Cryptographic digest mismatch detected in hash sequence. Export logs immediately for audit reconciliation.</div>' +
@@ -2492,7 +2492,10 @@
         const dlg = $('#branchSelectorDlg') || (b && b.closest('dialog'));
         if (dlg) {
           closeDialogSmooth(dlg);
-          try { if (dlg.open) dlg.close(); } catch (_) {}
+          try {
+            if (dlg.open) dlg.close();
+            else if (typeof dlg.removeAttribute === 'function') dlg.removeAttribute('open');
+          } catch (_) {}
         }
         break;
       }
@@ -3757,6 +3760,10 @@ Direct Link: https://zestflow.app/pay/${inv.id}`;
       case 'shortcuts-dlg-close':{
         const dlg=$('#shortcutsDlg');
         if(dlg)closeDialogSmooth(dlg);
+        break;
+      }
+      case 'dismiss-banner':{
+        if (b && b.parentElement) b.parentElement.remove();
         break;
       }
       case 'dismiss-guide-banner':{

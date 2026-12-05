@@ -486,7 +486,7 @@
     if (authState === AUTH_STATES.GUEST) {
       return 'Offline Guest (Local Storage)';
     }
-    return '✕ Unauthenticated';
+    return 'Unauthenticated';
   }
 
   function getAuthProviderName() {
@@ -539,7 +539,7 @@
     if (authState === AUTH_STATES.GUEST) {
       return '<span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:rgba(2,132,199,0.12);border:1px solid rgba(2,132,199,0.3);color:#0284c7;font-size:11px;font-weight:700">Offline Guest</span>';
     }
-    return '<span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:rgba(148,163,184,0.12);border:1px solid rgba(148,163,184,0.3);color:#94a3b8;font-size:11px;font-weight:700">✕ Unauthenticated</span>';
+    return '<span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:rgba(148,163,184,0.12);border:1px solid rgba(148,163,184,0.3);color:#94a3b8;font-size:11px;font-weight:700">' + icon('x', 11) + ' <span>Unauthenticated</span></span>';
   }
 
   function getActiveUserDisplayName() {
@@ -641,7 +641,7 @@
           '<svg class="zf-ic i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>' +
           '<span id="zfOrgWarningBannerText"><strong>Notice:</strong> ' + (typeof esc === 'function' ? esc(bannerText) : bannerText) + '</span>' +
           '</div>' +
-          '<button type="button" class="btn sm icon" onclick="this.parentElement.remove()" aria-label="Dismiss" style="background:transparent;border:none;color:inherit;cursor:pointer;font-size:14px">✕</button>';
+          '<button type="button" class="btn sm icon" data-act="dismiss-banner" aria-label="Dismiss" style="background:transparent;border:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center">' + icon('x', 13) + '</button>';
         document.body.prepend(banner);
       } else {
         const textEl = document.getElementById('zfOrgWarningBannerText');

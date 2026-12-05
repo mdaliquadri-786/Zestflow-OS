@@ -1115,7 +1115,7 @@
 
       if (actionsHost) {
         actionsHost.innerHTML = `
-          <button type="button" class="btn sm" data-act="sim-open-wa" style="background:#25d366;color:#fff;border:none;font-weight:700">🚀 Open in WhatsApp Web</button>
+          <button type="button" class="btn sm" data-act="sim-open-wa" style="background:#25d366;color:#fff;border:none;font-weight:700;display:inline-flex;align-items:center;gap:6px">${icon('send', 13)}<span>Open in WhatsApp Web</span></button>
           <button type="button" class="btn sm" data-act="sim-copy-text" style="font-weight:600">Copy Clean Text</button>
         `;
       }
@@ -1165,7 +1165,7 @@
 
       if (actionsHost) {
         actionsHost.innerHTML = `
-          <button type="button" class="btn sm" data-act="sim-open-mail" style="background:#0284c7;color:#fff;border:none;font-weight:700">✉️ Open in Email Client</button>
+          <button type="button" class="btn sm" data-act="sim-open-mail" style="background:#0284c7;color:#fff;border:none;font-weight:700;display:inline-flex;align-items:center;gap:6px">${icon('mail', 13)}<span>Open in Email Client</span></button>
           <button type="button" class="btn sm" data-act="sim-copy-text" style="font-weight:600">Copy Email Message</button>
         `;
       }
@@ -1356,7 +1356,7 @@
       html += `
         <div class="cmd-palette-item ${isActive ? 'active' : ''}" data-cmd-idx="${idx}" data-act="select-cmd-item" role="option" aria-selected="${isActive}">
           <div style="display:flex;align-items:center;gap:10px">
-            <span class="cmd-palette-icon">⚡</span>
+            <span class="cmd-palette-icon">${icon('zap', 15)}</span>
             <span class="cmd-palette-title">${esc(item.title)}</span>
           </div>
           <kbd class="cmd-kbd-sm">↵</kbd>

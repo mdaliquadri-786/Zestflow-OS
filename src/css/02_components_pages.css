@@ -370,6 +370,9 @@
   @media (max-width: 768px) {
     .invo-bento-grid { grid-template-columns: 1fr !important; }
     .invo-col-1 { grid-column: span 1 !important; }
+    .invo-card-h { flex-wrap: wrap; gap: 8px; }
+    .zf-export-pill-group { flex-wrap: wrap; }
+    .set-sig-grid { grid-template-columns: 1fr; }
     body.layout-invowise .shell { padding: 12px 14px calc(108px + env(safe-area-inset-bottom, 16px)) 14px !important; }
     .invo-hero-row { flex-direction: column !important; align-items: stretch !important; gap: 14px !important; }
     .invo-greeting { font-size: 22px !important; }
@@ -2940,6 +2943,9 @@
     color: #0284c7 !important;
   }
   @media (max-width: 900px) {
+    .invo-bento-grid {
+      grid-template-columns: 1fr !important;
+    }
     .bento-dynamic-grid {
       grid-template-columns: 1fr !important;
     }
@@ -3327,6 +3333,31 @@
     line-height: 1.6;
     color: #94a3b8;
     margin-bottom: 24px;
+  }
+
+  /* Settings Signature 2-Column Responsive Grid & Mobile Card Hardening */
+  .set-sig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 768px) {
+    .set-sig-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 600px) {
+    .set > .card {
+      padding: 16px;
+    }
+    .set > .card .stack,
+    .set > .card input,
+    .set > .card select,
+    .set > .card textarea {
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
   }
 
 

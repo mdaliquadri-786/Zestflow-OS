@@ -731,7 +731,7 @@
     if(recoveryPending){
       parts.push('<div class="banner recovery-banner" style="background:#dc2626!important;color:#fff!important;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-radius:12px;margin-bottom:16px;box-shadow:0 4px 14px rgba(220,38,38,0.3)">' +
         '<div style="display:flex;align-items:center;gap:10px">' +
-          '<span style="font-size:20px">⚠️</span>' +
+          '<span style="display:inline-flex;align-items:center;flex-shrink:0">' + icon('alert', 18) + '</span>' +
           '<div>' +
             '<strong style="display:block;font-size:14px">Corrupted Storage Detected &mdash; Saving Locked</strong>' +
             '<span style="font-size:12px;opacity:0.95">Your existing database in browser storage was corrupted. Automatic saves are blocked to prevent overwriting your raw data. Download your raw data or restore from snapshot/backup to resume.</span>' +
@@ -785,7 +785,7 @@
     if(multiTabConflict){
       parts.push('<div class="banner conflict-banner" style="background:#b45309!important;color:#fff!important;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-radius:12px;margin-bottom:16px;box-shadow:0 4px 14px rgba(180,83,9,0.3);flex-wrap:wrap">' +
         '<div style="display:flex;align-items:center;gap:10px">' +
-          '<span style="font-size:20px">⚠️</span>' +
+          '<span style="display:inline-flex;align-items:center;flex-shrink:0">' + icon('alert', 18) + '</span>' +
           '<div>' +
             '<strong style="display:block;font-size:14px">Multi-Tab Conflict Detected &mdash; Saving Locked</strong>' +
             '<span style="font-size:12px;opacity:0.95">Invoices were updated in another browser tab. Saving is locked to prevent silent overwrites. Choose an action below:</span>' +

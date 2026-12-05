@@ -128,7 +128,7 @@
       return '<div class="invo-card widget-tile-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:18px">' +
         '<div class="invo-card-h" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">' +
           '<div style="display:flex;align-items:center;gap:8px">' +
-            '<span style="font-size:18px">👥</span>' +
+            '<span style="display:inline-flex;align-items:center;color:var(--primary,#ff5733)">' + icon('users', 17) + '</span>' +
             '<h3 style="margin:0;font-size:15px;font-weight:800;color:var(--text)">Client Directory</h3>' +
           '</div>' +
           '<button type="button" class="invo-arrow-btn" data-act="nav" data-page="clients" title="Open Clients Directory">↗</button>' +
@@ -156,7 +156,7 @@
       return '<div class="invo-card widget-tile-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:18px">' +
         '<div class="invo-card-h" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">' +
           '<div style="display:flex;align-items:center;gap:8px">' +
-            '<span style="font-size:18px">🏛️</span>' +
+            '<span style="display:inline-flex;align-items:center;color:#0284c7">' + icon('building', 17) + '</span>' +
             '<h3 style="margin:0;font-size:15px;font-weight:800;color:var(--text)">GSTR-1 &amp; CFO Tax Gauge</h3>' +
           '</div>' +
           '<button type="button" class="invo-arrow-btn" data-act="open-gst-summary" title="Open GSTR-1 Tax Drawer">↗</button>' +
@@ -187,13 +187,13 @@
       return '<div class="invo-card widget-tile-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:18px">' +
         '<div class="invo-card-h" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">' +
           '<div style="display:flex;align-items:center;gap:8px">' +
-            '<span style="font-size:18px">💸</span>' +
+            '<span style="display:inline-flex;align-items:center;color:#059669">' + icon('wallet', 17) + '</span>' +
             '<h3 style="margin:0;font-size:15px;font-weight:800;color:var(--text)">Payment &amp; UPI QR Dock</h3>' +
           '</div>' +
           '<button type="button" class="invo-arrow-btn" data-act="nav" data-page="payment" title="Open Payment Ledger">↗</button>' +
         '</div>' +
         '<div style="display:flex;align-items:center;gap:12px;background:var(--surface-2);padding:12px;border-radius:12px;border:1px solid rgba(15,23,42,0.06);margin:6px 0 12px">' +
-          '<div style="width:44px;height:44px;background:var(--surface);border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 2px 6px rgba(0,0,0,0.06)">📱</div>' +
+          '<div style="width:44px;height:44px;background:var(--surface);border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--text);box-shadow:0 2px 6px rgba(0,0,0,0.06)">' + icon('qr-code', 22) + '</div>' +
           '<div style="flex:1;min-width:0">' +
             '<span style="font-size:10.5px;color:var(--muted);display:block">Today Collections</span>' +
             '<strong style="font-size:15px;color:#059669;display:block">' + esc(fmtMoney(paidTotal, cur)) + '</strong>' +
@@ -213,7 +213,7 @@
       return '<div class="invo-card widget-tile-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:18px">' +
         '<div class="invo-card-h" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">' +
           '<div style="display:flex;align-items:center;gap:8px">' +
-            '<span style="font-size:18px">📈</span>' +
+            '<span style="display:inline-flex;align-items:center;color:#0284c7">' + icon('trending-up', 17) + '</span>' +
             '<h3 style="margin:0;font-size:15px;font-weight:800;color:var(--text)">CFO Treasury &amp; DSO</h3>' +
           '</div>' +
           '<button type="button" class="invo-arrow-btn" data-act="nav" data-page="report" title="Open Financial Reports">↗</button>' +
@@ -248,10 +248,10 @@
           '<span style="font-size:11px;color:var(--muted)">1-click commercial dispatch</span>' +
         '</div>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-          '<button type="button" class="btn sm" data-act="add-template" data-tpl="compact" data-title="challan" style="background:rgba(8,145,178,0.08);color:#0891b2;border:1px solid rgba(8,145,178,0.25);border-radius:8px;font-size:11.5px;font-weight:700;padding:6px 14px;cursor:pointer">🚚 Delivery Challan</button>' +
-          '<button type="button" class="btn sm" data-act="add-template" data-tpl="minimal" data-title="credit" style="background:rgba(239,68,68,0.08);color:#ef4444;border:1px solid rgba(239,68,68,0.25);border-radius:8px;font-size:11.5px;font-weight:700;padding:6px 14px;cursor:pointer">📄 Credit Note</button>' +
-          '<button type="button" class="btn sm" data-act="add-template" data-tpl="minimal" data-title="po" style="background:rgba(79,70,229,0.08);color:#4f46e5;border:1px solid rgba(79,70,229,0.25);border-radius:8px;font-size:11.5px;font-weight:700;padding:6px 14px;cursor:pointer">📦 Purchase Order</button>' +
-          '<button type="button" class="btn sm" data-act="add-template" data-tpl="corporate" data-title="tax" style="background:rgba(15,46,92,0.08);color:#0f2e5c;border:1px solid rgba(15,46,92,0.25);border-radius:8px;font-size:11.5px;font-weight:700;padding:6px 14px;cursor:pointer">🏛️ Corporate Tax Invoice</button>' +
+          '<button type="button" class="btn sm" data-act="add-template" data-tpl="compact" data-title="challan" style="background:rgba(8,145,178,0.08);color:#0891b2;border:1px solid rgba(8,145,178,0.25);border-radius:8px;font-size:11.5px;font-weight:700;padding:6px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px">' + icon('package', 13) + ' <span>Delivery Challan</span></button>' +
+          '<button type="button" class="btn sm" data-act="add-template" data-tpl="minimal" data-title="credit" style="background:rgba(239,68,68,0.08);color:#ef4444;border:1px solid rgba(239,68,68,0.25);border-radius:8px;font-size:11.5px;font-weight:700;padding:6px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px">' + icon('file-text', 13) + ' <span>Credit Note</span></button>' +
+          '<button type="button" class="btn sm" data-act="add-template" data-tpl="minimal" data-title="po" style="background:rgba(79,70,229,0.08);color:#4f46e5;border:1px solid rgba(79,70,229,0.25);border-radius:8px;font-size:11.5px;font-weight:700;padding:6px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px">' + icon('box', 13) + ' <span>Purchase Order</span></button>' +
+          '<button type="button" class="btn sm" data-act="add-template" data-tpl="corporate" data-title="tax" style="background:rgba(15,46,92,0.08);color:#0f2e5c;border:1px solid rgba(15,46,92,0.25);border-radius:8px;font-size:11.5px;font-weight:700;padding:6px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px">' + icon('building', 13) + ' <span>Corporate Tax Invoice</span></button>' +
           '<button type="button" class="btn sm" data-act="open-consultant-claim" style="background:rgba(234,88,12,0.08);color:#ea580c;border:1px solid rgba(234,88,12,0.25);border-radius:8px;font-size:11.5px;font-weight:700;padding:6px 14px;cursor:pointer">Consultant Claim</button>' +
         '</div>' +
       '</div>';
@@ -370,10 +370,10 @@
       'invo-generator': 'AI Prompt Generator Studio',
       'invo-templates': 'Curated Templates Showcase',
       'invo-invoices': 'Recent Invoices Directory Table',
-      'widget-clients': '👥 Client Directory Glance',
-      'widget-gstr1': '🏛️ GSTR-1 & CFO Tax Gauge',
-      'widget-payment': '💸 Payment & UPI QR Dock',
-      'widget-cfo': '📈 CFO Treasury Health & DSO',
+      'widget-clients': 'Client Directory Glance',
+      'widget-gstr1': 'GSTR-1 & CFO Tax Gauge',
+      'widget-payment': 'Payment & UPI QR Dock',
+      'widget-cfo': 'CFO Treasury Health & DSO',
       'widget-toolbelt': 'Quick-Action Toolbelt'
     };
     const title = tileTitles[tileId] || 'Widget Tile';
@@ -409,7 +409,7 @@
             '<button type="button" class="tile-h-btn ' + (currentHeight === 'tall' ? 'active' : '') + '" data-act="tile-set-height" data-tile-id="' + esc(tileId) + '" data-height="tall">L</button>' +
           '</div>' +
           (isRemovable ? (
-            '<button type="button" class="tile-del-btn" data-act="tile-remove" data-tile-id="' + esc(tileId) + '" title="Remove tile from active dashboard">✕</button>'
+            '<button type="button" class="tile-del-btn" data-act="tile-remove" data-tile-id="' + esc(tileId) + '" aria-label="Remove tile" title="Remove tile from active dashboard">' + icon('x', 12) + '</button>'
           ) : '') +
         '</div>' +
       '</div>';
@@ -494,7 +494,7 @@
               '<p style="margin:2px 0 0;font-size:11.5px;color:var(--muted)">Add live status bars &amp; deep shortcuts from other pages to your homepage</p>' +
             '</div>' +
           '</div>' +
-          '<button type="button" class="btn sm ghost" data-act="close-widget-catalog" style="font-size:18px;padding:4px 10px;line-height:1;border-radius:8px;cursor:pointer">✕</button>' +
+          '<button type="button" class="btn sm ghost" data-act="close-widget-catalog" aria-label="Close widget catalog" style="padding:6px;line-height:1;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center">' + icon('x', 16) + '</button>' +
         '</div>' +
         '<div class="catalog-cards-list" style="padding:16px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;flex:1">' +
           catalogItems.map(item => {
@@ -569,7 +569,7 @@
         '<button type="button" class="btn sm" data-act="dash-bulk-paid" style="background:#10b981;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer">✓ Mark Paid</button>' +
         '<button type="button" class="btn sm" data-act="dash-bulk-export" style="background:#3b82f6;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer">Export CSV</button>' +
         '<button type="button" class="btn sm" data-act="dash-bulk-del" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer">Delete</button>' +
-        '<button type="button" data-act="dash-bulk-clear" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:14px;padding:4px" title="Clear selection">✕</button>' +
+        '<button type="button" data-act="dash-bulk-clear" aria-label="Clear selection" style="background:none;border:none;color:#94a3b8;cursor:pointer;padding:4px;display:inline-flex;align-items:center;justify-content:center" title="Clear selection">' + icon('x', 14) + '</button>' +
       '</div>';
     }
 
@@ -654,7 +654,7 @@
 
     function renderCashCategories() {
       if (itemKeys.length) {
-        const icons = ['💻', '🎨', '🚀', '📊', '🔧'];
+        const icons = [icon('code', 15), icon('sparkles', 15), icon('zap', 15), icon('chart', 15), icon('sliders', 15)];
         return itemKeys.slice(0, 5).map((k, idx) => {
           return '<div class="cash-cat-item" data-act="nav" data-page="invoices">' +
             '<div class="cash-cat-left">' +
@@ -669,7 +669,7 @@
         }).join('');
       }
       return '<div style="padding:28px 16px;text-align:center;color:var(--muted);background:var(--surface-2);border-radius:12px;border:1px dashed var(--line-2)">' +
-        '<div style="font-size:22px;margin-bottom:6px">📦</div>' +
+        '<div style="margin-bottom:6px;display:flex;justify-content:center;color:var(--muted)">' + icon('package', 22) + '</div>' +
         '<strong style="font-size:13px;color:var(--text);display:block">No Item Allocations Recorded</strong>' +
         '<span style="font-size:11.5px;color:var(--muted)">Line item breakdowns from client invoices will appear here automatically.</span>' +
       '</div>';
@@ -1508,7 +1508,7 @@
               '“' + esc(reminderText(i, 'polite').slice(0, 95)) + '…”' +
             '</div>' +
             '<div class="invo-remind-foot">' +
-              '<span style="color:#ef4444;font-weight:700">🕒 ' + days + ' days overdue (' + esc(fmtMoney(calc(i).balanceMinor, i.currency)) + ')</span>' +
+              '<span style="color:#ef4444;font-weight:700;display:inline-flex;align-items:center;gap:5px">' + icon('clock', 13) + ' <span>' + days + ' days overdue (' + esc(fmtMoney(calc(i).balanceMinor, i.currency)) + ')</span></span>' +
               '<button type="button" class="invo-link-btn" data-act="open-remind" data-id="' + esc(i.id) + '">See Detail</button>' +
             '</div>' +
           '</div>';
@@ -1557,7 +1557,7 @@
         return '<tr>' +
           '<td colspan="7" style="text-align:center;padding:48px 20px">' +
             '<div style="display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">' +
-              '<div style="width:44px;height:44px;border-radius:14px;background:rgba(255,87,51,0.08);color:#ff5733;display:flex;align-items:center;justify-content:center;font-size:22px">📄</div>' +
+              '<div style="width:44px;height:44px;border-radius:14px;background:rgba(255,87,51,0.08);color:#ff5733;display:flex;align-items:center;justify-content:center">' + icon('file-text', 20) + '</div>' +
               '<strong style="font-size:14px;color:var(--text, #0f172a);font-weight:800">No Invoices in Directory</strong>' +
               '<span style="font-size:12px;color:var(--muted, #64748b);max-width:320px;line-height:1.4">Select any curated template on the right or click below to issue your first commercial document.</span>' +
               '<button type="button" class="btn sm primary" data-act="nav-new" style="margin-top:6px;border-radius:99px;padding:6px 16px;font-size:12px;font-weight:700">+ Create First Invoice</button>' +
@@ -1587,7 +1587,7 @@
           '<td><span class="invo-status-badge ' + badgeCls + '" data-act="dash-cycle-status" data-id="' + esc(i.id) + '" role="button" tabindex="0" aria-label="Status: ' + badgeLbl + '. Click to cycle status" title="Click to cycle status (Draft → Sent → Paid)" style="cursor:pointer">' + badgeLbl + '</span></td>' +
           '<td style="text-align:right;white-space:nowrap">' +
             '<button type="button" class="invo-action-btn" data-act="open-remind" data-id="' + esc(i.id) + '" title="Remind / WhatsApp"><svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-chat"/></svg></button>' +
-            '<button type="button" class="invo-action-btn" data-act="edit-inv" data-id="' + esc(i.id) + '" title="Edit">✏️</button>' +
+            '<button type="button" class="invo-action-btn" data-act="edit-inv" data-id="' + esc(i.id) + '" title="Edit">' + icon('pen', 14) + '</button>' +
             '<button type="button" class="invo-action-btn" data-act="del" data-id="' + esc(i.id) + '" title="Delete"><svg class="zf-ic i" width="14" height="14" aria-hidden="true"><use href="#i-trash"/></svg></button>' +
           '</td>' +
         '</tr>';
@@ -1604,7 +1604,7 @@
         '<button type="button" class="btn sm" data-act="dash-bulk-paid" style="background:#10b981;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer">✓ Mark Paid</button>' +
         '<button type="button" class="btn sm" data-act="dash-bulk-export" style="background:#3b82f6;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer">Export CSV</button>' +
         '<button type="button" class="btn sm" data-act="dash-bulk-del" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer">Delete</button>' +
-        '<button type="button" data-act="dash-bulk-clear" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:14px;padding:4px" title="Clear selection">✕</button>' +
+        '<button type="button" data-act="dash-bulk-clear" aria-label="Clear selection" style="background:none;border:none;color:#94a3b8;cursor:pointer;padding:4px;display:inline-flex;align-items:center;justify-content:center" title="Clear selection">' + icon('x', 14) + '</button>' +
       '</div>';
     }
 
@@ -2101,7 +2101,7 @@
             '<span id="activeDatePeriodLabel">' + esc(isPeriodFiltered ? ui.periodFilter.label : dateRangeStr) + '</span>' +
             '<span style="font-size:10px;opacity:0.7">▾</span>' +
           '</button>' +
-          (isPeriodFiltered ? '<button type="button" class="invo-clear-filter-pill" data-act="reset-period-filter" title="Reset to All Time" style="background:rgba(255,87,51,0.1);color:#ff5733;border:1px solid rgba(255,87,51,0.3);padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px">✕ Clear</button>' : '') +
+          (isPeriodFiltered ? '<button type="button" class="invo-clear-filter-pill" data-act="reset-period-filter" title="Reset to All Time" style="background:rgba(255,87,51,0.1);color:#ff5733;border:1px solid rgba(255,87,51,0.3);padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px">' + icon('x', 11) + ' <span>Clear</span></button>' : '') +
         '</div>' +
         '<div class="invo-toolbar-acts" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
           '<div class="invo-avatar-stack">' + avatarStackHTML + '</div>' +
@@ -2146,7 +2146,7 @@
       '</div>' +
       ((cols.fullWidth && cols.fullWidth.length) || ui.isCustomizingDashboard ? (
         '<div class="invo-bento-full bento-column-dropzone ' + (ui.isCustomizingDashboard ? 'is-customizing' : '') + '" data-col="fullWidth" style="margin-top:22px;display:flex;flex-direction:column;gap:22px;' + (ui.isCustomizingDashboard && (!cols.fullWidth || !cols.fullWidth.length) ? 'min-height:80px;border:2px dashed rgba(255,87,51,0.3);border-radius:18px;display:flex;align-items:center;justify-content:center;background:rgba(255,87,51,0.02);' : '') + '">' +
-          (cols.fullWidth && cols.fullWidth.length ? cols.fullWidth.map(renderTileItem).join('') : (ui.isCustomizingDashboard ? '<span style="font-size:12px;font-weight:700;color:var(--muted)">⬇️ Drop full-width widgets or 12-span tables here</span>' : '')) +
+          (cols.fullWidth && cols.fullWidth.length ? cols.fullWidth.map(renderTileItem).join('') : (ui.isCustomizingDashboard ? '<span style="font-size:12px;font-weight:700;color:var(--muted);display:inline-flex;align-items:center;gap:6px">' + icon('down', 13) + ' <span>Drop full-width widgets or 12-span tables here</span></span>' : '')) +
         '</div>'
       ) : '') +
       (bulkBarHTML || '') +
@@ -2320,17 +2320,17 @@
       <button type="button" class="btn sm danger" data-act="del" data-id="${esc(inv.id)}">${icon('trash')}<span>Delete</span></button>
     </div>
     <div class="insp-acts">
-      ${(inv.title==='quote'||inv.title==='proforma'||inv.title==='po')?`<button type="button" class="btn sm primary" data-act="convert-to-inv" data-id="${esc(inv.id)}">🚀 ${inv.title==='po'?'Convert to Bill':'Convert to Invoice'}</button>`:''}
-      ${inv.title==='bill'?`<button type="button" class="btn sm" data-act="make-debit-note" data-id="${esc(inv.id)}">↩️ Debit Note</button>`:''}
+      ${(inv.title==='quote'||inv.title==='proforma'||inv.title==='po')?`<button type="button" class="btn sm primary" data-act="convert-to-inv" data-id="${esc(inv.id)}">${icon('zap', 13)}<span>${inv.title==='po'?'Convert to Bill':'Convert to Invoice'}</span></button>`:''}
+      ${inv.title==='bill'?`<button type="button" class="btn sm" data-act="make-debit-note" data-id="${esc(inv.id)}">${icon('arrow-left', 13)}<span>Debit Note</span></button>`:''}
       ${inv.title==='invoice'||inv.title==='tax'?`
-        <button type="button" class="btn sm" data-act="make-credit-note" data-id="${esc(inv.id)}">↩️ Credit Note</button>
-        <button type="button" class="btn sm" data-act="make-delivery-challan" data-id="${esc(inv.id)}">📦 Delivery Challan</button>
+        <button type="button" class="btn sm" data-act="make-credit-note" data-id="${esc(inv.id)}">${icon('arrow-left', 13)}<span>Credit Note</span></button>
+        <button type="button" class="btn sm" data-act="make-delivery-challan" data-id="${esc(inv.id)}">${icon('package', 13)}<span>Delivery Challan</span></button>
       `:''}
-      ${(es==='paid'&&inv.title!=='receipt')?`<button type="button" class="btn sm" data-act="make-receipt" data-id="${esc(inv.id)}" style="background:rgba(5,150,105,0.1);color:#059669;border:1px solid rgba(5,150,105,0.25)">🧾 Official Receipt</button>`:''}
+      ${(es==='paid'&&inv.title!=='receipt')?`<button type="button" class="btn sm" data-act="make-receipt" data-id="${esc(inv.id)}" style="background:rgba(5,150,105,0.1);color:#059669;border:1px solid rgba(5,150,105,0.25)">${icon('doc', 13)}<span>Official Receipt</span></button>`:''}
     </div>
     <div class="a4-interactive-hint" style="margin-bottom:12px;background:rgba(255,87,51,0.08);border:1px dashed rgba(255,87,51,0.35);border-radius:10px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px">
       <span style="display:flex;align-items:center;gap:6px;color:var(--text)">
-        <span style="font-size:15px">✏️</span>
+        <span style="display:inline-flex;align-items:center;color:#ff5733">${icon('pen', 14)}</span>
         <span><b>Interactive Live Canvas:</b> Click on any text, client name, item, rate or note directly on the invoice below to edit instantly.</span>
       </span>
       <span style="font-size:11px;font-weight:700;color:#ff5733;background:rgba(255,87,51,0.12);padding:2px 8px;border-radius:99px;white-space:nowrap">WYSIWYG Active</span>
