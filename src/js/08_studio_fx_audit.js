@@ -214,6 +214,9 @@
 
   /* ---------- EXCEL SPREADSHEET (.XLSX) GENERATION ENGINE ---------- */
   function exportToExcelXml(filename, sheetName, headers, rows) {
+    if (typeof exportToExcelXlsx === 'function') {
+      return exportToExcelXlsx(filename, sheetName, headers, rows);
+    }
     function escX(s) {
       return String(s != null ? s : '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
@@ -325,7 +328,15 @@
     if (typeof S === 'undefined' || !S) return;
     if (!Array.isArray(S.auditLogs)) S.auditLogs = [];
     const ts = new Date().toISOString();
-    const actor = (S.settings && S.settings.profile && S.settings.profile.role) || 'Super-Admin (Mohammed Ali Quadri)';
+    const isGuestSession = (typeof authState !== 'undefined' && typeof AUTH_STATES !== 'undefined' && authState === AUTH_STATES.GUEST);
+    const roleMeta = (typeof getRbacRoleMeta === 'function') ? getRbacRoleMeta() : { label: 'Workspace User' };
+    const dispName = (typeof getActiveUserDisplayName === 'function') ? getActiveUserDisplayName() : 'User';
+    const customRole = (S.settings && S.settings.profile && S.settings.profile.role) ? String(S.settings.profile.role).trim() : '';
+    const actor = isGuestSession
+      ? ('Offline Guest (' + roleMeta.label + ')')
+      : ((customRole && !customRole.includes('Mohammed Ali Quadri'))
+          ? customRole
+          : (roleMeta.label + ' (' + dispName + ')'));
     const branch = (S.settings && S.settings.business && S.settings.business.state) ? (S.settings.business.state + ' Branch') : 'HQ - Main Branch';
 
     let cleanTarget = 'SYSTEM';
@@ -536,14 +547,6 @@
         if (candidates[i].trim().toLowerCase() === 'superduperadmin.zestflowos@gmail.com') {
           return true;
         }
-      }
-      const nameLower = String(actorName || '').toLowerCase();
-      if (
-        nameLower.includes('super-admin') ||
-        nameLower.includes('platform owner') ||
-        nameLower.includes('mohammed ali quadri')
-      ) {
-        return true;
       }
     } catch (_) {}
     return false;

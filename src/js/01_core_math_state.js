@@ -276,6 +276,11 @@
     if(isOverdue(inv))return 'overdue';
     return inv.status||'draft';
   };
+  function isNonRevenueDoc(inv){
+    const dt=String((inv&&inv.title)||'invoice').toLowerCase();
+    return ['quote','estimate','po','challan','receipt','voucher','statement'].includes(dt);
+  }
+  if(typeof window!=='undefined'){window.isNonRevenueDoc=isNonRevenueDoc;}
   const STATUS_LABEL={draft:'Draft',sent:'Sent',partial:'Partial',paid:'Paid',overdue:'Overdue',void:'Void'};
 
   /* ---------- translations & languages ---------- */

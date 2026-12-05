@@ -218,10 +218,16 @@
       }
       const g=map.get(key);
       g.count++;
+      if(typeof isNonRevenueDoc==='function'&&isNonRevenueDoc(inv))return;
       const c=calc(inv);
-      g.billed[inv.currency]=(g.billed[inv.currency]||0)+c.total;
-      if(effStatus(inv)!=='paid'&&c.balanceMinor>0){
-        g.unpaid[inv.currency]=(g.unpaid[inv.currency]||0)+c.balanceMinor;
+      const dt=String(inv.title||'invoice').toLowerCase();
+      if(dt==='credit'){
+        g.billed[inv.currency]=Math.max(0,(g.billed[inv.currency]||0)-c.total);
+      }else{
+        g.billed[inv.currency]=(g.billed[inv.currency]||0)+c.total;
+        if(effStatus(inv)!=='paid'&&c.balanceMinor>0){
+          g.unpaid[inv.currency]=(g.unpaid[inv.currency]||0)+c.balanceMinor;
+        }
       }
     });
     return Array.from(map.values());
@@ -256,6 +262,10 @@
       const ok=await ask('Leave without saving?','You have unsaved changes on this invoice.','Leave',true);
       if(!ok)return false;
       ed.dirty=false;
+    }
+    if (typeof checkRouteRbacAccess === 'function' && !checkRouteRbacAccess(page)) {
+      page = 'dashboard';
+      try { history.replaceState(null, '', '#/'); } catch(e) {}
     }
     ui.currentPage=page;
     if(opts.filter!==undefined)ui.filter=opts.filter;
@@ -363,6 +373,11 @@
     }
     applyLayout();
     showBanner();
+
+    if (typeof checkRouteRbacAccess === 'function' && !checkRouteRbacAccess(ui.currentPage)) {
+      ui.currentPage = 'dashboard';
+      try { history.replaceState(null, '', '#/'); } catch(e) {}
+    }
 
     if(ui.currentPage==='editor'){
       if(opts.editId){

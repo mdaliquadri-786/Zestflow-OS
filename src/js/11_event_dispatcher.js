@@ -533,6 +533,19 @@
   }
   if (typeof window !== 'undefined') window.renderRbacMembersList = renderRbacMembersList;
 
+  function denyRbacAction(actionName, requiredRoleMsg) {
+    const msg = String(requiredRoleMsg || '').startsWith('Permission denied:') ? requiredRoleMsg : ('Permission denied: ' + requiredRoleMsg);
+    if (typeof recordForensicTelemetry === 'function') {
+      recordForensicTelemetry('rbac.action.denied', 'Blocked privileged action: ' + actionName, 403, { action: actionName }, { blocked: true });
+    }
+    toast(msg, 'err');
+  }
+
+  function isPlatformOwnerCtx() {
+    const ctx = (typeof getPlatformAccessContext === 'function') ? getPlatformAccessContext() : (typeof _platformContext !== 'undefined' ? _platformContext : null);
+    return Boolean(ctx && (ctx.isPlatformOwner || ctx.is_platform_owner));
+  }
+
   document.addEventListener('click',async e=>{
     const b=e.target.closest('[data-act]');
     if(!b)return;
@@ -1288,6 +1301,10 @@
         break;
       }
       case 'clear-samples':{
+        if (typeof getActiveRbacTier === 'function' && getActiveRbacTier() === 3 && !isPlatformOwnerCtx()) {
+          denyRbacAction('clear-samples', 'Branch Staff cannot delete sample records');
+          break;
+        }
         S.invoices = (S.invoices || []).filter(i => !i.sample);
         persist();
         toast('Demo sample invoices removed!', 'ok');
@@ -1324,6 +1341,10 @@
         break;
       }
       case 'dash-bulk-del':{
+        if (typeof getActiveRbacTier === 'function' && getActiveRbacTier() === 3 && !isPlatformOwnerCtx()) {
+          denyRbacAction('dash-bulk-del', 'Branch Staff cannot delete invoices');
+          break;
+        }
         const sel=ui.dashSelectedIds?Array.from(ui.dashSelectedIds):[];
         if(!sel.length)break;
         if(!(await ask('Delete '+sel.length+' selected invoice(s)?','A rollback snapshot will be saved first so you can undo in Settings.','Delete',true)))break;
@@ -1404,6 +1425,12 @@
         break;
       case 'mark-sent':{
         const inv=S.invoices.find(x=>x.id===id);if(!inv)break;
+        if (typeof runPreSendCfoShield === 'function') {
+          const shieldWarnings = runPreSendCfoShield(inv);
+          if (shieldWarnings && shieldWarnings.length) {
+            toast('CFO Shield Alert: ' + shieldWarnings[0], 'warn');
+          }
+        }
         inv.status='sent';inv.paidDate='';inv.updated=Date.now();
         try { if (typeof enqueueInvoiceMutation === 'function') enqueueInvoiceMutation(inv); } catch(e){}
         persist();renderInvoicesSplit();toast(inv.number+' marked as Sent','ok');
@@ -1652,6 +1679,10 @@
         break;
       }
       case 'del-catalog':{
+        if (typeof getActiveRbacTier === 'function' && getActiveRbacTier() === 3 && !isPlatformOwnerCtx()) {
+          denyRbacAction('del-catalog', 'Branch Staff cannot delete catalog items');
+          break;
+        }
         const idx=+b.dataset.idx;
         if(Array.isArray(S.settings.catalog)){S.settings.catalog.splice(idx,1);persist();render();toast('Removed from catalog')}
         break;
@@ -1664,8 +1695,8 @@
         break;
       }
       case 'del':{
-        if (typeof getActiveRbacTier === 'function' && getActiveRbacTier() === 3) {
-          toast('Permission denied: Branch Staff cannot delete invoices', 'warn');
+        if (typeof getActiveRbacTier === 'function' && getActiveRbacTier() === 3 && !isPlatformOwnerCtx()) {
+          denyRbacAction('del', 'Permission denied: Branch Staff cannot delete invoices');
           break;
         }
         const inv=S.invoices.find(x=>x.id===id);if(!inv)break;
@@ -1743,6 +1774,10 @@
         loadSamples();
         break;
       case 'clear-sample':
+        if (typeof getActiveRbacTier === 'function' && getActiveRbacTier() === 3 && !isPlatformOwnerCtx()) {
+          denyRbacAction('clear-sample', 'Branch Staff cannot delete sample records');
+          break;
+        }
         S.invoices=S.invoices.filter(i=>!i.sample);
         persist();updateNavCounts();render();toast('Sample invoices removed');
         break;
@@ -2049,6 +2084,10 @@
         break;
       }
       case 'clear-reminder-logs':{
+        if (typeof getActiveRbacTier === 'function' && getActiveRbacTier() === 3 && !isPlatformOwnerCtx()) {
+          denyRbacAction('clear-reminder-logs', 'Branch Staff cannot clear reminder history');
+          break;
+        }
         S.reminderLogs = [];
         persist();
         toast('Reminder dispatch history cleared', 'ok');
@@ -2115,8 +2154,8 @@
       }
       case 'rbac-invite-member':{
         const curTier = typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 1;
-        if (curTier > 1) {
-          toast('Permission denied: Only Org Admin or Super-Admin can invite team members', 'warn');
+        if (curTier > 1 && !isPlatformOwnerCtx()) {
+          denyRbacAction('rbac-invite-member', 'Only Org Admin or Super-Admin can invite team members');
           break;
         }
         const emailInput = $('#rbacInviteEmail');
@@ -2182,8 +2221,8 @@
       }
       case 'rbac-revoke-member':{
         const curTier = typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 1;
-        if (curTier > 1) {
-          toast('Permission denied: Only Org Admin or Super-Admin can revoke members', 'warn');
+        if (curTier > 1 && !isPlatformOwnerCtx()) {
+          denyRbacAction('rbac-revoke-member', 'Only Org Admin or Super-Admin can revoke members');
           break;
         }
         const email = (b.getAttribute('data-email') || (b.dataset && b.dataset.email) || '').trim().toLowerCase();
@@ -2220,10 +2259,8 @@
       }
       case 'team-page-invite':{
         const curTier = typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 1;
-        const ctx = (typeof getPlatformAccessContext === 'function') ? getPlatformAccessContext() : (_platformContext || {});
-        const isOwner = Boolean(ctx.isPlatformOwner || ctx.is_platform_owner);
-        if (curTier > 1 && !isOwner) {
-          toast('Permission denied: Only Org Admin or Founder can authorize team members', 'warn');
+        if (curTier > 1 && !isPlatformOwnerCtx()) {
+          denyRbacAction('team-page-invite', 'Only Org Admin or Founder can authorize team members');
           break;
         }
         const emailInput = $('#teamPageInviteEmail');
@@ -2289,6 +2326,7 @@
         break;
       }
       case 'platform-refresh-directory':{
+        if (!isPlatformOwnerCtx()) { denyRbacAction('platform-refresh-directory', 'Tier 0 Platform Owner authority required'); break; }
         try {
           if (typeof initPlatformConsole === 'function') await initPlatformConsole();
           toast('Directory refreshed successfully', 'ok');
@@ -2298,6 +2336,7 @@
         break;
       }
       case 'platform-create-org':{
+        if (!isPlatformOwnerCtx()) { denyRbacAction('platform-create-org', 'Tier 0 Platform Owner authority required'); break; }
         const nameInput = $('#newOrgName');
         const emailInput = $('#newOrgCeoEmail');
         const planSelect = $('#newOrgPlan');
@@ -2339,6 +2378,7 @@
         break;
       }
       case 'platform-warn-org':{
+        if (!isPlatformOwnerCtx()) { denyRbacAction('platform-warn-org', 'Tier 0 Platform Owner authority required'); break; }
         const orgId = b.getAttribute('data-org-id');
         const orgName = b.getAttribute('data-org-name') || 'Organization';
         if (!orgId) break;
@@ -2363,6 +2403,7 @@
         break;
       }
       case 'platform-suspend-org':{
+        if (!isPlatformOwnerCtx()) { denyRbacAction('platform-suspend-org', 'Tier 0 Platform Owner authority required'); break; }
         const orgId = b.getAttribute('data-org-id');
         const orgName = b.getAttribute('data-org-name') || 'Organization';
         if (!orgId) break;
@@ -2387,6 +2428,7 @@
         break;
       }
       case 'platform-reactivate-org':{
+        if (!isPlatformOwnerCtx()) { denyRbacAction('platform-reactivate-org', 'Tier 0 Platform Owner authority required'); break; }
         const orgId = b.getAttribute('data-org-id');
         const orgName = b.getAttribute('data-org-name') || 'Organization';
         if (!orgId) break;
@@ -2409,6 +2451,7 @@
         break;
       }
       case 'platform-backup-org':{
+        if (!isPlatformOwnerCtx()) { denyRbacAction('platform-backup-org', 'Tier 0 Platform Owner authority required'); break; }
         const orgId = b.getAttribute('data-org-id');
         const orgName = b.getAttribute('data-org-name') || 'tenant';
         if (!orgId) break;
@@ -2434,6 +2477,7 @@
         break;
       }
       case 'platform-delete-org':{
+        if (!isPlatformOwnerCtx()) { denyRbacAction('platform-delete-org', 'Tier 0 Platform Owner authority required'); break; }
         const orgId = b.getAttribute('data-org-id');
         const orgName = b.getAttribute('data-org-name') || '';
         if (!orgId) break;
@@ -2565,6 +2609,10 @@
         break;
       }
       case 'delete-product-item':{
+        if (typeof getActiveRbacTier === 'function' && getActiveRbacTier() === 3 && !isPlatformOwnerCtx()) {
+          denyRbacAction('delete-product-item', 'Branch Staff cannot delete SKU catalog items');
+          break;
+        }
         const itemId = b.dataset.id;
         if (!itemId) break;
         if (S.settings && S.settings.catalog) {
@@ -2618,7 +2666,17 @@
         break;
       }
       case 'open-dispatch-simulator':{
+        const simTargetInv = (b && b.dataset && b.dataset.id ? S.invoices.find(x => x.id === b.dataset.id) : null) || (ed && ed.inv);
+        if (simTargetInv && typeof runPreSendCfoShield === 'function') {
+          const shieldWarnings = runPreSendCfoShield(simTargetInv);
+          if (shieldWarnings && shieldWarnings.length) toast('CFO Shield Alert: ' + shieldWarnings[0], 'warn');
+        }
         openDispatchSimulatorDlg(b.dataset.id);
+        break;
+      }
+      case 'run-cfo-shield':{
+        const shieldTarget = (id ? S.invoices.find(x => x.id === id) : null) || (ed && ed.inv) || (S.invoices || []).find(x => x.id === ui.selectedId);
+        if (typeof openCfoShieldModal === 'function') openCfoShieldModal(shieldTarget);
         break;
       }
       case 'close-dispatch-simulator':{
@@ -2794,30 +2852,40 @@ Direct Link: https://zestflow.app/pay/${inv.id}`;
       }
       case 'siem-export-csv':{
         const logs = (typeof getScopedAuditLogs === 'function') ? getScopedAuditLogs() : (S.auditLogs || []);
+        const safeCsvCell = v => {
+          if (typeof csvCell === 'function') return csvCell(v);
+          let s = String(v != null ? v : '');
+          if (/^\s*[=+\-@\t\r]/.test(s)) s = "'" + s;
+          return '"' + s.replace(/"/g, '""') + '"';
+        };
         const header = ['Timestamp', 'Status_Code', 'Category', 'Activity_Title', 'Summary', 'Actor', 'Email', 'Tier', 'Organization', 'Session_ID', 'SHA512_Hash'];
         const csvRows = [header.join(',')];
         logs.forEach(l => {
           const actObj = (typeof formatAuditActivity === 'function') ? formatAuditActivity(l) : { title: l.ns || l.action, summary: l.target };
           const row = [
-            `"${String(l.ts || '').replace(/"/g, '""')}"`,
-            String(l.code || 200),
-            `"${String(l.cat || '').replace(/"/g, '""')}"`,
-            `"${String(actObj.title || '').replace(/"/g, '""')}"`,
-            `"${String(actObj.summary || '').replace(/"/g, '""')}"`,
-            `"${String(l.actor || '').replace(/"/g, '""')}"`,
-            `"${String(l.actorEmail || '').replace(/"/g, '""')}"`,
-            String(l.tier != null ? l.tier : ''),
-            `"${String(l.org || '').replace(/"/g, '""')}"`,
-            `"${String(l.sessionId || '').replace(/"/g, '""')}"`,
-            `"${String(l.hash || '').replace(/"/g, '""')}"`
+            safeCsvCell(l.ts || ''),
+            safeCsvCell(String(l.code || 200)),
+            safeCsvCell(l.cat || ''),
+            safeCsvCell(actObj.title || ''),
+            safeCsvCell(actObj.summary || ''),
+            safeCsvCell(l.actor || ''),
+            safeCsvCell(l.actorEmail || ''),
+            safeCsvCell(String(l.tier != null ? l.tier : '')),
+            safeCsvCell(l.org || ''),
+            safeCsvCell(l.sessionId || ''),
+            safeCsvCell(l.hash || '')
           ];
           csvRows.push(row.join(','));
         });
-        const blob = new Blob([csvRows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const blob = new Blob(['\uFEFF' + csvRows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
+        a.href = url;
         a.download = 'zestflow_siem_audit_' + todayISO() + '.csv';
+        document.body.appendChild(a);
         a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
         toast('Exported ' + logs.length + ' forensic audit records (.csv)', 'ok');
         break;
       }
@@ -3611,6 +3679,10 @@ Direct Link: https://zestflow.app/pay/${inv.id}`;
         break;
       }
       case 'wipe':
+        if (typeof getActiveRbacTier === 'function' && getActiveRbacTier() > 1 && !isPlatformOwnerCtx()) {
+          denyRbacAction('wipe', 'Only Organization Admin can wipe workspace data');
+          break;
+        }
         if(await ask('Delete everything?','All invoices, business details and signature will be removed from this browser. A rollback snapshot will be saved first.','Delete everything',true)){
           saveSnapshot('pre-wipe');
           S.settings=normSettings({});S.invoices=[];

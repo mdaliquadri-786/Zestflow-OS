@@ -4,14 +4,45 @@
 
 import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
+const ALLOWED_TONES = new Set(["polite", "firm", "urgent", "receipt", "custom"]);
+
+function getCorsHeaders(req: Request) {
+  const origin = req.headers.get("Origin") || "";
+  const configuredOrigin = Deno.env.get("ZESTFLOW_ALLOWED_ORIGIN") || "";
+  const isAllowed =
+    origin === "https://zestflow-seven.vercel.app" ||
+    (configuredOrigin !== "" && origin === configuredOrigin) ||
+    /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
+
+  return {
+    "Access-Control-Allow-Origin": isAllowed ? origin : "https://zestflow-seven.vercel.app",
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Vary": "Origin",
+  };
+}
+
+function escapeHtml(raw: string): string {
+  return String(raw ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 serve(async (req: Request) => {
+  const corsHeaders = getCorsHeaders(req);
+
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
+  }
+
+  if (req.method !== "POST") {
+    return new Response(JSON.stringify({ error: "Method not allowed" }), {
+      status: 405,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
   }
 
   try {
@@ -23,19 +54,58 @@ serve(async (req: Request) => {
       });
     }
 
+    const token = authHeader.slice(7).trim();
+    const supabaseUrl = Deno.env.get("SUPABASE_URL");
+    const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY") || req.headers.get("apikey") || "";
+    if (!supabaseUrl || !supabaseAnonKey) {
+      return new Response(JSON.stringify({ ok: false, error: "Server auth verification configuration missing" }), {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const userRes = await fetch(`${supabaseUrl}/auth/v1/user`, {
+      method: "GET",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "apikey": supabaseAnonKey,
+      },
+    });
+    if (!userRes.ok) {
+      return new Response(JSON.stringify({ error: "Unauthorized: invalid or expired session token" }), {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const authUser = await userRes.json();
+    if (!authUser || !authUser.id) {
+      return new Response(JSON.stringify({ error: "Unauthorized: user identity could not be verified" }), {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     const resendKey = Deno.env.get("RESEND_API_KEY");
     const fromEmail = Deno.env.get("ZESTFLOW_FROM_EMAIL") || "ZestFlow Billing <onboarding@resend.dev>";
     const body = await req.json();
 
     const toEmail = String(body.to || "").trim();
-    const subject = String(body.subject || "Payment Reminder from ZestFlow OS").trim();
-    const messageText = String(body.text || "").trim();
-    const invoiceNumber = String(body.invoiceNumber || "INV").trim();
-    const businessName = String(body.businessName || "ZestFlow OS").trim();
-    const tone = String(body.tone || "polite").trim();
+    const subject = String(body.subject || "Payment Reminder from ZestFlow OS").trim().slice(0, 200);
+    const messageText = String(body.text || "").trim().slice(0, 8000);
+    const invoiceNumber = String(body.invoiceNumber || "INV").trim().slice(0, 40);
+    const businessName = String(body.businessName || "ZestFlow OS").trim().slice(0, 120);
+    const rawTone = String(body.tone || "polite").trim().toLowerCase();
+    const tone = ALLOWED_TONES.has(rawTone) ? rawTone : "polite";
 
-    if (!toEmail || !toEmail.includes("@")) {
+    if (!toEmail || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(toEmail)) {
       return new Response(JSON.stringify({ error: "Valid recipient email is required" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    if (!messageText) {
+      return new Response(JSON.stringify({ error: "Reminder message body cannot be empty" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -52,13 +122,19 @@ serve(async (req: Request) => {
       });
     }
 
+    const safeBusinessName = escapeHtml(businessName);
+    const safeSubject = escapeHtml(subject);
+    const safeMessageHtml = escapeHtml(messageText);
+    const safeInvoiceNumber = escapeHtml(invoiceNumber);
+    const safeTone = escapeHtml(tone.toUpperCase());
+
     const htmlBody = `
       <div style="font-family:Inter,system-ui,sans-serif;max-width:600px;margin:0 auto;padding:24px;background:#ffffff;border:1px solid #e2e8f0;border-radius:14px">
-        <div style="font-size:12px;font-weight:700;color:#ea580c;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">${businessName} · Automated Billing</div>
-        <h2 style="margin:0 0 12px;color:#0f172a;font-size:20px">${subject}</h2>
-        <div style="font-size:14px;line-height:1.65;color:#334155;white-space:pre-line">${messageText}</div>
+        <div style="font-size:12px;font-weight:700;color:#ea580c;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">${safeBusinessName} · Automated Billing</div>
+        <h2 style="margin:0 0 12px;color:#0f172a;font-size:20px">${safeSubject}</h2>
+        <div style="font-size:14px;line-height:1.65;color:#334155;white-space:pre-line">${safeMessageHtml}</div>
         <hr style="border:none;border-top:1px solid #e2e8f0;margin:20px 0" />
-        <div style="font-size:11px;color:#64748b">Dispatched securely via ZestFlow OS · Invoice Ref: ${invoiceNumber} · Tone: ${tone.toUpperCase()}</div>
+        <div style="font-size:11px;color:#64748b">Dispatched securely via ZestFlow OS · Invoice Ref: ${safeInvoiceNumber} · Tone: ${safeTone}</div>
       </div>
     `;
 

@@ -49,9 +49,11 @@
           ${(inv.title!=='receipt')?`<button class="btn" type="button" data-act="make-receipt" data-id="${esc(inv.id)}" style="background:rgba(5,150,105,0.1);color:#059669;border:1px solid rgba(5,150,105,0.25);font-weight:600;height:36px">${icon('file-text', 13)} <span>Issue Receipt</span></button>`:''}
           <div class="ed-util-toolbar" style="display:inline-flex;align-items:center;gap:4px;background:var(--surface-2);padding:2px 4px;border-radius:8px;border:1px solid var(--line-2);height:36px;box-sizing:border-box">
             <button class="btn ghost sm" type="button" data-act="ai-open-prompt" style="height:30px;font-weight:600"><svg class="zf-ic i" width="13" height="13" style="margin-right:4px" aria-hidden="true"><use href="#i-sparkles"/></svg><span>AI Generate</span></button>
+            <button class="btn ghost sm" type="button" data-act="run-cfo-shield" style="height:30px;font-weight:600">${icon('shield', 13)}<span>CFO Shield</span></button>
             <button class="btn ghost sm" type="button" data-act="open-dispatch-simulator" style="height:30px;font-weight:600"><svg class="zf-ic i" width="13" height="13" style="margin-right:4px" aria-hidden="true"><use href="#i-dispatch"/></svg><span>Dispatch</span></button>
             <button class="btn ghost sm" type="button" data-act="share-whatsapp" style="height:30px;font-weight:600"><svg class="zf-ic i" width="13" height="13" style="margin-right:4px" aria-hidden="true"><use href="#i-chat"/></svg><span>WhatsApp</span></button>
           </div>
+          <button class="btn" type="button" data-act="print-thermal-pos" data-id="${esc(inv.id)}" style="height:36px">${icon('print', 14)}<span>80mm POS</span></button>
           <button class="btn" type="button" data-act="print" style="height:36px">${icon('print', 14)}<span>Export PDF</span></button>
           <button class="btn primary" type="button" data-act="save" style="height:36px">${icon('check', 14)}<span>Save document</span></button>
         </div>
@@ -501,7 +503,7 @@
     allInvs.forEach(inv => {
       if (inv.status === 'void') return;
       const docType = String(inv.title || 'invoice').toLowerCase();
-      if (['quote', 'estimate', 'po', 'challan'].includes(docType)) return;
+      if (typeof isNonRevenueDoc === 'function' ? isNonRevenueDoc(inv) : ['quote', 'estimate', 'po', 'challan', 'receipt', 'voucher', 'statement'].includes(docType)) return;
 
       const c = calc(inv);
       const fxRate = (typeof getRealTimeExchangeRate === 'function') ? getRealTimeExchangeRate(inv.currency || cur, cur) : 1;
@@ -525,12 +527,17 @@
         }
         totalTax += taxAmt;
         if (c.taxRegime === 'gst_in') {
-          totalIGST -= igstAmt;
-          totalCGST -= cgstAmt;
-          totalSGST -= sgstAmt;
+          totalIGST += igstAmt;
+          totalCGST += cgstAmt;
+          totalSGST += sgstAmt;
         }
       }
     });
+
+    totalTax = Math.max(0, totalTax);
+    totalCGST = Math.max(0, totalCGST);
+    totalSGST = Math.max(0, totalSGST);
+    totalIGST = Math.max(0, totalIGST);
 
     const outstandingAR = tm.totalPending;
     const collectionRate = tm.collectionEfficiency;
@@ -547,13 +554,14 @@
     // Group by Clients for Top Revenue Clients
     const clientMap = {};
     allInvs.forEach(inv => {
+      if (inv.status === 'void') return;
       const name = (inv.client && inv.client.name) || 'Direct Client';
       if (!clientMap[name]) {
         clientMap[name] = { name, count: 0, billed: 0, collected: 0, balance: 0, email: (inv.client && inv.client.email) || '' };
       }
       const c = calc(inv);
       const dt = String(inv.title || 'invoice').toLowerCase();
-      if (!['quote', 'estimate', 'po', 'challan'].includes(dt)) {
+      if (!(typeof isNonRevenueDoc === 'function' ? isNonRevenueDoc(inv) : ['quote', 'estimate', 'po', 'challan', 'receipt', 'voucher', 'statement'].includes(dt))) {
         clientMap[name].count++;
         const fxRate = (typeof getRealTimeExchangeRate === 'function') ? getRealTimeExchangeRate(inv.currency || cur, cur) : 1;
         const invBilled = Math.round((c.total || 0) * fxRate);
@@ -573,7 +581,7 @@
     const topClients = Object.values(clientMap).sort((a,b) => b.billed - a.billed).slice(0, 6);
 
     // Filter tax invoices
-    const taxInvs = allInvs.filter(i => calc(i).tax > 0).slice(0, 8);
+    const taxInvs = allInvs.filter(i => i.status !== 'void' && !(typeof isNonRevenueDoc === 'function' && isNonRevenueDoc(i)) && calc(i).tax > 0).slice(0, 8);
 
     return `<div class="page-h">
         <div>
@@ -638,7 +646,7 @@
           <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--muted);margin-bottom:6px">GST &amp; Tax Reserve Accumulated</div>
           <div style="font-size:24px;font-weight:800;color:var(--text);letter-spacing:-0.02em">${esc(fmtMoney(totalTax, cur))}</div>
           <div style="font-size:11px;color:var(--muted);margin-top:6px">
-            <span>CGST: ${esc(fmtMoney(totalCGST, cur))} · SGST: ${esc(fmtMoney(totalSGST, cur))}</span>
+            <span>CGST: ${esc(fmtMoney(totalCGST, cur))} · SGST: ${esc(fmtMoney(totalSGST, cur))}${totalIGST > 0 ? ' · IGST: ' + esc(fmtMoney(totalIGST, cur)) : ''}</span>
           </div>
         </div>
 

@@ -685,6 +685,34 @@
   }
 
   /* Sprint 2: Role-Adaptive DOM Pruning & Security Scoping Engine */
+  function checkRouteRbacAccess(targetPage, silent) {
+    const ctx = ((typeof getPlatformAccessContext === 'function') ? getPlatformAccessContext() : _platformContext) || {};
+    const isOwner = Boolean(ctx.isPlatformOwner || ctx.is_platform_owner);
+    const serverRole = ctx.serverRole || ctx.server_role || (isOwner ? 'super_admin' : 'staff');
+    const tier = isOwner ? 0 : (typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 1);
+
+    if (targetPage === 'platform-console' && !isOwner) {
+      if (!silent) {
+        if (typeof recordForensicTelemetry === 'function') {
+          recordForensicTelemetry('rbac.route.denied', 'Blocked unauthorized access to #/platform-console', 403, { route: '#/platform-console', tier: tier }, { redirected: '#/' });
+        }
+        if (typeof toast === 'function') toast('Access denied: Founder Platform Console requires Tier 0 Platform Owner credentials', 'err');
+      }
+      return false;
+    }
+
+    if (targetPage === 'team' && !(isOwner || serverRole === 'org_admin' || tier <= 1)) {
+      if (!silent) {
+        if (typeof recordForensicTelemetry === 'function') {
+          recordForensicTelemetry('rbac.route.denied', 'Blocked unauthorized access to #/team', 403, { route: '#/team', tier: tier }, { redirected: '#/' });
+        }
+        if (typeof toast === 'function') toast('Access denied: Team Console requires Organization Admin credentials', 'err');
+      }
+      return false;
+    }
+    return true;
+  }
+
   function applyRoleAdaptiveUI() {
     if (typeof document === 'undefined') return;
 
@@ -696,15 +724,15 @@
 
     // Route Guard for #/platform-console (Tier 0 Founder only)
     if (curPage === 'platform-console' && !isOwner) {
+      checkRouteRbacAccess('platform-console', true);
       if (typeof navigate === 'function') navigate('dashboard', { force: true });
-      if (typeof toast === 'function') toast('Access denied: Founder Platform Console requires Tier 0 Platform Owner credentials', 'err');
       return;
     }
 
     // Route Guard for #/team (Tier 0 & Tier 1 only)
     if (curPage === 'team' && !(isOwner || serverRole === 'org_admin' || tier <= 1)) {
+      checkRouteRbacAccess('team', true);
       if (typeof navigate === 'function') navigate('dashboard', { force: true });
-      if (typeof toast === 'function') toast('Access denied: Team Console requires Organization Admin credentials', 'err');
       return;
     }
 
@@ -974,6 +1002,7 @@
     window.fetchPlatformAccessContext = fetchPlatformAccessContext;
     window.enforceOrgStatusLockout = enforceOrgStatusLockout;
     window.getPlatformAccessContext = getPlatformAccessContext;
+    window.checkRouteRbacAccess = checkRouteRbacAccess;
     window.applyRoleAdaptiveUI = applyRoleAdaptiveUI;
     window.supabaseEmailAuth = supabaseEmailAuth;
   }

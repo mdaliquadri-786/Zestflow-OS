@@ -109,7 +109,7 @@
     invs.forEach(inv => {
       if (inv.status === 'void') return;
       const docType = String(inv.title || 'invoice').toLowerCase();
-      if (['quote', 'estimate', 'po', 'challan'].includes(docType)) return;
+      if (typeof isNonRevenueDoc === 'function' ? isNonRevenueDoc(inv) : ['quote', 'estimate', 'po', 'challan', 'receipt', 'voucher', 'statement'].includes(docType)) return;
       const c = calc(inv);
       const fxRate = (typeof getRealTimeExchangeRate === 'function') ? getRealTimeExchangeRate(inv.currency || baseCur, baseCur) : 1;
       const invoiceTotalInBase = Math.round((c.total || 0) * fxRate);
@@ -166,14 +166,17 @@
     invs.forEach(inv => {
       if (inv.status === 'void') return;
       const docType = String(inv.title || 'invoice').toLowerCase();
-      if (['quote', 'estimate', 'po', 'challan'].includes(docType)) return;
+      if (typeof isNonRevenueDoc === 'function' ? isNonRevenueDoc(inv) : ['quote', 'estimate', 'po', 'challan', 'receipt', 'voucher', 'statement'].includes(docType)) return;
       const c = calc(inv);
+      const isCredit = docType === 'credit';
+      const sign = isCredit ? -1 : 1;
       const isB2B = Boolean(inv.client && (inv.client.taxId || inv.client.gstin));
-      const taxable = c.sub - c.disc;
+      const taxable = sign * (c.sub - c.disc);
       const isInter = c.gstMode === 'inter' || Boolean(c.isInterState);
-      const cgst = isInter ? 0 : (c.cgst != null ? c.cgst : c.cgstMinor || 0);
-      const sgst = isInter ? 0 : (c.sgst != null ? c.sgst : c.sgstMinor || 0);
-      const igst = isInter ? c.tax : 0;
+      const cgst = sign * (isInter ? 0 : (c.cgst != null ? c.cgst : c.cgstMinor || 0));
+      const sgst = sign * (isInter ? 0 : (c.sgst != null ? c.sgst : c.sgstMinor || 0));
+      const igst = sign * (isInter ? c.tax : 0);
+      const docTotal = sign * (c.total || 0);
 
       const record = {
         invoice: inv,
@@ -183,7 +186,7 @@
         cgst,
         sgst,
         igst,
-        total: c.total
+        total: docTotal
       };
 
       if (isB2B) {
@@ -192,14 +195,14 @@
         b2bCgst += cgst;
         b2bSgst += sgst;
         b2bIgst += igst;
-        b2bTotal += c.total;
+        b2bTotal += docTotal;
       } else {
         b2c.push(record);
         b2cTaxable += taxable;
         b2cCgst += cgst;
         b2cSgst += sgst;
         b2cIgst += igst;
-        b2cTotal += c.total;
+        b2cTotal += docTotal;
       }
     });
 
@@ -1176,25 +1179,33 @@
   function exportMcaSchedule3Xlsx() {
     const cur = getActiveCurrency();
     const tm = computeTreasuryMetrics(cur);
-    const invs = (S.invoices || []).filter(i => i.status !== 'void');
+    const invs = (S.invoices || []).filter(i => i.status !== 'void' && !(typeof isNonRevenueDoc === 'function' && isNonRevenueDoc(i)));
     const nowMs = Date.now();
     let lt6m = 0, m6to1y = 0, y1to2y = 0, y2to3y = 0, gt3y = 0, totalTaxMinor = 0;
 
     invs.forEach(i => {
       const c = calc(i);
       const fx = (typeof getRealTimeExchangeRate === 'function') ? getRealTimeExchangeRate(i.currency || cur, cur) : 1;
-      totalTaxMinor += Math.round((c.taxMinor || 0) * fx);
-      if (effStatus(i) !== 'paid' && (c.balanceMinor || 0) > 0) {
-        const refDate = new Date(i.dueDate || i.issueDate || Date.now()).getTime();
-        const days = Math.max(0, Math.floor((nowMs - refDate) / 86400000));
-        const bal = Math.round((c.balanceMinor || 0) * fx);
-        if (days <= 180) lt6m += bal;
-        else if (days <= 365) m6to1y += bal;
-        else if (days <= 730) y1to2y += bal;
-        else if (days <= 1095) y2to3y += bal;
-        else gt3y += bal;
+      const docType = String(i.title || 'invoice').toLowerCase();
+      const taxVal = Math.round(((c.tax != null ? c.tax : c.taxMinor) || 0) * fx);
+      if (docType === 'credit') {
+        totalTaxMinor -= taxVal;
+      } else {
+        totalTaxMinor += taxVal;
+        if (effStatus(i) !== 'paid' && (c.balanceMinor || 0) > 0) {
+          const refDateStr = i.due || i.dueDate || i.issue || i.issueDate;
+          const refDate = refDateStr ? new Date(refDateStr).getTime() : nowMs;
+          const days = Math.max(0, Math.floor((nowMs - refDate) / 86400000));
+          const bal = Math.round((c.balanceMinor || 0) * fx);
+          if (days <= 180) lt6m += bal;
+          else if (days <= 365) m6to1y += bal;
+          else if (days <= 730) y1to2y += bal;
+          else if (days <= 1095) y2to3y += bal;
+          else gt3y += bal;
+        }
       }
     });
+    totalTaxMinor = Math.max(0, totalTaxMinor);
 
     const headers = ['MCA Schedule III Line Item', 'Statutory Category', 'Amount (' + cur + ')', 'Companies Act 2013 Note'];
     const rows = [
@@ -1208,9 +1219,13 @@
       ['VIII. Trade Receivables — More than 3 Years', 'Schedule III Ageing (Doubtful/Review)', gt3y / 100, '>1095 days — Provision Review Required'],
       ['IX. Total Outstanding Trade Receivables', 'Balance Sheet — Current Assets', (tm.totalPending || 0) / 100, 'Aggregate Undisputed Receivables']
     ];
-    exportToExcelXml('MCA_Schedule_III_Statutory_' + todayISO() + '.xlsx', 'MCA Schedule III', headers, rows);
+    if (typeof exportToExcelXlsx === 'function') {
+      exportToExcelXlsx('MCA_Schedule_III_Statutory_' + todayISO() + '.xlsx', 'MCA Schedule III', headers, rows);
+    } else {
+      exportToExcelXml('MCA_Schedule_III_Statutory_' + todayISO() + '.xlsx', 'MCA Schedule III', headers, rows);
+    }
     if (typeof logAuditEvent === 'function') {
-      logAuditEvent('EXPORT_MCA_SCHEDULE3', 'Exported MCA Schedule-III Statutory Workbook (' + cur + ')', { invoices: invs.length });
+      logAuditEvent('EXPORT_MCA_SCHEDULE3', 'Exported MCA Schedule-III Statutory Workbook (' + cur + ')', { invoices: invs.length, tax: totalTaxMinor / 100 });
     }
     toast('MCA Schedule-III Statutory Workbook (.XLSX) exported!', 'ok');
   }
@@ -1728,21 +1743,99 @@
 
   function runPreSendCfoShield(inv) {
     const warnings = [];
-    if (!inv) return warnings;
+    if (!inv) return ['No active invoice provided for CFO Shield inspection.'];
     const c = calc(inv);
-    const invTot = (c.totalMinor != null ? c.totalMinor : (c.total || 0));
-    if (invTot >= 25000000 && !(inv.client && (inv.client.tax || inv.client.taxId))) {
+    const invTot = (c.total != null ? c.total : (c.totalMinor || 0));
+    const clientName = (inv.client && inv.client.name ? inv.client.name.trim() : '');
+    const clientTaxId = (inv.client && (inv.client.taxId || inv.client.tax || inv.client.gstin) ? String(inv.client.taxId || inv.client.tax || inv.client.gstin).trim() : '');
+    const items = Array.isArray(inv.items) ? inv.items.filter(it => it && (String(it.desc || '').trim() || Number(it.rate) > 0)) : [];
+    const regime = inv.taxRegime || (S && S.settings && S.settings.business && S.settings.business.taxRegime) || 'simple';
+
+    if (!clientName) {
+      warnings.push('Missing Client / Recipient legal name.');
+    }
+    if (!items.length || invTot <= 0) {
+      warnings.push('Invoice has zero payable total or no valid line items.');
+    }
+    if (regime === 'gst_in' && clientTaxId && !/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/i.test(clientTaxId)) {
+      warnings.push('Client GSTIN format appears invalid (' + clientTaxId + '). Expected 15-character GSTIN.');
+    }
+    if (invTot >= 25000000 && !clientTaxId) {
       warnings.push('B2B invoice exceeds ₹2.5L without Client GSTIN/Tax ID.');
+    }
+    if (inv.due && inv.issue && inv.due < inv.issue) {
+      warnings.push('Due date (' + inv.due + ') is earlier than Issue date (' + inv.issue + ').');
     }
     const dups = (S.invoices || []).filter(other =>
       other.id !== inv.id && other.status !== 'void' &&
+      !(typeof isNonRevenueDoc === 'function' && isNonRevenueDoc(other)) &&
       other.client && inv.client && other.client.name &&
       other.client.name.toLowerCase() === inv.client.name.toLowerCase() &&
-      (calc(other).totalMinor != null ? calc(other).totalMinor : (calc(other).total || 0)) === invTot
+      (calc(other).total != null ? calc(other).total : (calc(other).totalMinor || 0)) === invTot
     );
     if (dups.length) {
       warnings.push('Possible duplicate invoice detected (' + dups[0].number + ') with identical amount for this client.');
     }
+    return warnings;
+  }
+
+  function openCfoShieldModal(inv) {
+    const targetInv = inv || (typeof ed !== 'undefined' && ed && ed.inv) || (S.invoices || []).find(i => i.id === ui.selectedId) || (S.invoices || [])[0];
+    if (!targetInv) {
+      toast('Create or open an invoice first to run Pre-Send CFO Shield.', 'info');
+      return [];
+    }
+    const warnings = runPreSendCfoShield(targetInv);
+    const c = calc(targetInv);
+    const cur = targetInv.currency || getActiveCurrency();
+    const clientTaxId = (targetInv.client && (targetInv.client.taxId || targetInv.client.tax || targetInv.client.gstin) || '').trim();
+    const checks = [
+      { label: 'Recipient & Line Items', ok: Boolean(targetInv.client && targetInv.client.name && c.total > 0), detail: (targetInv.client && targetInv.client.name ? targetInv.client.name : 'Missing') + ' · Total ' + fmtMoney(c.total, cur) },
+      { label: 'GST / Tax Breakdown', ok: true, detail: c.taxRegime === 'gst_in' ? (c.gstMode === 'inter' ? ('IGST: ' + fmtMoney(c.igst, cur)) : ('CGST: ' + fmtMoney(c.cgst, cur) + ' + SGST: ' + fmtMoney(c.sgst, cur))) : ('Tax: ' + fmtMoney(c.tax, cur)) },
+      { label: 'GSTIN Format & Threshold Check', ok: !warnings.some(w => w.includes('GSTIN')), detail: clientTaxId ? ('GSTIN: ' + clientTaxId) : 'B2C / Unregistered (< ₹2.5L threshold)' },
+      { label: 'Issue vs Due Date Integrity', ok: !warnings.some(w => w.includes('Due date')), detail: (targetInv.issue || '—') + ' -> ' + (targetInv.due || '—') },
+      { label: 'Duplicate Invoice Guard', ok: !warnings.some(w => w.includes('duplicate')), detail: warnings.some(w => w.includes('duplicate')) ? 'Duplicate match flagged' : 'No duplicate amount/client conflict' }
+    ];
+
+    if (typeof recordForensicTelemetry === 'function') {
+      recordForensicTelemetry('compliance.cfo_shield.checked', 'Pre-Send CFO Shield scanned ' + (targetInv.number || 'Draft') + ' (' + warnings.length + ' warnings)', 200, null, { invoice: targetInv.number, warnings_count: warnings.length, total: c.total });
+    }
+
+    if (typeof document !== 'undefined') {
+      const existing = document.getElementById('zfCfoShieldModal');
+      if (existing) existing.remove();
+      const wrap = document.createElement('div');
+      wrap.id = 'zfCfoShieldModal';
+      wrap.className = 'zf-cap-backdrop';
+      wrap.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.58);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
+      wrap.innerHTML =
+        '<div style="background:var(--surface,#ffffff);color:var(--text,#0f172a);border:1px solid var(--line-2,#cbd5e1);border-radius:16px;max-width:520px;width:100%;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,0.35)">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line,#e2e8f0);padding-bottom:12px;margin-bottom:14px">' +
+            '<div>' +
+              '<h3 style="margin:0;font-size:16px;font-weight:800">Pre-Send CFO Shield · ' + esc(targetInv.number || 'Draft') + '</h3>' +
+              '<div style="font-size:12px;color:var(--muted,#64748b);margin-top:2px">' + (warnings.length === 0 ? 'All 5 statutory & anti-mistake checks passed cleanly.' : (warnings.length + ' pre-send warning(s) require attention.')) + '</div>' +
+            '</div>' +
+            '<span style="padding:4px 10px;border-radius:99px;font-size:11px;font-weight:800;background:' + (warnings.length === 0 ? 'rgba(16,185,129,0.12);color:#10b981' : 'rgba(245,158,11,0.15);color:#d97706') + '">' + (warnings.length === 0 ? 'SHIELD CLEAR' : (warnings.length + ' ALERT')) + '</span>' +
+          '</div>' +
+          '<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">' +
+            checks.map(ch =>
+              '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#e2e8f0);background:var(--surface-2,#f8fafc)">' +
+                '<div><div style="font-size:12.5px;font-weight:700">' + esc(ch.label) + '</div><div style="font-size:11.5px;color:var(--muted,#64748b)">' + esc(ch.detail) + '</div></div>' +
+                '<span style="font-size:11px;font-weight:800;white-space:nowrap;color:' + (ch.ok ? '#10b981' : '#d97706') + '">' + (ch.ok ? 'PASS' : 'WARN') + '</span>' +
+              '</div>'
+            ).join('') +
+          '</div>' +
+          (warnings.length ? '<div style="padding:10px 12px;border-radius:10px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);color:#b45309;font-size:12px;margin-bottom:14px"><b>Warnings:</b><ul style="margin:6px 0 0;padding-left:18px">' + warnings.map(w => '<li>' + esc(w) + '</li>').join('') + '</ul></div>' : '') +
+          '<div style="display:flex;justify-content:flex-end;gap:8px">' +
+            '<button type="button" class="btn primary sm" id="zfCfoShieldClose">Close Shield</button>' +
+          '</div>' +
+        '</div>';
+      wrap.addEventListener('click', function (ev) {
+        if (ev.target === wrap || ev.target.id === 'zfCfoShieldClose') wrap.remove();
+      });
+      document.body.appendChild(wrap);
+    }
+    toast(warnings.length === 0 ? ('Pre-Send CFO Shield: 5/5 checks PASSED for ' + (targetInv.number || 'Draft')) : ('CFO Shield flagged ' + warnings.length + ' warning(s)'), warnings.length === 0 ? 'ok' : 'warn');
     return warnings;
   }
 
@@ -1757,6 +1850,7 @@
       { show: canTeam, title: 'Team & Organization Branches', sub: 'Manage real company outlets, Managers & Staff access', act: 'nav', page: 'team', tag: 'Tier 1' },
       { show: true, title: 'Forensic Audit Trail & SIEM', sub: '3-pane calendar, tier, diff & SHA-512 immutable telemetry log', act: 'nav', page: 'audit-logs', tag: 'SHA-512' },
       { show: true, title: 'POS Zero-Lag Mode (Mall / Kiosk)', sub: 'Disables all 41 blurs & 21 animations for <16ms retail speed', act: 'toggle-pos-lite', page: '', tag: 'Hardware' },
+      { show: true, title: '80mm Thermal POS Receipt', sub: 'Instant ESC/POS 80mm thermal receipt preview & print', act: 'print-thermal-pos', page: '', tag: '80mm POS' },
       { show: true, title: 'MCA Schedule-III Statutory (.XLSX)', sub: 'Indian Companies Act 2013 Receivables Ageing & Turnover workbook', act: 'export-mca-schedule3-xlsx', page: '', tag: 'CA Ready' },
       { show: true, title: '48-Hour CA Read-Only Auditor Pass', sub: 'Time-boxed statutory pack link (GSTR-1 + MCA III + SHA-512)', act: 'open-ca-auditor-pass', page: '', tag: 'Auditor' },
       { show: true, title: 'Multi-Channel Dispatch (Resend + WA)', sub: 'Automated overdue reminders & Realtime Supabase Client Chat', act: 'nav', page: 'email', tag: 'Cloud' },
@@ -1790,45 +1884,141 @@
   function openCaAuditorPassModal() {
     const token = 'zf-ca-48h-' + Math.random().toString(36).slice(2, 10);
     const url = (typeof window !== 'undefined' && window.location ? window.location.origin : 'https://zestflow-seven.vercel.app') + '/#/auditor/' + token;
+    const expiresAt = new Date(Date.now() + 48 * 3600 * 1000).toISOString();
+    const cur = getActiveCurrency();
+    const tm = computeTreasuryMetrics(cur);
     if (typeof recordForensicTelemetry === 'function') {
-      recordForensicTelemetry('compliance.ca_pass.issued', 'Generated 48-Hour CA Auditor Pass', 200, null, { expires_in_hours: 48, scope: 'read_only_gstr1_mca_audit' });
+      recordForensicTelemetry('compliance.ca_pass.issued', 'Generated 48-Hour CA Auditor Pass', 200, null, { token: token, expires_in_hours: 48, expires_at: expiresAt, scope: 'read_only_gstr1_mca_audit' });
     }
     if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).catch(() => {});
     }
+    if (typeof document !== 'undefined') {
+      const existing = document.getElementById('zfCaAuditorPassModal');
+      if (existing) existing.remove();
+      const wrap = document.createElement('div');
+      wrap.id = 'zfCaAuditorPassModal';
+      wrap.className = 'zf-cap-backdrop';
+      wrap.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.58);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
+      wrap.innerHTML =
+        '<div style="background:var(--surface,#ffffff);color:var(--text,#0f172a);border:1px solid var(--line-2,#cbd5e1);border-radius:16px;max-width:520px;width:100%;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,0.35)">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line,#e2e8f0);padding-bottom:12px;margin-bottom:14px">' +
+            '<div><h3 style="margin:0;font-size:16px;font-weight:800">48-Hour CA Read-Only Auditor Pass</h3><div style="font-size:12px;color:var(--muted,#64748b);margin-top:2px">Time-boxed statutory pack (GSTR-1 + MCA Schedule-III + SHA-512 Trail)</div></div>' +
+            '<span style="padding:4px 10px;border-radius:99px;font-size:11px;font-weight:800;background:rgba(16,185,129,0.12);color:#10b981">48H ACTIVE</span>' +
+          '</div>' +
+          '<div style="padding:12px;border-radius:10px;background:var(--surface-2,#f8fafc);border:1px solid var(--line,#e2e8f0);font-family:monospace;font-size:12px;word-break:break-all;margin-bottom:12px">' +
+            '<div><b>Pass Token:</b> ' + esc(token) + '</div>' +
+            '<div style="margin-top:6px"><b>Auditor URL:</b> ' + esc(url) + '</div>' +
+            '<div style="margin-top:6px"><b>Expires (UTC):</b> ' + esc(expiresAt) + '</div>' +
+          '</div>' +
+          '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;font-size:12px">' +
+            '<div style="padding:8px 10px;border-radius:8px;border:1px solid var(--line,#e2e8f0)"><div style="color:var(--muted,#64748b);font-size:10.5px">Turnover</div><b>' + esc(fmtMoney(tm.totalBilled, cur)) + '</b></div>' +
+            '<div style="padding:8px 10px;border-radius:8px;border:1px solid var(--line,#e2e8f0)"><div style="color:var(--muted,#64748b);font-size:10.5px">Collected</div><b>' + esc(fmtMoney(tm.totalPaid, cur)) + '</b></div>' +
+            '<div style="padding:8px 10px;border-radius:8px;border:1px solid var(--line,#e2e8f0)"><div style="color:var(--muted,#64748b);font-size:10.5px">Receivables</div><b>' + esc(fmtMoney(tm.totalPending, cur)) + '</b></div>' +
+          '</div>' +
+          '<div style="display:flex;justify-content:flex-end;gap:8px">' +
+            '<button type="button" class="btn ghost sm" id="zfCaPassCopy">Copy Link</button>' +
+            '<button type="button" class="btn primary sm" id="zfCaPassClose">Done</button>' +
+          '</div>' +
+        '</div>';
+      wrap.addEventListener('click', function (ev) {
+        if (ev.target === wrap || ev.target.id === 'zfCaPassClose') wrap.remove();
+        if (ev.target.id === 'zfCaPassCopy') {
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).catch(() => {});
+          toast('Copied 48h CA Auditor URL to clipboard', 'ok');
+        }
+      });
+      document.body.appendChild(wrap);
+    }
     toast('48-Hour Read-Only CA Auditor Pass copied & logged in SHA-512 Audit Trail: ' + token, 'ok');
+    return { token, url, expiresAt };
   }
 
-  function printThermalPosReceipt(invId) {
-    const inv = (S.invoices || []).find(i => i.id === (invId || ui.activeInvId)) || (S.invoices || [])[0];
-    if (!inv) { toast('Create or open an invoice first to print an 80mm POS receipt.', 'info'); return; }
+  function buildThermalPosReceiptHtml(inv) {
     const c = calc(inv);
     const cur = inv.currency || getActiveCurrency();
     const biz = (S.settings && S.settings.business && S.settings.business.name) || 'ZestFlow Retail';
-    const w = (typeof window !== 'undefined' && window.open) ? window.open('', '_blank', 'width=340,height=560') : null;
-    if (!w) { toast('80mm Thermal POS Receipt ready (allow popups to print).', 'info'); return; }
-    w.document.write(
-      '<!doctype html><html><head><title>80mm POS Receipt</title><style>body{font-family:"Courier New",monospace;width:76mm;margin:4mm auto;font-size:11px;color:#000}hr{border:none;border-top:1px dashed #000;margin:6px 0}.r{display:flex;justify-content:space-between}</style></head><body>' +
-      '<div style="text-align:center;font-weight:bold;font-size:13px">' + esc(biz) + '</div>' +
-      '<div style="text-align:center">GSTIN: ' + esc((S.settings && S.settings.business && S.settings.business.taxId) || 'N/A') + '</div><hr/>' +
-      '<div class="r"><span>Inv: ' + esc(inv.number) + '</span><span>' + esc(inv.issueDate || todayISO()) + '</span></div>' +
-      '<div class="r"><span>Client: ' + esc((inv.client && inv.client.name) || 'Walk-in') + '</span></div><hr/>' +
-      (inv.items || []).map(it => '<div class="r"><span>' + esc(it.qty) + 'x ' + esc(it.desc) + '</span><span>' + esc(fmtMoney(Math.round((Number(it.qty)||0)*(Number(it.rate)||0)*100), cur)) + '</span></div>').join('') +
-      '<hr/><div class="r" style="font-weight:bold;font-size:13px"><span>TOTAL</span><span>' + esc(fmtMoney(c.totalMinor, cur)) + '</span></div><hr/>' +
-      '<div style="text-align:center;font-size:10px">SHA-512 Authentic Receipt · ZestFlow OS</div></body></html>'
-    );
-    w.document.close();
-    w.print();
+    const bizGstin = (S.settings && S.settings.business && S.settings.business.taxId) || 'N/A';
+    const issueStr = inv.issue || inv.issueDate || todayISO();
+    const clientName = (inv.client && inv.client.name) || 'Walk-in';
+    const clientGstin = (inv.client && (inv.client.taxId || inv.client.gstin)) || '';
+    const taxRows = c.taxRegime === 'gst_in'
+      ? (c.gstMode === 'inter'
+          ? '<div class="r"><span>IGST</span><span>' + esc(fmtMoney(c.igst, cur)) + '</span></div>'
+          : '<div class="r"><span>CGST</span><span>' + esc(fmtMoney(c.cgst, cur)) + '</span></div><div class="r"><span>SGST</span><span>' + esc(fmtMoney(c.sgst, cur)) + '</span></div>')
+      : (c.tax > 0 ? '<div class="r"><span>Tax</span><span>' + esc(fmtMoney(c.tax, cur)) + '</span></div>' : '');
+    return '<div class="zf-pos-80mm" style="font-family:\'Courier New\',monospace;width:76mm;margin:0 auto;font-size:11.5px;color:#0f172a;background:#ffffff;padding:12px;border:1px dashed #94a3b8;border-radius:6px">' +
+      '<div style="text-align:center;font-weight:800;font-size:14px">' + esc(biz) + '</div>' +
+      '<div style="text-align:center;font-size:10.5px">GSTIN: ' + esc(bizGstin) + '</div><hr style="border:none;border-top:1px dashed #334155;margin:6px 0"/>' +
+      '<div class="r" style="display:flex;justify-content:space-between"><span>Inv: ' + esc(inv.number) + '</span><span>' + esc(issueStr) + '</span></div>' +
+      '<div class="r" style="display:flex;justify-content:space-between"><span>Client: ' + esc(clientName) + '</span></div>' +
+      (clientGstin ? '<div class="r" style="display:flex;justify-content:space-between"><span>Buyer GSTIN: ' + esc(clientGstin) + '</span></div>' : '') +
+      '<hr style="border:none;border-top:1px dashed #334155;margin:6px 0"/>' +
+      (inv.items || []).map(it => '<div class="r" style="display:flex;justify-content:space-between;gap:8px"><span>' + esc(it.qty) + 'x ' + esc(it.desc) + '</span><span>' + esc(fmtMoney(lineAmt(it), cur)) + '</span></div>').join('') +
+      '<hr style="border:none;border-top:1px dashed #334155;margin:6px 0"/>' +
+      '<div class="r" style="display:flex;justify-content:space-between"><span>Subtotal</span><span>' + esc(fmtMoney(c.sub, cur)) + '</span></div>' +
+      (c.disc > 0 ? '<div class="r" style="display:flex;justify-content:space-between"><span>Discount</span><span>-' + esc(fmtMoney(c.disc, cur)) + '</span></div>' : '') +
+      taxRows.replace(/class="r"/g, 'class="r" style="display:flex;justify-content:space-between"') +
+      '<hr style="border:none;border-top:1px dashed #334155;margin:6px 0"/>' +
+      '<div class="r" style="display:flex;justify-content:space-between;font-weight:800;font-size:13.5px"><span>TOTAL</span><span>' + esc(fmtMoney(c.total, cur)) + '</span></div>' +
+      '<div class="r" style="display:flex;justify-content:space-between;font-size:11px"><span>Paid</span><span>' + esc(fmtMoney(c.netPaidMinor, cur)) + '</span></div>' +
+      '<div class="r" style="display:flex;justify-content:space-between;font-size:11px"><span>Balance Due</span><span>' + esc(fmtMoney(c.balanceMinor, cur)) + '</span></div>' +
+      '<hr style="border:none;border-top:1px dashed #334155;margin:6px 0"/>' +
+      '<div style="text-align:center;font-size:10px">SHA-512 Authentic Receipt · ZestFlow OS</div></div>';
+  }
+
+  function printThermalPosReceipt(invId) {
+    const inv = (S.invoices || []).find(i => i.id === (invId || ui.selectedId || ui.activeInvId)) || (typeof ed !== 'undefined' && ed && ed.inv) || (S.invoices || [])[0];
+    if (!inv) { toast('Create or open an invoice first to print an 80mm POS receipt.', 'info'); return null; }
+    const c = calc(inv);
+    const receiptInnerHtml = buildThermalPosReceiptHtml(inv);
     if (typeof recordForensicTelemetry === 'function') {
-      recordForensicTelemetry('invoice.pos_thermal.printed', 'Printed 80mm POS Receipt for ' + inv.number, 200, null, { invoice: inv.number, total: c.totalMinor });
+      recordForensicTelemetry('invoice.pos_thermal.printed', 'Generated 80mm POS Receipt for ' + inv.number, 200, null, { invoice: inv.number, total: c.total });
     }
+    if (typeof document !== 'undefined') {
+      const existing = document.getElementById('zfThermalPosModal');
+      if (existing) existing.remove();
+      const wrap = document.createElement('div');
+      wrap.id = 'zfThermalPosModal';
+      wrap.className = 'zf-cap-backdrop';
+      wrap.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.62);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
+      wrap.innerHTML =
+        '<div style="background:var(--surface,#ffffff);color:var(--text,#0f172a);border:1px solid var(--line-2,#cbd5e1);border-radius:16px;max-width:380px;width:100%;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,0.35)">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">' +
+            '<h3 style="margin:0;font-size:15px;font-weight:800">80mm Thermal POS Receipt</h3>' +
+            '<button type="button" class="btn ghost sm" id="zfThermalPosClose">Close</button>' +
+          '</div>' +
+          receiptInnerHtml +
+          '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">' +
+            '<button type="button" class="btn primary sm" id="zfThermalPosPrintBtn">Print 80mm Receipt</button>' +
+          '</div>' +
+        '</div>';
+      wrap.addEventListener('click', function (ev) {
+        if (ev.target === wrap || ev.target.id === 'zfThermalPosClose') wrap.remove();
+        if (ev.target.id === 'zfThermalPosPrintBtn') {
+          const w = (typeof window !== 'undefined' && window.open) ? window.open('', '_blank', 'width=340,height=560') : null;
+          if (w && w.document) {
+            w.document.write('<!doctype html><html><head><title>80mm POS Receipt</title><style>body{margin:4mm auto;background:#fff}@media print{body{margin:0}}</style></head><body>' + receiptInnerHtml + '</body></html>');
+            w.document.close();
+            if (typeof w.print === 'function') w.print();
+          } else if (typeof window !== 'undefined' && typeof window.print === 'function') {
+            window.print();
+          }
+        }
+      });
+      document.body.appendChild(wrap);
+    }
+    toast('80mm Thermal POS Receipt ready for ' + inv.number, 'ok');
+    return receiptInnerHtml;
   }
 
   if (typeof window !== 'undefined') {
     window.initAdaptivePerformanceEngine = initAdaptivePerformanceEngine;
     window.togglePosLiteMode = togglePosLiteMode;
     window.runPreSendCfoShield = runPreSendCfoShield;
+    window.openCfoShieldModal = openCfoShieldModal;
     window.openCapabilitiesDrawer = openCapabilitiesDrawer;
     window.openCaAuditorPassModal = openCaAuditorPassModal;
+    window.buildThermalPosReceiptHtml = buildThermalPosReceiptHtml;
     window.printThermalPosReceipt = printThermalPosReceipt;
   }

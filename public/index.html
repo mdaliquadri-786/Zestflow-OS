@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-aPtrdaIPeafIoMq+86HawWPIW458gpk1P1sf5zEwtFU=' 'sha256-dN0cBmNz1m6rgbcWaGq4jq7E8OpHXVk4xNfamnWDB5w=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-eKF+DAKvw4FatFj3t9QblullgSsfRvMJCdVBy2buhGY=' 'sha256-hB7KQ6GfUYzcpeeuj58Bu55BZfOlXH2wkIzaAgAj6KM=' 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" type="image/jpeg" href="assets/logo_2d.jpg">
   <link rel="canonical" href="https://zestflow-seven.vercel.app/">
   <link rel="manifest" href="/manifest.json">
@@ -9199,6 +9199,11 @@ dialog.zf-closing::backdrop {
     if(isOverdue(inv))return 'overdue';
     return inv.status||'draft';
   };
+  function isNonRevenueDoc(inv){
+    const dt=String((inv&&inv.title)||'invoice').toLowerCase();
+    return ['quote','estimate','po','challan','receipt','voucher','statement'].includes(dt);
+  }
+  if(typeof window!=='undefined'){window.isNonRevenueDoc=isNonRevenueDoc;}
   const STATUS_LABEL={draft:'Draft',sent:'Sent',partial:'Partial',paid:'Paid',overdue:'Overdue',void:'Void'};
 
   /* ---------- translations & languages ---------- */
@@ -11028,7 +11033,9 @@ dialog.zf-closing::backdrop {
         if (typeof cell === 'number' && !isNaN(cell)) {
           sheetXml += '      <c r="' + cellRef + '"><v>' + cell + '</v></c>\r\n';
         } else {
-          sheetXml += '      <c r="' + cellRef + '" t="inlineStr"><is><t>' + escapeXmlForSpreadsheet(cell) + '</t></is></c>\r\n';
+          let strVal = String(cell != null ? cell : '');
+          if (/^\s*[=+\-@\t\r]/.test(strVal)) strVal = "'" + strVal;
+          sheetXml += '      <c r="' + cellRef + '" t="inlineStr"><is><t>' + escapeXmlForSpreadsheet(strVal) + '</t></is></c>\r\n';
         }
       });
       sheetXml += '    </row>\r\n';
@@ -13085,6 +13092,34 @@ dialog.zf-closing::backdrop {
   }
 
   /* Sprint 2: Role-Adaptive DOM Pruning & Security Scoping Engine */
+  function checkRouteRbacAccess(targetPage, silent) {
+    const ctx = ((typeof getPlatformAccessContext === 'function') ? getPlatformAccessContext() : _platformContext) || {};
+    const isOwner = Boolean(ctx.isPlatformOwner || ctx.is_platform_owner);
+    const serverRole = ctx.serverRole || ctx.server_role || (isOwner ? 'super_admin' : 'staff');
+    const tier = isOwner ? 0 : (typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 1);
+
+    if (targetPage === 'platform-console' && !isOwner) {
+      if (!silent) {
+        if (typeof recordForensicTelemetry === 'function') {
+          recordForensicTelemetry('rbac.route.denied', 'Blocked unauthorized access to #/platform-console', 403, { route: '#/platform-console', tier: tier }, { redirected: '#/' });
+        }
+        if (typeof toast === 'function') toast('Access denied: Founder Platform Console requires Tier 0 Platform Owner credentials', 'err');
+      }
+      return false;
+    }
+
+    if (targetPage === 'team' && !(isOwner || serverRole === 'org_admin' || tier <= 1)) {
+      if (!silent) {
+        if (typeof recordForensicTelemetry === 'function') {
+          recordForensicTelemetry('rbac.route.denied', 'Blocked unauthorized access to #/team', 403, { route: '#/team', tier: tier }, { redirected: '#/' });
+        }
+        if (typeof toast === 'function') toast('Access denied: Team Console requires Organization Admin credentials', 'err');
+      }
+      return false;
+    }
+    return true;
+  }
+
   function applyRoleAdaptiveUI() {
     if (typeof document === 'undefined') return;
 
@@ -13096,15 +13131,15 @@ dialog.zf-closing::backdrop {
 
     // Route Guard for #/platform-console (Tier 0 Founder only)
     if (curPage === 'platform-console' && !isOwner) {
+      checkRouteRbacAccess('platform-console', true);
       if (typeof navigate === 'function') navigate('dashboard', { force: true });
-      if (typeof toast === 'function') toast('Access denied: Founder Platform Console requires Tier 0 Platform Owner credentials', 'err');
       return;
     }
 
     // Route Guard for #/team (Tier 0 & Tier 1 only)
     if (curPage === 'team' && !(isOwner || serverRole === 'org_admin' || tier <= 1)) {
+      checkRouteRbacAccess('team', true);
       if (typeof navigate === 'function') navigate('dashboard', { force: true });
-      if (typeof toast === 'function') toast('Access denied: Team Console requires Organization Admin credentials', 'err');
       return;
     }
 
@@ -13374,6 +13409,7 @@ dialog.zf-closing::backdrop {
     window.fetchPlatformAccessContext = fetchPlatformAccessContext;
     window.enforceOrgStatusLockout = enforceOrgStatusLockout;
     window.getPlatformAccessContext = getPlatformAccessContext;
+    window.checkRouteRbacAccess = checkRouteRbacAccess;
     window.applyRoleAdaptiveUI = applyRoleAdaptiveUI;
     window.supabaseEmailAuth = supabaseEmailAuth;
   }
@@ -15780,10 +15816,16 @@ dialog.zf-closing::backdrop {
       }
       const g=map.get(key);
       g.count++;
+      if(typeof isNonRevenueDoc==='function'&&isNonRevenueDoc(inv))return;
       const c=calc(inv);
-      g.billed[inv.currency]=(g.billed[inv.currency]||0)+c.total;
-      if(effStatus(inv)!=='paid'&&c.balanceMinor>0){
-        g.unpaid[inv.currency]=(g.unpaid[inv.currency]||0)+c.balanceMinor;
+      const dt=String(inv.title||'invoice').toLowerCase();
+      if(dt==='credit'){
+        g.billed[inv.currency]=Math.max(0,(g.billed[inv.currency]||0)-c.total);
+      }else{
+        g.billed[inv.currency]=(g.billed[inv.currency]||0)+c.total;
+        if(effStatus(inv)!=='paid'&&c.balanceMinor>0){
+          g.unpaid[inv.currency]=(g.unpaid[inv.currency]||0)+c.balanceMinor;
+        }
       }
     });
     return Array.from(map.values());
@@ -15818,6 +15860,10 @@ dialog.zf-closing::backdrop {
       const ok=await ask('Leave without saving?','You have unsaved changes on this invoice.','Leave',true);
       if(!ok)return false;
       ed.dirty=false;
+    }
+    if (typeof checkRouteRbacAccess === 'function' && !checkRouteRbacAccess(page)) {
+      page = 'dashboard';
+      try { history.replaceState(null, '', '#/'); } catch(e) {}
     }
     ui.currentPage=page;
     if(opts.filter!==undefined)ui.filter=opts.filter;
@@ -15925,6 +15971,11 @@ dialog.zf-closing::backdrop {
     }
     applyLayout();
     showBanner();
+
+    if (typeof checkRouteRbacAccess === 'function' && !checkRouteRbacAccess(ui.currentPage)) {
+      ui.currentPage = 'dashboard';
+      try { history.replaceState(null, '', '#/'); } catch(e) {}
+    }
 
     if(ui.currentPage==='editor'){
       if(opts.editId){
@@ -16742,14 +16793,24 @@ dialog.zf-closing::backdrop {
     let totalBilled = 0, totalPaid = 0, totalDue = 0;
     inv.forEach(i => {
       if (i.status === 'void') return;
+      const dt = String(i.title || 'invoice').toLowerCase();
+      if (typeof isNonRevenueDoc === 'function' ? isNonRevenueDoc(i) : ['quote', 'estimate', 'po', 'challan', 'receipt', 'voucher', 'statement'].includes(dt)) return;
       const c = calc(i);
       const fxRate = (typeof getRealTimeExchangeRate === 'function') ? getRealTimeExchangeRate(i.currency || cur, cur) : 1;
       const invoiceBilledInCur = Math.round((c.total || 0) * fxRate);
       const settledInCur = Math.round((Number(c.netPaidMinor != null ? c.netPaidMinor : (c.paidAmountMinor != null ? c.paidAmountMinor : (effStatus(i) === 'paid' ? c.total : 0))) || 0) * fxRate);
-      totalBilled += invoiceBilledInCur;
-      totalPaid += settledInCur;
-      totalDue += Math.max(0, invoiceBilledInCur - settledInCur);
+      if (dt === 'credit') {
+        totalBilled -= invoiceBilledInCur;
+        totalPaid -= settledInCur;
+      } else {
+        totalBilled += invoiceBilledInCur;
+        totalPaid += settledInCur;
+        totalDue += Math.max(0, invoiceBilledInCur - settledInCur);
+      }
     });
+    totalBilled = Math.max(0, totalBilled);
+    totalPaid = Math.max(0, totalPaid);
+    totalDue = Math.max(0, totalDue);
 
     const displayBal = fmtMoney(totalBilled, cur);
     const displayInflow = fmtMoney(totalPaid, cur);
@@ -17562,19 +17623,30 @@ dialog.zf-closing::backdrop {
     let paidTotal = 0, dueTotal = 0, overdueTotal = 0, totalBilled = 0;
     scopedInvs.forEach(i => {
       if (i.status === 'void') return;
+      const dt = String(i.title || 'invoice').toLowerCase();
+      if (typeof isNonRevenueDoc === 'function' ? isNonRevenueDoc(i) : ['quote', 'estimate', 'po', 'challan', 'receipt', 'voucher', 'statement'].includes(dt)) return;
       const c = calc(i);
       const fxRate = (typeof getRealTimeExchangeRate === 'function') ? getRealTimeExchangeRate(i.currency || cur, cur) : 1;
       const invoiceBilledInCur = Math.round((c.total || 0) * fxRate);
       const settledInCur = Math.round((Number(c.netPaidMinor != null ? c.netPaidMinor : (c.paidAmountMinor != null ? c.paidAmountMinor : (effStatus(i) === 'paid' ? c.total : 0))) || 0) * fxRate);
       const balInCur = Math.max(0, invoiceBilledInCur - settledInCur);
 
-      totalBilled += invoiceBilledInCur;
-      paidTotal += settledInCur;
-      if (balInCur > 0) {
-        if (isOverdue(i)) overdueTotal += balInCur;
-        else dueTotal += balInCur;
+      if (dt === 'credit') {
+        totalBilled -= invoiceBilledInCur;
+        paidTotal -= settledInCur;
+      } else {
+        totalBilled += invoiceBilledInCur;
+        paidTotal += settledInCur;
+        if (balInCur > 0) {
+          if (isOverdue(i)) overdueTotal += balInCur;
+          else dueTotal += balInCur;
+        }
       }
     });
+    totalBilled = Math.max(0, totalBilled);
+    paidTotal = Math.max(0, paidTotal);
+    dueTotal = Math.max(0, dueTotal);
+    overdueTotal = Math.max(0, overdueTotal);
 
     const overdueList = scopedInvs.filter(isOverdue).sort((a,b)=>a.due.localeCompare(b.due));
     const recentList = scopedInvs.slice().sort((a,b)=>(b.issue.localeCompare(a.issue))||(b.created-a.created)).slice(0, 8);
@@ -17583,7 +17655,7 @@ dialog.zf-closing::backdrop {
 
     // Dynamic last 6 months buckets
     const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const curInvs = inv.filter(i => i.currency === cur && i.status !== 'void');
+    const curInvs = inv.filter(i => i.currency === cur && i.status !== 'void' && !(typeof isNonRevenueDoc === 'function' && isNonRevenueDoc(i)));
     const monthBuckets = [];
     for (let m = 5; m >= 0; m--) {
       const d = new Date(now.getFullYear(), now.getMonth() - m, 1);
@@ -17593,9 +17665,11 @@ dialog.zf-closing::backdrop {
       let monthTotal = 0;
       curInvs.forEach(i => {
         if (i.issue && i.issue.startsWith(prefix)) {
-          monthTotal += calc(i).total;
+          const dt = String(i.title || 'invoice').toLowerCase();
+          monthTotal += (dt === 'credit' ? -1 : 1) * calc(i).total;
         }
       });
+      monthTotal = Math.max(0, monthTotal);
       monthBuckets.push({
         key: prefix,
         label: monthNames[mo],
@@ -18507,6 +18581,7 @@ dialog.zf-closing::backdrop {
       <div class="insp-acts">
         <button type="button" class="btn sm primary" data-act="edit-inv" data-id="${esc(inv.id)}">${icon('pen')}<span>Edit</span></button>
         <button type="button" class="btn sm" data-act="print-row" data-id="${esc(inv.id)}">${icon('print')}<span>Print / PDF</span></button>
+        <button type="button" class="btn sm" data-act="print-thermal-pos" data-id="${esc(inv.id)}">${icon('print')}<span>80mm POS</span></button>
         <button type="button" class="btn sm" data-act="export-shareable" data-id="${esc(inv.id)}">${icon('send')}<span>Shareable Portal</span></button>
         <button type="button" class="btn sm" data-act="email-invoice" data-id="${esc(inv.id)}">${icon('send')}<span>Email Client</span></button>
       </div>
@@ -18604,9 +18679,11 @@ dialog.zf-closing::backdrop {
           ${(inv.title!=='receipt')?`<button class="btn" type="button" data-act="make-receipt" data-id="${esc(inv.id)}" style="background:rgba(5,150,105,0.1);color:#059669;border:1px solid rgba(5,150,105,0.25);font-weight:600;height:36px">${icon('file-text', 13)} <span>Issue Receipt</span></button>`:''}
           <div class="ed-util-toolbar" style="display:inline-flex;align-items:center;gap:4px;background:var(--surface-2);padding:2px 4px;border-radius:8px;border:1px solid var(--line-2);height:36px;box-sizing:border-box">
             <button class="btn ghost sm" type="button" data-act="ai-open-prompt" style="height:30px;font-weight:600"><svg class="zf-ic i" width="13" height="13" style="margin-right:4px" aria-hidden="true"><use href="#i-sparkles"/></svg><span>AI Generate</span></button>
+            <button class="btn ghost sm" type="button" data-act="run-cfo-shield" style="height:30px;font-weight:600">${icon('shield', 13)}<span>CFO Shield</span></button>
             <button class="btn ghost sm" type="button" data-act="open-dispatch-simulator" style="height:30px;font-weight:600"><svg class="zf-ic i" width="13" height="13" style="margin-right:4px" aria-hidden="true"><use href="#i-dispatch"/></svg><span>Dispatch</span></button>
             <button class="btn ghost sm" type="button" data-act="share-whatsapp" style="height:30px;font-weight:600"><svg class="zf-ic i" width="13" height="13" style="margin-right:4px" aria-hidden="true"><use href="#i-chat"/></svg><span>WhatsApp</span></button>
           </div>
+          <button class="btn" type="button" data-act="print-thermal-pos" data-id="${esc(inv.id)}" style="height:36px">${icon('print', 14)}<span>80mm POS</span></button>
           <button class="btn" type="button" data-act="print" style="height:36px">${icon('print', 14)}<span>Export PDF</span></button>
           <button class="btn primary" type="button" data-act="save" style="height:36px">${icon('check', 14)}<span>Save document</span></button>
         </div>
@@ -19056,7 +19133,7 @@ dialog.zf-closing::backdrop {
     allInvs.forEach(inv => {
       if (inv.status === 'void') return;
       const docType = String(inv.title || 'invoice').toLowerCase();
-      if (['quote', 'estimate', 'po', 'challan'].includes(docType)) return;
+      if (typeof isNonRevenueDoc === 'function' ? isNonRevenueDoc(inv) : ['quote', 'estimate', 'po', 'challan', 'receipt', 'voucher', 'statement'].includes(docType)) return;
 
       const c = calc(inv);
       const fxRate = (typeof getRealTimeExchangeRate === 'function') ? getRealTimeExchangeRate(inv.currency || cur, cur) : 1;
@@ -19080,12 +19157,17 @@ dialog.zf-closing::backdrop {
         }
         totalTax += taxAmt;
         if (c.taxRegime === 'gst_in') {
-          totalIGST -= igstAmt;
-          totalCGST -= cgstAmt;
-          totalSGST -= sgstAmt;
+          totalIGST += igstAmt;
+          totalCGST += cgstAmt;
+          totalSGST += sgstAmt;
         }
       }
     });
+
+    totalTax = Math.max(0, totalTax);
+    totalCGST = Math.max(0, totalCGST);
+    totalSGST = Math.max(0, totalSGST);
+    totalIGST = Math.max(0, totalIGST);
 
     const outstandingAR = tm.totalPending;
     const collectionRate = tm.collectionEfficiency;
@@ -19102,13 +19184,14 @@ dialog.zf-closing::backdrop {
     // Group by Clients for Top Revenue Clients
     const clientMap = {};
     allInvs.forEach(inv => {
+      if (inv.status === 'void') return;
       const name = (inv.client && inv.client.name) || 'Direct Client';
       if (!clientMap[name]) {
         clientMap[name] = { name, count: 0, billed: 0, collected: 0, balance: 0, email: (inv.client && inv.client.email) || '' };
       }
       const c = calc(inv);
       const dt = String(inv.title || 'invoice').toLowerCase();
-      if (!['quote', 'estimate', 'po', 'challan'].includes(dt)) {
+      if (!(typeof isNonRevenueDoc === 'function' ? isNonRevenueDoc(inv) : ['quote', 'estimate', 'po', 'challan', 'receipt', 'voucher', 'statement'].includes(dt))) {
         clientMap[name].count++;
         const fxRate = (typeof getRealTimeExchangeRate === 'function') ? getRealTimeExchangeRate(inv.currency || cur, cur) : 1;
         const invBilled = Math.round((c.total || 0) * fxRate);
@@ -19128,7 +19211,7 @@ dialog.zf-closing::backdrop {
     const topClients = Object.values(clientMap).sort((a,b) => b.billed - a.billed).slice(0, 6);
 
     // Filter tax invoices
-    const taxInvs = allInvs.filter(i => calc(i).tax > 0).slice(0, 8);
+    const taxInvs = allInvs.filter(i => i.status !== 'void' && !(typeof isNonRevenueDoc === 'function' && isNonRevenueDoc(i)) && calc(i).tax > 0).slice(0, 8);
 
     return `<div class="page-h">
         <div>
@@ -19193,7 +19276,7 @@ dialog.zf-closing::backdrop {
           <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--muted);margin-bottom:6px">GST &amp; Tax Reserve Accumulated</div>
           <div style="font-size:24px;font-weight:800;color:var(--text);letter-spacing:-0.02em">${esc(fmtMoney(totalTax, cur))}</div>
           <div style="font-size:11px;color:var(--muted);margin-top:6px">
-            <span>CGST: ${esc(fmtMoney(totalCGST, cur))} · SGST: ${esc(fmtMoney(totalSGST, cur))}</span>
+            <span>CGST: ${esc(fmtMoney(totalCGST, cur))} · SGST: ${esc(fmtMoney(totalSGST, cur))}${totalIGST > 0 ? ' · IGST: ' + esc(fmtMoney(totalIGST, cur)) : ''}</span>
           </div>
         </div>
 
@@ -19567,6 +19650,9 @@ dialog.zf-closing::backdrop {
 
   /* ---------- EXCEL SPREADSHEET (.XLSX) GENERATION ENGINE ---------- */
   function exportToExcelXml(filename, sheetName, headers, rows) {
+    if (typeof exportToExcelXlsx === 'function') {
+      return exportToExcelXlsx(filename, sheetName, headers, rows);
+    }
     function escX(s) {
       return String(s != null ? s : '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
@@ -19678,7 +19764,15 @@ dialog.zf-closing::backdrop {
     if (typeof S === 'undefined' || !S) return;
     if (!Array.isArray(S.auditLogs)) S.auditLogs = [];
     const ts = new Date().toISOString();
-    const actor = (S.settings && S.settings.profile && S.settings.profile.role) || 'Super-Admin (Mohammed Ali Quadri)';
+    const isGuestSession = (typeof authState !== 'undefined' && typeof AUTH_STATES !== 'undefined' && authState === AUTH_STATES.GUEST);
+    const roleMeta = (typeof getRbacRoleMeta === 'function') ? getRbacRoleMeta() : { label: 'Workspace User' };
+    const dispName = (typeof getActiveUserDisplayName === 'function') ? getActiveUserDisplayName() : 'User';
+    const customRole = (S.settings && S.settings.profile && S.settings.profile.role) ? String(S.settings.profile.role).trim() : '';
+    const actor = isGuestSession
+      ? ('Offline Guest (' + roleMeta.label + ')')
+      : ((customRole && !customRole.includes('Mohammed Ali Quadri'))
+          ? customRole
+          : (roleMeta.label + ' (' + dispName + ')'));
     const branch = (S.settings && S.settings.business && S.settings.business.state) ? (S.settings.business.state + ' Branch') : 'HQ - Main Branch';
 
     let cleanTarget = 'SYSTEM';
@@ -19889,14 +19983,6 @@ dialog.zf-closing::backdrop {
         if (candidates[i].trim().toLowerCase() === 'superduperadmin.zestflowos@gmail.com') {
           return true;
         }
-      }
-      const nameLower = String(actorName || '').toLowerCase();
-      if (
-        nameLower.includes('super-admin') ||
-        nameLower.includes('platform owner') ||
-        nameLower.includes('mohammed ali quadri')
-      ) {
-        return true;
       }
     } catch (_) {}
     return false;
@@ -22420,7 +22506,7 @@ dialog.zf-closing::backdrop {
     invs.forEach(inv => {
       if (inv.status === 'void') return;
       const docType = String(inv.title || 'invoice').toLowerCase();
-      if (['quote', 'estimate', 'po', 'challan'].includes(docType)) return;
+      if (typeof isNonRevenueDoc === 'function' ? isNonRevenueDoc(inv) : ['quote', 'estimate', 'po', 'challan', 'receipt', 'voucher', 'statement'].includes(docType)) return;
       const c = calc(inv);
       const fxRate = (typeof getRealTimeExchangeRate === 'function') ? getRealTimeExchangeRate(inv.currency || baseCur, baseCur) : 1;
       const invoiceTotalInBase = Math.round((c.total || 0) * fxRate);
@@ -22477,14 +22563,17 @@ dialog.zf-closing::backdrop {
     invs.forEach(inv => {
       if (inv.status === 'void') return;
       const docType = String(inv.title || 'invoice').toLowerCase();
-      if (['quote', 'estimate', 'po', 'challan'].includes(docType)) return;
+      if (typeof isNonRevenueDoc === 'function' ? isNonRevenueDoc(inv) : ['quote', 'estimate', 'po', 'challan', 'receipt', 'voucher', 'statement'].includes(docType)) return;
       const c = calc(inv);
+      const isCredit = docType === 'credit';
+      const sign = isCredit ? -1 : 1;
       const isB2B = Boolean(inv.client && (inv.client.taxId || inv.client.gstin));
-      const taxable = c.sub - c.disc;
+      const taxable = sign * (c.sub - c.disc);
       const isInter = c.gstMode === 'inter' || Boolean(c.isInterState);
-      const cgst = isInter ? 0 : (c.cgst != null ? c.cgst : c.cgstMinor || 0);
-      const sgst = isInter ? 0 : (c.sgst != null ? c.sgst : c.sgstMinor || 0);
-      const igst = isInter ? c.tax : 0;
+      const cgst = sign * (isInter ? 0 : (c.cgst != null ? c.cgst : c.cgstMinor || 0));
+      const sgst = sign * (isInter ? 0 : (c.sgst != null ? c.sgst : c.sgstMinor || 0));
+      const igst = sign * (isInter ? c.tax : 0);
+      const docTotal = sign * (c.total || 0);
 
       const record = {
         invoice: inv,
@@ -22494,7 +22583,7 @@ dialog.zf-closing::backdrop {
         cgst,
         sgst,
         igst,
-        total: c.total
+        total: docTotal
       };
 
       if (isB2B) {
@@ -22503,14 +22592,14 @@ dialog.zf-closing::backdrop {
         b2bCgst += cgst;
         b2bSgst += sgst;
         b2bIgst += igst;
-        b2bTotal += c.total;
+        b2bTotal += docTotal;
       } else {
         b2c.push(record);
         b2cTaxable += taxable;
         b2cCgst += cgst;
         b2cSgst += sgst;
         b2cIgst += igst;
-        b2cTotal += c.total;
+        b2cTotal += docTotal;
       }
     });
 
@@ -23487,25 +23576,33 @@ dialog.zf-closing::backdrop {
   function exportMcaSchedule3Xlsx() {
     const cur = getActiveCurrency();
     const tm = computeTreasuryMetrics(cur);
-    const invs = (S.invoices || []).filter(i => i.status !== 'void');
+    const invs = (S.invoices || []).filter(i => i.status !== 'void' && !(typeof isNonRevenueDoc === 'function' && isNonRevenueDoc(i)));
     const nowMs = Date.now();
     let lt6m = 0, m6to1y = 0, y1to2y = 0, y2to3y = 0, gt3y = 0, totalTaxMinor = 0;
 
     invs.forEach(i => {
       const c = calc(i);
       const fx = (typeof getRealTimeExchangeRate === 'function') ? getRealTimeExchangeRate(i.currency || cur, cur) : 1;
-      totalTaxMinor += Math.round((c.taxMinor || 0) * fx);
-      if (effStatus(i) !== 'paid' && (c.balanceMinor || 0) > 0) {
-        const refDate = new Date(i.dueDate || i.issueDate || Date.now()).getTime();
-        const days = Math.max(0, Math.floor((nowMs - refDate) / 86400000));
-        const bal = Math.round((c.balanceMinor || 0) * fx);
-        if (days <= 180) lt6m += bal;
-        else if (days <= 365) m6to1y += bal;
-        else if (days <= 730) y1to2y += bal;
-        else if (days <= 1095) y2to3y += bal;
-        else gt3y += bal;
+      const docType = String(i.title || 'invoice').toLowerCase();
+      const taxVal = Math.round(((c.tax != null ? c.tax : c.taxMinor) || 0) * fx);
+      if (docType === 'credit') {
+        totalTaxMinor -= taxVal;
+      } else {
+        totalTaxMinor += taxVal;
+        if (effStatus(i) !== 'paid' && (c.balanceMinor || 0) > 0) {
+          const refDateStr = i.due || i.dueDate || i.issue || i.issueDate;
+          const refDate = refDateStr ? new Date(refDateStr).getTime() : nowMs;
+          const days = Math.max(0, Math.floor((nowMs - refDate) / 86400000));
+          const bal = Math.round((c.balanceMinor || 0) * fx);
+          if (days <= 180) lt6m += bal;
+          else if (days <= 365) m6to1y += bal;
+          else if (days <= 730) y1to2y += bal;
+          else if (days <= 1095) y2to3y += bal;
+          else gt3y += bal;
+        }
       }
     });
+    totalTaxMinor = Math.max(0, totalTaxMinor);
 
     const headers = ['MCA Schedule III Line Item', 'Statutory Category', 'Amount (' + cur + ')', 'Companies Act 2013 Note'];
     const rows = [
@@ -23519,9 +23616,13 @@ dialog.zf-closing::backdrop {
       ['VIII. Trade Receivables — More than 3 Years', 'Schedule III Ageing (Doubtful/Review)', gt3y / 100, '>1095 days — Provision Review Required'],
       ['IX. Total Outstanding Trade Receivables', 'Balance Sheet — Current Assets', (tm.totalPending || 0) / 100, 'Aggregate Undisputed Receivables']
     ];
-    exportToExcelXml('MCA_Schedule_III_Statutory_' + todayISO() + '.xlsx', 'MCA Schedule III', headers, rows);
+    if (typeof exportToExcelXlsx === 'function') {
+      exportToExcelXlsx('MCA_Schedule_III_Statutory_' + todayISO() + '.xlsx', 'MCA Schedule III', headers, rows);
+    } else {
+      exportToExcelXml('MCA_Schedule_III_Statutory_' + todayISO() + '.xlsx', 'MCA Schedule III', headers, rows);
+    }
     if (typeof logAuditEvent === 'function') {
-      logAuditEvent('EXPORT_MCA_SCHEDULE3', 'Exported MCA Schedule-III Statutory Workbook (' + cur + ')', { invoices: invs.length });
+      logAuditEvent('EXPORT_MCA_SCHEDULE3', 'Exported MCA Schedule-III Statutory Workbook (' + cur + ')', { invoices: invs.length, tax: totalTaxMinor / 100 });
     }
     toast('MCA Schedule-III Statutory Workbook (.XLSX) exported!', 'ok');
   }
@@ -24039,21 +24140,99 @@ dialog.zf-closing::backdrop {
 
   function runPreSendCfoShield(inv) {
     const warnings = [];
-    if (!inv) return warnings;
+    if (!inv) return ['No active invoice provided for CFO Shield inspection.'];
     const c = calc(inv);
-    const invTot = (c.totalMinor != null ? c.totalMinor : (c.total || 0));
-    if (invTot >= 25000000 && !(inv.client && (inv.client.tax || inv.client.taxId))) {
+    const invTot = (c.total != null ? c.total : (c.totalMinor || 0));
+    const clientName = (inv.client && inv.client.name ? inv.client.name.trim() : '');
+    const clientTaxId = (inv.client && (inv.client.taxId || inv.client.tax || inv.client.gstin) ? String(inv.client.taxId || inv.client.tax || inv.client.gstin).trim() : '');
+    const items = Array.isArray(inv.items) ? inv.items.filter(it => it && (String(it.desc || '').trim() || Number(it.rate) > 0)) : [];
+    const regime = inv.taxRegime || (S && S.settings && S.settings.business && S.settings.business.taxRegime) || 'simple';
+
+    if (!clientName) {
+      warnings.push('Missing Client / Recipient legal name.');
+    }
+    if (!items.length || invTot <= 0) {
+      warnings.push('Invoice has zero payable total or no valid line items.');
+    }
+    if (regime === 'gst_in' && clientTaxId && !/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/i.test(clientTaxId)) {
+      warnings.push('Client GSTIN format appears invalid (' + clientTaxId + '). Expected 15-character GSTIN.');
+    }
+    if (invTot >= 25000000 && !clientTaxId) {
       warnings.push('B2B invoice exceeds ₹2.5L without Client GSTIN/Tax ID.');
+    }
+    if (inv.due && inv.issue && inv.due < inv.issue) {
+      warnings.push('Due date (' + inv.due + ') is earlier than Issue date (' + inv.issue + ').');
     }
     const dups = (S.invoices || []).filter(other =>
       other.id !== inv.id && other.status !== 'void' &&
+      !(typeof isNonRevenueDoc === 'function' && isNonRevenueDoc(other)) &&
       other.client && inv.client && other.client.name &&
       other.client.name.toLowerCase() === inv.client.name.toLowerCase() &&
-      (calc(other).totalMinor != null ? calc(other).totalMinor : (calc(other).total || 0)) === invTot
+      (calc(other).total != null ? calc(other).total : (calc(other).totalMinor || 0)) === invTot
     );
     if (dups.length) {
       warnings.push('Possible duplicate invoice detected (' + dups[0].number + ') with identical amount for this client.');
     }
+    return warnings;
+  }
+
+  function openCfoShieldModal(inv) {
+    const targetInv = inv || (typeof ed !== 'undefined' && ed && ed.inv) || (S.invoices || []).find(i => i.id === ui.selectedId) || (S.invoices || [])[0];
+    if (!targetInv) {
+      toast('Create or open an invoice first to run Pre-Send CFO Shield.', 'info');
+      return [];
+    }
+    const warnings = runPreSendCfoShield(targetInv);
+    const c = calc(targetInv);
+    const cur = targetInv.currency || getActiveCurrency();
+    const clientTaxId = (targetInv.client && (targetInv.client.taxId || targetInv.client.tax || targetInv.client.gstin) || '').trim();
+    const checks = [
+      { label: 'Recipient & Line Items', ok: Boolean(targetInv.client && targetInv.client.name && c.total > 0), detail: (targetInv.client && targetInv.client.name ? targetInv.client.name : 'Missing') + ' · Total ' + fmtMoney(c.total, cur) },
+      { label: 'GST / Tax Breakdown', ok: true, detail: c.taxRegime === 'gst_in' ? (c.gstMode === 'inter' ? ('IGST: ' + fmtMoney(c.igst, cur)) : ('CGST: ' + fmtMoney(c.cgst, cur) + ' + SGST: ' + fmtMoney(c.sgst, cur))) : ('Tax: ' + fmtMoney(c.tax, cur)) },
+      { label: 'GSTIN Format & Threshold Check', ok: !warnings.some(w => w.includes('GSTIN')), detail: clientTaxId ? ('GSTIN: ' + clientTaxId) : 'B2C / Unregistered (< ₹2.5L threshold)' },
+      { label: 'Issue vs Due Date Integrity', ok: !warnings.some(w => w.includes('Due date')), detail: (targetInv.issue || '—') + ' -> ' + (targetInv.due || '—') },
+      { label: 'Duplicate Invoice Guard', ok: !warnings.some(w => w.includes('duplicate')), detail: warnings.some(w => w.includes('duplicate')) ? 'Duplicate match flagged' : 'No duplicate amount/client conflict' }
+    ];
+
+    if (typeof recordForensicTelemetry === 'function') {
+      recordForensicTelemetry('compliance.cfo_shield.checked', 'Pre-Send CFO Shield scanned ' + (targetInv.number || 'Draft') + ' (' + warnings.length + ' warnings)', 200, null, { invoice: targetInv.number, warnings_count: warnings.length, total: c.total });
+    }
+
+    if (typeof document !== 'undefined') {
+      const existing = document.getElementById('zfCfoShieldModal');
+      if (existing) existing.remove();
+      const wrap = document.createElement('div');
+      wrap.id = 'zfCfoShieldModal';
+      wrap.className = 'zf-cap-backdrop';
+      wrap.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.58);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
+      wrap.innerHTML =
+        '<div style="background:var(--surface,#ffffff);color:var(--text,#0f172a);border:1px solid var(--line-2,#cbd5e1);border-radius:16px;max-width:520px;width:100%;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,0.35)">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line,#e2e8f0);padding-bottom:12px;margin-bottom:14px">' +
+            '<div>' +
+              '<h3 style="margin:0;font-size:16px;font-weight:800">Pre-Send CFO Shield · ' + esc(targetInv.number || 'Draft') + '</h3>' +
+              '<div style="font-size:12px;color:var(--muted,#64748b);margin-top:2px">' + (warnings.length === 0 ? 'All 5 statutory & anti-mistake checks passed cleanly.' : (warnings.length + ' pre-send warning(s) require attention.')) + '</div>' +
+            '</div>' +
+            '<span style="padding:4px 10px;border-radius:99px;font-size:11px;font-weight:800;background:' + (warnings.length === 0 ? 'rgba(16,185,129,0.12);color:#10b981' : 'rgba(245,158,11,0.15);color:#d97706') + '">' + (warnings.length === 0 ? 'SHIELD CLEAR' : (warnings.length + ' ALERT')) + '</span>' +
+          '</div>' +
+          '<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">' +
+            checks.map(ch =>
+              '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#e2e8f0);background:var(--surface-2,#f8fafc)">' +
+                '<div><div style="font-size:12.5px;font-weight:700">' + esc(ch.label) + '</div><div style="font-size:11.5px;color:var(--muted,#64748b)">' + esc(ch.detail) + '</div></div>' +
+                '<span style="font-size:11px;font-weight:800;white-space:nowrap;color:' + (ch.ok ? '#10b981' : '#d97706') + '">' + (ch.ok ? 'PASS' : 'WARN') + '</span>' +
+              '</div>'
+            ).join('') +
+          '</div>' +
+          (warnings.length ? '<div style="padding:10px 12px;border-radius:10px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);color:#b45309;font-size:12px;margin-bottom:14px"><b>Warnings:</b><ul style="margin:6px 0 0;padding-left:18px">' + warnings.map(w => '<li>' + esc(w) + '</li>').join('') + '</ul></div>' : '') +
+          '<div style="display:flex;justify-content:flex-end;gap:8px">' +
+            '<button type="button" class="btn primary sm" id="zfCfoShieldClose">Close Shield</button>' +
+          '</div>' +
+        '</div>';
+      wrap.addEventListener('click', function (ev) {
+        if (ev.target === wrap || ev.target.id === 'zfCfoShieldClose') wrap.remove();
+      });
+      document.body.appendChild(wrap);
+    }
+    toast(warnings.length === 0 ? ('Pre-Send CFO Shield: 5/5 checks PASSED for ' + (targetInv.number || 'Draft')) : ('CFO Shield flagged ' + warnings.length + ' warning(s)'), warnings.length === 0 ? 'ok' : 'warn');
     return warnings;
   }
 
@@ -24068,6 +24247,7 @@ dialog.zf-closing::backdrop {
       { show: canTeam, title: 'Team & Organization Branches', sub: 'Manage real company outlets, Managers & Staff access', act: 'nav', page: 'team', tag: 'Tier 1' },
       { show: true, title: 'Forensic Audit Trail & SIEM', sub: '3-pane calendar, tier, diff & SHA-512 immutable telemetry log', act: 'nav', page: 'audit-logs', tag: 'SHA-512' },
       { show: true, title: 'POS Zero-Lag Mode (Mall / Kiosk)', sub: 'Disables all 41 blurs & 21 animations for <16ms retail speed', act: 'toggle-pos-lite', page: '', tag: 'Hardware' },
+      { show: true, title: '80mm Thermal POS Receipt', sub: 'Instant ESC/POS 80mm thermal receipt preview & print', act: 'print-thermal-pos', page: '', tag: '80mm POS' },
       { show: true, title: 'MCA Schedule-III Statutory (.XLSX)', sub: 'Indian Companies Act 2013 Receivables Ageing & Turnover workbook', act: 'export-mca-schedule3-xlsx', page: '', tag: 'CA Ready' },
       { show: true, title: '48-Hour CA Read-Only Auditor Pass', sub: 'Time-boxed statutory pack link (GSTR-1 + MCA III + SHA-512)', act: 'open-ca-auditor-pass', page: '', tag: 'Auditor' },
       { show: true, title: 'Multi-Channel Dispatch (Resend + WA)', sub: 'Automated overdue reminders & Realtime Supabase Client Chat', act: 'nav', page: 'email', tag: 'Cloud' },
@@ -24101,46 +24281,142 @@ dialog.zf-closing::backdrop {
   function openCaAuditorPassModal() {
     const token = 'zf-ca-48h-' + Math.random().toString(36).slice(2, 10);
     const url = (typeof window !== 'undefined' && window.location ? window.location.origin : 'https://zestflow-seven.vercel.app') + '/#/auditor/' + token;
+    const expiresAt = new Date(Date.now() + 48 * 3600 * 1000).toISOString();
+    const cur = getActiveCurrency();
+    const tm = computeTreasuryMetrics(cur);
     if (typeof recordForensicTelemetry === 'function') {
-      recordForensicTelemetry('compliance.ca_pass.issued', 'Generated 48-Hour CA Auditor Pass', 200, null, { expires_in_hours: 48, scope: 'read_only_gstr1_mca_audit' });
+      recordForensicTelemetry('compliance.ca_pass.issued', 'Generated 48-Hour CA Auditor Pass', 200, null, { token: token, expires_in_hours: 48, expires_at: expiresAt, scope: 'read_only_gstr1_mca_audit' });
     }
     if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).catch(() => {});
     }
+    if (typeof document !== 'undefined') {
+      const existing = document.getElementById('zfCaAuditorPassModal');
+      if (existing) existing.remove();
+      const wrap = document.createElement('div');
+      wrap.id = 'zfCaAuditorPassModal';
+      wrap.className = 'zf-cap-backdrop';
+      wrap.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.58);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
+      wrap.innerHTML =
+        '<div style="background:var(--surface,#ffffff);color:var(--text,#0f172a);border:1px solid var(--line-2,#cbd5e1);border-radius:16px;max-width:520px;width:100%;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,0.35)">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line,#e2e8f0);padding-bottom:12px;margin-bottom:14px">' +
+            '<div><h3 style="margin:0;font-size:16px;font-weight:800">48-Hour CA Read-Only Auditor Pass</h3><div style="font-size:12px;color:var(--muted,#64748b);margin-top:2px">Time-boxed statutory pack (GSTR-1 + MCA Schedule-III + SHA-512 Trail)</div></div>' +
+            '<span style="padding:4px 10px;border-radius:99px;font-size:11px;font-weight:800;background:rgba(16,185,129,0.12);color:#10b981">48H ACTIVE</span>' +
+          '</div>' +
+          '<div style="padding:12px;border-radius:10px;background:var(--surface-2,#f8fafc);border:1px solid var(--line,#e2e8f0);font-family:monospace;font-size:12px;word-break:break-all;margin-bottom:12px">' +
+            '<div><b>Pass Token:</b> ' + esc(token) + '</div>' +
+            '<div style="margin-top:6px"><b>Auditor URL:</b> ' + esc(url) + '</div>' +
+            '<div style="margin-top:6px"><b>Expires (UTC):</b> ' + esc(expiresAt) + '</div>' +
+          '</div>' +
+          '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;font-size:12px">' +
+            '<div style="padding:8px 10px;border-radius:8px;border:1px solid var(--line,#e2e8f0)"><div style="color:var(--muted,#64748b);font-size:10.5px">Turnover</div><b>' + esc(fmtMoney(tm.totalBilled, cur)) + '</b></div>' +
+            '<div style="padding:8px 10px;border-radius:8px;border:1px solid var(--line,#e2e8f0)"><div style="color:var(--muted,#64748b);font-size:10.5px">Collected</div><b>' + esc(fmtMoney(tm.totalPaid, cur)) + '</b></div>' +
+            '<div style="padding:8px 10px;border-radius:8px;border:1px solid var(--line,#e2e8f0)"><div style="color:var(--muted,#64748b);font-size:10.5px">Receivables</div><b>' + esc(fmtMoney(tm.totalPending, cur)) + '</b></div>' +
+          '</div>' +
+          '<div style="display:flex;justify-content:flex-end;gap:8px">' +
+            '<button type="button" class="btn ghost sm" id="zfCaPassCopy">Copy Link</button>' +
+            '<button type="button" class="btn primary sm" id="zfCaPassClose">Done</button>' +
+          '</div>' +
+        '</div>';
+      wrap.addEventListener('click', function (ev) {
+        if (ev.target === wrap || ev.target.id === 'zfCaPassClose') wrap.remove();
+        if (ev.target.id === 'zfCaPassCopy') {
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).catch(() => {});
+          toast('Copied 48h CA Auditor URL to clipboard', 'ok');
+        }
+      });
+      document.body.appendChild(wrap);
+    }
     toast('48-Hour Read-Only CA Auditor Pass copied & logged in SHA-512 Audit Trail: ' + token, 'ok');
+    return { token, url, expiresAt };
   }
 
-  function printThermalPosReceipt(invId) {
-    const inv = (S.invoices || []).find(i => i.id === (invId || ui.activeInvId)) || (S.invoices || [])[0];
-    if (!inv) { toast('Create or open an invoice first to print an 80mm POS receipt.', 'info'); return; }
+  function buildThermalPosReceiptHtml(inv) {
     const c = calc(inv);
     const cur = inv.currency || getActiveCurrency();
     const biz = (S.settings && S.settings.business && S.settings.business.name) || 'ZestFlow Retail';
-    const w = (typeof window !== 'undefined' && window.open) ? window.open('', '_blank', 'width=340,height=560') : null;
-    if (!w) { toast('80mm Thermal POS Receipt ready (allow popups to print).', 'info'); return; }
-    w.document.write(
-      '<!doctype html><html><head><title>80mm POS Receipt</title><style>body{font-family:"Courier New",monospace;width:76mm;margin:4mm auto;font-size:11px;color:#000}hr{border:none;border-top:1px dashed #000;margin:6px 0}.r{display:flex;justify-content:space-between}</style></head><body>' +
-      '<div style="text-align:center;font-weight:bold;font-size:13px">' + esc(biz) + '</div>' +
-      '<div style="text-align:center">GSTIN: ' + esc((S.settings && S.settings.business && S.settings.business.taxId) || 'N/A') + '</div><hr/>' +
-      '<div class="r"><span>Inv: ' + esc(inv.number) + '</span><span>' + esc(inv.issueDate || todayISO()) + '</span></div>' +
-      '<div class="r"><span>Client: ' + esc((inv.client && inv.client.name) || 'Walk-in') + '</span></div><hr/>' +
-      (inv.items || []).map(it => '<div class="r"><span>' + esc(it.qty) + 'x ' + esc(it.desc) + '</span><span>' + esc(fmtMoney(Math.round((Number(it.qty)||0)*(Number(it.rate)||0)*100), cur)) + '</span></div>').join('') +
-      '<hr/><div class="r" style="font-weight:bold;font-size:13px"><span>TOTAL</span><span>' + esc(fmtMoney(c.totalMinor, cur)) + '</span></div><hr/>' +
-      '<div style="text-align:center;font-size:10px">SHA-512 Authentic Receipt · ZestFlow OS</div></body></html>'
-    );
-    w.document.close();
-    w.print();
+    const bizGstin = (S.settings && S.settings.business && S.settings.business.taxId) || 'N/A';
+    const issueStr = inv.issue || inv.issueDate || todayISO();
+    const clientName = (inv.client && inv.client.name) || 'Walk-in';
+    const clientGstin = (inv.client && (inv.client.taxId || inv.client.gstin)) || '';
+    const taxRows = c.taxRegime === 'gst_in'
+      ? (c.gstMode === 'inter'
+          ? '<div class="r"><span>IGST</span><span>' + esc(fmtMoney(c.igst, cur)) + '</span></div>'
+          : '<div class="r"><span>CGST</span><span>' + esc(fmtMoney(c.cgst, cur)) + '</span></div><div class="r"><span>SGST</span><span>' + esc(fmtMoney(c.sgst, cur)) + '</span></div>')
+      : (c.tax > 0 ? '<div class="r"><span>Tax</span><span>' + esc(fmtMoney(c.tax, cur)) + '</span></div>' : '');
+    return '<div class="zf-pos-80mm" style="font-family:\'Courier New\',monospace;width:76mm;margin:0 auto;font-size:11.5px;color:#0f172a;background:#ffffff;padding:12px;border:1px dashed #94a3b8;border-radius:6px">' +
+      '<div style="text-align:center;font-weight:800;font-size:14px">' + esc(biz) + '</div>' +
+      '<div style="text-align:center;font-size:10.5px">GSTIN: ' + esc(bizGstin) + '</div><hr style="border:none;border-top:1px dashed #334155;margin:6px 0"/>' +
+      '<div class="r" style="display:flex;justify-content:space-between"><span>Inv: ' + esc(inv.number) + '</span><span>' + esc(issueStr) + '</span></div>' +
+      '<div class="r" style="display:flex;justify-content:space-between"><span>Client: ' + esc(clientName) + '</span></div>' +
+      (clientGstin ? '<div class="r" style="display:flex;justify-content:space-between"><span>Buyer GSTIN: ' + esc(clientGstin) + '</span></div>' : '') +
+      '<hr style="border:none;border-top:1px dashed #334155;margin:6px 0"/>' +
+      (inv.items || []).map(it => '<div class="r" style="display:flex;justify-content:space-between;gap:8px"><span>' + esc(it.qty) + 'x ' + esc(it.desc) + '</span><span>' + esc(fmtMoney(lineAmt(it), cur)) + '</span></div>').join('') +
+      '<hr style="border:none;border-top:1px dashed #334155;margin:6px 0"/>' +
+      '<div class="r" style="display:flex;justify-content:space-between"><span>Subtotal</span><span>' + esc(fmtMoney(c.sub, cur)) + '</span></div>' +
+      (c.disc > 0 ? '<div class="r" style="display:flex;justify-content:space-between"><span>Discount</span><span>-' + esc(fmtMoney(c.disc, cur)) + '</span></div>' : '') +
+      taxRows.replace(/class="r"/g, 'class="r" style="display:flex;justify-content:space-between"') +
+      '<hr style="border:none;border-top:1px dashed #334155;margin:6px 0"/>' +
+      '<div class="r" style="display:flex;justify-content:space-between;font-weight:800;font-size:13.5px"><span>TOTAL</span><span>' + esc(fmtMoney(c.total, cur)) + '</span></div>' +
+      '<div class="r" style="display:flex;justify-content:space-between;font-size:11px"><span>Paid</span><span>' + esc(fmtMoney(c.netPaidMinor, cur)) + '</span></div>' +
+      '<div class="r" style="display:flex;justify-content:space-between;font-size:11px"><span>Balance Due</span><span>' + esc(fmtMoney(c.balanceMinor, cur)) + '</span></div>' +
+      '<hr style="border:none;border-top:1px dashed #334155;margin:6px 0"/>' +
+      '<div style="text-align:center;font-size:10px">SHA-512 Authentic Receipt · ZestFlow OS</div></div>';
+  }
+
+  function printThermalPosReceipt(invId) {
+    const inv = (S.invoices || []).find(i => i.id === (invId || ui.selectedId || ui.activeInvId)) || (typeof ed !== 'undefined' && ed && ed.inv) || (S.invoices || [])[0];
+    if (!inv) { toast('Create or open an invoice first to print an 80mm POS receipt.', 'info'); return null; }
+    const c = calc(inv);
+    const receiptInnerHtml = buildThermalPosReceiptHtml(inv);
     if (typeof recordForensicTelemetry === 'function') {
-      recordForensicTelemetry('invoice.pos_thermal.printed', 'Printed 80mm POS Receipt for ' + inv.number, 200, null, { invoice: inv.number, total: c.totalMinor });
+      recordForensicTelemetry('invoice.pos_thermal.printed', 'Generated 80mm POS Receipt for ' + inv.number, 200, null, { invoice: inv.number, total: c.total });
     }
+    if (typeof document !== 'undefined') {
+      const existing = document.getElementById('zfThermalPosModal');
+      if (existing) existing.remove();
+      const wrap = document.createElement('div');
+      wrap.id = 'zfThermalPosModal';
+      wrap.className = 'zf-cap-backdrop';
+      wrap.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.62);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
+      wrap.innerHTML =
+        '<div style="background:var(--surface,#ffffff);color:var(--text,#0f172a);border:1px solid var(--line-2,#cbd5e1);border-radius:16px;max-width:380px;width:100%;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,0.35)">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">' +
+            '<h3 style="margin:0;font-size:15px;font-weight:800">80mm Thermal POS Receipt</h3>' +
+            '<button type="button" class="btn ghost sm" id="zfThermalPosClose">Close</button>' +
+          '</div>' +
+          receiptInnerHtml +
+          '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">' +
+            '<button type="button" class="btn primary sm" id="zfThermalPosPrintBtn">Print 80mm Receipt</button>' +
+          '</div>' +
+        '</div>';
+      wrap.addEventListener('click', function (ev) {
+        if (ev.target === wrap || ev.target.id === 'zfThermalPosClose') wrap.remove();
+        if (ev.target.id === 'zfThermalPosPrintBtn') {
+          const w = (typeof window !== 'undefined' && window.open) ? window.open('', '_blank', 'width=340,height=560') : null;
+          if (w && w.document) {
+            w.document.write('<!doctype html><html><head><title>80mm POS Receipt</title><style>body{margin:4mm auto;background:#fff}@media print{body{margin:0}}</style></head><body>' + receiptInnerHtml + '</body></html>');
+            w.document.close();
+            if (typeof w.print === 'function') w.print();
+          } else if (typeof window !== 'undefined' && typeof window.print === 'function') {
+            window.print();
+          }
+        }
+      });
+      document.body.appendChild(wrap);
+    }
+    toast('80mm Thermal POS Receipt ready for ' + inv.number, 'ok');
+    return receiptInnerHtml;
   }
 
   if (typeof window !== 'undefined') {
     window.initAdaptivePerformanceEngine = initAdaptivePerformanceEngine;
     window.togglePosLiteMode = togglePosLiteMode;
     window.runPreSendCfoShield = runPreSendCfoShield;
+    window.openCfoShieldModal = openCfoShieldModal;
     window.openCapabilitiesDrawer = openCapabilitiesDrawer;
     window.openCaAuditorPassModal = openCaAuditorPassModal;
+    window.buildThermalPosReceiptHtml = buildThermalPosReceiptHtml;
     window.printThermalPosReceipt = printThermalPosReceipt;
   }
   /* ---------- single delegated event listeners on document ---------- */
@@ -24677,6 +24953,19 @@ dialog.zf-closing::backdrop {
     }).join('');
   }
   if (typeof window !== 'undefined') window.renderRbacMembersList = renderRbacMembersList;
+
+  function denyRbacAction(actionName, requiredRoleMsg) {
+    const msg = String(requiredRoleMsg || '').startsWith('Permission denied:') ? requiredRoleMsg : ('Permission denied: ' + requiredRoleMsg);
+    if (typeof recordForensicTelemetry === 'function') {
+      recordForensicTelemetry('rbac.action.denied', 'Blocked privileged action: ' + actionName, 403, { action: actionName }, { blocked: true });
+    }
+    toast(msg, 'err');
+  }
+
+  function isPlatformOwnerCtx() {
+    const ctx = (typeof getPlatformAccessContext === 'function') ? getPlatformAccessContext() : (typeof _platformContext !== 'undefined' ? _platformContext : null);
+    return Boolean(ctx && (ctx.isPlatformOwner || ctx.is_platform_owner));
+  }
 
   document.addEventListener('click',async e=>{
     const b=e.target.closest('[data-act]');
@@ -25433,6 +25722,10 @@ dialog.zf-closing::backdrop {
         break;
       }
       case 'clear-samples':{
+        if (typeof getActiveRbacTier === 'function' && getActiveRbacTier() === 3 && !isPlatformOwnerCtx()) {
+          denyRbacAction('clear-samples', 'Branch Staff cannot delete sample records');
+          break;
+        }
         S.invoices = (S.invoices || []).filter(i => !i.sample);
         persist();
         toast('Demo sample invoices removed!', 'ok');
@@ -25469,6 +25762,10 @@ dialog.zf-closing::backdrop {
         break;
       }
       case 'dash-bulk-del':{
+        if (typeof getActiveRbacTier === 'function' && getActiveRbacTier() === 3 && !isPlatformOwnerCtx()) {
+          denyRbacAction('dash-bulk-del', 'Branch Staff cannot delete invoices');
+          break;
+        }
         const sel=ui.dashSelectedIds?Array.from(ui.dashSelectedIds):[];
         if(!sel.length)break;
         if(!(await ask('Delete '+sel.length+' selected invoice(s)?','A rollback snapshot will be saved first so you can undo in Settings.','Delete',true)))break;
@@ -25549,6 +25846,12 @@ dialog.zf-closing::backdrop {
         break;
       case 'mark-sent':{
         const inv=S.invoices.find(x=>x.id===id);if(!inv)break;
+        if (typeof runPreSendCfoShield === 'function') {
+          const shieldWarnings = runPreSendCfoShield(inv);
+          if (shieldWarnings && shieldWarnings.length) {
+            toast('CFO Shield Alert: ' + shieldWarnings[0], 'warn');
+          }
+        }
         inv.status='sent';inv.paidDate='';inv.updated=Date.now();
         try { if (typeof enqueueInvoiceMutation === 'function') enqueueInvoiceMutation(inv); } catch(e){}
         persist();renderInvoicesSplit();toast(inv.number+' marked as Sent','ok');
@@ -25797,6 +26100,10 @@ dialog.zf-closing::backdrop {
         break;
       }
       case 'del-catalog':{
+        if (typeof getActiveRbacTier === 'function' && getActiveRbacTier() === 3 && !isPlatformOwnerCtx()) {
+          denyRbacAction('del-catalog', 'Branch Staff cannot delete catalog items');
+          break;
+        }
         const idx=+b.dataset.idx;
         if(Array.isArray(S.settings.catalog)){S.settings.catalog.splice(idx,1);persist();render();toast('Removed from catalog')}
         break;
@@ -25809,8 +26116,8 @@ dialog.zf-closing::backdrop {
         break;
       }
       case 'del':{
-        if (typeof getActiveRbacTier === 'function' && getActiveRbacTier() === 3) {
-          toast('Permission denied: Branch Staff cannot delete invoices', 'warn');
+        if (typeof getActiveRbacTier === 'function' && getActiveRbacTier() === 3 && !isPlatformOwnerCtx()) {
+          denyRbacAction('del', 'Permission denied: Branch Staff cannot delete invoices');
           break;
         }
         const inv=S.invoices.find(x=>x.id===id);if(!inv)break;
@@ -25888,6 +26195,10 @@ dialog.zf-closing::backdrop {
         loadSamples();
         break;
       case 'clear-sample':
+        if (typeof getActiveRbacTier === 'function' && getActiveRbacTier() === 3 && !isPlatformOwnerCtx()) {
+          denyRbacAction('clear-sample', 'Branch Staff cannot delete sample records');
+          break;
+        }
         S.invoices=S.invoices.filter(i=>!i.sample);
         persist();updateNavCounts();render();toast('Sample invoices removed');
         break;
@@ -26194,6 +26505,10 @@ dialog.zf-closing::backdrop {
         break;
       }
       case 'clear-reminder-logs':{
+        if (typeof getActiveRbacTier === 'function' && getActiveRbacTier() === 3 && !isPlatformOwnerCtx()) {
+          denyRbacAction('clear-reminder-logs', 'Branch Staff cannot clear reminder history');
+          break;
+        }
         S.reminderLogs = [];
         persist();
         toast('Reminder dispatch history cleared', 'ok');
@@ -26260,8 +26575,8 @@ dialog.zf-closing::backdrop {
       }
       case 'rbac-invite-member':{
         const curTier = typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 1;
-        if (curTier > 1) {
-          toast('Permission denied: Only Org Admin or Super-Admin can invite team members', 'warn');
+        if (curTier > 1 && !isPlatformOwnerCtx()) {
+          denyRbacAction('rbac-invite-member', 'Only Org Admin or Super-Admin can invite team members');
           break;
         }
         const emailInput = $('#rbacInviteEmail');
@@ -26327,8 +26642,8 @@ dialog.zf-closing::backdrop {
       }
       case 'rbac-revoke-member':{
         const curTier = typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 1;
-        if (curTier > 1) {
-          toast('Permission denied: Only Org Admin or Super-Admin can revoke members', 'warn');
+        if (curTier > 1 && !isPlatformOwnerCtx()) {
+          denyRbacAction('rbac-revoke-member', 'Only Org Admin or Super-Admin can revoke members');
           break;
         }
         const email = (b.getAttribute('data-email') || (b.dataset && b.dataset.email) || '').trim().toLowerCase();
@@ -26365,10 +26680,8 @@ dialog.zf-closing::backdrop {
       }
       case 'team-page-invite':{
         const curTier = typeof getActiveRbacTier === 'function' ? getActiveRbacTier() : 1;
-        const ctx = (typeof getPlatformAccessContext === 'function') ? getPlatformAccessContext() : (_platformContext || {});
-        const isOwner = Boolean(ctx.isPlatformOwner || ctx.is_platform_owner);
-        if (curTier > 1 && !isOwner) {
-          toast('Permission denied: Only Org Admin or Founder can authorize team members', 'warn');
+        if (curTier > 1 && !isPlatformOwnerCtx()) {
+          denyRbacAction('team-page-invite', 'Only Org Admin or Founder can authorize team members');
           break;
         }
         const emailInput = $('#teamPageInviteEmail');
@@ -26434,6 +26747,7 @@ dialog.zf-closing::backdrop {
         break;
       }
       case 'platform-refresh-directory':{
+        if (!isPlatformOwnerCtx()) { denyRbacAction('platform-refresh-directory', 'Tier 0 Platform Owner authority required'); break; }
         try {
           if (typeof initPlatformConsole === 'function') await initPlatformConsole();
           toast('Directory refreshed successfully', 'ok');
@@ -26443,6 +26757,7 @@ dialog.zf-closing::backdrop {
         break;
       }
       case 'platform-create-org':{
+        if (!isPlatformOwnerCtx()) { denyRbacAction('platform-create-org', 'Tier 0 Platform Owner authority required'); break; }
         const nameInput = $('#newOrgName');
         const emailInput = $('#newOrgCeoEmail');
         const planSelect = $('#newOrgPlan');
@@ -26484,6 +26799,7 @@ dialog.zf-closing::backdrop {
         break;
       }
       case 'platform-warn-org':{
+        if (!isPlatformOwnerCtx()) { denyRbacAction('platform-warn-org', 'Tier 0 Platform Owner authority required'); break; }
         const orgId = b.getAttribute('data-org-id');
         const orgName = b.getAttribute('data-org-name') || 'Organization';
         if (!orgId) break;
@@ -26508,6 +26824,7 @@ dialog.zf-closing::backdrop {
         break;
       }
       case 'platform-suspend-org':{
+        if (!isPlatformOwnerCtx()) { denyRbacAction('platform-suspend-org', 'Tier 0 Platform Owner authority required'); break; }
         const orgId = b.getAttribute('data-org-id');
         const orgName = b.getAttribute('data-org-name') || 'Organization';
         if (!orgId) break;
@@ -26532,6 +26849,7 @@ dialog.zf-closing::backdrop {
         break;
       }
       case 'platform-reactivate-org':{
+        if (!isPlatformOwnerCtx()) { denyRbacAction('platform-reactivate-org', 'Tier 0 Platform Owner authority required'); break; }
         const orgId = b.getAttribute('data-org-id');
         const orgName = b.getAttribute('data-org-name') || 'Organization';
         if (!orgId) break;
@@ -26554,6 +26872,7 @@ dialog.zf-closing::backdrop {
         break;
       }
       case 'platform-backup-org':{
+        if (!isPlatformOwnerCtx()) { denyRbacAction('platform-backup-org', 'Tier 0 Platform Owner authority required'); break; }
         const orgId = b.getAttribute('data-org-id');
         const orgName = b.getAttribute('data-org-name') || 'tenant';
         if (!orgId) break;
@@ -26579,6 +26898,7 @@ dialog.zf-closing::backdrop {
         break;
       }
       case 'platform-delete-org':{
+        if (!isPlatformOwnerCtx()) { denyRbacAction('platform-delete-org', 'Tier 0 Platform Owner authority required'); break; }
         const orgId = b.getAttribute('data-org-id');
         const orgName = b.getAttribute('data-org-name') || '';
         if (!orgId) break;
@@ -26710,6 +27030,10 @@ dialog.zf-closing::backdrop {
         break;
       }
       case 'delete-product-item':{
+        if (typeof getActiveRbacTier === 'function' && getActiveRbacTier() === 3 && !isPlatformOwnerCtx()) {
+          denyRbacAction('delete-product-item', 'Branch Staff cannot delete SKU catalog items');
+          break;
+        }
         const itemId = b.dataset.id;
         if (!itemId) break;
         if (S.settings && S.settings.catalog) {
@@ -26763,7 +27087,17 @@ dialog.zf-closing::backdrop {
         break;
       }
       case 'open-dispatch-simulator':{
+        const simTargetInv = (b && b.dataset && b.dataset.id ? S.invoices.find(x => x.id === b.dataset.id) : null) || (ed && ed.inv);
+        if (simTargetInv && typeof runPreSendCfoShield === 'function') {
+          const shieldWarnings = runPreSendCfoShield(simTargetInv);
+          if (shieldWarnings && shieldWarnings.length) toast('CFO Shield Alert: ' + shieldWarnings[0], 'warn');
+        }
         openDispatchSimulatorDlg(b.dataset.id);
+        break;
+      }
+      case 'run-cfo-shield':{
+        const shieldTarget = (id ? S.invoices.find(x => x.id === id) : null) || (ed && ed.inv) || (S.invoices || []).find(x => x.id === ui.selectedId);
+        if (typeof openCfoShieldModal === 'function') openCfoShieldModal(shieldTarget);
         break;
       }
       case 'close-dispatch-simulator':{
@@ -26939,30 +27273,40 @@ Direct Link: https://zestflow.app/pay/${inv.id}`;
       }
       case 'siem-export-csv':{
         const logs = (typeof getScopedAuditLogs === 'function') ? getScopedAuditLogs() : (S.auditLogs || []);
+        const safeCsvCell = v => {
+          if (typeof csvCell === 'function') return csvCell(v);
+          let s = String(v != null ? v : '');
+          if (/^\s*[=+\-@\t\r]/.test(s)) s = "'" + s;
+          return '"' + s.replace(/"/g, '""') + '"';
+        };
         const header = ['Timestamp', 'Status_Code', 'Category', 'Activity_Title', 'Summary', 'Actor', 'Email', 'Tier', 'Organization', 'Session_ID', 'SHA512_Hash'];
         const csvRows = [header.join(',')];
         logs.forEach(l => {
           const actObj = (typeof formatAuditActivity === 'function') ? formatAuditActivity(l) : { title: l.ns || l.action, summary: l.target };
           const row = [
-            `"${String(l.ts || '').replace(/"/g, '""')}"`,
-            String(l.code || 200),
-            `"${String(l.cat || '').replace(/"/g, '""')}"`,
-            `"${String(actObj.title || '').replace(/"/g, '""')}"`,
-            `"${String(actObj.summary || '').replace(/"/g, '""')}"`,
-            `"${String(l.actor || '').replace(/"/g, '""')}"`,
-            `"${String(l.actorEmail || '').replace(/"/g, '""')}"`,
-            String(l.tier != null ? l.tier : ''),
-            `"${String(l.org || '').replace(/"/g, '""')}"`,
-            `"${String(l.sessionId || '').replace(/"/g, '""')}"`,
-            `"${String(l.hash || '').replace(/"/g, '""')}"`
+            safeCsvCell(l.ts || ''),
+            safeCsvCell(String(l.code || 200)),
+            safeCsvCell(l.cat || ''),
+            safeCsvCell(actObj.title || ''),
+            safeCsvCell(actObj.summary || ''),
+            safeCsvCell(l.actor || ''),
+            safeCsvCell(l.actorEmail || ''),
+            safeCsvCell(String(l.tier != null ? l.tier : '')),
+            safeCsvCell(l.org || ''),
+            safeCsvCell(l.sessionId || ''),
+            safeCsvCell(l.hash || '')
           ];
           csvRows.push(row.join(','));
         });
-        const blob = new Blob([csvRows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const blob = new Blob(['\uFEFF' + csvRows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
+        a.href = url;
         a.download = 'zestflow_siem_audit_' + todayISO() + '.csv';
+        document.body.appendChild(a);
         a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
         toast('Exported ' + logs.length + ' forensic audit records (.csv)', 'ok');
         break;
       }
@@ -27756,6 +28100,10 @@ Direct Link: https://zestflow.app/pay/${inv.id}`;
         break;
       }
       case 'wipe':
+        if (typeof getActiveRbacTier === 'function' && getActiveRbacTier() > 1 && !isPlatformOwnerCtx()) {
+          denyRbacAction('wipe', 'Only Organization Admin can wipe workspace data');
+          break;
+        }
         if(await ask('Delete everything?','All invoices, business details and signature will be removed from this browser. A rollback snapshot will be saved first.','Delete everything',true)){
           saveSnapshot('pre-wipe');
           S.settings=normSettings({});S.invoices=[];

@@ -542,14 +542,24 @@
     let totalBilled = 0, totalPaid = 0, totalDue = 0;
     inv.forEach(i => {
       if (i.status === 'void') return;
+      const dt = String(i.title || 'invoice').toLowerCase();
+      if (typeof isNonRevenueDoc === 'function' ? isNonRevenueDoc(i) : ['quote', 'estimate', 'po', 'challan', 'receipt', 'voucher', 'statement'].includes(dt)) return;
       const c = calc(i);
       const fxRate = (typeof getRealTimeExchangeRate === 'function') ? getRealTimeExchangeRate(i.currency || cur, cur) : 1;
       const invoiceBilledInCur = Math.round((c.total || 0) * fxRate);
       const settledInCur = Math.round((Number(c.netPaidMinor != null ? c.netPaidMinor : (c.paidAmountMinor != null ? c.paidAmountMinor : (effStatus(i) === 'paid' ? c.total : 0))) || 0) * fxRate);
-      totalBilled += invoiceBilledInCur;
-      totalPaid += settledInCur;
-      totalDue += Math.max(0, invoiceBilledInCur - settledInCur);
+      if (dt === 'credit') {
+        totalBilled -= invoiceBilledInCur;
+        totalPaid -= settledInCur;
+      } else {
+        totalBilled += invoiceBilledInCur;
+        totalPaid += settledInCur;
+        totalDue += Math.max(0, invoiceBilledInCur - settledInCur);
+      }
     });
+    totalBilled = Math.max(0, totalBilled);
+    totalPaid = Math.max(0, totalPaid);
+    totalDue = Math.max(0, totalDue);
 
     const displayBal = fmtMoney(totalBilled, cur);
     const displayInflow = fmtMoney(totalPaid, cur);
@@ -1362,19 +1372,30 @@
     let paidTotal = 0, dueTotal = 0, overdueTotal = 0, totalBilled = 0;
     scopedInvs.forEach(i => {
       if (i.status === 'void') return;
+      const dt = String(i.title || 'invoice').toLowerCase();
+      if (typeof isNonRevenueDoc === 'function' ? isNonRevenueDoc(i) : ['quote', 'estimate', 'po', 'challan', 'receipt', 'voucher', 'statement'].includes(dt)) return;
       const c = calc(i);
       const fxRate = (typeof getRealTimeExchangeRate === 'function') ? getRealTimeExchangeRate(i.currency || cur, cur) : 1;
       const invoiceBilledInCur = Math.round((c.total || 0) * fxRate);
       const settledInCur = Math.round((Number(c.netPaidMinor != null ? c.netPaidMinor : (c.paidAmountMinor != null ? c.paidAmountMinor : (effStatus(i) === 'paid' ? c.total : 0))) || 0) * fxRate);
       const balInCur = Math.max(0, invoiceBilledInCur - settledInCur);
 
-      totalBilled += invoiceBilledInCur;
-      paidTotal += settledInCur;
-      if (balInCur > 0) {
-        if (isOverdue(i)) overdueTotal += balInCur;
-        else dueTotal += balInCur;
+      if (dt === 'credit') {
+        totalBilled -= invoiceBilledInCur;
+        paidTotal -= settledInCur;
+      } else {
+        totalBilled += invoiceBilledInCur;
+        paidTotal += settledInCur;
+        if (balInCur > 0) {
+          if (isOverdue(i)) overdueTotal += balInCur;
+          else dueTotal += balInCur;
+        }
       }
     });
+    totalBilled = Math.max(0, totalBilled);
+    paidTotal = Math.max(0, paidTotal);
+    dueTotal = Math.max(0, dueTotal);
+    overdueTotal = Math.max(0, overdueTotal);
 
     const overdueList = scopedInvs.filter(isOverdue).sort((a,b)=>a.due.localeCompare(b.due));
     const recentList = scopedInvs.slice().sort((a,b)=>(b.issue.localeCompare(a.issue))||(b.created-a.created)).slice(0, 8);
@@ -1383,7 +1404,7 @@
 
     // Dynamic last 6 months buckets
     const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const curInvs = inv.filter(i => i.currency === cur && i.status !== 'void');
+    const curInvs = inv.filter(i => i.currency === cur && i.status !== 'void' && !(typeof isNonRevenueDoc === 'function' && isNonRevenueDoc(i)));
     const monthBuckets = [];
     for (let m = 5; m >= 0; m--) {
       const d = new Date(now.getFullYear(), now.getMonth() - m, 1);
@@ -1393,9 +1414,11 @@
       let monthTotal = 0;
       curInvs.forEach(i => {
         if (i.issue && i.issue.startsWith(prefix)) {
-          monthTotal += calc(i).total;
+          const dt = String(i.title || 'invoice').toLowerCase();
+          monthTotal += (dt === 'credit' ? -1 : 1) * calc(i).total;
         }
       });
+      monthTotal = Math.max(0, monthTotal);
       monthBuckets.push({
         key: prefix,
         label: monthNames[mo],
@@ -2307,6 +2330,7 @@
       <div class="insp-acts">
         <button type="button" class="btn sm primary" data-act="edit-inv" data-id="${esc(inv.id)}">${icon('pen')}<span>Edit</span></button>
         <button type="button" class="btn sm" data-act="print-row" data-id="${esc(inv.id)}">${icon('print')}<span>Print / PDF</span></button>
+        <button type="button" class="btn sm" data-act="print-thermal-pos" data-id="${esc(inv.id)}">${icon('print')}<span>80mm POS</span></button>
         <button type="button" class="btn sm" data-act="export-shareable" data-id="${esc(inv.id)}">${icon('send')}<span>Shareable Portal</span></button>
         <button type="button" class="btn sm" data-act="email-invoice" data-id="${esc(inv.id)}">${icon('send')}<span>Email Client</span></button>
       </div>

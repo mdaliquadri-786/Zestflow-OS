@@ -163,7 +163,9 @@
         if (typeof cell === 'number' && !isNaN(cell)) {
           sheetXml += '      <c r="' + cellRef + '"><v>' + cell + '</v></c>\r\n';
         } else {
-          sheetXml += '      <c r="' + cellRef + '" t="inlineStr"><is><t>' + escapeXmlForSpreadsheet(cell) + '</t></is></c>\r\n';
+          let strVal = String(cell != null ? cell : '');
+          if (/^\s*[=+\-@\t\r]/.test(strVal)) strVal = "'" + strVal;
+          sheetXml += '      <c r="' + cellRef + '" t="inlineStr"><is><t>' + escapeXmlForSpreadsheet(strVal) + '</t></is></c>\r\n';
         }
       });
       sheetXml += '    </row>\r\n';
